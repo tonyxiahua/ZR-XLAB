@@ -7,7 +7,7 @@ import Foundation
 let w = 1280
 let h = 800
 let args = Array(CommandLine.arguments.dropFirst())
-guard (1...4).contains(args.count), args.allSatisfy({ $0.count <= 64 }) else { exit(2) }
+guard (1...8).contains(args.count), args.allSatisfy({ $0.count <= 64 }) else { exit(2) }
 var pixels = [UInt8](repeating: 255, count: w * h * 4)
 pixels.withUnsafeMutableBytes { buf in
     let canvas = CGContext(data: buf.baseAddress, width: w, height: h, bitsPerComponent: 8,

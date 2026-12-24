@@ -71,13 +71,15 @@ def version_page(text):
     )
 
 
-def read_text(ppm, language, mode, *, boxes=False):
+def read_text(ppm, language, mode, *, boxes=False, single_model=False):
     s.need(
         len(ppm) == len(PPM) + lcd.RGB_SIZE and ppm.startswith(PPM), "画面尺寸不符。"
     )
     # In Kazakh row OCR, English fallback can turn the Cyrillic short
     # language label into a high-confidence unrelated Latin word.
     model = "kaz" if language == "kk" and boxes and mode == 11 else LANGS[language]
+    if single_model:
+        model = guide.TITLES[language][0]
     result = subprocess.run(
         [
             TESS,

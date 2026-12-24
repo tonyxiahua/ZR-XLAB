@@ -6,17 +6,20 @@ media. The offline audit never calls this module's download routine.
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 import re
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "build" / "checks" / "menu-audit"
 BASE = "https://onlinemanual.nikonimglib.com/"
-EDITIONS = tuple("ar bg cs da de el en es et fi fr hu id it ja kk ko lt lv nl no "
-                 "pl pt ro ru sk sl sr sv tr zh-cn-prc zh-cn zh-tw".split())
+EDITIONS = (
+    "ar", "bg", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr",
+    "hu", "id", "it", "ja", "kk", "ko", "lt", "lv", "nl", "no", "pl",
+    "pt", "ro", "ru", "sk", "sl", "sr", "sv", "tr", "zh-cn-prc", "zh-cn", "zh-tw",
+)
 FOCUS = ("en", "zh-cn-prc", "zh-cn", "zh-tw", "ja", "ko")
 DELTA = tuple(f"80-{i:02}" for i in range(1, 10))
 VIDEO = ("09-04", "09-04-07", "09-04-05", "09-04-46", "19-01", "19-02", "19-11", "19-12")
@@ -24,6 +27,8 @@ BURST = ("18-01", "18-04")
 REGIONS = ("en", "ja", "zh-cn", "zh-tw", "ko")
 LISTINGS = tuple(f"downloadcenter/{lang}.html" for lang in REGIONS)
 CONTROL = ("z8/ja/sum_language_315.html", "z8/en/sum_language_316.html")
+# Opt-in table audit. Keep the earlier, narrower default download set stable.
+SAVE_PAGES = frozenset(f"zr/{lang}/09-06-33.html" for lang in EDITIONS)
 
 
 def sources() -> tuple[str, ...]:
@@ -35,7 +40,7 @@ def sources() -> tuple[str, ...]:
 
 
 def valid(data: bytes, key: str) -> bool:
-    if key not in sources() or not 5000 <= len(data) <= 1_500_000:
+    if (key not in sources() and key not in SAVE_PAGES) or not 5000 <= len(data) <= 1_500_000:
         return False
     if key in LISTINGS:
         return (b"ZR__0200.bin" in data and b"112.60" in data
@@ -49,7 +54,7 @@ def valid(data: bytes, key: str) -> bool:
 
 
 def url(key: str) -> str:
-    if key not in sources():
+    if key not in sources() and key not in SAVE_PAGES:
         raise ValueError("Not in the list of public guide and release pages")
     if key in LISTINGS:
         return f"https://downloadcenter.nikonimglib.com/{Path(key).stem}/download/fw/611.html"
@@ -57,7 +62,7 @@ def url(key: str) -> str:
 
 
 def fetch(key: str, dest: Path, refresh: bool = False) -> bool:
-    if key not in sources():
+    if key not in sources() and key not in SAVE_PAGES:
         raise ValueError("Unknown public guide page")
     target = dest / key
     if not refresh and target.is_file() and valid(target.read_bytes(), key):
@@ -67,7 +72,7 @@ def fetch(key: str, dest: Path, refresh: bool = False) -> bool:
         proc = subprocess.run(
             ["curl", "-q", "--proto", "=https", "--fail", "--silent", "--show-error",
              "--max-time", "25", "--max-filesize", "1500000", url(key)],
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+            capture_output=True, check=False)
         if proc.returncode == 0 and valid(proc.stdout, key):
             target.parent.mkdir(parents=True, exist_ok=True)
             temp = target.with_suffix(".part")

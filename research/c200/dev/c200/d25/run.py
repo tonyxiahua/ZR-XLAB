@@ -123,6 +123,7 @@ def check_ui(no_view, ocr="auto"):
         stderr=subprocess.DEVNULL,
     ).splitlines()
     s.need(set(screen.LANGS[ocr].split("+")) <= set(languages), "本地识字语言不完整。")
+    return frozenset(languages)
 
 
 def check_optional_models(q, pr):
@@ -172,7 +173,7 @@ def observe(
     required = 8 if fragments is None else len(fragments)
     probe = report.get("language_probe")
     ocr = probe["ocr"] if probe else "auto"
-    check_ui(no_view, ocr)
+    available_models = check_ui(no_view, ocr)
     folder = root / "firmware"
     report["stage"] = "local_ocr"
     reader = vision.worker(root, language=ocr) if probe else vision.worker(root)
@@ -214,6 +215,9 @@ def observe(
                 nav = navigation.Walk(io, report)
                 if report.get("menu_check"):
                     nav.row_trip()
+                elif probe and probe.get("scan_cycle"):
+                    io.available_models = available_models
+                    nav.survey_languages()
                 else:
                     nav.version()
                     if probe:
@@ -251,7 +255,7 @@ def observe(
         and report["peripheral_log"]["unknown_lines"] == 0,
         "菜单会话证据不完整。",
     )
-    if early:
+    if early or (probe and probe.get("scan_cycle")):
         report["responsive_menu_confirmed"] = True
 
 

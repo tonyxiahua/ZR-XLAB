@@ -104,7 +104,15 @@ def trial(mask, level, local, header_data, *, negative=False):
         live.bind(machine, fw, builder)
         if negative:
             # No shortening of the normal readiness timeout. There is no display,
-            # so the regular observer must stop before attempting the first key.
+            # so the full menu / version / language path must stop before a key.
+            report.update(
+                menu_check=False,
+                language_probe={
+                    "ocr": "auto",
+                    "scan_cycle": True,
+                    "status": "not_started",
+                },
+            )
             started = time.monotonic()
             try:
                 menu.observe(
@@ -114,6 +122,9 @@ def trial(mask, level, local, header_data, *, negative=False):
                 s.need(
                     report.get("stage") == "waiting_for_lcd"
                     and time.monotonic() - started >= 130
+                    and report["language_probe"]["status"] == "not_started"
+                    and not report.get("version_c200_read_twice")
+                    and not report.get("live_lcd")
                     and not report.get("key_trace"),
                     "空屏没有在等待界面时停止。",
                 )

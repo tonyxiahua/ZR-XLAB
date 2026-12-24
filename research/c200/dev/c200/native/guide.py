@@ -87,6 +87,10 @@ def candidates(tsv):
     Never treat an ordinary setup row and its current setting as a list.
     Only report candidate codes. Do not keep unrecognized text or pixels.
     """
+    return _from_rows(box_rows(tsv))
+
+
+def box_rows(tsv):
     rows = {}
     for item in tsv.splitlines():
         parts = item.split("\t", 11)
@@ -100,7 +104,7 @@ def candidates(tsv):
         rows.setdefault(tuple(parts[1:5]), []).append(
             (x, y + h / 2, float(parts[10]), parts[11])
         )
-    return _from_rows(rows.values())
+    return list(rows.values())
 
 
 def vision_candidates(words):
@@ -111,6 +115,34 @@ def vision_candidates(words):
             return []
         rows.append([(w["x"], w["y"], 100 * w["confidence"], w["text"])])
     return _from_rows(rows)
+
+
+def grid(rows, *, title=True):
+    """Physical rows in a single full-screen pass. None retains an unread slot."""
+    if not 3 <= len(rows) <= 8:
+        return ()
+    slots = {}
+    for tokens in rows:
+        high, low = min(t[1] for t in tokens), max(t[1] for t in tokens)
+        if low - high > 30:
+            return ()
+        confident = all(60 <= t[2] <= 100 for t in tokens)
+        name = normalize(" ".join(t[3] for t in tokens))
+        if low < 96:
+            if title and (not confident or name not in LANGUAGE):
+                return ()
+            index = -1
+        else:
+            index = round((high - 144) / 96)
+            center = 144 + 96 * index
+            if not 0 <= index <= 6 or high < center - 36 or low > center + 36:
+                return ()
+        if index in slots:
+            return ()
+        slots[index] = ENDONYMS.get(name) if confident else None
+    if set(slots) != set(range(-1, len(rows) - 1)):
+        return ()
+    return tuple(slots[i] for i in range(len(rows) - 1))
 
 
 def _from_rows(rows):

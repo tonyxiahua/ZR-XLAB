@@ -1,0 +1,158 @@
+{
+  "camera_language_change_tested": false,
+  "camera_language_count": null,
+  "firmware_started": false,
+  "samples": [
+    {
+      "base_accepted": false,
+      "ordered_result": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en"
+      ],
+      "sample": [
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en"
+      ]
+    },
+    {
+      "base_accepted": false,
+      "ordered_result": [
+        "es",
+        "et",
+        "fi",
+        "fr",
+        "hu",
+        "id",
+        "it"
+      ],
+      "sample": [
+        "es",
+        "et",
+        "fi",
+        "fr",
+        "hu",
+        "id",
+        "it"
+      ]
+    },
+    {
+      "base_accepted": false,
+      "ordered_result": [
+        "ja",
+        "kk",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "no"
+      ],
+      "sample": [
+        "ja",
+        "kk",
+        "ko",
+        "lt",
+        "lv",
+        "nl",
+        "no"
+      ]
+    },
+    {
+      "base_accepted": false,
+      "ordered_result": [
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr"
+      ],
+      "sample": [
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr"
+      ]
+    },
+    {
+      "base_accepted": false,
+      "ordered_result": [
+        "sv",
+        "tr",
+        "zh-cn",
+        "zh-tw"
+      ],
+      "sample": [
+        "sv",
+        "tr",
+        "zh-cn",
+        "zh-tw"
+      ]
+    },
+    {
+      "base_accepted": false,
+      "ordered_result": [
+        "zh-cn",
+        "zh-tw",
+        "ja",
+        "en",
+        "ko"
+      ],
+      "sample": [
+        "zh-cn",
+        "zh-tw",
+        "ja",
+        "en",
+        "ko"
+      ]
+    },
+    {
+      "base_accepted": true,
+      "ordered_result": [
+        "ja",
+        "en",
+        "zh-cn"
+      ],
+      "sample": [
+        "ja",
+        "en",
+        "zh-cn"
+      ]
+    },
+    {
+      "base_accepted": false,
+      "ordered_result": [],
+      "sample": [
+        "en",
+        "de",
+        null
+      ]
+    },
+    {
+      "base_accepted": false,
+      "ordered_result": [],
+      "sample": [
+        "en",
+        "de",
+        "ja",
+        null,
+        "zh-tw"
+      ]
+    }
+  ],
+  "schema": "zr-language-text-grid/1",
+  "scope": "plain_host_text_only"
+}

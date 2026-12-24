@@ -50,6 +50,13 @@ def arguments(argv=None):
         choices=("auto", *guide.TITLES),
         help="先核对 C 2.00，再只读观察语言列表首页。参数只选识字模型，不设置机身语言。",
     )
+    mode.add_argument(
+        "--survey-languages",
+        nargs="?",
+        const="auto",
+        choices=("auto", *guide.TITLES),
+        help="同一进程内检查菜单往返、C 2.00 和语言列表逐行回环。只移动高亮，不选定语言。",
+    )
     main = p.add_mutually_exclusive_group()
     main.add_argument(
         "--main", type=Path, help="合法持有、获准在模拟器使用的独立 C 2.00 MAIN。"
@@ -90,6 +97,8 @@ def arguments(argv=None):
     p.add_argument("--no-view", action="store_true", help="不显示实时 LCD 窗口。")
     p.add_argument("--json", action="store_true", help="输出匿名 JSON。")
     a = p.parse_args(argv)
+    if a.survey_languages:
+        a.languages = a.survey_languages
     a.self_test = (
         a.verify
         or a.authors
@@ -134,6 +143,8 @@ def execute(a, report):
             "change_requested": False,
             "persistence_verified": False,
         }
+        if a.survey_languages:
+            report["language_probe"].update(scan_cycle=True, cycle_returned=False)
     if a.self_test:
         if a.span_test:
             from dev.c200.main_source import span
@@ -302,14 +313,14 @@ def describe(report):
     if "language_probe" in report:
         probe = report["language_probe"]
         print(
-            "语言列表首页  "
+            ("本次配置语言列表巡检  " if probe.get("scan_cycle") else "语言列表首页  ")
             + {
                 "not_started": "未开始",
                 "searching": "未能核实入口",
                 "not_observed": "未观察到语言项",
                 "disabled": "未确认该项可用",
                 "opening": "未确认列表",
-                "inconclusive": "未确认两个不同的选项",
+                "inconclusive": "语言页、行序或回环证据不足",
                 "observed": "两次读到的候选项  " + " ".join(probe["candidate_codes"]),
             }.get(probe["status"], "未核实")
         )
@@ -335,6 +346,12 @@ def main(argv=None):
         subprocess.SubprocessError,
     ) as exc:
         code = 1
+        probe = report.get("language_probe")
+        if probe and probe["status"] == "observed":
+            # A late failure, including closing the session, invalidates the survey.
+            probe.update(status="inconclusive", candidate_codes=[])
+            if probe.get("scan_cycle"):
+                probe["cycle_returned"] = False
         report.update(
             error=str(exc)
             if isinstance(exc, s.Stop)

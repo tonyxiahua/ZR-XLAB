@@ -1,0 +1,207 @@
+{
+  "camera_checked": false,
+  "camera_language_count": null,
+  "editions": {
+    "ar": {
+      "save_guide_sha256": "6e0780e2e1788ff2126635b715ff7e0d21c46ea68ceef0b2929c5312d5301c9d",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "bg": {
+      "save_guide_sha256": "91d9e21edb81ed2248dccece96a15e34ee6c22be3e02da10a55d53a18a12c4bd",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "cs": {
+      "save_guide_sha256": "0a790c07af3beb666695298052c756e1bec07589c1234627cdc0941cb8b0e992",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "da": {
+      "save_guide_sha256": "d2aeee0d0872e2e9a9f8a7357f0c1a41877b3d1352be3909f7bf831fdf99da91",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "de": {
+      "save_guide_sha256": "dc1105fab21d4afc3a1fd057d809dff8e31e794602f6bca906bf509c0e66acf1",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "el": {
+      "save_guide_sha256": "5553e4480ad0fb64c3e668b1847b0037e0cf2d33579974a83832632239ef78fc",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "en": {
+      "save_guide_sha256": "f6e162e24840e94aae527eea45d73f2866ca1dbb5cf3d97fa37cb893774d8362",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "es": {
+      "save_guide_sha256": "35a1ff3d7d23fabe363e00096dbb34e23a420edc5c034913902173167d8e64e5",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "et": {
+      "save_guide_sha256": "83cdf8064dd2b7ef8e59fd73db265ceedaf93a8c3918df2f8f1c26d9cd9552cb",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "fi": {
+      "save_guide_sha256": "328468e75dc96b62c909f044891bcb651d6a4300ecd24253920207294b091e1b",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "fr": {
+      "save_guide_sha256": "7215ae6cc9631eb46ceeb84c290b558468b78a9e2ae20c321096567981d664b6",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "hu": {
+      "save_guide_sha256": "b27862bcf050570df429371c20b069d48c2edd681f31530696ba73dcd4a30c70",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "id": {
+      "save_guide_sha256": "7b37cf74151c391038fbb427f08ca45689b40060c83e6643ab74a00362a25fbd",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "it": {
+      "save_guide_sha256": "776c165d82f8c34b00bb24a51f7a71978b272ddb90b01ea2441b5c97ab3f3d95",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "ja": {
+      "save_guide_sha256": "ba2ed9159a193b12f134789469fa5584103b6e4554d0f6afb9a3c6b845f59424",
+      "saved_language_row": null,
+      "saved_rows": 116,
+      "setup_row_present": false
+    },
+    "kk": {
+      "save_guide_sha256": "0f3facbec98bb153bee80c167a087b155c81c9350a6660eec39b309ddc4e1d96",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "ko": {
+      "save_guide_sha256": "d048cd971c596495cfb791c4c864fd4a00100d1545a11850810fe26d76d8ea3a",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "lt": {
+      "save_guide_sha256": "5ebe449d831b75bf30bc7ba82458724939674f65440afd2e477598dbf10b2654",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "lv": {
+      "save_guide_sha256": "fb2f4ca7329222ca11d9499e2cde1d86da840108b56f3ff5aad5603a28b9b9ef",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "nl": {
+      "save_guide_sha256": "28e7efbd51e5c3aab05c0ad4d00ca2febf7acb19a4b2323178a84f6f54664231",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "no": {
+      "save_guide_sha256": "c2989f4828e21c41a9699a9b17d12b1b68fdd8e8f1af3e10606f53a587617b2c",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "pl": {
+      "save_guide_sha256": "24e67582cb198029544e71b876f0acf44dfdca823bd1df8ebe60662be8972412",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "pt": {
+      "save_guide_sha256": "d92d235a038e44cb7fef59f673fa611850dc675e806464034a92fe980c5ef77e",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "ro": {
+      "save_guide_sha256": "27cdbb3d8ce75b7e222ecb6c2f96f1c70981092587ec0efc8c788afc195e890e",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "ru": {
+      "save_guide_sha256": "6e3dfaa175f3b482ed684d91cf340832a5e4fed2c6e28d9f28648501ef8b6cb6",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "sk": {
+      "save_guide_sha256": "bfed3e5c94ce682d1fe04cc3b55411648c01c4471f442121e0198a67c38c7fcf",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "sl": {
+      "save_guide_sha256": "20f560affa51ffeca402ddf808321701978975dd08014b84e1549cc9c7430461",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "sr": {
+      "save_guide_sha256": "2c40c6e8ebe2bb67d2c7fd7ec203ddd5cbc781e362efea20845559b482deac39",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "sv": {
+      "save_guide_sha256": "8867005dc3e46b49c9af9e07710ef3f620116a0cdec80df26b0a28a44f233777",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "tr": {
+      "save_guide_sha256": "c0ce49960149647cf0e0758d8d5c36493d83cc8e84649feb221c6c3433bd7c0e",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "zh-cn": {
+      "save_guide_sha256": "9799327024ad477c9b7d63cb5fe41a8f4faba6839f5417823023cfa7d1e2a013",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "zh-cn-prc": {
+      "save_guide_sha256": "a9a1aa3f95baef8df4769111de77abccabcdeef83666e0f4028b0fe28ca53156",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    },
+    "zh-tw": {
+      "save_guide_sha256": "929575f4e31cf0e42cd70ef6bc15d6f740df447b48e0c69230a5ae1c9cf16051",
+      "saved_language_row": 89,
+      "saved_rows": 117,
+      "setup_row_present": true
+    }
+  },
+  "origin": "https://onlinemanual.nikonimglib.com/zr/{edition}/09-06-33.html",
+  "schema": "zr-guide-save-list/1",
+  "scope": "published_manual_tables"
+}

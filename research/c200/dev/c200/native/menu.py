@@ -191,6 +191,10 @@ class Walk:
 
     def version(self):
         self.setup()
+        self.version_from_setup()
+
+    def version_from_setup(self):
+        s.need(self.cur is not None and self.cur.listed(SETUP), "尚未进入设定列表。")
         self.report["stage"] = "firmware_row"
         s.need(self.find("firmware"), "未读到高亮的固件版本行。")
         anchor = self.cur

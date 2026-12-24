@@ -4,12 +4,14 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**本次实测没有进入尼康原生菜单。** 六次等长程序实验验证了模拟器的输入长度和末字节对照。十一项真实输入检查均因缺少可用的独立 MAIN 而停止。尚无机内语言切换、录像模式或固件安装的验证结果。
+**11 月 28 日的记录把更新件和独立 MAIN 对应到了同一条检查中。** 本机仍缺获授权的独立 MAIN，未进入尼康原生菜单。新增加的语言巡检会先确认同一进程内的菜单往返和 C 2.00 版本。已复核 33 版原厂文档和主机识字，机内语言清单、切换与重启保持均未验。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 11 月 28 日来源追查 | [本次结论和使用说明](docs/zr-nov28.md) · [八项输入检查](evidence-nov28/retry.json) · [空屏反例](evidence-nov28/blank.json) |
+| 语言巡检 | [原厂保存表](evidence-nov28/guide-tables.json) · [混排识字实测](evidence-nov28/ordered.json) · [逐行核对](dev/c200/d25/language_cycle.py) |
 | 独立 MAIN 的来源 | [完整报告](docs/zr-main-source.md) · [三套公开修订](evidence-main/history.json) · [渠道检查](evidence-main/discovery.json) |
 | QEMU 和 zr-gui 装载 | [六项自写程序对照](evidence-main/span.json) · [十一项输入检查](evidence-main/retry.json) · [核对程序](dev/c200/main_source/verify.py) |
 | 原生菜单准备 | [历史时间线](docs/zr-before-nov29.md) · [八项资源](docs/zr-input-origins.md) · [五项机身参数实验](docs/zr-five-model.md) · [版本页记录复查](docs/zr-d25-boot.md) |
@@ -31,7 +33,7 @@ python3.12 -I -B dev/c200/origins/verify.py sources-check
 python3.12 -I -B dev/c200/d25/verify.py previous
 ```
 
-For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. The release check covered 692 tests in this directory.
+For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. The release check covered 760 tests in this directory.
 
 ```sh
 python3.12 -m venv .venv

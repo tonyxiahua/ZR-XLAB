@@ -8,7 +8,7 @@ from dev.c200.native import guide, menu, screen
 from dev.c200.native import source as s
 from dev.c200.resources import board
 
-from . import profile
+from . import language_cycle, profile
 
 
 def visible(rgb):
@@ -218,7 +218,13 @@ class Live(menu.Live):
     def shooting(self, frame):
         return eligible(frame, self.reader, self.recognize)
 
-    def language_choices(self, frame):
+    def language_choices(self, frame, *, ordered=False):
+        if ordered:
+            # A long, mixed-script list has different OCR requirements from a
+            # setup label. Keep it independent of the persistent Vision worker.
+            return language_cycle.read_page(
+                screen.PPM + frame.rgb, self.lang, self.available_models
+            )
         # Treat each OCR pass as a complete list. A sparse pass can distinguish
         # mixed-script headings which block segmentation sometimes joins.
         for psm in (6, 11):
@@ -349,8 +355,61 @@ class Walk(menu.Walk):
         self.report["same_return_image"] = back.rgb == start.rgb
         self.report["stage"] = "setup_round_trip"
 
+    def survey_languages(self):
+        """Use one uninterrupted LCD session for all three observations."""
+        self.row_trip()
+        self.version_from_setup()
+        # Two mixed-script readings per highlight can take several seconds.
+        # Retain the global key limit and the shorter startup/version deadline.
+        s.need(time.monotonic() < self.end, "版本核对超时。")
+        self.end = time.monotonic() + 600
+        self.observe_languages()
+
+    def language_view(self):
+        """Read each screen twice while the same highlighted row remains live."""
+        readings = []
+        for _ in range(2):
+            before = self.cur
+            if (
+                before.focus == "list"
+                or type(before.row) is not int
+                or not 0 <= before.row <= 6
+                or not self.io.enabled(before)
+            ):
+                return None
+            rows = self.io.language_choices(before, ordered=True)
+            view = language_cycle.View(tuple(rows), before.row)
+            self.take(self.io.sample())
+            s.need(
+                (before.seq, before.rgb, before.focus, before.tab, before.row)
+                == (
+                    self.cur.seq,
+                    self.cur.rgb,
+                    self.cur.focus,
+                    self.cur.tab,
+                    self.cur.row,
+                ),
+                "语言列表读取期间高亮或画面改变。",
+            )
+            if not view.valid():
+                return None
+            readings.append(view)
+        return readings[0] if readings[0] == readings[1] else None
+
+    def first_page(self):
+        readings = []
+        for _ in range(2):
+            first = self.cur
+            readings.append(self.io.language_choices(first))
+            self.take(self.io.sample())
+            s.need(
+                first.seq == self.cur.seq and first.rgb == self.cur.rgb,
+                "语言页读取期间发生变化。",
+            )
+        return readings[0] if readings[0] == readings[1] else []
+
     def observe_languages(self):
-        """Inspect only the first visible list. Never select or change a value."""
+        """Inspect the list, without selecting or changing a value."""
         s.need(
             self.report.get("native_menu_confirmed") is True
             and self.report.get("version_c200_read_twice") is True
@@ -358,6 +417,13 @@ class Walk(menu.Walk):
             "缺少同一进程的版本页与返回记录。",
         )
         probe = self.report["language_probe"]
+        cycle = probe.get("scan_cycle") is True
+        if cycle:
+            s.need(
+                len(self.report.get("menu_samples", ())) == 3
+                and "same_return_image" in self.report,
+                "缺少设定菜单相邻行往返记录。",
+            )
         probe["status"] = "searching"
         if not self.find("language", direction="up", limit=36):
             probe["status"] = "not_observed"
@@ -377,26 +443,25 @@ class Walk(menu.Walk):
         self.authorized = "language"
         self.press("right")
         s.need(not self.cur.listed(menu.SETUP), "仍在设定列表。")
-        readings = []
-        for _ in range(2):
-            first = self.cur
-            readings.append(self.io.language_choices(first))
-            self.take(self.io.sample())
-            s.need(
-                first.seq == self.cur.seq and first.rgb == self.cur.rgb,
-                "语言页读取期间发生变化。",
-            )
-        if not readings[0] or readings[0] != readings[1]:
-            probe["status"] = "inconclusive"
+        probe["status"] = "inconclusive"
+        codes = (
+            language_cycle.inspect(self.language_view, lambda: self.press("down"))
+            if cycle
+            else self.first_page()
+        )
+        if not codes:
             return
         self.press("left")
         s.need(
             self.cur.listed(menu.SETUP)
             and self.cur.row == anchor.row
+            and (not cycle or label_band(self.cur) == label_band(anchor))
             and self.rows().get(anchor.row) == "language",
             "未能确认返回语言行。",
         )
-        probe.update(status="observed", candidate_codes=readings[0])
+        if cycle:
+            probe["cycle_returned"] = True
+        probe.update(status="observed", candidate_codes=codes)
 
     def back_to(self, target, prior):
         self.report["matches_recorded_keys"] = (

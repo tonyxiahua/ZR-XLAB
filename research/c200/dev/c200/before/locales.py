@@ -63,6 +63,57 @@ def inspect(pages, locale):
     }
 
 
+def saved_rows(doc, edition):
+    """Match whole bracketed table cells. A substring such as Turkish dil is ambiguous."""
+    table = handbook.one(handbook.one(doc, "main"), "table")
+    rows = handbook.data_rows(table)
+    labels = {"[" + v + "]" for v in guide.LANGUAGE}
+    hits = [
+        i
+        for i, row in enumerate(rows, 1)
+        if any(guide.normalize(cell) in labels for cell in row)
+    ]
+    title = guide.TITLES[edition][2]
+    s.need(
+        len(rows) >= 100 and len(hits) == int(bool(title)),
+        "保存表不完整或语言项不明确。",
+    )
+    if title:
+        target = "[" + guide.normalize(title) + "]"
+        s.need(
+            guide.normalize(rows[hits[0] - 1][-1]) == target,
+            "保存表语言项与设定菜单不一致。",
+        )
+    return len(rows), hits[0] if hits else None
+
+
+def save_tables(pages, *, online):
+    editions = {}
+    for edition in src.EDITIONS:
+        key = f"zr/{edition}/09-06-33.html"
+        if online:
+            src.fetch(f"zr/{edition}/09-06.html", pages)
+            src.fetch(key, pages)
+        listing = inspect(pages, edition)
+        data = s.read(pages / key, limit=1_500_000)
+        s.need(src.valid(data, key), "保存章节格式不符。")
+        count, position = saved_rows(data.decode(), edition)
+        editions[edition] = {
+            "setup_row_present": listing["language_row_in_guide"],
+            "saved_rows": count,
+            "saved_language_row": position,
+            "save_guide_sha256": s.sha(data),
+        }
+    return {
+        "schema": "zr-guide-save-list/1",
+        "origin": src.BASE + "zr/{edition}/09-06-33.html",
+        "scope": "published_manual_tables",
+        "camera_checked": False,
+        "camera_language_count": None,
+        "editions": editions,
+    }
+
+
 def offline_vision(root, language, test):
     """A fresh process may replay a whole static example after an early EOF.
 
@@ -81,7 +132,7 @@ def offline_vision(root, language, test):
             print(language, "Vision EOF. Replaying offline sample.", file=sys.stderr)
 
 
-def synthetic(rows, work):
+def plain_renderer(work):
     renderer = work / "plain-text"
     subprocess.run(
         [
@@ -102,6 +153,11 @@ def synthetic(rows, work):
         s.need(len(rgb) == vision.SIZE, "测试文字帧不完整。")
         return rgb
 
+    return frame
+
+
+def synthetic(rows, work):
+    frame = plain_renderer(work)
     models = subprocess.check_output(
         [screen.TESS, "--list-langs"], env=s.CLEAN, text=True, timeout=10
     ).splitlines()
@@ -188,7 +244,13 @@ if __name__ == "__main__":
         default=src.CACHE,
         help="已有指南根目录，包含 zr 子目录。",
     )
-    p.add_argument(
+    experiment = p.add_mutually_exclusive_group()
+    experiment.add_argument(
+        "--save-tables",
+        action="store_true",
+        help="对照各版设定菜单和保存说明。仅在指定 --online 后读取网页。",
+    )
+    experiment.add_argument(
         "--render",
         action="store_true",
         help="在 macOS 上渲染纯文字并实测系统与 Tesseract 识别。",
@@ -196,10 +258,9 @@ if __name__ == "__main__":
     args = p.parse_args()
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
-        result = check(
-            root if args.online else args.manuals,
-            root,
-            online=args.online,
-            render=args.render,
-        )
+        pages = root if args.online else args.manuals
+        if args.save_tables:
+            result = save_tables(pages, online=args.online)
+        else:
+            result = check(pages, root, online=args.online, render=args.render)
         print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
