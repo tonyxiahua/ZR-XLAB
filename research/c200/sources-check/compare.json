@@ -1,0 +1,74 @@
+{
+  "schema": "zr-d25-comparison/1",
+  "public_project_history": [
+    "f80ad885131dbbaabd9d6292f7b83b951af68157",
+    "d8a23844d2c8f351ed89c6c146922aca0ce59e57",
+    "ce45e335d2e764b6600d47bb0d9824ee7511c560"
+  ],
+  "orientation_revisions": [
+    "4fe4c789905744196f6d0845e966e6e23e1db326",
+    "11560720b40d87dedae353108842a77aeb1d8593",
+    "8a00ceda6a7111e5e08220f9cc3889f57fce9d0f",
+    "22d9049eb4f586c45f3fbf769454b55e35a8db3b",
+    "aa9f58cf35a088f2764e0c5f3c8388246888c960",
+    "07058c01c70f56c302f2d43bad157c6cd20a8604",
+    "ab3c4ca30dd36612c080960d369506d017c465c7"
+  ],
+  "orientation_function_sha256": "5d3b5c8c459f682d3492e15d0786f1362cfbe7b014a61a2caebf7a815616bfc2",
+  "public_board_defaults": 45,
+  "public_gui_no_card": 192,
+  "shared_values": 45,
+  "same_button_offsets": [
+    "down",
+    "left",
+    "menu",
+    "right",
+    "up"
+  ],
+  "indicator_controls": {
+    "menu": {
+      "visible": true,
+      "menu": true,
+      "recording": false,
+      "eligible_for_menu_retry": false
+    },
+    "live-view": {
+      "visible": true,
+      "menu": false,
+      "recording": false,
+      "eligible_for_menu_retry": true
+    },
+    "recording": {
+      "visible": true,
+      "menu": false,
+      "recording": true,
+      "eligible_for_menu_retry": false
+    }
+  },
+  "reference_only": true,
+  "profile": [
+    "09",
+    "13",
+    "43",
+    "50",
+    "56",
+    "5A",
+    "62",
+    "64"
+  ],
+  "excluded": [
+    "0A",
+    "0B",
+    "0C",
+    "0D"
+  ],
+  "declared_bytes": 5505280,
+  "prior_note": {
+    "frames": 550,
+    "ticks": 553,
+    "virtual_ns": 19847844569,
+    "ppm_sha256": "6b50b047f749b3f8af6ef66e87f01f19eb4f9b435df302ef0ba1af2d535f84c4"
+  },
+  "camera_application_started": false,
+  "native_menu_confirmed": false
+}

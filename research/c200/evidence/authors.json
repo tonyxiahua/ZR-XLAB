@@ -1,0 +1,276 @@
+{
+  "customer_data_opened": false,
+  "guest_started": false,
+  "gui": {
+    "cases": [
+      {
+        "command": "missing_record",
+        "main_override": false,
+        "record": false,
+        "settings": "saved",
+        "settings_source": "prior"
+      },
+      {
+        "command": "assembled_only",
+        "loaders": 10,
+        "lv": true,
+        "main_exists": false,
+        "main_override": false,
+        "pdaf": true,
+        "record": true,
+        "settings": "saved",
+        "settings_source": "prior"
+      },
+      {
+        "command": "missing_record",
+        "main_override": true,
+        "record": false,
+        "settings": "saved",
+        "settings_source": "prior"
+      },
+      {
+        "command": "assembled_only",
+        "loaders": 10,
+        "lv": true,
+        "main_exists": false,
+        "main_override": true,
+        "pdaf": true,
+        "record": true,
+        "settings": "saved",
+        "settings_source": "prior"
+      },
+      {
+        "command": "missing_record",
+        "main_override": false,
+        "record": false,
+        "settings": "fresh",
+        "settings_source": "empty"
+      },
+      {
+        "command": "assembled_only",
+        "loaders": 10,
+        "lv": true,
+        "main_exists": false,
+        "main_override": false,
+        "pdaf": true,
+        "record": true,
+        "settings": "fresh",
+        "settings_source": "empty"
+      },
+      {
+        "command": "missing_record",
+        "main_override": true,
+        "record": false,
+        "settings": "fresh",
+        "settings_source": "empty"
+      },
+      {
+        "command": "assembled_only",
+        "loaders": 10,
+        "lv": true,
+        "main_exists": false,
+        "main_override": true,
+        "pdaf": true,
+        "record": true,
+        "settings": "fresh",
+        "settings_source": "empty"
+      },
+      {
+        "command": "missing_record",
+        "main_override": false,
+        "record": false,
+        "settings": "seed",
+        "settings_source": "seed"
+      },
+      {
+        "command": "assembled_only",
+        "loaders": 10,
+        "lv": true,
+        "main_exists": false,
+        "main_override": false,
+        "pdaf": true,
+        "record": true,
+        "settings": "seed",
+        "settings_source": "seed"
+      },
+      {
+        "command": "missing_record",
+        "main_override": true,
+        "record": false,
+        "settings": "seed",
+        "settings_source": "seed"
+      },
+      {
+        "command": "assembled_only",
+        "loaders": 10,
+        "lv": true,
+        "main_exists": false,
+        "main_override": true,
+        "pdaf": true,
+        "record": true,
+        "settings": "seed",
+        "settings_source": "seed"
+      },
+      {
+        "command": "missing_record",
+        "main_override": false,
+        "record": false,
+        "settings": "fresh_then_seed",
+        "settings_source": "seed"
+      },
+      {
+        "command": "assembled_only",
+        "loaders": 10,
+        "lv": true,
+        "main_exists": false,
+        "main_override": false,
+        "pdaf": true,
+        "record": true,
+        "settings": "fresh_then_seed",
+        "settings_source": "seed"
+      },
+      {
+        "command": "missing_record",
+        "main_override": true,
+        "record": false,
+        "settings": "fresh_then_seed",
+        "settings_source": "seed"
+      },
+      {
+        "command": "assembled_only",
+        "loaders": 10,
+        "lv": true,
+        "main_exists": false,
+        "main_override": true,
+        "pdaf": true,
+        "record": true,
+        "settings": "fresh_then_seed",
+        "settings_source": "seed"
+      }
+    ],
+    "created_body_inputs": 0,
+    "generated_main": false,
+    "started": false
+  },
+  "history": {
+    "application_bytes": 89067221,
+    "author_private_preparation_reproduced": false,
+    "builder": {
+      "copied_main": false,
+      "kernel": "input_path",
+      "main_identity_before_body": true,
+      "output_classes": [
+        "resources",
+        "bars",
+        "launch_record"
+      ]
+    },
+    "first_boot_inputs": [
+      "main",
+      "09"
+    ],
+    "gui_change_commits": [
+      "4fe4c789905744196f6d0845e966e6e23e1db326"
+    ],
+    "gui_commits": {
+      "4fe4c789905744196f6d0845e966e6e23e1db326": "2026-12-15",
+      "a188b3726b91eab6ae7ea217d0550f62887d10cf": "2026-10-23",
+      "fb2815b6c8a584e8e0d8a00fe18af24964ebd915": "2026-12-15"
+    },
+    "gui_firmware_included": false,
+    "gui_history_commits": 14,
+    "history_note_converted": "2026-12-05",
+    "main_declared_local_and_untracked": true,
+    "project_public_commits": {
+      "ce45e335d2e764b6600d47bb0d9824ee7511c560": "2026-12-07",
+      "d8a23844d2c8f351ed89c6c146922aca0ce59e57": "2026-12-07",
+      "f80ad885131dbbaabd9d6292f7b83b951af68157": "2026-12-07"
+    },
+    "same_main_digest_declared": true,
+    "source_note": "2026-11-29",
+    "test_fixture": {
+      "kernel": "placeholder",
+      "loaders": 0
+    },
+    "updater_bytes": 118069856
+  },
+  "layout": {
+    "early_inventory": {
+      "different_item_offset": {
+        "43": 256
+      },
+      "early_43_matches_group_14": true,
+      "packing_and_current_loader_agree": true,
+      "same_position": 7
+    },
+    "lv": {
+      "bank_size": 655360,
+      "current_zero_area": 245926,
+      "first_slot_matches_legacy_bank": true,
+      "old_content": 150982,
+      "second_slot_separate": true
+    },
+    "pdaf": {
+      "inner_resource": "43",
+      "marker_bytes": 8,
+      "outer_group": "14",
+      "overwrites_inner_resource": false
+    },
+    "roles": {
+      "13": {
+        "bytes": 131072,
+        "head": 4,
+        "other_fixed": 4,
+        "unprovided": 131064
+      },
+      "43": {
+        "bytes": 256,
+        "head": 6,
+        "other_fixed": 0,
+        "unprovided": 250
+      },
+      "56": {
+        "bytes": 786432,
+        "head": 7,
+        "other_fixed": 503812,
+        "unprovided": 282613
+      },
+      "5A": {
+        "bytes": 917504,
+        "head": 0,
+        "other_fixed": 102400,
+        "unprovided": 815104
+      },
+      "64": {
+        "bytes": 1310720,
+        "head": 8,
+        "other_fixed": 45056,
+        "unprovided": 1265656
+      }
+    },
+    "unprovided_bytes": 2494687
+  },
+  "schema": "zr-five-authors/1",
+  "z8": {
+    "c24e33460ab311b8b120b19ba25f532ccef1b391": {
+      "any_intersection": [
+        "64_unknown"
+      ],
+      "copied_to_zr": false,
+      "files": 11,
+      "of_them_terminators": 1,
+      "overlap_bytes": 16,
+      "touching_fields": 6
+    },
+    "d50b07dbaeebae45b2cff936e5bfcd85251ac1fd": {
+      "any_intersection": [
+        "64_unknown"
+      ],
+      "copied_to_zr": false,
+      "files": 12,
+      "of_them_terminators": 1,
+      "overlap_bytes": 18,
+      "touching_fields": 7
+    }
+  }
+}

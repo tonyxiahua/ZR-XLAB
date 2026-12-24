@@ -1,0 +1,90 @@
+--- a/qemu/nikon-z9-lab.c
++++ b/qemu/nikon-z9-lab.c
+@@ -499,4 +499,8 @@
+     unsigned zr_mcu_state;
+     int64_t zr_mcu_deadline_ns;
++    /* Host-time profile inferred from the public Python peer, not a
++     * claim about the lost VM or physical controller. */
++    bool zr_d25_peer_timing;
++    int64_t zr_d25_start_ns, zr_d25_power_ns;
+     bool zr_mcu_tx_irq_raised, zr_mcu_rx_irq_raised;
+     bool zr_mcu_boot_seeded;
+@@ -10980,5 +10984,5 @@
+      *    the old "clock not set" seed. */
+     uint8_t rtc[14] = { 1, 0, 0, 0, 26, 9, 9, 12, 34, 56, 0, 0, 1, 0 };
+-    if (getenv("ZR_RTC_UNSET")) {
++    if (s->zr_d25_peer_timing || getenv("ZR_RTC_UNSET")) {
+         rtc[12] = 0;
+     }
+@@ -10993,5 +10997,7 @@
+     keys[0] = 1;
+     keys[4] = 1;
+-    keys[0x57] = s->zr_boot_video ? 1 : 2;
++    if (!s->zr_d25_peer_timing) {
++        keys[0x57] = s->zr_boot_video ? 1 : 2;
++    }
+     zr_mcu_enqueue_rx(s, 2, keys, sizeof(keys));
+
+@@ -11118,4 +11124,17 @@
+     switch (s->zr_mcu_state) {
+     case ZR_MCU_BOOT_WAIT:
++        if (s->zr_d25_peer_timing) {
++            /* Use the first active tick as an approximation of host entry. */
++            int64_t host_now = qemu_clock_get_ns(QEMU_CLOCK_REALTIME);
++            if (!s->zr_d25_start_ns) {
++                s->zr_d25_start_ns = host_now;
++            }
++            if (host_now - s->zr_d25_start_ns >= INT64_C(20) * NANOSECONDS_PER_SECOND) {
++                zr_mcu_boot_seed(s);
++                s->zr_mcu_boot_seeded = true;
++                s->zr_mcu_state = ZR_MCU_IDLE;
++            }
++            break;
++        }
+         if (!s->zr_mcu_boot_seeded) {
+             zr_mcu_boot_seed(s);
+@@ -11200,4 +11219,15 @@
+     case ZR_MCU_RX_RETIRE:
+         if (!s->serial_pio[1].active) {
++            if (s->zr_d25_peer_timing && s->zr_mcu_rx_frames == 1) {
++                /* Channel release is observable without a firmware probe. */
++                int64_t host_now = qemu_clock_get_ns(QEMU_CLOCK_REALTIME);
++                if (!s->zr_d25_power_ns) {
++                    s->zr_d25_power_ns = host_now;
++                }
++                if (host_now - s->zr_d25_power_ns >= NANOSECONDS_PER_SECOND) {
++                    s->zr_mcu_state = ZR_MCU_IDLE;
++                }
++                break;
++            }
+             if (s->zr_mcu_deadline_ns == 0) {
+                 /* Give firmware time to run rx_after_flag_clear (and extra
+@@ -11420,4 +11450,20 @@
+ {
+     NIKON_Z9_LAB(obj)->zr_mcu_input_hold = value;
++}
++
++static bool get_zr_d25_peer_timing(Object *obj, Error **errp)
++{
++    return NIKON_Z9_LAB(obj)->zr_d25_peer_timing;
++}
++
++static void set_zr_d25_peer_timing(Object *obj, bool value, Error **errp)
++{
++    NikonZ9State *s = NIKON_Z9_LAB(obj);
++    if (!object_dynamic_cast(obj, MACHINE_TYPE_NAME("nikon-zr-lab")) ||
++        s->image_ram.ram || s->image_ram.rom_device) {
++        error_setg(errp, "D2.5 peer timing requires ZR at machine creation");
++        return;
++    }
++    s->zr_d25_peer_timing = value;
+ }
+
+@@ -27594,4 +27640,7 @@
+     object_class_property_add_bool(oc, "zr-serial-autoclock-model", get_zr_serial_autoclock_model, set_zr_serial_autoclock_model);
+     object_class_property_add_bool(oc, "zr-mcu-peer-model", get_zr_mcu_peer_model, set_zr_mcu_peer_model);
++    object_class_property_add_bool(oc, "zr-d25-peer-timing",
++                                   get_zr_d25_peer_timing,
++                                   set_zr_d25_peer_timing);
+     object_class_property_add_bool(oc, "zr-mcu-input-hold", get_zr_mcu_input_hold, set_zr_mcu_input_hold);
+     object_class_property_add_bool(oc, "zr-boot-video", get_zr_boot_video, set_zr_boot_video);

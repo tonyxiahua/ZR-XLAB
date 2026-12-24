@@ -1,0 +1,87 @@
+{
+  "camera_language_change_tested": false,
+  "distinct_illustrations": 13,
+  "firmware_started": false,
+  "illustrations": {
+    "initial-en": {
+      "expanded_list_seen": false,
+      "language_entry_seen": true,
+      "sha256": "8362054f67259bfb6a1253557020c802f86d84b1cd3d8797492a9abe0fa8868d",
+      "vision_retry": false
+    },
+    "initial-ja": {
+      "expanded_list_seen": false,
+      "language_entry_seen": false,
+      "sha256": "7ac9a517a9569c6440987f65eea857f5539108f76c87671a7928362d99b1770a",
+      "vision_retry": false
+    },
+    "initial-zh-cn-prc": {
+      "expanded_list_seen": false,
+      "language_entry_seen": true,
+      "sha256": "5b6d899aa17fe1d989c92142a4ce43769ba4591fbfe643714d55f10f2c6e0747",
+      "vision_retry": false
+    },
+    "setup-ar": {
+      "expanded_list_seen": false,
+      "language_entry_seen": true,
+      "sha256": "736897e5dda04cf15f06caac74a89e909422b5501e27d3b40cafa14e50e56063",
+      "vision_retry": false
+    },
+    "setup-de": {
+      "expanded_list_seen": false,
+      "language_entry_seen": true,
+      "sha256": "c3354b6c61a68ccc60f7efd4b619426ca582ceb1bb9814f9034cf69fd198bc48",
+      "vision_retry": false
+    },
+    "setup-en": {
+      "expanded_list_seen": false,
+      "language_entry_seen": true,
+      "sha256": "d39851f733168643d098d00ca188ed6c99d451e614510e8ab05ad560b7a08e35",
+      "vision_retry": false
+    },
+    "setup-es": {
+      "expanded_list_seen": false,
+      "language_entry_seen": true,
+      "sha256": "507b8d601fae096eea5464a3460214512387e51bfee765d65e0bae2dd508c16d",
+      "vision_retry": false
+    },
+    "setup-fr": {
+      "expanded_list_seen": false,
+      "language_entry_seen": true,
+      "sha256": "f1aaf99aae556888faafb3b4bf6821b420e9ae6edf22c21d8e54ddd84a319e58",
+      "vision_retry": false
+    },
+    "setup-id": {
+      "expanded_list_seen": false,
+      "language_entry_seen": true,
+      "sha256": "2537e51fd7e5f2f676097faee94c3fb66031bcf595c81f6a1ccb2239ca87b441",
+      "vision_retry": false
+    },
+    "setup-ja": {
+      "expanded_list_seen": false,
+      "language_entry_seen": false,
+      "sha256": "801910cd52205b94b8d9f40cc88175b17dd5507331431bfba739fbc89986958a",
+      "vision_retry": false
+    },
+    "setup-ko": {
+      "expanded_list_seen": false,
+      "language_entry_seen": true,
+      "sha256": "6552aab3ee721a23311eb1e6e83e29a0d65f9b8ed1d055795db2630a2e6d89c9",
+      "vision_retry": true
+    },
+    "setup-zh-cn": {
+      "expanded_list_seen": false,
+      "language_entry_seen": true,
+      "sha256": "b949ea8bf4079ef3e9e06c64b9e7701d67c5da5796419af407fd9106e394232f",
+      "vision_retry": true
+    },
+    "setup-zh-tw": {
+      "expanded_list_seen": false,
+      "language_entry_seen": true,
+      "sha256": "9b1350f9f13164c7a0699729e3bf0c2f68b9ebe9fec11302e21689a30b6f57ed",
+      "vision_retry": true
+    }
+  },
+  "installed_language_list_verified": false,
+  "schema": "zr-setup-illustrations/1"
+}

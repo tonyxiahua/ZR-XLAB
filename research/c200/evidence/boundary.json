@@ -1,0 +1,479 @@
+{
+  "board_sha256": "6da40d56a0a8e923a772780ec235a1d031c02104aff3c3ede51ec6c7f1b0898a",
+  "camera_application_started": false,
+  "counter_source": "38de7b90d1bb4f4ebb253b7130bda166c65932f3fb4126ccfa115dbddaffe7fb",
+  "guest": "own_arm_only",
+  "native_menu_confirmed": false,
+  "positive_bytes_each": 1966080,
+  "records": [
+    {
+      "frames": 0,
+      "loaders": 5,
+      "lv": "off",
+      "models": [
+        false,
+        false
+      ],
+      "pdaf": false,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "c36bebc00ce959bfae2a037b4066f48a60e39b0054a753b6d15b2c04def4c00d",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 5,
+      "lv": "no_copy",
+      "models": [
+        false,
+        true
+      ],
+      "pdaf": false,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "f31f237b40804d10b7d3f303e89ff2eaa063f209ff43d57913e4cb08849c3527",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "first",
+      "models": [
+        false,
+        false
+      ],
+      "pdaf": false,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "344d207773c66fad4e694b83e132749f76b549fcec05aae0a6920e0fb78fff19",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "second",
+      "models": [
+        false,
+        false
+      ],
+      "pdaf": false,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "2afd175d50b24e3c7678e46ca2a4cd44866dc551938a7a96afcfd6d54fd275a5",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "bad_counter",
+      "models": [
+        false,
+        true
+      ],
+      "pdaf": false,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "f31f237b40804d10b7d3f303e89ff2eaa063f209ff43d57913e4cb08849c3527",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "bad_tail",
+      "models": [
+        false,
+        true
+      ],
+      "pdaf": false,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "f31f237b40804d10b7d3f303e89ff2eaa063f209ff43d57913e4cb08849c3527",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 5,
+      "lv": "off",
+      "models": [
+        true,
+        false
+      ],
+      "pdaf": true,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "5fdf4cfb6bdaaa3d05401241c864f6652d8d726a5f59dbba15bd89758293fd2d",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 5,
+      "lv": "no_copy",
+      "models": [
+        true,
+        true
+      ],
+      "pdaf": true,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "534a131e52d358c870e2c0d4c54ffea7fcf3fccfeb559e16671399427fc4181f",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "first",
+      "models": [
+        true,
+        false
+      ],
+      "pdaf": true,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "e1b05a5c4ef7b64e68812554d3136f1fa738fd943283d02899bc743b1bd7e9ff",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "second",
+      "models": [
+        true,
+        false
+      ],
+      "pdaf": true,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "0f5fcb3b8c9707d6bcee7ffdcd096b945235f8c0af66b1431f3e547f3b385603",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "bad_counter",
+      "models": [
+        true,
+        true
+      ],
+      "pdaf": true,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "534a131e52d358c870e2c0d4c54ffea7fcf3fccfeb559e16671399427fc4181f",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "bad_tail",
+      "models": [
+        true,
+        true
+      ],
+      "pdaf": true,
+      "placement": "loader",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "534a131e52d358c870e2c0d4c54ffea7fcf3fccfeb559e16671399427fc4181f",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 5,
+      "lv": "off",
+      "models": [
+        false,
+        false
+      ],
+      "pdaf": false,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "ab6eb6041a17337d391da9994e77a0495cec4da769a42df369f678656d80b5a7",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 5,
+      "lv": "no_copy",
+      "models": [
+        false,
+        true
+      ],
+      "pdaf": false,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "615ee9bf89e791f2fd0c3b860c84d27d601c984fca6666cd58df8fc20b1a1e26",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "first",
+      "models": [
+        false,
+        false
+      ],
+      "pdaf": false,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "e3c6ba30b680ca47bbf1631b759fb8af06554cfb087e8a1211a293aaa85d4e5d",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "second",
+      "models": [
+        false,
+        false
+      ],
+      "pdaf": false,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "afc977de94b063138db0e8d65ce188caa39cc7f35d3b6299c4233ffe7f34097f",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "bad_counter",
+      "models": [
+        false,
+        true
+      ],
+      "pdaf": false,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "615ee9bf89e791f2fd0c3b860c84d27d601c984fca6666cd58df8fc20b1a1e26",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "bad_tail",
+      "models": [
+        false,
+        true
+      ],
+      "pdaf": false,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "615ee9bf89e791f2fd0c3b860c84d27d601c984fca6666cd58df8fc20b1a1e26",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 5,
+      "lv": "off",
+      "models": [
+        true,
+        false
+      ],
+      "pdaf": true,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "a3cd73aa77d234278d81b70255f435c2d9d3f644b8dc563549987870ef81195a",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 5,
+      "lv": "no_copy",
+      "models": [
+        true,
+        true
+      ],
+      "pdaf": true,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "9eaf9677bc1505c35169b7ab3adc25b92b4cab854f6935861d7aa82a0f7e0858",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "first",
+      "models": [
+        true,
+        false
+      ],
+      "pdaf": true,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "a6622346ce111c25f502b92cc545bb4d1c87a99fe4e49967da7355e891b8fdc1",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "second",
+      "models": [
+        true,
+        false
+      ],
+      "pdaf": true,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "a15ff2687e4cfbb2e995d488d5cb898fad40afcd5b8970ad8c15aa7023e28715",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "bad_counter",
+      "models": [
+        true,
+        true
+      ],
+      "pdaf": true,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "9eaf9677bc1505c35169b7ab3adc25b92b4cab854f6935861d7aa82a0f7e0858",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 6,
+      "lv": "bad_tail",
+      "models": [
+        true,
+        true
+      ],
+      "pdaf": true,
+      "placement": "inventory",
+      "pose": [
+        2,
+        2,
+        2
+      ],
+      "program_sha256": "9eaf9677bc1505c35169b7ab3adc25b92b4cab854f6935861d7aa82a0f7e0858",
+      "require_item": false
+    },
+    {
+      "frames": 0,
+      "loaders": 5,
+      "lv": "no_copy",
+      "models": [
+        false,
+        true
+      ],
+      "pdaf": false,
+      "placement": "inventory",
+      "pose": [
+        0,
+        0,
+        0
+      ],
+      "program_sha256": "b0b4c1f36aa0b77d18d9b91bc3b609f336e50eeb8eee1af832e5f0044ed331e6",
+      "require_item": true
+    },
+    {
+      "frames": 0,
+      "loaders": 5,
+      "lv": "no_copy",
+      "models": [
+        true,
+        true
+      ],
+      "pdaf": true,
+      "placement": "inventory",
+      "pose": [
+        0,
+        0,
+        0
+      ],
+      "program_sha256": "b0b4c1f36aa0b77d18d9b91bc3b609f336e50eeb8eee1af832e5f0044ed331e6",
+      "require_item": true
+    }
+  ],
+  "schema": "zr-five-boundary/1"
+}

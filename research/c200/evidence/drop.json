@@ -1,0 +1,33 @@
+{
+  "binary_verified": true,
+  "board_sha256": "6da40d56a0a8e923a772780ec235a1d031c02104aff3c3ede51ec6c7f1b0898a",
+  "can_stage": false,
+  "configuration": "public",
+  "counter": true,
+  "download": "official_update",
+  "level": "both",
+  "loaders_planned": 3,
+  "main": "missing",
+  "menu_check": true,
+  "native_menu_confirmed": false,
+  "omitted": [
+    "13",
+    "43",
+    "56",
+    "5A",
+    "64"
+  ],
+  "partial_groups": [
+    "13",
+    "43",
+    "56",
+    "5A",
+    "64"
+  ],
+  "process_created": false,
+  "responsive_menu_confirmed": false,
+  "schema": "zr-five-preflight/1",
+  "simulated": null,
+  "stage": "preflight",
+  "tx_first": true
+}

@@ -1,0 +1,17 @@
+{
+  "comment_utc": "2026-11-27T23:32:38Z",
+  "fork_created_utc": "2026-12-22T20:18:50Z",
+  "main_named_in_comment": false,
+  "notes_tree_sha256": "24307fd0079015a8031f1c78ae56dadb4da4ac6b1895dd73cdae2a8f9238dc87",
+  "owner_matches_comment": true,
+  "parent_readme": "ebf826de2a50734ee6fc761a6a81a64f66d20635",
+  "public_early_notes": 7,
+  "public_file_sizes": {
+    "files": 156,
+    "largest": 98391,
+    "total": 2948439
+  },
+  "readme_commit_utc": "2026-12-13T04:54:40Z",
+  "readme_parent": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+  "schema": "zr-before-public/1"
+}

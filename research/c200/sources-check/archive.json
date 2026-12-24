@@ -1,0 +1,27 @@
+{
+  "stage": "preflight",
+  "native_menu_confirmed": false,
+  "menu_check": true,
+  "responsive_menu_confirmed": false,
+  "schema": "zr-d25-archive/1",
+  "board": "timed",
+  "main": "missing",
+  "download": "official_update",
+  "manifest": "missing",
+  "banks": {
+    "09": "not_listed",
+    "13": "not_listed",
+    "43": "not_listed",
+    "50": "not_listed",
+    "56": "not_listed",
+    "5A": "not_listed",
+    "62": "not_listed",
+    "64": "not_listed"
+  },
+  "binary_verified": true,
+  "can_stage": false,
+  "process_created": false,
+  "default09": true,
+  "tx_first": true,
+  "local_build": true
+}

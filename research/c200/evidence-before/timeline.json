@@ -1,0 +1,127 @@
+{
+  "notes": {
+    "archive_commits": [
+      "f80ad885131dbbaabd9d6292f7b83b951af68157 2026-12-07T08:14:03+03:00",
+      "d8a23844d2c8f351ed89c6c146922aca0ce59e57 2026-12-07T08:12:42+03:00",
+      "ce45e335d2e764b6600d47bb0d9824ee7511c560 2026-12-07T08:10:36+03:00"
+    ],
+    "converted": "2026-12-05",
+    "notes_by_date": {
+      "2026-11-27": 1,
+      "2026-11-28": 6
+    },
+    "result_mentions": [
+      {
+        "date": "2026-11-28",
+        "document": "e7543a776335b34330ffadf252375870b59fde1a",
+        "lines": {
+          "digest": [],
+          "name": [],
+          "size": [
+            60
+          ]
+        }
+      },
+      {
+        "date": "2026-11-28",
+        "document": "ca56286f3f878f019b9036406e1b6c291e350363",
+        "lines": {
+          "digest": [],
+          "name": [
+            131,
+            187,
+            188
+          ],
+          "size": [
+            133
+          ]
+        }
+      }
+    ],
+    "tree_sha256": "24307fd0079015a8031f1c78ae56dadb4da4ac6b1895dd73cdae2a8f9238dc87"
+  },
+  "public_file_sizes": {
+    "ZR-XLAB": {
+      "files": 156,
+      "largest": 98391,
+      "total": 2948439
+    },
+    "zr-gui": {
+      "files": 161,
+      "largest": 6500384,
+      "total": 11751366
+    },
+    "zr-qemu": {
+      "files": 289,
+      "largest": 1138212,
+      "total": 3270751
+    }
+  },
+  "qualification": {
+    "emu_01": [
+      "host_precheck_ok",
+      "yaml_validated",
+      "vm_started",
+      "guest_arch_aarch64",
+      "guest_ubuntu_2404",
+      "guest_ext4_root",
+      "zero_virtiofs_mounts",
+      "wsl_distro_unset",
+      "vm_stopped_cleanly",
+      "zero_vm_rss_after_stop"
+    ],
+    "emu_02": [
+      "audit_publication_ok",
+      "unit_and_pixel_tests_ok",
+      "qemu_build_jobs2_ok",
+      "smoke_qemu_ok",
+      "video_options_ok",
+      "service_events_ok",
+      "receiver_frames_ok",
+      "dedup_card_nvme_remount_fsck_ok",
+      "vm_stopped_cleanly"
+    ],
+    "main_marked_local_in_nov29_inventory": true,
+    "named_in_readiness": false,
+    "original_receipts_replayed": false
+  },
+  "research": {
+    "heading": "Expected Features",
+    "main_name_size_or_digest_mentions": 0,
+    "research_date": "2026-11-27",
+    "tree_sha256": "111f32becf00ceb1b34f2577b424db7904c5eec157626910f46dbd6687dd9647",
+    "updater_mentions": {
+      "ARCHITECTURE": 18,
+      "FEATURES": 12,
+      "PITFALLS": 13,
+      "STACK": 1,
+      "SUMMARY": 11
+    }
+  },
+  "schema": "zr-before-nov29/1",
+  "sources": {
+    "first_gui_builder": "4fe4c789905744196f6d0845e966e6e23e1db326 2026-12-15T13:41:16+01:00",
+    "first_parent_asof_utc": {
+      "NikonFirmwarePatch": "8ef50cbc30fce8a0633eed94e04a4a051d036e07 2026-11-28T01:38:18+08:00",
+      "z8-qemu": "d50b07dbaeebae45b2cff936e5bfcd85251ac1fd 2026-11-08T11:32:26-08:00",
+      "zr-gui": "a188b3726b91eab6ae7ea217d0550f62887d10cf 2026-10-23T10:13:32+08:00"
+    },
+    "gui_path_check": {
+      "copied_main": false,
+      "kernel": "input_path",
+      "main_identity_before_body": true,
+      "output_classes": [
+        "resources",
+        "bars",
+        "launch_record"
+      ]
+    },
+    "reported_bounded_startup": {
+      "camera": 1,
+      "emulator": 14
+    },
+    "z8_profile": "C3.11",
+    "z8_validation_release": "v0.5.1",
+    "zr_profile": "C1.11"
+  }
+}

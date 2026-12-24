@@ -1,0 +1,68 @@
+{
+  "drive": {
+    "contents_requested": false,
+    "matches": 0,
+    "names_checked": [
+      "eg2210_0200",
+      "main-c200.bin",
+      "ZR__0200.bin",
+      "zr-gui",
+      "ZR-XLAB",
+      "zr-noble",
+      "zr-qemu"
+    ],
+    "next_page": false
+  },
+  "local_mac_launcher_files": {
+    "count": 5,
+    "largest_bytes": 165998,
+    "total_bytes": 278715
+  },
+  "local_names": {
+    "eg2210_0200i0.b": 0,
+    "launch.json": 0,
+    "main-c200.bin": 0,
+    "main_size_candidates": 0
+  },
+  "local_scope": "Downloads and the project working tree including zr-gui .local and built launcher. Excludes unrelated bundles, caches, Git databases, virtualenv and node_modules.",
+  "observed_on": "2026-12-24",
+  "project_zip_central_directories": {
+    "archives": 23,
+    "by_name": 0,
+    "largest_uncompressed": 8238765,
+    "launch_record": 0,
+    "nested_zip": 0,
+    "official_size": 0,
+    "protected": 0,
+    "regular_entries": 1700,
+    "same_size": 0
+  },
+  "repositories": {
+    "WonderLantern/zr-qemu": {
+      "commits": 12,
+      "public_build_artifacts": 0,
+      "tip": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+      "visible_issue_and_pr_comments": 1,
+      "visible_releases": 0,
+      "workflow_runs": 13
+    },
+    "kaconAh/zr-gui": {
+      "commits": 14,
+      "public_build_artifacts": 0,
+      "tip": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+      "visible_issue_and_pr_comments": 0,
+      "visible_releases": 0,
+      "workflow_runs": 0
+    },
+    "tonyxiahua/ZR-XLAB": {
+      "commits": 3,
+      "public_build_artifacts": 0,
+      "tip": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+      "visible_issue_and_pr_comments": 0,
+      "visible_releases": 0,
+      "workflow_runs": 0
+    }
+  },
+  "schema": "zr-main-discovery/1",
+  "scope": "Public repository listings and local project metadata. No device or cloud file contents."
+}

@@ -1,0 +1,91 @@
+--- a/qemu/nikon-z9-lab.c
++++ b/qemu/nikon-z9-lab.c
+@@ -1130,6 +1130,9 @@
+     uint8_t zr_orientation_regs[3][0x80];
+     uint64_t zr_orientation_written[3][2];
+     unsigned zr_orientation_bank, zr_orientation_pointer;
++    /* D2.5 lab hypothesis only. Disabled on both machines by default. */
++    bool zr_d25_orientation_nack, zr_d25_bank0_selected;
++    uint64_t zr_d25_orientation_nacks;
+     uint64_t zr_orientation_monitors, zr_orientation_writes, zr_orientation_reads;
+     uint64_t zr_orientation_samples;
+     bool pcie_empty_fixture;
+@@ -6109,6 +6112,21 @@
+     }
+     if (r[0] & 1) {
+         unsigned n = r[5], start = s->zr_orientation_pointer;
++        /*
++         * Model the address phase only, following an observed bank-0
++         * selection. No data, register value, transfer completion, pointer
++         * advance or sample is fabricated. Like the controller's absent
++         * slave path, latch NACK and let i2c_write update the IRQ. Leave
++         * the status clear and any retry to the guest. The old build's
++         * actual behavior and receive length are unknown.
++         */
++        if (s->zr_d25_orientation_nack && s->zr_d25_bank0_selected &&
++            bank == 0 && start == 0x77 && n && n <= UINT8_MAX &&
++            !(r[0] & 0x20) && !s->i2c_rx_count[ch] && !s->i2c_tx_count[ch]) {
++            r[4] |= 4;
++            s->zr_d25_orientation_nacks++;
++            return true;
++        }
+         if (!n || n > 16 || start + n > 0x80 || s->i2c_rx_count[ch]) {
+             return false;
+         }
+@@ -6126,6 +6144,7 @@
+         s->i2c_rx_count[ch] = n;
+         s->i2c_rx_head[ch] = 0;
+         s->zr_orientation_pointer += n;
++        s->zr_d25_bank0_selected = false;
+         s->zr_orientation_reads++;
+         s->zr_orientation_samples += sample;
+         r[5] = 0;
+@@ -6156,6 +6175,8 @@
+                     UINT64_C(1) << (reg % 64);
+             }
+         }
++        s->zr_d25_bank0_selected = s->zr_d25_orientation_nack &&
++            start == 0x76 && n == 2 && s->zr_orientation_bank == 0;
+         s->zr_orientation_pointer = start + n - 1;
+         s->zr_orientation_writes++;
+         if (n > 1) {
+@@ -23294,6 +23315,27 @@
+     s->zr_orientation_fixture = value;
+ }
+
++static bool get_zr_d25_orientation_nack(Object *obj, Error **errp)
++{
++    return NIKON_Z9_LAB(obj)->zr_d25_orientation_nack;
++}
++
++static void set_zr_d25_orientation_nack(Object *obj, bool value, Error **errp)
++{
++    NikonZ9State *s = NIKON_Z9_LAB(obj);
++    if (!object_dynamic_cast(obj, MACHINE_TYPE_NAME("nikon-zr-lab")) ||
++        s->image_ram.ram || s->image_ram.rom_device) {
++        error_setg(errp, "D2.5 orientation test requires ZR at machine creation");
++        return;
++    }
++    s->zr_d25_orientation_nack = value;
++}
++
++static char *get_zr_d25_orientation_nacks(Object *obj, Error **errp)
++{
++    return g_strdup_printf("%" PRIu64, NIKON_Z9_LAB(obj)->zr_d25_orientation_nacks);
++}
++
+ static char *get_pcie_link_diagnostic_mask(Object *obj, Error **errp)
+ {
+     return g_strdup_printf("%u", NIKON_Z9_LAB(obj)->pcie_link_diagnostic_mask);
+@@ -23574,6 +23616,11 @@
+     object_class_property_add_str(oc, "orientation-state", get_orientation_state, NULL);
+     object_class_property_add_bool(oc, "zr-orientation-fixture", get_zr_orientation_fixture, set_zr_orientation_fixture);
+     object_class_property_add_str(oc, "zr-orientation-state", get_zr_orientation_state, NULL);
++    object_class_property_add_bool(oc, "zr-d25-orientation-nack",
++                                   get_zr_d25_orientation_nack,
++                                   set_zr_d25_orientation_nack);
++    object_class_property_add_str(oc, "zr-d25-orientation-nacks",
++                                  get_zr_d25_orientation_nacks, NULL);
+     object_class_property_add_str(oc, "zr-orientation-input", get_zr_orientation_input, set_zr_orientation_input);
+     object_class_property_add_bool(oc, "zr-secondary-resample-model", get_zr_secondary_resample_model, set_zr_secondary_resample_model);
+     object_class_property_add_str(oc, "zr-secondary-state", get_zr_secondary_state, NULL);

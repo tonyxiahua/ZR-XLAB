@@ -1,0 +1,133 @@
+{
+  "board_sha256": "6da40d56a0a8e923a772780ec235a1d031c02104aff3c3ede51ec6c7f1b0898a",
+  "cases": [
+    {
+      "camera_application_started": false,
+      "cardless": true,
+      "closed": true,
+      "counter": false,
+      "cpu_unique": null,
+      "frames": 0,
+      "keys": 0,
+      "level": "off",
+      "loaders": 1,
+      "mask": null,
+      "native_menu_confirmed": false,
+      "normal_blank_timeout": false,
+      "program_sha256": "65a1bf9fa0fb32b40a3fee3427126eae06f6786680bd9c28447994a61d440d28",
+      "test_marker_bytes": 15,
+      "virtual_pose": {
+        "reads": 1,
+        "samples": 1,
+        "writes": 1
+      }
+    },
+    {
+      "camera_application_started": false,
+      "cardless": true,
+      "closed": true,
+      "counter": true,
+      "cpu_unique": 5374232,
+      "frames": 0,
+      "keys": 0,
+      "level": "off",
+      "loaders": 1,
+      "mask": null,
+      "native_menu_confirmed": false,
+      "normal_blank_timeout": false,
+      "program_sha256": "65a1bf9fa0fb32b40a3fee3427126eae06f6786680bd9c28447994a61d440d28",
+      "test_marker_bytes": 15,
+      "virtual_pose": {
+        "reads": 1,
+        "samples": 1,
+        "writes": 1
+      }
+    },
+    {
+      "camera_application_started": false,
+      "cardless": true,
+      "closed": true,
+      "counter": false,
+      "cpu_unique": null,
+      "frames": 0,
+      "keys": 0,
+      "level": "off",
+      "loaders": 3,
+      "mask": 0,
+      "native_menu_confirmed": false,
+      "normal_blank_timeout": false,
+      "program_sha256": "8730b144c7e0b13b06dcc006d98362c0fede34ad87456bd04850977faae910a9",
+      "test_marker_bytes": 15,
+      "virtual_pose": {
+        "reads": 1,
+        "samples": 1,
+        "writes": 1
+      }
+    },
+    {
+      "camera_application_started": false,
+      "cardless": true,
+      "closed": true,
+      "counter": true,
+      "cpu_unique": 5374232,
+      "frames": 0,
+      "keys": 0,
+      "level": "off",
+      "loaders": 3,
+      "mask": 0,
+      "native_menu_confirmed": false,
+      "normal_blank_timeout": false,
+      "program_sha256": "8730b144c7e0b13b06dcc006d98362c0fede34ad87456bd04850977faae910a9",
+      "test_marker_bytes": 15,
+      "virtual_pose": {
+        "reads": 1,
+        "samples": 1,
+        "writes": 1
+      }
+    },
+    {
+      "camera_application_started": false,
+      "cardless": true,
+      "closed": true,
+      "counter": false,
+      "cpu_unique": null,
+      "frames": 0,
+      "keys": 0,
+      "level": "both",
+      "loaders": 11,
+      "mask": 31,
+      "native_menu_confirmed": false,
+      "normal_blank_timeout": false,
+      "program_sha256": "193093a5facd5e81de2d4529dcae2e71e54b7ce9dc92bef1f336c80bc7f8122f",
+      "test_marker_bytes": 15,
+      "virtual_pose": {
+        "reads": 1,
+        "samples": 1,
+        "writes": 1
+      }
+    },
+    {
+      "camera_application_started": false,
+      "cardless": true,
+      "closed": true,
+      "counter": true,
+      "cpu_unique": 5374232,
+      "frames": 0,
+      "keys": 0,
+      "level": "both",
+      "loaders": 11,
+      "mask": 31,
+      "native_menu_confirmed": false,
+      "normal_blank_timeout": false,
+      "program_sha256": "193093a5facd5e81de2d4529dcae2e71e54b7ce9dc92bef1f336c80bc7f8122f",
+      "test_marker_bytes": 15,
+      "virtual_pose": {
+        "reads": 1,
+        "samples": 1,
+        "writes": 1
+      }
+    }
+  ],
+  "guest": "own_arm_only",
+  "schema": "zr-five-frontend/1"
+}

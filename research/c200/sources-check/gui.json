@@ -1,0 +1,27 @@
+{
+  "stage": "preflight",
+  "native_menu_confirmed": false,
+  "menu_check": true,
+  "responsive_menu_confirmed": false,
+  "schema": "zr-d25-prepared/1",
+  "board": "timed",
+  "main": "missing",
+  "download": "official_update",
+  "manifest": "prepared",
+  "banks": {
+    "09": "need_main",
+    "13": "missing",
+    "43": "missing",
+    "50": "public",
+    "56": "missing",
+    "5A": "missing",
+    "62": "public",
+    "64": "missing"
+  },
+  "binary_verified": true,
+  "can_stage": false,
+  "process_created": false,
+  "historical_bank_identity_proven": false,
+  "tx_first": true,
+  "local_build": true
+}

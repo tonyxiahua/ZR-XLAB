@@ -1,0 +1,107 @@
+{
+  "board_sha256": "6da40d56a0a8e923a772780ec235a1d031c02104aff3c3ede51ec6c7f1b0898a",
+  "camera_inputs": 0,
+  "camera_program_started": false,
+  "cases": [
+    {
+      "counter_complete": true,
+      "counter_sha256": "a400053c311dade8648e204796a965c7299876a407e3d09885af649aa96f6234",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "last_byte_changed": false,
+      "lcd_frames": 0,
+      "other_files": 0,
+      "other_registered_bytes": 0,
+      "pose_counts": [
+        2,
+        2,
+        2
+      ],
+      "same_registration_prelaunch_running_stopped": true
+    },
+    {
+      "counter_complete": false,
+      "counter_sha256": "c183768b5a4bb8a61314f351e8edb71458a4d16cc1335aed58fbb452045e579c",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "last_byte_changed": true,
+      "lcd_frames": 0,
+      "other_files": 0,
+      "other_registered_bytes": 0,
+      "pose_counts": [
+        0,
+        0,
+        0
+      ],
+      "same_registration_prelaunch_running_stopped": true
+    },
+    {
+      "counter_complete": true,
+      "counter_sha256": "a400053c311dade8648e204796a965c7299876a407e3d09885af649aa96f6234",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "last_byte_changed": false,
+      "lcd_frames": 0,
+      "other_files": 10,
+      "other_registered_bytes": 2879521,
+      "pose_counts": [
+        2,
+        2,
+        2
+      ],
+      "same_registration_prelaunch_running_stopped": true
+    },
+    {
+      "counter_complete": false,
+      "counter_sha256": "c183768b5a4bb8a61314f351e8edb71458a4d16cc1335aed58fbb452045e579c",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "last_byte_changed": true,
+      "lcd_frames": 0,
+      "other_files": 10,
+      "other_registered_bytes": 2879521,
+      "pose_counts": [
+        0,
+        0,
+        0
+      ],
+      "same_registration_prelaunch_running_stopped": true
+    }
+  ],
+  "counter_bytes": 89066965,
+  "front_end": [
+    {
+      "closed": true,
+      "counter_sha256": "a400053c311dade8648e204796a965c7299876a407e3d09885af649aa96f6234",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "last_byte_changed": false,
+      "lcd_frames": 0,
+      "orientation": {
+        "reads": 1,
+        "samples": 1,
+        "writes": 1
+      },
+      "other_files": 10,
+      "other_registered_bytes": 2879521
+    },
+    {
+      "closed": true,
+      "counter_sha256": "c183768b5a4bb8a61314f351e8edb71458a4d16cc1335aed58fbb452045e579c",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "last_byte_changed": true,
+      "lcd_frames": 0,
+      "orientation": {
+        "reads": 0,
+        "samples": 0,
+        "writes": 0
+      },
+      "other_files": 10,
+      "other_registered_bytes": 2879521
+    }
+  ],
+  "native_menu_confirmed": false,
+  "schema": "zr-loader-span/1",
+  "self_test_header_bytes": 256
+}

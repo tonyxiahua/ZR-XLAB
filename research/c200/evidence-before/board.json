@@ -1,0 +1,118 @@
+{
+  "board_sha256": "5815e6c6c92c625fc82ed3b3907119b61cd09ce12986752d53e0d48a5b903481",
+  "camera_application_started": false,
+  "dedup_card_replayed": false,
+  "files": 289,
+  "lima_replayed": false,
+  "native_menu_confirmed": false,
+  "observations": {
+    "check_receiver_frames": {
+      "calls": [
+        [
+          "nikon-z9-lab",
+          4,
+          false,
+          "qtest"
+        ],
+        [
+          "nikon-z9-lab",
+          4,
+          false,
+          "qtest"
+        ],
+        [
+          "nikon-z9-lab",
+          4,
+          false,
+          "qtest"
+        ],
+        [
+          "nikon-z9-lab",
+          4,
+          false,
+          "qtest"
+        ],
+        [
+          "nikon-zr-lab",
+          4,
+          false,
+          "qtest"
+        ],
+        [
+          "nikon-zr-lab",
+          4,
+          false,
+          "qtest"
+        ],
+        [
+          "nikon-zr-lab",
+          4,
+          false,
+          "qtest"
+        ],
+        [
+          "nikon-zr-lab",
+          4,
+          false,
+          "qtest"
+        ]
+      ],
+      "checks": 138
+    },
+    "check_service_events": {
+      "calls": [
+        [
+          "nikon-z9-lab",
+          100,
+          true,
+          "tcg,thread=single"
+        ]
+      ],
+      "checks": 13
+    },
+    "check_video_options": {
+      "calls": [
+        [
+          "nikon-z9-lab",
+          4,
+          true,
+          "default"
+        ],
+        [
+          "nikon-z9-lab",
+          4,
+          true,
+          "default"
+        ],
+        [
+          "nikon-zr-lab",
+          4,
+          true,
+          "default"
+        ],
+        [
+          "nikon-zr-lab",
+          4,
+          true,
+          "default"
+        ]
+      ],
+      "checks": 108
+    },
+    "smoke_qemu": {
+      "calls": [
+        [
+          "nikon-z9-lab",
+          4,
+          true,
+          "default"
+        ]
+      ],
+      "checks": null
+    }
+  },
+  "pixel_test": true,
+  "schema": "zr-emu02-inputs/1",
+  "unit_tests": 33,
+  "zr_qemu": "a188b3726b91eab6ae7ea217d0550f62887d10cf"
+}

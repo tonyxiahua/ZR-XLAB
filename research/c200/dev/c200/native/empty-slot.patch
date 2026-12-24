@@ -1,0 +1,22 @@
+diff --git a/zrui/server.py b/zrui/server.py
+index 0a9c53c..19eedae 100755
+--- a/zrui/server.py
++++ b/zrui/server.py
+@@ -609,7 +609,16 @@ class ZRNativeMachine:
+             if a == "-M" and i + 1 < len(argv):
+                 m_props = argv[i + 1]
+                 if not self.card_inserted:
+-                    m_props = m_props.replace(",pcie-link-diagnostic-mask=4", "")
++                    # DBI requires the CFexpress link, and DMA/INTx depend on DBI.
++                    # Leave the empty-slot fixture and the independent SD slot intact.
++                    cf_link = {
++                        "pcie-link-diagnostic-mask", "pcie-dbi-model",
++                        "pcie-ram-dma-input", "pcie-image-ram-dma-input", "pcie-intx-model",
++                    }
++                    m_props = ",".join(
++                        part for part in re.findall(r"(?:[^,]|,,)+", m_props)
++                        if part.partition("=")[0] not in cf_link
++                    )
+                 if self.sd_inserted:
+                     m_props = m_props.replace(",zr-sd-empty-fixture=on", "") + ",zr-sd-card=on,zr-sd-drive=zrsd"
+                     m_props += sd_fault.machine_option()

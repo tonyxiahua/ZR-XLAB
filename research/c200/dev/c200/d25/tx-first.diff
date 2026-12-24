@@ -1,0 +1,66 @@
+--- a/qemu/nikon-z9-lab.c
++++ b/qemu/nikon-z9-lab.c
+@@ -501,5 +501,5 @@
+     /* Host-time profile inferred from the public Python peer, not a
+      * claim about the lost VM or physical controller. */
+-    bool zr_d25_peer_timing;
++    bool zr_d25_peer_timing, zr_d25_tx_first;
+     int64_t zr_d25_start_ns, zr_d25_power_ns;
+     bool zr_mcu_tx_irq_raised, zr_mcu_rx_irq_raised;
+@@ -11079,4 +11079,13 @@
+ }
+
++/* The old host peer invited a transmission after power and battery.
++ * Hold the pending clock and released-keys frames until the virtual
++ * application has sent a frame. Never invent a request or force its kind. */
++static bool zr_first_tx_pending(const NikonZ9State *s)
++{
++    return s->zr_d25_peer_timing && s->zr_d25_tx_first &&
++           s->zr_mcu_rx_frames == 2 && s->zr_mcu_tx_frames == 0;
++}
++
+ static void zr_mcu_peer_tick(void *opaque)
+ {
+@@ -11148,5 +11157,5 @@
+
+     case ZR_MCU_IDLE:
+-        if (s->zr_mcu_rx_count > 0) {
++        if (s->zr_mcu_rx_count > 0 && !zr_first_tx_pending(s)) {
+             memcpy(s->zr_mcu_rx_frame, s->zr_mcu_rx_queue[s->zr_mcu_rx_head], 256);
+             s->zr_mcu_rx_head = (s->zr_mcu_rx_head + 1) %
+@@ -11246,5 +11255,5 @@
+             s->zr_mcu_tx_pos = 0;
+             s->zr_mcu_state = ZR_MCU_TX_XFER;
+-        } else if (s->zr_mcu_rx_count > 0) {
++        } else if (s->zr_mcu_rx_count > 0 && !zr_first_tx_pending(s)) {
+             s->syscon[0x100c / 4] &= ~0x4u;
+             s->zr_mcu_state = ZR_MCU_IDLE;
+@@ -11466,4 +11475,20 @@
+     }
+     s->zr_d25_peer_timing = value;
++}
++
++static bool get_zr_d25_tx_first(Object *obj, Error **errp)
++{
++    return NIKON_Z9_LAB(obj)->zr_d25_tx_first;
++}
++
++static void set_zr_d25_tx_first(Object *obj, bool value, Error **errp)
++{
++    NikonZ9State *s = NIKON_Z9_LAB(obj);
++    if (!object_dynamic_cast(obj, MACHINE_TYPE_NAME("nikon-zr-lab")) ||
++        s->image_ram.ram || s->image_ram.rom_device) {
++        error_setg(errp, "D2.5 TX order requires ZR at machine creation");
++        return;
++    }
++    s->zr_d25_tx_first = value;
+ }
+
+@@ -27643,4 +27668,7 @@
+                                    get_zr_d25_peer_timing,
+                                    set_zr_d25_peer_timing);
++    object_class_property_add_bool(oc, "zr-d25-tx-first",
++                                   get_zr_d25_tx_first,
++                                   set_zr_d25_tx_first);
+     object_class_property_add_bool(oc, "zr-mcu-input-hold", get_zr_mcu_input_hold, set_zr_mcu_input_hold);
+     object_class_property_add_bool(oc, "zr-boot-video", get_zr_boot_video, set_zr_boot_video);

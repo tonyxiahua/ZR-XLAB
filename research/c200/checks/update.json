@@ -1,0 +1,40 @@
+{
+  "bytes": 118069856,
+  "camera_connected": false,
+  "camera_version_read": false,
+  "custom_package_verified": false,
+  "file_checked": true,
+  "file_name_matches": true,
+  "flash_confirmed": false,
+  "local_reference_match": true,
+  "model": "ZR",
+  "official_filename": "ZR__0200.bin",
+  "published_ranges": {
+    "en": [
+      "1.01",
+      "1.11"
+    ],
+    "ja": [
+      "1.01",
+      "1.11"
+    ],
+    "ko": [
+      "1.01",
+      "1.11"
+    ],
+    "zh-cn": [
+      "1.01",
+      "1.11"
+    ],
+    "zh-tw": [
+      "1.01",
+      "1.11"
+    ]
+  },
+  "reported_installed_c": "2.00",
+  "schema": "zr-c200-update-review/1",
+  "sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+  "signature_verified": false,
+  "target_c": "2.00",
+  "version_result": "target_already_installed"
+}

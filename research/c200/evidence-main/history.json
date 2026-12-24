@@ -1,0 +1,117 @@
+{
+  "ZR-XLAB": {
+    "blobs_at_expected_size": 0,
+    "commits": 3,
+    "current_files": 156,
+    "gitlinks": 0,
+    "largest_blob": 98391,
+    "lfs_pointers": 0,
+    "object_metadata_sha256": "ab6dd52198e03d65b5fd09a84f99dae59a39b4fa56bebae3ee537a509de512e7",
+    "tip": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+    "unique_blob_bytes": 2960219,
+    "unique_blobs": 158
+  },
+  "preview": {
+    "blobs_at_expected_size": 0,
+    "commits": 12,
+    "current_files": 3,
+    "gitlinks": 0,
+    "largest_blob": 102070,
+    "lfs_pointers": 0,
+    "local_menu_function_revisions": 12,
+    "object_metadata_sha256": "48f0c6c81a65d213d740bf819273ec4822ea50f4d7eb50450b45144cf9bb0bc9",
+    "runtime_marker_blobs": 0,
+    "tip": "accece9badb26118bbf4b8c128a2c06828e65ce9",
+    "unique_blob_bytes": 1129765,
+    "unique_blobs": 14
+  },
+  "schema": "zr-main-publication/1",
+  "zr-gui": {
+    "blobs_at_expected_size": 0,
+    "commits": 14,
+    "current_files": 161,
+    "gitlinks": 0,
+    "gui_example": {
+      "files_each_revision": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "first": "4fe4c789905744196f6d0845e966e6e23e1db326"
+    },
+    "largest_blob": 6500384,
+    "lfs_pointers": 0,
+    "object_metadata_sha256": "8dba9316ae38a90a47bdf77a5d26b2547982b235ec573de546e88659a4bf5103",
+    "project_main_name": {
+      "files_each_revision": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first": null
+    },
+    "registered_digest": {
+      "files_each_revision": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "first": "4fe4c789905744196f6d0845e966e6e23e1db326"
+    },
+    "tip": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+    "unique_blob_bytes": 21361306,
+    "unique_blobs": 507,
+    "updater_name": {
+      "files_each_revision": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first": null
+    }
+  }
+}

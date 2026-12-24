@@ -1,0 +1,351 @@
+{
+  "camera_data_opened": false,
+  "camera_guest_executed": false,
+  "gui_ref": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+  "historical_sets": {
+    "legacy_whole_set_requires_both": true,
+    "original_framing_test_sets_agree": true,
+    "records_only": true,
+    "registry_metadata_bytes": 5120,
+    "span_a": {
+      "bank_content_bytes": 4808952,
+      "bytes": 5505024,
+      "framed": [
+        "0A",
+        "0B",
+        "13",
+        "43",
+        "50",
+        "56",
+        "5A",
+        "62",
+        "64"
+      ],
+      "menu": [
+        "13",
+        "43",
+        "50",
+        "56",
+        "5A",
+        "62",
+        "64"
+      ],
+      "name": "c200-pack-a"
+    },
+    "span_b": {
+      "bank_content_bytes": 2248134,
+      "bytes": 3145728,
+      "framed": [
+        "0C",
+        "0D"
+      ],
+      "menu": [],
+      "name": "c200-seq-0c"
+    }
+  },
+  "identity": {
+    "default09_recomputed": false,
+    "download": {
+      "bytes": 118069856,
+      "name": "ZR__0200.bin",
+      "sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50"
+    },
+    "main": {
+      "bytes": 89067221,
+      "listed_as_local_ignored": true,
+      "matches_gui_declaration": true,
+      "name": "eg2210_0200i0.b",
+      "sha256": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978"
+    },
+    "note_default09_digest": "e1878cf1cb5e0ea95b6057c2e9208864c23efb72e05c46df620eeb226cc3f726"
+  },
+  "native_menu_confirmed": false,
+  "projection": {
+    "historical_digest_search": {
+      "ce45e335d2e764b6600d47bb0d9824ee7511c560": {
+        "files": 156,
+        "largest_blob": 98391,
+        "sha256_mentions": {
+          "50_bank": 0,
+          "50_content": 0,
+          "62_bank": 0,
+          "62_content": 0,
+          "64_tail": 0,
+          "default09": 1,
+          "main": 1,
+          "package": 5
+        }
+      },
+      "d8a23844d2c8f351ed89c6c146922aca0ce59e57": {
+        "files": 156,
+        "largest_blob": 98391,
+        "sha256_mentions": {
+          "50_bank": 0,
+          "50_content": 0,
+          "62_bank": 0,
+          "62_content": 0,
+          "64_tail": 0,
+          "default09": 1,
+          "main": 1,
+          "package": 5
+        }
+      },
+      "f80ad885131dbbaabd9d6292f7b83b951af68157": {
+        "files": 156,
+        "largest_blob": 98391,
+        "sha256_mentions": {
+          "50_bank": 0,
+          "50_content": 0,
+          "62_bank": 0,
+          "62_content": 0,
+          "64_tail": 0,
+          "default09": 1,
+          "main": 1,
+          "package": 5
+        }
+      }
+    },
+    "identity_or_minimum_established": false,
+    "relative_layout_including_0c": {
+      "comparisons": 15,
+      "same_content_inferred": false,
+      "same_spacing": 15,
+      "same_start": 0,
+      "sections": 6
+    },
+    "relative_layout_menu": {
+      "comparisons": 10,
+      "same_content_inferred": false,
+      "same_spacing": 10,
+      "same_start": 0,
+      "sections": 5
+    },
+    "sums": {
+      "banks": 5505280,
+      "difference_in_owner_lengths": 2052096,
+      "gui_main": 131068,
+      "gui_owner": 2494712,
+      "gui_public": 2879500,
+      "legacy_owner": 4546808
+    },
+    "ui": {
+      "09": {
+        "bank_bytes": 131072,
+        "early_12_bank_ram_077s": "changed",
+        "gui_body": 131068,
+        "gui_files": [
+          "resource-09.bin"
+        ],
+        "gui_public": 4,
+        "gui_source": "main",
+        "legacy_content": 131068,
+        "legacy_source": "flash_default"
+      },
+      "13": {
+        "bank_bytes": 131072,
+        "early_12_bank_ram_077s": "changed",
+        "gui_body": 131068,
+        "gui_files": [
+          "resource-13.bin"
+        ],
+        "gui_public": 4,
+        "gui_source": "factory",
+        "legacy_content": 131068,
+        "legacy_source": "span_a"
+      },
+      "43": {
+        "bank_bytes": 256,
+        "early_12_bank_ram_077s": "all_zero",
+        "gui_body": 256,
+        "gui_files": [
+          "resource-43.bin"
+        ],
+        "gui_public": 0,
+        "gui_source": "factory",
+        "legacy_content": 256,
+        "legacy_source": "span_a"
+      },
+      "50": {
+        "bank_bytes": 131072,
+        "different_bytes_vs_blank_content": 4,
+        "early_12_bank_ram_077s": "all_zero",
+        "end_markers": 2,
+        "gui_body": 0,
+        "gui_files": [
+          "resource-50.bin"
+        ],
+        "gui_public": 131072,
+        "gui_source": "generated",
+        "legacy_content": 86016,
+        "legacy_function_round_trip": true,
+        "legacy_source": "span_a"
+      },
+      "56": {
+        "bank_bytes": 786432,
+        "early_12_bank_ram_077s": "same_as_loaded",
+        "gui_body": 282620,
+        "gui_files": [
+          "resource-56.bin"
+        ],
+        "gui_public": 503812,
+        "gui_source": "factory",
+        "gui_zero_bytes_inside_old_content": 503808,
+        "legacy_content": 786428,
+        "legacy_source": "span_a"
+      },
+      "5A": {
+        "bank_bytes": 917504,
+        "early_12_bank_ram_077s": "changed",
+        "gui_body": 815104,
+        "gui_files": [
+          "resource-5a.bin"
+        ],
+        "gui_public": 102400,
+        "gui_source": "factory",
+        "legacy_content": 815104,
+        "legacy_source": "span_a"
+      },
+      "62": {
+        "bank_bytes": 2097152,
+        "different_bytes_vs_blank_content": 4,
+        "early_12_bank_ram_077s": "same_as_loaded",
+        "end_markers": 2,
+        "gui_body": 0,
+        "gui_files": [
+          "resource-62.bin"
+        ],
+        "gui_public": 2097152,
+        "gui_source": "generated",
+        "legacy_content": 1462272,
+        "legacy_function_round_trip": true,
+        "legacy_source": "span_a"
+      },
+      "64": {
+        "bank_bytes": 1310720,
+        "early_12_bank_ram_077s": "same_as_loaded",
+        "fixed_last_part_bytes": 45056,
+        "gui_body": 1265664,
+        "gui_files": [
+          "device-parameters.bin",
+          "resource-64.bin"
+        ],
+        "gui_public": 45056,
+        "gui_source": "factory",
+        "legacy_content": 1265664,
+        "legacy_source": "span_a"
+      }
+    }
+  },
+  "schema": "zr-source-audit/1",
+  "xlab_ref": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+  "z8": {
+    "generator_versions": 2,
+    "heads_checked": 6,
+    "host_only": {
+      "calibration_record": false,
+      "fed_to_zr": false,
+      "unchanged_z8_files": 11,
+      "z8_versions": {
+        "c24e33460ab311b8b120b19ba25f532ccef1b391": {
+          "bytes": 131104,
+          "files": 11,
+          "intersections": 6,
+          "lengths": {
+            "131072": 1,
+            "2": 4,
+            "4": 6
+          },
+          "overlap_bytes": 16,
+          "overlapping_zr_files": 1,
+          "overlapping_zr_roles": [
+            "factory"
+          ],
+          "same_base_and_length_pairs": 0,
+          "same_base_pairs": 0,
+          "same_length_files": 1,
+          "source_sha256": "5e14de68f3d8725a379d4e148d3204a8ac5e7fcb8764dc28bae63ba792e82a1b",
+          "two_runs_identical": true
+        },
+        "d50b07dbaeebae45b2cff936e5bfcd85251ac1fd": {
+          "bytes": 131106,
+          "files": 12,
+          "intersections": 7,
+          "lengths": {
+            "131072": 1,
+            "2": 5,
+            "4": 6
+          },
+          "overlap_bytes": 18,
+          "overlapping_zr_files": 1,
+          "overlapping_zr_roles": [
+            "factory"
+          ],
+          "same_base_and_length_pairs": 0,
+          "same_base_pairs": 0,
+          "same_length_files": 1,
+          "source_sha256": "f3d8fffba06a8f70f3bc6a2226f20eec3511378ee93631a06ac01e223453f870",
+          "two_runs_identical": true
+        }
+      },
+      "zr_roles": {
+        "factory": {
+          "bytes": 5591296,
+          "files": 6,
+          "nonpadding_bytes": 4591864
+        },
+        "generated": {
+          "bytes": 2273280,
+          "files": 3,
+          "nonpadding_bytes": 0
+        },
+        "main": {
+          "bytes": 131072,
+          "files": 1,
+          "nonpadding_bytes": 131068
+        }
+      }
+    },
+    "public_report": {
+      "all_menu_responses_reported": true,
+      "board": "0b48ea878b74e3dc12d23e11ef9b9832850e0bb7",
+      "cases": [
+        "stock",
+        "prores",
+        "precapture",
+        "combined"
+      ],
+      "date": "2026-10-19",
+      "distinct_menu_images_per_case": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "first_ready_virtual_seconds": [
+        20.404270655,
+        20.450089666,
+        20.500559162,
+        20.482062065
+      ],
+      "hardware_safety_established_in_log": false,
+      "installation_tested_in_log": false,
+      "main_identities": 4,
+      "matching_guide_cases": [
+        "stock"
+      ],
+      "menu_stage_identities": [
+        1,
+        1,
+        1
+      ],
+      "package_identities": 4,
+      "raw_screens_seen_in_this_run": false,
+      "runner_identities": 1,
+      "same_model_inputs_reported": true,
+      "source": "ebc9790b6336cb1b9b948fa7b30b50f8516c3d1d",
+      "tools": "c24e33460ab311b8b120b19ba25f532ccef1b391",
+      "z8_guest_replayed": false
+    },
+    "separate_main_and_synthetic_inputs_reported": true
+  }
+}

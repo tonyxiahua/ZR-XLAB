@@ -1,3 +1,11 @@
+## [Nikon ZR C 2.00 research and tests](research/c200/)
+
+[MAIN 来源与装载实测](research/c200/docs/zr-main-source.md) · [复验方法](research/c200/README.md) · [语言与机内录像目标](research/c200/docs/zr-release-direction.md)
+
+This branch adds a host-side research snapshot under `research/c200/`. Six synthetic loader tests passed. The Nikon application has not booted in this environment. This snapshot provides no installable firmware. The original project description follows.
+
+---
+
 <div align="center">
 
 # 🎬 zr-opengate
