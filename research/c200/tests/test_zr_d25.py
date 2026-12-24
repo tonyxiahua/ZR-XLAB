@@ -1,6 +1,8 @@
 """Unit-sized text tokens and symbolic observations only. Do not run a guest."""
 
 import json
+import os
+import shlex
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -843,6 +845,44 @@ def test_dialogue_rejects_wrong_traffic_or_native_claims(index, field, value):
     block[field] = value
     with pytest.raises(s.Stop):
         verify.dialogue(record)
+
+
+@pytest.mark.parametrize("suffix", ["plain", "with space", "it's another path"])
+def test_order_build_maps_its_private_working_directory(tmp_path, monkeypatch, suffix):
+    root = tmp_path / suffix
+    root.mkdir()
+    monkeypatch.setenv("CFLAGS", "-Os -DKEEP_THIS=1")
+    for key in ("CXXFLAGS", "OBJCFLAGS", "OBJCXXFLAGS"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "7")
+    monkeypatch.setenv("PYTHONHASHSEED", "random")
+    env = build.build_environment(root, order=True)
+    label = f"-ffile-prefix-map={root.resolve()}=."
+    assert shlex.split(env["CFLAGS"]) == ["-Os", "-DKEEP_THIS=1", label]
+    for key in ("CXXFLAGS", "OBJCFLAGS", "OBJCXXFLAGS"):
+        assert shlex.split(env[key]) == [label]
+    assert env["SOURCE_DATE_EPOCH"] == "1797338828"
+    assert env["PYTHONHASHSEED"] == "1"
+    assert env["TMPDIR"] == str(root)
+    assert os.environ["CFLAGS"] == "-Os -DKEEP_THIS=1"
+    assert os.environ["SOURCE_DATE_EPOCH"] == "7"
+    assert os.environ["PYTHONHASHSEED"] == "random"
+    other = build.build_environment(root, order=False)
+    assert other["CFLAGS"] == "-Os -DKEEP_THIS=1" and "CXXFLAGS" not in other
+    assert other["SOURCE_DATE_EPOCH"] == "7"
+    assert other["PYTHONHASHSEED"] == "random"
+
+
+def test_board_comparison_does_not_confuse_order_and_standard_variants():
+    reference = {"timed": build.TESTED["timed"]}
+    assert build.build_report(reference, order=False)["same_as_tested"] is True
+    assert (
+        build.build_report({"timed": "other"}, order=False)["same_as_tested"] is False
+    )
+    assert build.build_report(reference, order=True) == {
+        "builds": reference,
+        "order_source_sha256": build.ORDER_BOARD,
+    }
 
 
 def test_order_trials_are_independent():

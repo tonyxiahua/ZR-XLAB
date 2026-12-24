@@ -11,6 +11,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 | 主题 | 说明与证据 |
 | --- | --- |
 | MAIN 和 Z8 验证 | [本轮结论与复验](docs/zr-main-input.md) · [两批报告去重](evidence-input/menus.json) · [公开范围](evidence-input/scope.json) · [上游输入反例](evidence-input/controls.json) |
+| QEMU 独立重编 | [同机的六次重编对照](docs/zr-main-input.md#独立重编) · [构建结果与文件指纹](evidence-input/rebuild.json) |
 | 双文件装载与预检 | [两种布局、八组测试](evidence-input/paired.json) · [新版与旧版对照](evidence-input/clean.json) · [九项真实入口检查](evidence-input/retry.json) |
 | 11 月 28 日来源追查 | [本次结论和使用说明](docs/zr-nov28.md) · [八项输入检查](evidence-nov28/retry.json) · [空屏反例](evidence-nov28/blank.json) |
 | 语言巡检 | [原厂保存表](evidence-nov28/guide-tables.json) · [混排识字实测](evidence-nov28/ordered.json) · [逐行核对](dev/c200/d25/language_cycle.py) |
@@ -36,7 +37,7 @@ python3.12 -I -B dev/c200/origins/verify.py sources-check
 python3.12 -I -B dev/c200/d25/verify.py previous
 ```
 
-For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. The release check covered 801 tests in this directory.
+For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. The release check covered 806 tests in this directory.
 
 ```sh
 python3.12 -m venv .venv

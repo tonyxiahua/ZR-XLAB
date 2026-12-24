@@ -1,0 +1,179 @@
+{
+  "base_release": {
+    "build_driver_sha256": "30b2eb20ce2a940d335b99173b53dd117f6759c15c1a96f1620d6aa6232cd9a7",
+    "embedded_temporary_paths": 97,
+    "run_json_sha256": "8b519fc143091750540dbd93067865a388e7fe0f23f1a4b8539c01c6c5cab318",
+    "simulator_sha256": "c4b3a66f4edb208f138a70c493cddc564c0a8f5759f70e8d8b8f195345a70e38"
+  },
+  "base_revision": "6682552abb341e50ccf8b981bdab8310b190f442",
+  "board_source_sha256": "5420f1d7b7cf3f8bb86f7389ed4b05d57ab1c3863cc9772baf5feffa69136779",
+  "compiler": "Apple clang 21.0.0 (clang-2100.3.34.2)",
+  "date": "2026-12-24",
+  "final_pair_compared_byte_for_byte": true,
+  "final_size": 13268128,
+  "fixed_generator_order": [
+    {
+      "build_driver_sha256": "7cc89b683a551292e108603b52c3e7b639a4aaff6aafe9c07df046d5dcf91621",
+      "embedded_temporary_paths": 0,
+      "run_json_sha256": "db290e5869794a6204e69ca03f00ba8b4f0ce61b7cce84885b72235ecf25ba02",
+      "simulator_sha256": "f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05"
+    },
+    {
+      "build_driver_sha256": "7cc89b683a551292e108603b52c3e7b639a4aaff6aafe9c07df046d5dcf91621",
+      "embedded_temporary_paths": 0,
+      "run_json_sha256": "db290e5869794a6204e69ca03f00ba8b4f0ce61b7cce84885b72235ecf25ba02",
+      "simulator_sha256": "f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05"
+    }
+  ],
+  "generation_comparison": {
+    "compiled_table_count": 15,
+    "same_tables_both_builds": true,
+    "table_hashes": {
+      "decode-a32-uncond.c.inc": "333e00be28b01e771b036dfc38cfae260df3bb92fdaf1cca1ff9d4c46930a2cf",
+      "decode-a32.c.inc": "add4f12047e2c65c78d4b46360e0162ac2005bfd36a57aa8d9a932a073373dab",
+      "decode-a64.c.inc": "46881a5388142e96e720edca6a3d4de8c52446db575e85d36c32f4681a7bf2bb",
+      "decode-m-nocp.c.inc": "8f0c50c68703f6cfe3dde42d25e43885fd2a9fd538ad879b9420595524da1087",
+      "decode-mve.c.inc": "5302096a273fb6b5c44830b4450696fefaabbe23b79e229fef3d81454c67686e",
+      "decode-neon-dp.c.inc": "f736b3c01357a683014d5c682b3379d6be8ca69e84be964783a795f61b58c7bd",
+      "decode-neon-ls.c.inc": "fe1b3eb61ae4f3767ef766203db775beb91dd6fedc186212284c4beed91e3733",
+      "decode-neon-shared.c.inc": "2754482b9e68c9276a33fc5f8cd4d6db1300f565421c0cb195ed47a37a7c6f1c",
+      "decode-sme-fa64.c.inc": "dbfedae020f3f4b79dded2a830b174472ebdfb928ca3e0445bb562970b5f32fa",
+      "decode-sme.c.inc": "baf510fd9f8cf395f7aaa417a4d7528f86ad4c55eed34b371323786a87d23064",
+      "decode-sve.c.inc": "08adcc0adc5554a9cfd32133ba3c783d53e1678e5681320899ad7b5cc5700fc7",
+      "decode-t16.c.inc": "783b15e03851a42b6ba5a99595ab951156349f26035ed643b41ee3a5158f7a41",
+      "decode-t32.c.inc": "90813cd3fd9afc3ba9163dab8bf8e5669047362db29605b887d675d51dffbb4b",
+      "decode-vfp-uncond.c.inc": "e73a8b32948c283d883329e0d9271788c3ac7b887032cf7cc21ef4e09f6555e5",
+      "decode-vfp.c.inc": "eea004d0d460879d0698da1cb70427c869cdffcc77e4223dcc9c0601e1e6393d"
+    }
+  },
+  "generator_control": {
+    "generated": [
+      {
+        "generated_file_sha256": "e685420c1731c074e80f2b59740a4886cfd1e3a34d45e21db15a94f4e1685a38",
+        "mode": "default",
+        "size": 141717,
+        "sorted_lines_sha256": "ffec9fec683f7a04d23d7f8279b43d29c8a8ecbcbcc85f8b4f0d4b61879f94fd"
+      },
+      {
+        "generated_file_sha256": "2e16dd4afa3aaacc3089df0861a27e7463578b71bf812f4c92e130bad8038306",
+        "mode": "default",
+        "size": 141717,
+        "sorted_lines_sha256": "ffec9fec683f7a04d23d7f8279b43d29c8a8ecbcbcc85f8b4f0d4b61879f94fd"
+      },
+      {
+        "generated_file_sha256": "55d09a98914061ed25077d260357c370d401a1bcdd9324816317df5eca9a9c93",
+        "mode": "1",
+        "size": 141717,
+        "sorted_lines_sha256": "ffec9fec683f7a04d23d7f8279b43d29c8a8ecbcbcc85f8b4f0d4b61879f94fd"
+      },
+      {
+        "generated_file_sha256": "44a03d683f6c9a7906f2482ea88a89365480398947001d0d86da3bd777e57793",
+        "mode": "2",
+        "size": 141717,
+        "sorted_lines_sha256": "ffec9fec683f7a04d23d7f8279b43d29c8a8ecbcbcc85f8b4f0d4b61879f94fd"
+      },
+      {
+        "generated_file_sha256": "55d09a98914061ed25077d260357c370d401a1bcdd9324816317df5eca9a9c93",
+        "mode": "1",
+        "size": 141717,
+        "sorted_lines_sha256": "ffec9fec683f7a04d23d7f8279b43d29c8a8ecbcbcc85f8b4f0d4b61879f94fd"
+      },
+      {
+        "generated_file_sha256": "44a03d683f6c9a7906f2482ea88a89365480398947001d0d86da3bd777e57793",
+        "mode": "2",
+        "size": 141717,
+        "sorted_lines_sha256": "ffec9fec683f7a04d23d7f8279b43d29c8a8ecbcbcc85f8b4f0d4b61879f94fd"
+      },
+      {
+        "generated_file_sha256": "55d09a98914061ed25077d260357c370d401a1bcdd9324816317df5eca9a9c93",
+        "mode": "1",
+        "size": 141717,
+        "sorted_lines_sha256": "ffec9fec683f7a04d23d7f8279b43d29c8a8ecbcbcc85f8b4f0d4b61879f94fd"
+      }
+    ],
+    "input": "708ea85e3f69ff470b69d1303a4ec0e8ceb29515b8185f2b067b69b7e81826a1",
+    "script": "91e068b1993166ba9bf259573f457342c54de70a117f7db42355a3a50fcc0c68"
+  },
+  "linker": "ld64 27037.1",
+  "path_and_time_only": [
+    {
+      "build_driver_sha256": "92774dd0785289280dd254fb8c034d6197449aa674759919caab3bd3987b21be",
+      "embedded_temporary_paths": 0,
+      "run_json_sha256": "fa6684413b18ea1955d7597f0c48176f11b859b14aa06784ef09628430d919ef",
+      "simulator_sha256": "187aa8945742a61fc8d82ae2b314931b8c58e8cecdb067e0e3b7d0d86c891530"
+    },
+    {
+      "build_driver_sha256": "ce4160efc6fcb1e48fe338d45654cbd60fa30c0c2f3e6c68d8dfbc024413a0ac",
+      "embedded_temporary_paths": 0,
+      "run_json_sha256": "953ad213c5ec95ff85c8651f9cd81fc2cb8030e68d9013f9fa3bc5aba3e19901",
+      "simulator_sha256": "174ae77553ab62aa5d0a33e924f1a95973640fc77318a4991bb1912b4b023507"
+    },
+    {
+      "build_driver_sha256": "ce4160efc6fcb1e48fe338d45654cbd60fa30c0c2f3e6c68d8dfbc024413a0ac",
+      "embedded_temporary_paths": 0,
+      "run_json_sha256": "81c46d12bdd7e3e6e1586de25802fdf7465462a8a5679a543c37b02bf3d07743",
+      "simulator_sha256": "6d56aa5b3792768a7aec09ad64a9aa524fb87a9d1df34f9d0b68a0fa2e6b22d7"
+    }
+  ],
+  "per_build": {
+    "entry_checks": {
+      "check": {
+        "binary_verified": true,
+        "configuration": "public",
+        "main": "missing",
+        "native_menu_confirmed": false,
+        "process_created": false,
+        "stage": "preflight"
+      },
+      "load": {
+        "binary_verified": true,
+        "configuration": "public",
+        "main": "missing",
+        "native_menu_confirmed": false,
+        "process_created": false,
+        "stage": "preflight"
+      },
+      "menu": {
+        "binary_verified": true,
+        "configuration": "public",
+        "main": "missing",
+        "native_menu_confirmed": false,
+        "process_created": false,
+        "stage": "preflight"
+      },
+      "menu09": {
+        "binary_verified": true,
+        "configuration": "only09",
+        "main": "missing",
+        "native_menu_confirmed": false,
+        "process_created": false,
+        "stage": "preflight"
+      },
+      "only09": {
+        "binary_verified": true,
+        "configuration": "only09",
+        "main": "missing",
+        "native_menu_confirmed": false,
+        "process_created": false,
+        "stage": "preflight"
+      },
+      "version": {
+        "binary_verified": true,
+        "configuration": "public",
+        "main": "missing",
+        "native_menu_confirmed": false,
+        "process_created": false,
+        "stage": "preflight"
+      }
+    },
+    "firmware_inputs": 0,
+    "native_menu_confirmed": false,
+    "order_controls": 5,
+    "paired_guest_runs": 8,
+    "paired_paused": 2
+  },
+  "platform": "macOS arm64",
+  "qemu_archive_sha256": "821b545b92f165e57dddccac5077d76d4d436a226595b8813ad59306bbfd0746",
+  "schema": "zr-simulator-repeat/1",
+  "zr_gui": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915"
+}

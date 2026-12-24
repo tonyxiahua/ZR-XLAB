@@ -8,6 +8,7 @@ from pathlib import Path
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
+from dev.c200.d25 import build
 from dev.c200.d25.verify import exact, read
 from dev.c200.main_source import menu_reports, paired
 from dev.c200.native import source as s
@@ -103,8 +104,60 @@ def retry(data):
             )
 
 
+def run_digest(archived, simulator):
+    """Only the host binary identity may change between these experiments."""
+    row = dict(archived, board_sha256=menu_reports.fingerprint(simulator))
+    return s.sha((json.dumps(row, indent=2, sort_keys=True) + "\n").encode())
+
+
+def builds(record, archived):
+    exact(record["schema"], "zr-simulator-repeat/1")
+    exact(record["qemu_archive_sha256"], build.TAR_SHA)
+    exact(record["board_source_sha256"], build.ORDER_BOARD)
+    exact(record["zr_gui"], s.COMMIT)
+    rows = record["fixed_generator_order"]
+    controls = [record["base_release"], *record["path_and_time_only"]]
+    exact([len(controls), len(rows)], [4, 2])
+    exact(len({r["simulator_sha256"] for r in controls}), 4)
+    exact([r["embedded_temporary_paths"] for r in controls + rows], [97, 0, 0, 0, 0, 0])
+    for row in controls + rows:
+        exact(row["run_json_sha256"], run_digest(archived, row["simulator_sha256"]))
+    exact(rows[0], rows[1])
+    exact(record["final_pair_compared_byte_for_byte"], True)
+    exact(rows[0]["build_driver_sha256"], s.digest(Path(build.__file__)))
+    summary = record["per_build"]
+    exact(
+        [
+            summary["order_controls"],
+            summary["paired_paused"],
+            summary["paired_guest_runs"],
+        ],
+        [5, 2, 8],
+    )
+    exact([summary["firmware_inputs"], summary["native_menu_confirmed"]], [0, False])
+    checks = summary["entry_checks"]
+    exact(
+        sorted(checks), sorted(("check", "load", "only09", "menu09", "menu", "version"))
+    )
+    for name, check in checks.items():
+        exact(
+            check,
+            {
+                "binary_verified": True,
+                "configuration": "only09" if name in ("menu09", "only09") else "public",
+                "stage": "preflight",
+                "main": "missing",
+                "process_created": False,
+                "native_menu_confirmed": False,
+            },
+        )
+    return rows[0]["simulator_sha256"]
+
+
 def verify(folder):
-    pair(read(folder, "paired.json"))
+    archived = read(folder, "paired.json")
+    pair(archived)
+    reference = builds(read(folder, "rebuild.json"), archived)
     retry(read(folder, "retry.json"))
     index = menu_reports.read_index(folder / "index.json")
     menus = read(folder, "menus.json")
@@ -142,7 +195,8 @@ def verify(folder):
     exact(len(scope), 12)
     exact(scope["XinmiaoZhao/NikonFirmwarePatch"]["attachment_count"], 23)
     return {
-        "verified_records": 7,
+        "verified_records": 8,
+        "reference_simulator_sha256": reference,
         "paired_runs": 8,
         "paused_controls": 2,
         "input_checks": 9,
@@ -162,7 +216,11 @@ if __name__ == "__main__":
     try:
         summary = verify(args.folder)
         if args.new_pair is not None:
-            pair(read(args.new_pair.parent, args.new_pair.name))
+            new = read(args.new_pair.parent, args.new_pair.name)
+            pair(new)
+            summary["same_simulator_as_rebuild"] = (
+                new["board_sha256"] == summary["reference_simulator_sha256"]
+            )
             summary["new_pair_consistent"] = True
     except (s.Stop, ValueError, OSError, KeyError, TypeError, RecursionError) as exc:
         raise SystemExit(

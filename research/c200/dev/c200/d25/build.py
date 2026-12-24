@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -216,6 +217,39 @@ def trim_rom_sources(root, gui):
     )
 
 
+def build_environment(td, *, order):
+    """Keep disposable directory names out of the public order-test build."""
+    env = {
+        **os.environ,
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": str(td),
+    }
+    if order:
+        # Map the resolved top-level work path. Both the QEMU sources and the
+        # generated C files live here, under different subdirectories.
+        flag = shlex.quote(f"-ffile-prefix-map={Path(td).resolve()}=.")
+        for key in ("CFLAGS", "CXXFLAGS", "OBJCFLAGS", "OBJCXXFLAGS"):
+            env[key] = " ".join(filter(None, (env.get(key), flag)))
+        # QEMU's Python generators emit C statements in set iteration order.
+        # This environment only applies to the trusted build subprocesses.
+        env["PYTHONHASHSEED"] = "1"
+        # Commit timestamp for the pinned public zr-gui input.
+        env["SOURCE_DATE_EPOCH"] = "1797338828"
+    return env
+
+
+def build_report(evidence, *, order):
+    # TESTED["timed"] predates the independent TX-first option. Comparing
+    # against that binary would report a mismatch even on an exact rebuild.
+    if order:
+        return {"builds": evidence, "order_source_sha256": ORDER_BOARD}
+    return {
+        "builds": evidence,
+        "same_as_tested": all(value == TESTED[k] for k, value in evidence.items()),
+    }
+
+
 def build(output, *, timed=False, suite=False, order=False):
     s.need(not order or (timed and not suite), "通信顺序对照需独立编译。")
     s.need(
@@ -267,12 +301,7 @@ def build(output, *, timed=False, suite=False, order=False):
                             "--jobs",
                             "4",
                         ],
-                        env={
-                            **os.environ,
-                            "LC_ALL": "C",
-                            "PYTHONDONTWRITEBYTECODE": "1",
-                            "TMPDIR": td,
-                        },
+                        env=build_environment(td, order=order),
                         check=True,
                     )
                     receipt = json.loads(
@@ -296,16 +325,7 @@ def build(output, *, timed=False, suite=False, order=False):
                     evidence[kind] = s.digest(result / kind)
         (result / "identities.json").write_text(json.dumps(evidence, indent=2) + "\n")
         result.rename(output)
-    print(
-        json.dumps(
-            {
-                "same_as_tested": all(
-                    value == TESTED[k] for k, value in evidence.items()
-                ),
-                "builds": evidence,
-            }
-        )
-    )
+    print(json.dumps(build_report(evidence, order=order)))
     return evidence
 
 

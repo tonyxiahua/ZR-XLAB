@@ -7,7 +7,7 @@ import pytest
 
 from dev.c200.five import live, run
 from dev.c200.main_source import menu_reports as reports
-from dev.c200.main_source import paired, span
+from dev.c200.main_source import paired, span, verify_input
 from dev.c200.native import source as s
 
 
@@ -233,6 +233,21 @@ def test_slot_fixture_is_independent_of_camera_inputs():
     assert tail[-1] ^ base[-1] == 1 and tail[:-1] == base[:-1]
     with pytest.raises(s.Stop):
         paired.pattern("arbitrary")
+
+
+def test_fresh_run_can_change_only_the_simulator_identity():
+    host = s.sha(b"test host")
+    run_a = {"board_sha256": s.sha(b"first"), "cases": [{"completion_samples": 1}]}
+    run_b = dict(run_a, board_sha256=host)
+    digest = verify_input.run_digest(run_a, host)
+    assert digest == s.sha(
+        (json.dumps(run_b, sort_keys=True, indent=2) + "\n").encode()
+    )
+    assert run_a["board_sha256"] != host
+    broken = dict(run_b, cases=[{"completion_samples": 0}])
+    assert verify_input.run_digest(broken, host) != digest
+    with pytest.raises(s.Stop):
+        verify_input.run_digest(run_a, "not a digest")
 
 
 @pytest.mark.parametrize(

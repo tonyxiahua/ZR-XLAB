@@ -59,3 +59,23 @@ python3.12 -I -B dev/c200/main_source/menu_reports.py evidence-input/index.json 
 [准备本机模拟器](zr-five-model.md#独立复验包中保留本机构建)后，用 `python3.12 -I -B dev/c200/main_source/paired.py` 重做双文件自测，输出可交给 `verify_input.py` 的 `--new-pair`。上游反例脚本 `dev/c200/main_source/upstream_controls.py` 另需 macOS、Xcode、同级的 zr-gui 仓库和含上述 Z8 公开提交的本地裸仓库 `build/checks/zr-authors/work/z8-qemu.git`。两项自测都不接收相机文件。
 
 已有获准用于模拟器的本地独立程序时，可用 `python3.12 -I -B dev/c200/five/run.py --check --main "$AUTHORIZED_MAIN"` 只读核对。身份通过后先做暂停登记，再分别试早期默认 `09` 与公开片段配置。菜单相邻行往返、版本页连续两次显示 C 2.00 并成功返回后，才能继续[全原厂语言巡检](zr-nov28.md)。原版配置还需配套机身输入。没有可用的授权输入时停在预检。
+
+## 独立重编
+
+为比较不同 MAIN 的运行结果，先固定模拟器。用 `6682552` 的公开文件集、固定修订的 zr-gui 和已复核的 QEMU 10.2.4 源码包进行六次独立构建。每次使用新的工作目录和用户目录。未沿用原来的模拟器程序。
+
+| 构建条件 | 次数 | 本机结果 |
+| --- | ---: | --- |
+| `6682552` 原构建流程 | 1 | 与工作区已有构建都含 97 处临时构建路径。两者链接的 28 个库相同，代码段长度相差 612 字节。 |
+| 统一编译路径和源码时间 | 3 | 临时路径标记降为 0。三个可执行文件等长，完整指纹仍然各不相同。第一轮之后修正了构建报告，后两轮的构建脚本相同。 |
+| 再固定生成器顺序 | 2 | 两套临时目录的名称和长度不同。15 份 ARM 生成表逐份一致。两份模拟器均长 13,268,128 字节，逐字节比较通过。 |
+
+最后两次均得到 `f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05`。**这个指纹属于本机编译的 QEMU**。范围为同一台 Apple Silicon Mac、Apple Clang 21.0.0 与 ld64 27037.1，尚未验证跨机器和跨编译器的一致性。
+
+- [编译脚本](../dev/c200/d25/build.py)只调整 `--order` 配置的构建子进程。用 [Clang 的文件路径映射](https://clang.llvm.org/docs/ClangCommandLineReference.html)统一临时目录前缀，把 [SOURCE_DATE_EPOCH](https://reproducible-builds.org/docs/source-date-epoch/) 设为所用 zr-gui 提交的时间。原普通版 `timed` 没有先发后收选项，现已停止用它的指纹评判 `--order` 构建。
+- 在独立目录使用 QEMU 自带的[指令表生成器](https://github.com/qemu/qemu/blob/v10.2.4/scripts/decodetree.py)和 [A32 声明](https://github.com/qemu/qemu/blob/v10.2.4/target/arm/tcg/a32.decode)做七次对照。两次默认输出均为 141,717 字节，逐行排序后相同，原行序不同。使用 [Python 的固定迭代设置](https://docs.python.org/3.12/using/cmdline.html#envvar-PYTHONHASHSEED)，值 1 的三次输出相同，值 2 的两次也各自相同。最终仅对编译子进程设为 1，未更改 Python 全局设置。
+- 每个构建分别通过五项通信顺序检查、两次暂停登记和八次双文件测试。只替换报告中的模拟器指纹，就能重现每次双文件结果的完整 JSON。六项真实入口在各次新环境中都停在缺 MAIN 的预检。构建比较与文件指纹见 [rebuild.json](../evidence-input/rebuild.json)。
+
+### 在本机和解压包中复验
+
+在上述[构建步骤](zr-five-model.md#独立复验包中保留本机构建)完成后，可在 macOS 使用[启动器](../dev/c200/main_source/launch.command)。无参数只预检。传入单个文件路径也只做身份和运行条件核对。`--verify-input` 仅复核记录，`--paired-test` 在本机执行自写程序，并独立报告实验是否一致和模拟器指纹是否一致。使用 `--help` 查看其他显式选项。自测不接受外部文件。
