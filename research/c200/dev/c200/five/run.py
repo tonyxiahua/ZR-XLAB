@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from copy import copy
@@ -11,7 +12,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from dev.c200.five import layout, live
-from dev.c200.native import guide
+from dev.c200.native import guide, inputs
 from dev.c200.native import source as s
 
 LAB = s.ROOT / "build/checks/zr-model"
@@ -194,6 +195,25 @@ def execute(a, report):
             return 1 if search["incomplete"] else 2
         a = copy(a)
         a.main = selected
+    if a.main is not None:
+        # A clean checkout can identify an explicit input even before the
+        # locally qualified emulator and zr-gui have been installed. The live
+        # path still verifies the actual file again at selection and staging.
+        status = inputs.classify(Path(os.path.abspath(a.main.expanduser())))
+        if status != "verified_main" or not a.compare_five:
+            report.update(
+                schema="zr-main-identity/1",
+                stage="main_identity"
+                if status != "verified_main"
+                else "checking_runtime",
+                main=status,
+                can_stage=False,
+                process_created=False,
+                native_menu_confirmed=False,
+                responsive_menu_confirmed=False,
+            )
+        if status != "verified_main":
+            return 2
     if a.compare_five:
         from dev.c200.five import series
 
@@ -263,25 +283,38 @@ def describe(report):
             + {
                 "verified_main": "完整指纹匹配",
                 "missing": "缺少独立的 eg2210_0200i0.b",
-                "official_update": "选择的是原厂更新包",
+                "official_update": "选择的是机身更新件，不能作为独立 MAIN 装载",
+                "other_size": "文件长度与已登记的 C 2.00 MAIN 不符",
+                "other_fingerprint": "长度相符，完整文件指纹与 C 2.00 MAIN 不符",
+                "unreadable": "无法核对，请使用可读的本地普通文件",
             }.get(report["main"], "文件不匹配")
         )
-        if report["download"] == "official_update":
+        if report.get("download") == "official_update":
             print("下载件  ZR__0200.bin 完整指纹匹配，只用于核对身份")
         if report.get("configuration") == "only09":
             print("输入对照  仅 MAIN 和默认 09，保持本机时序假设")
-        print(
-            "机身项  "
-            + (
-                "仅有公开片段或复位值  " + " ".join(report["partial_groups"])
-                if report["partial_groups"]
-                else "另验同机成品"
+        if "partial_groups" in report:
+            print(
+                "机身项  "
+                + (
+                    "仅有公开片段或复位值  " + " ".join(report["partial_groups"])
+                    if report["partial_groups"]
+                    else "另验同机成品"
+                )
             )
-        )
-        print(
-            "启动前  "
-            + ("独立输入预检通过" if report["can_stage"] else "缺少合格输入，停在预检")
-        )
+        if report["stage"] == "main_identity":
+            print("尚未检查模拟器和机身资料。")
+        elif report["stage"] == "checking_runtime":
+            print("主程序身份通过，本机模拟器检查未完成。")
+        else:
+            print(
+                "启动前  "
+                + (
+                    "独立输入预检通过"
+                    if report["can_stage"]
+                    else "缺少合格输入，停在预检"
+                )
+            )
         if report["stage"] == "command_validated":
             print("已在私有临时目录核对加载参数。")
         if "cpu_access" in report:

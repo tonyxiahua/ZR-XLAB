@@ -4,12 +4,14 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**11 月 28 日的记录把更新件和独立 MAIN 对应到了同一条检查中。** 本机仍缺获授权的独立 MAIN，未进入尼康原生菜单。新增加的语言巡检会先确认同一进程内的菜单往返和 C 2.00 版本。已复核 33 版原厂文档和主机识字，机内语言清单、切换与重启保持均未验。
+**本机仍缺获授权的 ZR C 2.00 独立 MAIN，尚未启动尼康应用。** 已对照 11 月 28 日的记录、zr-gui 和两批 Z8 菜单报告。新入口在检查模拟器前识别显式指定的更新件和不匹配的主程序。自写 ARM64 程序在两种布局中均读到第二个测试文件的末字节，原生菜单及机内全语言仍待实测。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| MAIN 和 Z8 验证 | [本轮结论与复验](docs/zr-main-input.md) · [两批报告去重](evidence-input/menus.json) · [公开范围](evidence-input/scope.json) · [上游输入反例](evidence-input/controls.json) |
+| 双文件装载与预检 | [两种布局、八组测试](evidence-input/paired.json) · [新版与旧版对照](evidence-input/clean.json) · [九项真实入口检查](evidence-input/retry.json) |
 | 11 月 28 日来源追查 | [本次结论和使用说明](docs/zr-nov28.md) · [八项输入检查](evidence-nov28/retry.json) · [空屏反例](evidence-nov28/blank.json) |
 | 语言巡检 | [原厂保存表](evidence-nov28/guide-tables.json) · [混排识字实测](evidence-nov28/ordered.json) · [逐行核对](dev/c200/d25/language_cycle.py) |
 | 独立 MAIN 的来源 | [完整报告](docs/zr-main-source.md) · [三套公开修订](evidence-main/history.json) · [渠道检查](evidence-main/discovery.json) |
@@ -26,6 +28,7 @@ Run from the repository root with Python 3.12. The checks below read the archive
 ```sh
 cd research/c200
 shasum -a 256 -c SHA256SUMS
+python3.12 -I -B dev/c200/main_source/verify_input.py evidence-input
 python3.12 -I -B dev/c200/main_source/verify.py evidence-main
 python3.12 -I -B dev/c200/before/verify.py evidence-before
 python3.12 -I -B dev/c200/five/verify.py evidence
@@ -33,7 +36,7 @@ python3.12 -I -B dev/c200/origins/verify.py sources-check
 python3.12 -I -B dev/c200/d25/verify.py previous
 ```
 
-For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. The release check covered 760 tests in this directory.
+For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. The release check covered 801 tests in this directory.
 
 ```sh
 python3.12 -m venv .venv

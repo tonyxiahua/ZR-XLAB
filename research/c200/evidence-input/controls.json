@@ -1,0 +1,75 @@
+{
+  "camera_files_used": 0,
+  "cases": [
+    {
+      "bytes": 89067221,
+      "control_filename": "eg2210_0200i0.b",
+      "exit": 2,
+      "main_rejected": true,
+      "output_created": false,
+      "tool": "zr-gui"
+    },
+    {
+      "bytes": 89067221,
+      "control_filename": "eg2210_0200i0.b",
+      "exit": 1,
+      "main_rejected": true,
+      "output_created": false,
+      "tool": "z8-qemu"
+    },
+    {
+      "bytes": 89067221,
+      "control_filename": "main-c200.bin",
+      "exit": 2,
+      "main_rejected": true,
+      "output_created": false,
+      "tool": "zr-gui"
+    },
+    {
+      "bytes": 89067221,
+      "control_filename": "main-c200.bin",
+      "exit": 1,
+      "main_rejected": true,
+      "output_created": false,
+      "tool": "z8-qemu"
+    },
+    {
+      "bytes": 118069856,
+      "control_filename": "ZR__0200.bin",
+      "exit": 2,
+      "main_rejected": true,
+      "output_created": false,
+      "tool": "zr-gui"
+    },
+    {
+      "bytes": 118069856,
+      "control_filename": "ZR__0200.bin",
+      "exit": 1,
+      "main_rejected": true,
+      "output_created": false,
+      "tool": "z8-qemu"
+    },
+    {
+      "bytes": 81807709,
+      "control_filename": "z8-control.bin",
+      "exit": 2,
+      "main_rejected": true,
+      "output_created": false,
+      "tool": "zr-gui"
+    },
+    {
+      "bytes": 81807709,
+      "control_filename": "z8-control.bin",
+      "exit": 1,
+      "main_rejected": true,
+      "output_created": false,
+      "tool": "z8-qemu"
+    }
+  ],
+  "emulator_started": false,
+  "native_menu_confirmed": false,
+  "schema": "zr-main-upstream-controls/1",
+  "scope": "synthetic_zero_files_only",
+  "z8_qemu": "c24e33460ab311b8b120b19ba25f532ccef1b391",
+  "zr_gui": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915"
+}

@@ -1,0 +1,166 @@
+{
+  "as_of": "2026-12-24",
+  "assets_downloaded": 0,
+  "repositories": {
+    "WonderLantern/z30-qemu": {
+      "reachable_commits": 2,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": false,
+      "sorted_revisions_sha256": "0f770d0153133c29a6d760c7fad617f5523920bb4671d4a07031d1dbe982d564",
+      "starting_commits": [
+        "e365ac4ed21359c6f9fa4203efd41549cc0c0925"
+      ]
+    },
+    "WonderLantern/z5-qemu": {
+      "reachable_commits": 3,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": false,
+      "sorted_revisions_sha256": "a6148a0ec54f8b3b278902469afbb4d1013d19ef4910235fbacb557c1253b9a0",
+      "starting_commits": [
+        "1541c0221853da086b9350af7ab1cf184301f8c5"
+      ]
+    },
+    "WonderLantern/z6-qemu": {
+      "reachable_commits": 4,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": false,
+      "sorted_revisions_sha256": "7359f48430acaf0b620bc3f6895e05e8f45c6063a11ca63161ebf18be9963cb2",
+      "starting_commits": [
+        "419a1f2a91a1f2d3a0209027c29606475f7fe26f"
+      ]
+    },
+    "WonderLantern/z63-qemu": {
+      "reachable_commits": 10,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": false,
+      "sorted_revisions_sha256": "c7f7917e9a0857a9b7fd63d3bbd0771ed25b3548b8e52807f66d8a257794a3e7",
+      "starting_commits": [
+        "25871258722c5cc4888e1c15bc51d98869ba30fc"
+      ]
+    },
+    "WonderLantern/z7-qemu": {
+      "reachable_commits": 9,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": false,
+      "sorted_revisions_sha256": "db8c1f9a16bc8ea9b3dd7a719ab64f198f42cff92bf5137493243be772465011",
+      "starting_commits": [
+        "03c06c1ea45d8abf025bcd07471a3c0008880256"
+      ]
+    },
+    "WonderLantern/z8-qemu": {
+      "attachment_count": 0,
+      "attachment_length_hits": 0,
+      "attachment_name_hits": 0,
+      "reachable_commits": 106,
+      "release_count": 0,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": true,
+      "sorted_revisions_sha256": "d30b973bc9f1072311a33b3a11846a4a6aef36dab9d7cb9381162edc096179f3",
+      "starting_commits": [
+        "109e01465294284c0ec84e8c11d780a8cc5fa698",
+        "6d9b959b478142191e6144d022faee26122ab83c",
+        "8fc92a134586d948547daf7cff8755dfb90502a4",
+        "a4e60e0be8ec5c052a87618da40ee63b124eaf60",
+        "d50b07dbaeebae45b2cff936e5bfcd85251ac1fd",
+        "e27021e500cb0af54d31e9aa10712240a5c7cc6e"
+      ],
+      "tag_count": 0
+    },
+    "WonderLantern/z9-qemu": {
+      "reachable_commits": 14,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": false,
+      "sorted_revisions_sha256": "02aba989e7272f9d731028b4434a2460dc4017d12eca56ebaab053b936ab3cb0",
+      "starting_commits": [
+        "02990ab1d59d537b6cc5b12f3728cd5a4aa5f33b"
+      ]
+    },
+    "WonderLantern/zf-qemu": {
+      "reachable_commits": 4,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": false,
+      "sorted_revisions_sha256": "5be2a5b067af64c8330b8b05593adbc43b1fef9b0d005070f696bec743f0e9f2",
+      "starting_commits": [
+        "e673d381eda58ac24cfd9c774175d1ca833c9423"
+      ]
+    },
+    "WonderLantern/zr-qemu": {
+      "attachment_count": 0,
+      "attachment_length_hits": 0,
+      "attachment_name_hits": 0,
+      "issue": {
+        "comments": 1,
+        "number": 1,
+        "state": "open"
+      },
+      "reachable_commits": 12,
+      "release_count": 0,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": false,
+      "sorted_revisions_sha256": "ea005db38533dc4aac422cf1c1701a2b7d57d1afeb017bc12b76e38b58792b1d",
+      "starting_commits": [
+        "a188b3726b91eab6ae7ea217d0550f62887d10cf"
+      ],
+      "tag_count": 0
+    },
+    "XinmiaoZhao/NikonFirmwarePatch": {
+      "attachment_count": 23,
+      "attachment_counts_by_release": {
+        "v0.1.0": 2,
+        "v0.2.0": 2,
+        "v0.3.0": 2,
+        "v0.3.0-r1": 2,
+        "v0.4.0": 2,
+        "v0.5.0": 4,
+        "v0.5.1": 4,
+        "v0.5.2": 5
+      },
+      "attachment_length_hits": 0,
+      "attachment_name_hits": 0,
+      "issue": {
+        "comments": 0,
+        "number": 75,
+        "state": "open"
+      },
+      "largest_attachment_bytes": 13659475,
+      "reachable_commits": 26,
+      "release_count": 8,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": false,
+      "sorted_revisions_sha256": "b9c218e5e8d84fb1f160eea77e8319e8ed38cfb4a0d5284fa8a4bbe3d7bd47d0",
+      "starting_commits": [
+        "b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf"
+      ],
+      "tag_count": 10
+    },
+    "kaconAh/zr-gui": {
+      "attachment_count": 0,
+      "attachment_length_hits": 0,
+      "attachment_name_hits": 0,
+      "reachable_commits": 14,
+      "release_count": 0,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": false,
+      "sorted_revisions_sha256": "c60f730d8f61594c4641862f756f111c12ce5d7b208d801bee1b5783a2c4f3f7",
+      "starting_commits": [
+        "fb2815b6c8a584e8e0d8a00fe18af24964ebd915"
+      ],
+      "tag_count": 0
+    },
+    "tonyxiahua/ZR-XLAB": {
+      "attachment_count": 0,
+      "attachment_length_hits": 0,
+      "attachment_name_hits": 0,
+      "reachable_commits": 3,
+      "release_count": 0,
+      "reported_board_commits_found": 0,
+      "reported_tools_commit_found": false,
+      "sorted_revisions_sha256": "a51fc644b4c0b559ca219d8be12fd9626636f0ea00eed96ce4b646ed2fc6cb74",
+      "starting_commits": [
+        "f80ad885131dbbaabd9d6292f7b83b951af68157"
+      ],
+      "tag_count": 0
+    }
+  },
+  "schema": "zr-main-sources/1"
+}

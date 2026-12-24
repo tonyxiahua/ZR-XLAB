@@ -1,0 +1,170 @@
+{
+  "board_sha256": "6da40d56a0a8e923a772780ec235a1d031c02104aff3c3ede51ec6c7f1b0898a",
+  "camera_files": 0,
+  "camera_program_started": false,
+  "cases": [
+    {
+      "case": "unchanged",
+      "closed": true,
+      "completion_samples": 1,
+      "configuration": "only09",
+      "counter_sha256": "bc59d2fa43e98ada66caca597db74e68c64482dd7235edaca6e01132e0e8bdb6",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "lcd_frames": 0,
+      "other_files": 1,
+      "other_registered_bytes": 131072,
+      "paused_registration_also_checked": true,
+      "slot_cpu": {
+        "bytes": 131072,
+        "loads": 16384,
+        "stores": 0,
+        "unique": 131072
+      },
+      "slot_pattern_sha256": "84f78777594e605d3cfded9b4d2e284c16d701b1b9286a586fa7c3a7238633a1"
+    },
+    {
+      "case": "program_last",
+      "closed": true,
+      "completion_samples": 0,
+      "configuration": "only09",
+      "counter_sha256": "5368fe38cec60a6ba794c59dc4608a3b13b0cf07982e3328439ea4538681387b",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "lcd_frames": 0,
+      "other_files": 1,
+      "other_registered_bytes": 131072,
+      "paused_registration_also_checked": false,
+      "slot_cpu": {
+        "bytes": 0,
+        "loads": 0,
+        "stores": 0,
+        "unique": 0
+      },
+      "slot_pattern_sha256": "84f78777594e605d3cfded9b4d2e284c16d701b1b9286a586fa7c3a7238633a1"
+    },
+    {
+      "case": "slot_first",
+      "closed": true,
+      "completion_samples": 0,
+      "configuration": "only09",
+      "counter_sha256": "bc59d2fa43e98ada66caca597db74e68c64482dd7235edaca6e01132e0e8bdb6",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "lcd_frames": 0,
+      "other_files": 1,
+      "other_registered_bytes": 131072,
+      "paused_registration_also_checked": false,
+      "slot_cpu": {
+        "bytes": 8,
+        "loads": 1,
+        "stores": 0,
+        "unique": 8
+      },
+      "slot_pattern_sha256": "f3a3533f7e54927d66c1226fdea7981beaaceeeebc9ff86fb1680ff66e26d269"
+    },
+    {
+      "case": "slot_last",
+      "closed": true,
+      "completion_samples": 0,
+      "configuration": "only09",
+      "counter_sha256": "bc59d2fa43e98ada66caca597db74e68c64482dd7235edaca6e01132e0e8bdb6",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "lcd_frames": 0,
+      "other_files": 1,
+      "other_registered_bytes": 131072,
+      "paused_registration_also_checked": false,
+      "slot_cpu": {
+        "bytes": 131072,
+        "loads": 16384,
+        "stores": 0,
+        "unique": 131072
+      },
+      "slot_pattern_sha256": "d06feab0cf629c6c7fa07d41c70eca88556bd0ed18fe6fe6038fdc31e5e3fb41"
+    },
+    {
+      "case": "unchanged",
+      "closed": true,
+      "completion_samples": 1,
+      "configuration": "public",
+      "counter_sha256": "bc59d2fa43e98ada66caca597db74e68c64482dd7235edaca6e01132e0e8bdb6",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "lcd_frames": 0,
+      "other_files": 11,
+      "other_registered_bytes": 3010593,
+      "paused_registration_also_checked": true,
+      "slot_cpu": {
+        "bytes": 131072,
+        "loads": 16384,
+        "stores": 0,
+        "unique": 131072
+      },
+      "slot_pattern_sha256": "84f78777594e605d3cfded9b4d2e284c16d701b1b9286a586fa7c3a7238633a1"
+    },
+    {
+      "case": "program_last",
+      "closed": true,
+      "completion_samples": 0,
+      "configuration": "public",
+      "counter_sha256": "5368fe38cec60a6ba794c59dc4608a3b13b0cf07982e3328439ea4538681387b",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "lcd_frames": 0,
+      "other_files": 11,
+      "other_registered_bytes": 3010593,
+      "paused_registration_also_checked": false,
+      "slot_cpu": {
+        "bytes": 0,
+        "loads": 0,
+        "stores": 0,
+        "unique": 0
+      },
+      "slot_pattern_sha256": "84f78777594e605d3cfded9b4d2e284c16d701b1b9286a586fa7c3a7238633a1"
+    },
+    {
+      "case": "slot_first",
+      "closed": true,
+      "completion_samples": 0,
+      "configuration": "public",
+      "counter_sha256": "bc59d2fa43e98ada66caca597db74e68c64482dd7235edaca6e01132e0e8bdb6",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "lcd_frames": 0,
+      "other_files": 11,
+      "other_registered_bytes": 3010593,
+      "paused_registration_also_checked": false,
+      "slot_cpu": {
+        "bytes": 8,
+        "loads": 1,
+        "stores": 0,
+        "unique": 8
+      },
+      "slot_pattern_sha256": "f3a3533f7e54927d66c1226fdea7981beaaceeeebc9ff86fb1680ff66e26d269"
+    },
+    {
+      "case": "slot_last",
+      "closed": true,
+      "completion_samples": 0,
+      "configuration": "public",
+      "counter_sha256": "bc59d2fa43e98ada66caca597db74e68c64482dd7235edaca6e01132e0e8bdb6",
+      "in_bounds_without_overlap": true,
+      "kernel_registered_bytes": 89067221,
+      "lcd_frames": 0,
+      "other_files": 11,
+      "other_registered_bytes": 3010593,
+      "paused_registration_also_checked": false,
+      "slot_cpu": {
+        "bytes": 131072,
+        "loads": 16384,
+        "stores": 0,
+        "unique": 131072
+      },
+      "slot_pattern_sha256": "d06feab0cf629c6c7fa07d41c70eca88556bd0ed18fe6fe6038fdc31e5e3fb41"
+    }
+  ],
+  "native_menu_confirmed": false,
+  "real_display_defaults": false,
+  "schema": "zr-paired-loader/1"
+}

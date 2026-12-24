@@ -298,6 +298,30 @@ def test_invalid_main_preempts_trial(mockset, monkeypatch, bad):
     assert not list(mockset.root.iterdir())
 
 
+@pytest.mark.parametrize("directory", [False, True])
+def test_main_changed_while_checking_runtime(mockset, monkeypatch, directory):
+    state = {}
+    read = live.qualify.read
+
+    def swap_input(*args, **kwargs):
+        assert state["stage"] == "checking_runtime"
+        assert state["main"] == "verified_main" and not state["can_stage"]
+        result = read(*args, **kwargs)
+        mockset.main.write_bytes(bytes(s.MAIN_SIZE))
+        return result
+
+    monkeypatch.setattr(live.qualify, "read", swap_input)
+    option = (
+        ["--main-dir", str(mockset.original)]
+        if directory
+        else ["--main", str(mockset.main)]
+    )
+    assert run.execute(run.arguments(["--menu", *option]), state) == 2
+    assert state["stage"] == "preflight" and state["main"] == "other_fingerprint"
+    assert not state["can_stage"] and not state["process_created"]
+    assert not list(mockset.root.iterdir())
+
+
 def test_prepared_never_falls_back_on_missing_camera_input(mockset):
     path = mockset.original / compat.NAMES[0x43][0]
     path.unlink()

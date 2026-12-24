@@ -1,0 +1,121 @@
+{
+  "runs": {
+    "check": {
+      "binary_verified": true,
+      "can_stage": false,
+      "configuration": "public",
+      "exit": 2,
+      "loaders_planned": 11,
+      "main": "missing",
+      "native_menu_confirmed": false,
+      "process_created": false,
+      "responsive_menu_confirmed": false,
+      "stage": "preflight"
+    },
+    "downloads": {
+      "can_stage": false,
+      "directory_check": {
+        "errors": 0,
+        "incomplete": false,
+        "official_update": 1,
+        "same_size_other": 0,
+        "unavailable_candidates": 0,
+        "unavailable_folders": 0,
+        "verified_main": 0
+      },
+      "exit": 2,
+      "native_menu_confirmed": false,
+      "process_created": false,
+      "responsive_menu_confirmed": false,
+      "stage": "directory_check"
+    },
+    "load_09": {
+      "binary_verified": true,
+      "can_stage": false,
+      "configuration": "only09",
+      "exit": 2,
+      "loaders_planned": 1,
+      "main": "missing",
+      "native_menu_confirmed": false,
+      "process_created": false,
+      "responsive_menu_confirmed": false,
+      "stage": "preflight"
+    },
+    "load_public": {
+      "binary_verified": true,
+      "can_stage": false,
+      "configuration": "public",
+      "exit": 2,
+      "loaders_planned": 11,
+      "main": "missing",
+      "native_menu_confirmed": false,
+      "process_created": false,
+      "responsive_menu_confirmed": false,
+      "stage": "preflight"
+    },
+    "menu_09": {
+      "binary_verified": true,
+      "can_stage": false,
+      "configuration": "only09",
+      "exit": 2,
+      "loaders_planned": 1,
+      "main": "missing",
+      "native_menu_confirmed": false,
+      "process_created": false,
+      "responsive_menu_confirmed": false,
+      "stage": "preflight"
+    },
+    "menu_public": {
+      "binary_verified": true,
+      "can_stage": false,
+      "configuration": "public",
+      "exit": 2,
+      "loaders_planned": 11,
+      "main": "missing",
+      "native_menu_confirmed": false,
+      "process_created": false,
+      "responsive_menu_confirmed": false,
+      "stage": "preflight"
+    },
+    "project": {
+      "can_stage": false,
+      "directory_check": {
+        "errors": 0,
+        "incomplete": false,
+        "official_update": 1,
+        "same_size_other": 0,
+        "unavailable_candidates": 0,
+        "unavailable_folders": 0,
+        "verified_main": 0
+      },
+      "exit": 2,
+      "native_menu_confirmed": false,
+      "process_created": false,
+      "responsive_menu_confirmed": false,
+      "stage": "directory_check"
+    },
+    "updater_control": {
+      "can_stage": false,
+      "exit": 2,
+      "main": "official_update",
+      "native_menu_confirmed": false,
+      "process_created": false,
+      "responsive_menu_confirmed": false,
+      "stage": "main_identity"
+    },
+    "version": {
+      "binary_verified": true,
+      "can_stage": false,
+      "configuration": "public",
+      "exit": 2,
+      "loaders_planned": 11,
+      "main": "missing",
+      "native_menu_confirmed": false,
+      "process_created": false,
+      "responsive_menu_confirmed": false,
+      "stage": "preflight"
+    }
+  },
+  "schema": "zr-main-input-retry/1",
+  "update_unchanged": true
+}

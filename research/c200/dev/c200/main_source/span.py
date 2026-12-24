@@ -23,6 +23,7 @@ from dev.c200.resources import board
 from dev.c200.runtime import image
 
 SOURCE = "99fdb02d4cafda9c62ad983af8dd4618820b0c43b5321247748a7c4e7ce297de"
+PAIR_SOURCE = "68eec80da677a4a0bc4932098d4548f2b1dc972452ff9ad4f4303616fb9754cd"
 HEAD = 256
 SEED = 0x6CB95D21A15D0011
 CHUNK = 131072
@@ -33,11 +34,23 @@ IMAGE_PINS = (
 )
 
 
-def header(root):
-    source = Path(__file__).with_name("span.S")
+def header(root, *, slot_offset=None):
+    """Build one of the two pinned, camera-free fixtures only."""
+    defines = []
+    source = Path(__file__).with_name("span.S" if slot_offset is None else "paired.S")
+    expected = SOURCE
+    if slot_offset is not None:
+        s.need(
+            type(slot_offset) is int
+            and s.MAIN_SIZE < slot_offset <= 128 * 1024**2 - 131072
+            and slot_offset % 65536 == 0,
+            "第二个计数区域的位置不适用。",
+        )
+        defines.append(f"-DSLOT_HI={slot_offset // 65536}")
+        expected = PAIR_SOURCE
     data = s.read(source, limit=2048)
     s.need(
-        s.sha(data) == SOURCE and TAIL == 5 and sys.byteorder == "little",
+        s.sha(data) == expected and TAIL == 5 and sys.byteorder == "little",
         "自测源码、尾段长度或字节序不符。",
     )
     board.compile_programs(root)
@@ -49,6 +62,7 @@ def header(root):
             "--target=aarch64-none-elf",
             f"-DWORDS={WORDS}",
             f"-DSEED={SEED}",
+            *defines,
             "-c",
             "span.S",
             "-o",

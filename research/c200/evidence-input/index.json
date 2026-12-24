@@ -1,0 +1,101 @@
+{
+  "schema": "zr-z8-validation-index/1",
+  "summaries": {
+    "13c3709a35c58f9cf6fc9c1043705712074651eb": {
+      "changed": false,
+      "sha256": "8af9d146aee55971308a38db1c804442cc9f6dbe9e3fe16e87b850ebc2a67566"
+    },
+    "1a60fc00ff082b6ccc346db0df626662308b3974": {
+      "changed": true,
+      "sha256": "e7c2186d0ae82bdcecd7d09e55d4771b36ac430171d9985a3f212415e6affdc3"
+    },
+    "209b2d6b1e2b590ce6a9efbfc30d37ac020f635e": {
+      "changed": true,
+      "sha256": "8d8041536bf93d4aa6a4b3ff7db58db738a16fea5922d28515d5fced2c9540df"
+    },
+    "20d0c4a59d1ec3822291c7e99ead6d983812f865": {
+      "changed": true,
+      "sha256": "cb84bca455b2db5d0b217283921cd21f360d5572572bfa68607e0f01c3f5a94a"
+    },
+    "25fefa1e17f321ee285bea77b3c54427f9912e4b": {
+      "changed": true,
+      "sha256": "d99ab8319acd30873f1db48b5f6bf709159103b8fd22e364d57666dc5fec83a6"
+    },
+    "26ef0da91c691ed6c1d8b98f020b4a52977d6675": {
+      "changed": true,
+      "sha256": "e3efc0d45a0aed229d80541d9699461c52dd02c6027a85b1ac54e2b8807220da"
+    },
+    "39665d1347aba2d6181c6b60b630a2156f4407cd": {
+      "changed": true,
+      "sha256": "73d49baf3b35a5e325f7a4bbe4440f412d0ce8c77b208070863bde3c9cf698ec"
+    },
+    "3c88777e8166cc8f45e123b8dedaa93cb8ca2da2": {
+      "changed": true,
+      "sha256": "8af9d146aee55971308a38db1c804442cc9f6dbe9e3fe16e87b850ebc2a67566"
+    },
+    "6123314f73f8f47502cc913e9fb47c96dbfef23b": {
+      "changed": true,
+      "sha256": "a6f73768ee5bdaa08b326717ff247570a39ab2bb861273366756355020c6d378"
+    },
+    "67807d51231fef3e24e6b9cf4846e3cb8dd5f402": {
+      "changed": true,
+      "sha256": "73e9adc790b449a8a8938ba5a6d4bffe4e184ad53a51f35842f52ba06cab2409"
+    },
+    "6d04ca510d6f0be10cade96c2289c41e1474af18": {
+      "changed": true,
+      "sha256": "11ffe088d096ce71d4392d8efeb9bd7b17753a4e543453e2ede6105e5a06f431"
+    },
+    "85c7538724e8b9972918aeb3726c033bd54af90c": {
+      "changed": true,
+      "sha256": "91be98857d5293ec0a8ee1db32ceff762582de6b69666fab9d2f695da5045bbe"
+    },
+    "8995eac3e734b506fef0807f11475795c46b4ae1": {
+      "changed": true,
+      "sha256": "600bccabfb29de962ab8c7b7c33ff495949d5c79777c12b5ed0e68a5334ba048"
+    },
+    "b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf": {
+      "changed": true,
+      "sha256": "8a5642dce72b1b6902c7f09e16975c562bde2b4235c90d4a8aed1db31f5d392c"
+    },
+    "b9c0311d7d45015ce46578b163731443effe24e0": {
+      "changed": true,
+      "sha256": "301e6eacf62a9087ccbdb2cfd286d6b4a4ec3de9c620ef74cd6c7753596d4c8a"
+    },
+    "c6b403844445b7139ddab697fff468843f0ec11b": {
+      "changed": true,
+      "sha256": "6e9d6516ce2b600c06cd7c71efbd7f139f34a531b86662ec405f0d22388cbd78"
+    },
+    "d155b8b183e359140ac36147297f33707b9374e5": {
+      "changed": true,
+      "sha256": "3d025c61181b9ff5e36fd3f399fcb6ec4bd10a8276282d14a00d8a408abf5239"
+    },
+    "d5563d1205c9d79480d5cdf28fab440d99abd1db": {
+      "changed": true,
+      "sha256": "f6549ede0ab1b6d340744f9d7780b8e72f530a75aef537b71446d75023e93846"
+    },
+    "ebc9790b6336cb1b9b948fa7b30b50f8516c3d1d": {
+      "changed": true,
+      "sha256": "3ffbb6c65f473362e68e024e3fc02de3ba966d764fbedc7ecfa3bd1e64b3884f"
+    },
+    "ed984e6d5f64572ac94654ac7a31a9d3d7e49a99": {
+      "changed": true,
+      "sha256": "8d611a5e598f9b072ac83bff41d86b17aaf03be1bd4387784e2ce370fae2608b"
+    },
+    "edf143379daf57a8bf402848967d73b55a808ec8": {
+      "changed": true,
+      "sha256": "7aa92cf56bde80fd4cb8bb8d465b9f9ac92b85c11209e016df0427968d4b472f"
+    }
+  },
+  "tags": {
+    "v0.1.0": "39665d1347aba2d6181c6b60b630a2156f4407cd",
+    "v0.2.0": "20d0c4a59d1ec3822291c7e99ead6d983812f865",
+    "v0.3.0": "26ef0da91c691ed6c1d8b98f020b4a52977d6675",
+    "v0.3.0-r1": "13c3709a35c58f9cf6fc9c1043705712074651eb",
+    "v0.4.0": "67807d51231fef3e24e6b9cf4846e3cb8dd5f402",
+    "v0.4.0-rc.1": "ed984e6d5f64572ac94654ac7a31a9d3d7e49a99",
+    "v0.4.0-rc.2": "209b2d6b1e2b590ce6a9efbfc30d37ac020f635e",
+    "v0.5.0": "edf143379daf57a8bf402848967d73b55a808ec8",
+    "v0.5.1": "25fefa1e17f321ee285bea77b3c54427f9912e4b",
+    "v0.5.2": "b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "camera_guest_started": false,
+  "distinct_summary_files": 20,
+  "native_zr_menu_confirmed": false,
+  "observations": {
+    "case_rows_after_deduplication": 8,
+    "different_reported_board_builds": true,
+    "distinct_batches": 2,
+    "distinct_image_identities_per_phase": {
+      "menu-down": 1,
+      "menu-ready": 1,
+      "menu-up": 1
+    },
+    "distinct_main_identities": 7,
+    "distinct_package_identities": 7,
+    "distinct_package_main_pairs": 7,
+    "only_stock_main_shared": true,
+    "only_stock_pair_shared": true,
+    "same_reported_tools_revision": true,
+    "summary_copies": [
+      4,
+      3
+    ],
+    "three_distinct_images_per_case": true
+  },
+  "schema": "zr-z8-menu-observations/1",
+  "screens_inspected": false,
+  "source": "published_reports_only",
+  "summary_changes": 20,
+  "tags_checked": 10,
+  "target_reference_hits": 0
+}

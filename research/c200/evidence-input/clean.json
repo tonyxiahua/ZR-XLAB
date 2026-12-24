@@ -1,0 +1,53 @@
+{
+  "baseline_revision": "828cce9956d7022cdd3742acd1ecd37d41a5ac7f",
+  "no_emulator_installed_in_kit": true,
+  "runner_sha256": "bf3536f83cd6612dfb47aa5c80f4adf087d2f7a9a68f824a2e3a0e183bddeb2b",
+  "runs": {
+    "current": {
+      "absent": {
+        "exit": 2,
+        "main": "missing",
+        "stage": "main_identity"
+      },
+      "different_size": {
+        "exit": 2,
+        "main": "other_size",
+        "stage": "main_identity"
+      },
+      "official_update": {
+        "exit": 2,
+        "main": "official_update",
+        "stage": "main_identity"
+      },
+      "same_size": {
+        "exit": 2,
+        "main": "other_fingerprint",
+        "stage": "main_identity"
+      }
+    },
+    "prior": {
+      "absent": {
+        "exit": 1,
+        "main": null,
+        "stage": null
+      },
+      "different_size": {
+        "exit": 1,
+        "main": null,
+        "stage": null
+      },
+      "official_update": {
+        "exit": 1,
+        "main": null,
+        "stage": null
+      },
+      "same_size": {
+        "exit": 1,
+        "main": null,
+        "stage": null
+      }
+    }
+  },
+  "schema": "zr-main-clean-check/1",
+  "update_unchanged": true
+}
