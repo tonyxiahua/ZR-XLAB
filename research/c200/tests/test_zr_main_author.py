@@ -1,6 +1,8 @@
 """No source checkout, camera data, network, subprocess or simulator needed."""
 
+import io
 import json
+import tarfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -11,6 +13,7 @@ from dev.c200.main_source import author as a
 from dev.c200.main_source import author_accounts as accounts
 from dev.c200.main_source import author_folder as folder
 from dev.c200.main_source import author_host as ah
+from dev.c200.main_source import author_stock as stock
 from dev.c200.main_source import author_trace as trace
 from dev.c200.main_source import verify_author as verify
 from dev.c200.native import inputs
@@ -259,6 +262,59 @@ def test_diagnostics_are_specific_and_do_not_publish_paths():
     assert "secret" not in str(err.value)
 
 
+def test_in_place_server_record_requires_two_stable_observations(local, monkeypatch):
+    root, _ = local
+    runs = root / "runs"
+    runs.mkdir()
+    path = runs / "server.json"
+    rec = {
+        "url": "http://127.0.0.1:2020",
+        "pid": 2,
+        "record": str(root / "firmware/launch.json"),
+    }
+    proc = SimpleNamespace(pid=2, poll=lambda: None)
+    writes = iter(["", "{", json.dumps(rec), None])
+    calls = []
+
+    def step(delay):
+        change = next(writes)
+        calls.append(delay)
+        if change is not None:
+            path.write_text(change)
+
+    monkeypatch.setattr(ah, "time", SimpleNamespace(monotonic=lambda: 0, sleep=step))
+    assert ah.wait_port(proc, runs) == 2020
+    assert len(calls) == 4
+
+
+def test_source_verification_failure_never_installs(local, monkeypatch):
+    root, sample = local
+    item = root / "test"
+    item.write_bytes(sample)
+    monkeypatch.setattr(
+        stock,
+        "signature",
+        lambda *_a, **_kw: SimpleNamespace(returncode=1, stderr=b"bad signature"),
+    )
+    with pytest.raises(s.Stop):
+        stock.installed(item, root, s.sha(sample))
+    assert not (root / "installed").exists()
+
+
+def test_install_requires_valid_strict_result(local, monkeypatch):
+    root, sample = local
+    item = root / "test"
+    item.write_bytes(sample)
+
+    def simulated(path, *, strict):
+        return SimpleNamespace(returncode=int(path != item and strict), stderr=b"")
+
+    monkeypatch.setattr(stock, "signature", simulated)
+    with pytest.raises(s.Stop):
+        stock.installed(item, root, s.sha(sample))
+    assert item.read_bytes() == sample
+
+
 def example():
     trials = []
     errors = ["pcie", "statistics", "missing_main", "missing_main"]
@@ -325,3 +381,127 @@ def test_negative_evidence_only(key):
     record[key] = not record[key]
     with pytest.raises(s.Stop):
         verify.control(record)
+
+
+@pytest.mark.parametrize("variant", ["repeated", "symlink", "different", "absent"])
+def test_unexpected_archive_never_materialized(local, monkeypatch, variant):
+    root, _ = local
+    buf = io.BytesIO()
+    with tarfile.open(mode="w", fileobj=buf) as out:
+        if variant != "absent":
+            entry = tarfile.TarInfo("marker")
+            if variant == "symlink":
+                entry.type = tarfile.SYMTYPE
+                entry.linkname = "../other"
+            out.addfile(entry)
+            if variant == "repeated":
+                out.addfile(entry)
+    monkeypatch.setattr(a, "git", lambda *args: buf.getvalue())
+    with pytest.raises(s.Stop):
+        stock.sources(None, a.FIRST, root)
+    assert not list(root.iterdir())
+
+
+def test_unrelated_archive_rejected_before_export(local, monkeypatch):
+    root, data = local
+    candidate = root / "source"
+    candidate.write_bytes(data)
+    monkeypatch.setattr(a, "git", lambda *args: pytest.fail("unexpected export"))
+    with pytest.raises(s.Stop):
+        stock.compile_board(None, candidate, root)
+    assert list(root.iterdir()) == [candidate]
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "binary_sha256",
+        "source_files",
+        "sources_unchanged",
+        "compiled_inventory_sha256",
+        "source_inventory_sha256",
+        "qemu_archive_sha256",
+        "compiled_board_sha256",
+        "revisions",
+    ],
+)
+def test_pristine_build_must_match_the_tested_executable_and_sources(field):
+    obj = pristine_example()
+    verify.original(obj)
+    obj["build"][field] = "unverified"
+    with pytest.raises(s.Stop):
+        verify.original(obj)
+
+
+def pristine_example():
+    trial = example()
+    original = {
+        "revisions": list(a.VERSIONS),
+        "source_files": 97,
+        "sources_unchanged": True,
+        "source_inventory_sha256": stock.PIN,
+        "qemu_archive_sha256": stock.build.TAR_SHA,
+        "compiled_board_sha256": stock.build.GUI_SOURCE,
+        "compiled_inventory_sha256": stock.COMPILED,
+        "binary_sha256": trial["board_sha256"],
+    }
+    media = example()
+    media["schema"] = "zr-gui-cf-file/1"
+    media["trials"] = [
+        row
+        | {
+            "case": case[0],
+            "server_sha256": s.FILES["zrui/server.py"],
+            "empty_cf_bytes_unchanged": 134217728,
+        }
+        for row, case in zip(media["trials"][2:], trace.CARD_CASES, strict=True)
+    ]
+    return {
+        "schema": "zr-gui-pristine/1",
+        "native_menu_confirmed": False,
+        "trace": trial,
+        "virtual_cf": media,
+        "installation": {
+            "original_verification_exit": 0,
+            "original_strict_exit": 1,
+            "original_resource_diagnostic": True,
+            "installed_strict_exit": 0,
+            "installed_bytes_identical": True,
+        },
+        "build": original,
+    }
+
+
+@pytest.mark.parametrize(
+    "field,bad",
+    [
+        ("original_strict_exit", 0),
+        ("original_resource_diagnostic", False),
+        ("original_verification_exit", 1),
+        ("installed_strict_exit", 1),
+        ("installed_bytes_identical", False),
+    ],
+)
+def test_bad_install_receipt_is_rejected(field, bad):
+    obj = pristine_example()
+    obj["installation"][field] = bad
+    with pytest.raises(s.Stop):
+        verify.original(obj)
+
+
+@pytest.mark.parametrize(
+    "field,bad",
+    [
+        ("server_sha256", s.FIXED_SERVER),
+        ("empty_cf_bytes_unchanged", 0),
+        ("frames", 1),
+        ("test_pattern", False),
+        ("diagnostic", "pcie"),
+        ("xlab_name_selected", True),
+    ],
+)
+def test_card_pair_needs_unmodified_service_and_missing_file(field, bad):
+    obj = pristine_example()
+    obj["virtual_cf"]["trials"][0][field] = bad
+    with pytest.raises(s.Stop):
+        verify.original(obj)

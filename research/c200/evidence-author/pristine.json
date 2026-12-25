@@ -1,0 +1,142 @@
+{
+  "build": {
+    "binary_sha256": "80514acd1d8fd659d8942503b152d9a6d09dd3450cf7d4f220440e23511fca40",
+    "compiled_board_sha256": "8a928c14438a8c83a2300d83513505124aee6a61171d63f191e4d037bb33ff06",
+    "compiled_inventory_sha256": "f0caa7ff607342b4997bc114a224669f00ef807c5f2f8f711f62fd127a18bda0",
+    "qemu_archive_sha256": "821b545b92f165e57dddccac5077d76d4d436a226595b8813ad59306bbfd0746",
+    "revisions": [
+      "4fe4c789905744196f6d0845e966e6e23e1db326",
+      "fb2815b6c8a584e8e0d8a00fe18af24964ebd915"
+    ],
+    "source_files": 97,
+    "source_inventory_sha256": "1ebe805d2cd6679f0fbb2bbfe3d991c696c2a3252e2297836fb651e7f5953e39",
+    "sources_unchanged": true
+  },
+  "installation": {
+    "installed_bytes_identical": true,
+    "installed_strict_exit": 0,
+    "original_resource_diagnostic": true,
+    "original_strict_exit": 1,
+    "original_verification_exit": 0
+  },
+  "native_menu_confirmed": false,
+  "schema": "zr-gui-pristine/1",
+  "trace": {
+    "board_sha256": "80514acd1d8fd659d8942503b152d9a6d09dd3450cf7d4f220440e23511fca40",
+    "camera_files_supplied": false,
+    "native_menu_confirmed": false,
+    "paused_start_requested": true,
+    "schema": "zr-gui-to-qemu/1",
+    "source": "4fe4c789905744196f6d0845e966e6e23e1db326",
+    "trials": [
+      {
+        "case": "stock",
+        "diagnostic": "pcie",
+        "final_pid": null,
+        "final_state": "stopped",
+        "first_observed_no_pid_ms": 227,
+        "frames": 0,
+        "http": 200,
+        "observed_stopped_ms": 15167,
+        "server_exit": 0,
+        "server_sha256": "2949a409331c7edcdd9cfa682f938dcbbc2255ab63dcd5df8338a2b63f34c63d",
+        "standard_record": true,
+        "starting_without_pid_observed": true,
+        "test_pattern": false,
+        "xlab_name_selected": false
+      },
+      {
+        "case": "empty_slot",
+        "diagnostic": "statistics",
+        "final_pid": null,
+        "final_state": "stopped",
+        "first_observed_no_pid_ms": 400,
+        "frames": 0,
+        "http": 200,
+        "observed_stopped_ms": 15372,
+        "server_exit": 0,
+        "server_sha256": "b238cce9bbec2d685627076e0f984507eca16ca9e0a624aab519ace879fc2cdd",
+        "standard_record": true,
+        "starting_without_pid_observed": true,
+        "test_pattern": false,
+        "xlab_name_selected": false
+      },
+      {
+        "case": "with_pattern",
+        "diagnostic": "missing_main",
+        "final_pid": null,
+        "final_state": "stopped",
+        "first_observed_no_pid_ms": 678,
+        "frames": 0,
+        "http": 200,
+        "observed_stopped_ms": 678,
+        "server_exit": 0,
+        "server_sha256": "b238cce9bbec2d685627076e0f984507eca16ca9e0a624aab519ace879fc2cdd",
+        "standard_record": true,
+        "starting_without_pid_observed": false,
+        "test_pattern": true,
+        "xlab_name_selected": false
+      },
+      {
+        "case": "xlab_name",
+        "diagnostic": "missing_main",
+        "final_pid": null,
+        "final_state": "stopped",
+        "first_observed_no_pid_ms": 421,
+        "frames": 0,
+        "http": 200,
+        "observed_stopped_ms": 421,
+        "server_exit": 0,
+        "server_sha256": "b238cce9bbec2d685627076e0f984507eca16ca9e0a624aab519ace879fc2cdd",
+        "standard_record": true,
+        "starting_without_pid_observed": false,
+        "test_pattern": true,
+        "xlab_name_selected": true
+      }
+    ]
+  },
+  "virtual_cf": {
+    "board_sha256": "80514acd1d8fd659d8942503b152d9a6d09dd3450cf7d4f220440e23511fca40",
+    "camera_files_supplied": false,
+    "native_menu_confirmed": false,
+    "paused_start_requested": true,
+    "schema": "zr-gui-cf-file/1",
+    "source": "4fe4c789905744196f6d0845e966e6e23e1db326",
+    "trials": [
+      {
+        "case": "cf_alias",
+        "diagnostic": "missing_main",
+        "empty_cf_bytes_unchanged": 134217728,
+        "final_pid": null,
+        "final_state": "stopped",
+        "first_observed_no_pid_ms": 422,
+        "frames": 0,
+        "http": 200,
+        "observed_stopped_ms": 422,
+        "server_exit": 0,
+        "server_sha256": "2949a409331c7edcdd9cfa682f938dcbbc2255ab63dcd5df8338a2b63f34c63d",
+        "standard_record": true,
+        "starting_without_pid_observed": false,
+        "test_pattern": true,
+        "xlab_name_selected": false
+      },
+      {
+        "case": "cf_xlab",
+        "diagnostic": "missing_main",
+        "empty_cf_bytes_unchanged": 134217728,
+        "final_pid": null,
+        "final_state": "stopped",
+        "first_observed_no_pid_ms": 424,
+        "frames": 0,
+        "http": 200,
+        "observed_stopped_ms": 424,
+        "server_exit": 0,
+        "server_sha256": "2949a409331c7edcdd9cfa682f938dcbbc2255ab63dcd5df8338a2b63f34c63d",
+        "standard_record": true,
+        "starting_without_pid_observed": false,
+        "test_pattern": true,
+        "xlab_name_selected": true
+      }
+    ]
+  }
+}

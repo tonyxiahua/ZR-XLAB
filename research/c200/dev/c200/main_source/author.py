@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import sys
+import tarfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -288,6 +289,11 @@ def main():
         help="仅限 macOS。在空目录重编窗口并测试独立服务，不启动相机。",
     )
     action.add_argument(
+        "--pristine",
+        type=Path,
+        help="使用已核对的 QEMU 10.2.4 官方源码包和原版 zr-gui 重编，跑六项无程序对照。",
+    )
+    action.add_argument(
         "--trace",
         action="store_true",
         help="无相机文件对照。用本机已核对的 QEMU 暂停启动，检查原版服务报告的错误。",
@@ -311,6 +317,10 @@ def main():
             from dev.c200.main_source import author_accounts
 
             report = author_accounts.online()
+        elif a.pristine:
+            from dev.c200.main_source import author_stock
+
+            report = author_stock.pristine(a.gui, a.pristine)
         elif a.trace:
             from dev.c200.main_source import author_trace
 
@@ -329,6 +339,7 @@ def main():
         KeyError,
         IndexError,
         subprocess.SubprocessError,
+        tarfile.TarError,
     ) as exc:
         raise SystemExit(
             str(exc) if isinstance(exc, s.Stop) else "未完成原版入口复核。"

@@ -106,13 +106,20 @@ def loopback(port, endpoint):
 
 
 def wait_port(proc, runs):
+    # Upstream creates this file and writes it in place. Wait for two
+    # consistent observations before opening it with the strict reader.
     deadline = time.monotonic() + 10
+    previous = None
     while proc.poll() is None and time.monotonic() < deadline:
         try:
-            return server_metadata(runs, proc.pid)
+            current = (runs / "server.json").lstat()
+            token = s.identity(current)
+            if current.st_size and previous == token:
+                return server_metadata(runs, proc.pid)
+            previous = token
         except (FileNotFoundError, json.JSONDecodeError):
-            time.sleep(0.03)
-            continue
+            previous = None
+        time.sleep(0.03)
     raise s.Stop("原版服务未在时限内返回状态。")
 
 

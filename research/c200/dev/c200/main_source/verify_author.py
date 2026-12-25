@@ -13,6 +13,7 @@ if __name__ == "__main__":
 from dev.c200.d25.verify import encode, exact, read
 from dev.c200.main_source import author as a
 from dev.c200.main_source import author_accounts as accounts
+from dev.c200.main_source import author_stock as stock
 from dev.c200.main_source import verify_cold as cold
 from dev.c200.native import source as s
 
@@ -25,6 +26,8 @@ PINS = {
     "trace": "e6ad898c0a81635967fab601010566ddd55a06a238c8c2e3aaf4b8435b6ad56c",
     "trace-cold": "ded01135343cec8aa5b751d987d3d747dd4cf88e6add46795ae240ea39cb2edf",
     "retry": cold.PINS["retry"],
+    "pristine-repeat": "88e0ef66aecb2e09093ebf2060685971d6846c0f12a8f290941b9af9dd337209",
+    "pristine": "56a9fe26fee08cf677bfe9e52005139c17c1c75316b739f7c7607a281e8ce99d",
 }
 
 
@@ -57,7 +60,7 @@ def compare(meta, history):
     exact(history["original_image_creation_reproduced"], False)
 
 
-def control(record):
+def control(record, *, card_pair=False):
     exact(
         sorted(record),
         sorted(
@@ -73,7 +76,7 @@ def control(record):
         ),
     )
     s.need(re.fullmatch("[0-9a-f]{64}", record["board_sha256"]), "构建摘要不匹配。")
-    exact(record["schema"], "zr-gui-to-qemu/1")
+    exact(record["schema"], "zr-gui-cf-file/1" if card_pair else "zr-gui-to-qemu/1")
     exact(record["source"], a.FIRST)
     exact(record["paused_start_requested"], True)
     exact(record["camera_files_supplied"], False)
@@ -81,13 +84,20 @@ def control(record):
     trials = record["trials"]
     exact(
         [x["case"] for x in trials],
-        ["stock", "empty_slot", "with_pattern", "xlab_name"],
+        ["cf_alias", "cf_xlab"]
+        if card_pair
+        else ["stock", "empty_slot", "with_pattern", "xlab_name"],
     )
     exact(
         [x["diagnostic"] for x in trials],
-        ["pcie", "statistics", "missing_main", "missing_main"],
+        ["missing_main", "missing_main"]
+        if card_pair
+        else ["pcie", "statistics", "missing_main", "missing_main"],
     )
     for i, row in enumerate(trials):
+        row = dict(row)
+        if card_pair:
+            exact(row.pop("empty_cf_bytes_unchanged"), 134217728)
         exact(
             sorted(row),
             sorted(
@@ -115,10 +125,13 @@ def control(record):
             "观察时间无效。",
         )
         exact(row["starting_without_pid_observed"], absent < stop)
-        exact(row["server_sha256"], s.FIXED_SERVER if i else s.FILES["zrui/server.py"])
+        exact(
+            row["server_sha256"],
+            s.FIXED_SERVER if i and not card_pair else s.FILES["zrui/server.py"],
+        )
         exact(
             [row["standard_record"], row["test_pattern"], row["xlab_name_selected"]],
-            [True, i >= 2, i == 3],
+            [True, True, i == 1] if card_pair else [True, i >= 2, i == 3],
         )
         exact(
             [
@@ -127,6 +140,49 @@ def control(record):
             ],
             [200, 0, None, "stopped", 0],
         )
+
+
+def original(row):
+    fields = row["build"]
+    control(row["trace"])
+    control(row["virtual_cf"], card_pair=True)
+    exact(row["virtual_cf"]["board_sha256"], row["trace"]["board_sha256"])
+    checks = row["installation"]
+    extra = checks["original_resource_diagnostic"] is True
+    exact(
+        checks,
+        {
+            "original_verification_exit": 0,
+            "original_strict_exit": int(extra),
+            "original_resource_diagnostic": extra,
+            "installed_strict_exit": 0,
+            "installed_bytes_identical": True,
+        },
+    )
+    exact(
+        fields,
+        {
+            "revisions": list(a.VERSIONS),
+            "source_files": 97,
+            "sources_unchanged": True,
+            "source_inventory_sha256": stock.PIN,
+            "qemu_archive_sha256": stock.build.TAR_SHA,
+            "compiled_board_sha256": stock.build.GUI_SOURCE,
+            "compiled_inventory_sha256": stock.COMPILED,
+            "binary_sha256": row["trace"]["board_sha256"],
+        },
+    )
+    exact(
+        row,
+        {
+            "schema": "zr-gui-pristine/1",
+            "native_menu_confirmed": False,
+            "build": fields,
+            "installation": checks,
+            "virtual_cf": row["virtual_cf"],
+            "trace": row["trace"],
+        },
+    )
 
 
 def verify(root):
@@ -147,6 +203,9 @@ def verify(root):
             exact(row["native_menu_confirmed"], False)
         rows[name] = row
     compare(rows["accounts"], rows["timeline"])
+    original(rows["pristine"])
+    original(rows["pristine-repeat"])
+    exact(rows["pristine"]["build"], rows["pristine-repeat"]["build"])
     for case, key in (("trace", "first-"), ("trace-cold", "")):
         exact(rows[case]["board_sha256"], cold.BOARDS[key])
         control(rows[case])
@@ -165,7 +224,11 @@ def main():
     try:
         count = verify(args.directory)
         if args.trace:
-            control(read(args.trace.parent, args.trace.name))
+            row = read(args.trace.parent, args.trace.name)
+            if row["schema"] == "zr-gui-pristine/1":
+                original(row)
+            else:
+                control(row)
     except (
         s.Stop,
         OSError,

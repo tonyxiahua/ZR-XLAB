@@ -28,6 +28,8 @@ CASES = (
     ("with_pattern", True, True, False),
     ("xlab_name", True, True, True),
 )
+CARD_CASES = (("cf_alias", False, True, False), ("cf_xlab", False, True, True))
+CARD_BYTES = 128 * 1024 * 1024
 
 
 def diagnostic(lines, target):
@@ -127,6 +129,15 @@ def exercise(root, repo, case, board, digest):
     )
     if case[3]:
         env["ZRUI_FIRMWARE"] = str(target)
+    if case in CARD_CASES:
+        # Supply an existing sparse file. No disk device, formatting or mount.
+        card = root / "isolated-card.raw"
+        with card.open("xb") as f:
+            f.truncate(CARD_BYTES)
+        before = s.digest(card, length=CARD_BYTES)
+        command.remove("--no-card")
+        command.extend(["--card", str(card)])
+        env["PATH"] = "/bin"
     exact(s.digest(board, limit=200_000_000), digest)
     exact(s.digest(root / "firmware/launch.json"), identity)
     s.need(not target.exists() and not target.is_symlink(), "仅接受无程序对照。")
@@ -151,6 +162,9 @@ def exercise(root, repo, case, board, digest):
                 proc.communicate(timeout=4)
     exact(proc.returncode, 0)
     exact(s.digest(root / "firmware/launch.json"), identity)
+    if case in CARD_CASES:
+        exact(s.digest(card, length=CARD_BYTES), before)
+        result["empty_cf_bytes_unchanged"] = CARD_BYTES
     exact(
         [any(runs.rglob(pattern)) for pattern in ("scanout.ppm", "*.raw")],
         [False, False],
@@ -166,34 +180,44 @@ def exercise(root, repo, case, board, digest):
 
 
 def trace(repo, local=qualify.ORDER):
+    directory, pins = qualify.read(local, order=True)
+    return run_board(repo, directory / "timed", pins["timed"])
+
+
+def run_board(repo, board, digest, *, card_pair=False):
+    """Accept a freshly built or locally qualified board, never a CLI binary path."""
     s.need(
         sys.platform == "darwin" and sys.flags.isolated and sys.dont_write_bytecode,
         "请在 macOS 使用 python3 -I -B。",
     )
-    directory, pins = qualify.read(local, order=True)
-    board = directory / "timed"
-    subprocess.run(
+    exact(s.digest(board, limit=200_000_000), digest)
+    verification = subprocess.run(
         ["/usr/bin/codesign", "--verify", "--strict", board],
-        cwd=directory,
+        cwd=board.parent,
         env=s.CLEAN,
         capture_output=True,
-        check=True,
+        check=False,
         timeout=12,
     )
+    s.need(
+        verification.returncode == 0, "本机 QEMU 未通过 macOS 严格签名核验，停止对照。"
+    )
     results = []
-    for case in CASES:
+    for case in CARD_CASES if card_pair else CASES:
         with tempfile.TemporaryDirectory(prefix="zr-s-", dir="/private/tmp") as temp:
             root = Path(temp)
             ah.export(repo, a.FIRST, root, mac=False)
-            results.append(exercise(root, repo, case, board, pins["timed"]))
+            results.append(exercise(root, repo, case, board, digest))
     exact(
         [x["diagnostic"] for x in results],
-        ["pcie", "statistics", "missing_main", "missing_main"],
+        ["missing_main", "missing_main"]
+        if card_pair
+        else ["pcie", "statistics", "missing_main", "missing_main"],
     )
     return {
-        "schema": "zr-gui-to-qemu/1",
+        "schema": "zr-gui-cf-file/1" if card_pair else "zr-gui-to-qemu/1",
         "source": a.FIRST,
-        "board_sha256": pins["timed"],
+        "board_sha256": digest,
         "paused_start_requested": True,
         "camera_files_supplied": False,
         "native_menu_confirmed": False,
