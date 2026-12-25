@@ -1,0 +1,88 @@
+{
+  "board_sha256": "f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05",
+  "camera_files": 0,
+  "camera_program_started": false,
+  "native_menu_confirmed": false,
+  "schema": "zr-cold-numeric/1",
+  "test_program_sha256": "bc59d2fa43e98ada66caca597db74e68c64482dd7235edaca6e01132e0e8bdb6",
+  "trials": [
+    {
+      "buttons": 0,
+      "case": "blank",
+      "closed": true,
+      "completion_samples": 1,
+      "full_lcd_timeout": true,
+      "lcd_frames": 0,
+      "mode": "only09",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 1,
+        "other_registered_bytes": 131072
+      },
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": false,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "blank",
+      "closed": true,
+      "completion_samples": 1,
+      "full_lcd_timeout": true,
+      "lcd_frames": 0,
+      "mode": "public",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 11,
+        "other_registered_bytes": 3010593
+      },
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": false,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "blank",
+      "closed": true,
+      "completion_samples": 1,
+      "full_lcd_timeout": true,
+      "lcd_frames": 0,
+      "mode": "eight_slots",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 8,
+        "other_registered_bytes": 5505280
+      },
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": false,
+        "staged_files_rechecked": true
+      }
+    }
+  ]
+}

@@ -4,12 +4,14 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**本机仍缺获授权的 ZR C 2.00 独立 MAIN，尚未启动尼康应用。** 已对照 11 月 28 日的记录、zr-gui 和两批 Z8 菜单报告。新入口在检查模拟器前识别显式指定的更新件和不匹配的主程序。自写 ARM64 程序在两种布局中均读到第二个测试文件的末字节，原生菜单及机内全语言仍待实测。
+**本机尚缺获准在模拟器使用的独立 MAIN。** 新增 11 月 28 日的清单并逐版核对。C 2.00 条目记录了更新件指纹与 MAIN 字节数，清单中的独立程序指纹属于相邻的 C 1.11 条目。两套模拟器均通过自写程序的同进程验证和空屏对照。尼康原生菜单、版本页、全原厂语种及实机刷写均未验证。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 11 月 28 日版本对照 | [清单和证据边界](docs/zr-main-portable.md) · [六份输入文档](evidence-portable/documents.json) · [发行附件核对](evidence-portable/channels.json) |
+| 同进程冷启动 | [三种装载布局](evidence-portable/cold.json) · [空屏对照](evidence-portable/blank.json) · [真实入口预检](evidence-portable/retry.json) |
 | MAIN 和 Z8 验证 | [本轮结论与复验](docs/zr-main-input.md) · [两批报告去重](evidence-input/menus.json) · [公开范围](evidence-input/scope.json) · [上游输入反例](evidence-input/controls.json) |
 | QEMU 独立重编 | [同机的六次重编对照](docs/zr-main-input.md#独立重编) · [构建结果与文件指纹](evidence-input/rebuild.json) |
 | 双文件装载与预检 | [两种布局、八组测试](evidence-input/paired.json) · [新版与旧版对照](evidence-input/clean.json) · [九项真实入口检查](evidence-input/retry.json) |
@@ -29,6 +31,7 @@ Run from the repository root with Python 3.12. The checks below read the archive
 ```sh
 cd research/c200
 shasum -a 256 -c SHA256SUMS
+python3.12 -I -B dev/c200/main_source/verify_cold.py evidence-portable
 python3.12 -I -B dev/c200/main_source/verify_input.py evidence-input
 python3.12 -I -B dev/c200/main_source/verify.py evidence-main
 python3.12 -I -B dev/c200/before/verify.py evidence-before
@@ -46,6 +49,8 @@ python3.12 -m venv .venv
 ```
 
 ## Reproducing the board tests
+
+See the [cold-start notes](docs/zr-main-portable.md#复验方法) for the six-document comparison and the numeric controls. The cold-start test accepts no camera files. A separate menu attempt requires an independently authorized C 2.00 MAIN. The launcher checks file identity and defaults to preflight only.
 
 For a fresh emulator build see the [Apple Silicon build notes](docs/zr-five-model.md#独立复验包中保留本机构建). The `--span-test` diagnostics need that build and the public simulator dependencies. They do not accept a camera file. `--load-only` is a separate opt-in check for an authorized, independently prepared application and matching inputs. It leaves CPUs paused and checks the file registrations before exit. The ordinary Nikon update package cannot satisfy the MAIN check.
 

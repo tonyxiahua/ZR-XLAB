@@ -18,7 +18,7 @@ PINS = {
 MARKER = b"loader test 09\n"
 
 
-def check_machine(machine, fw, pr, report, *, verify_registration=None):
+def check_machine(machine, fw, pr, report, *, verify_registration=None, start=None):
     notes = host.PeripheralNotices(machine.stderr_log)
     try:
         machine.start()
@@ -32,7 +32,10 @@ def check_machine(machine, fw, pr, report, *, verify_registration=None):
             machine.state == "running" and q and machine.proc.poll() is None,
             "前端未连接。",
         )
-        wait_ns = 110_000_000 if verify_registration else 70_000_000
+        if start is not None:
+            menu.check_optional_models(q, pr)
+            start.release(machine, report)
+        wait_ns = 110_000_000 if verify_registration or start else 70_000_000
         navigation.until(machine, lambda: board.elapsed(q) >= wait_ns, 12)
         s.need(
             len(q.cmd("query-cpus-fast")) == 4
@@ -48,6 +51,8 @@ def check_machine(machine, fw, pr, report, *, verify_registration=None):
         menu.check_optional_models(q, pr)
         if verify_registration is not None:
             report["registration"] = verify_registration(q)
+        if start is not None:
+            start.confirm(machine, report)
         report["board_options_checked"] = True
         report["panel"] = navigation.counters(q)
         report["device_observation"] = host.session_summary(machine, fw, pr.banks)

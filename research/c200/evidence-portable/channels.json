@@ -1,0 +1,76 @@
+{
+  "additional_manifest": {
+    "created_utc": "2026-11-28T01:07:19Z",
+    "head_exact_main_size": 0,
+    "head_files": 38,
+    "head_largest_file_bytes": 1001979,
+    "releases": 0
+  },
+  "checked_utc": "2026-12-25",
+  "downloaded_assets": 0,
+  "inside_archives_checked": false,
+  "native_menu_confirmed": false,
+  "releases": {
+    "WonderLantern/z8-qemu": {
+      "attachments": 0,
+      "main_id": 0,
+      "releases": 0,
+      "same_size": 0,
+      "sha256_listed": 0,
+      "update_id": 0
+    },
+    "WonderLantern/zr-qemu": {
+      "attachments": 0,
+      "issue": {
+        "comments": 1,
+        "number": 1,
+        "state": "open",
+        "updated_at": "2026-12-12T19:26:11Z"
+      },
+      "main_id": 0,
+      "releases": 0,
+      "same_size": 0,
+      "sha256_listed": 0,
+      "update_id": 0
+    },
+    "XinmiaoZhao/NikonFirmwarePatch": {
+      "attachments": 23,
+      "issue": {
+        "comments": 0,
+        "number": 75,
+        "state": "open",
+        "updated_at": "2026-11-27T05:26:11Z"
+      },
+      "main_id": 0,
+      "releases": 8,
+      "same_size": 0,
+      "sha256_listed": 23,
+      "update_id": 0
+    },
+    "kaconAh/zr-gui": {
+      "attachments": 0,
+      "main_id": 0,
+      "releases": 0,
+      "same_size": 0,
+      "sha256_listed": 0,
+      "update_id": 0
+    },
+    "tonyxiahua/ZR-XLAB": {
+      "attachments": 0,
+      "main_id": 0,
+      "releases": 0,
+      "same_size": 0,
+      "sha256_listed": 0,
+      "update_id": 0
+    }
+  },
+  "schema": "zr-catalog-metadata/1",
+  "upstream_and_fork": {
+    "changed_files_exact_main_size": 0,
+    "changed_or_added_files": 4,
+    "input_table_unchanged": true,
+    "only_source_and_manifest": true,
+    "releases_on_fork": 0,
+    "removed_files": 0
+  }
+}

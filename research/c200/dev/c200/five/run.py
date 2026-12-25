@@ -230,8 +230,10 @@ def describe(report):
     if "directory_check" in report:
         status = report["directory_check"]
         print(
-            f"指定目录  独立 MAIN {status['verified_main']}  原厂更新件 {status['official_update']}  同长度但指纹不同 {status['same_size_other']}"
+            f"指定目录  C 2.00 MAIN {status['verified_main']}  原厂更新件 {status['official_update']}  同长度但指纹不同 {status['same_size_other']}"
         )
+        if status.get("legacy_c111_main"):
+            print(f"另有旧版 C 1.11 MAIN {status['legacy_c111_main']} 份，已排除。")
         if status["incomplete"]:
             print("部分目录或候选文件未能本地读取，不能视为完整检查。")
         if not status["verified_main"]:
@@ -284,6 +286,7 @@ def describe(report):
                 "verified_main": "完整指纹匹配",
                 "missing": "缺少独立的 eg2210_0200i0.b",
                 "official_update": "选择的是机身更新件，不能作为独立 MAIN 装载",
+                "legacy_c111_main": "完整指纹匹配 C 1.11 旧版，已排除，不能用于 C 2.00",
                 "other_size": "文件长度与已登记的 C 2.00 MAIN 不符",
                 "other_fingerprint": "长度相符，完整文件指纹与 C 2.00 MAIN 不符",
                 "unreadable": "无法核对，请使用可读的本地普通文件",
@@ -328,6 +331,16 @@ def describe(report):
             )
         if report.get("counter_status") == "incomplete":
             print("计数记录不完整，不能据此判定是否读取。")
+    if "cold_start" in report:
+        boot = report["cold_start"]
+        if boot["same_process_at_end"]:
+            print("同一进程通过暂停登记、文件复核、运行和观察后的再次核对。")
+        elif not boot["resume_requested"]:
+            print("模拟器停在暂停检查，没有请求执行主程序。")
+        elif not boot["running_confirmed"]:
+            print("已请求执行，尚未确认运行状态。")
+        else:
+            print("同一进程从暂停进入执行，未完成观察后的核对。")
     if report.get("stage") == "paused_verified":
         data = report["registration"]
         print(

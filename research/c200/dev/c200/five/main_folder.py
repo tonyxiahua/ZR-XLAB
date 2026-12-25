@@ -1,6 +1,6 @@
 """Locate already runnable, authorized local files without assuming their names.
 
-Only inspect metadata and compare the two known whole-file identities. Never
+Only inspect metadata and compare the known whole-file identities. Never
 parse a container, hydrate a cloud placeholder or consume any command file.
 """
 
@@ -44,6 +44,7 @@ def locate(directory):
     s.need(os.path.samestat(base, root.lstat()), "所选目录已变化。")
     tree = {
         "verified_main": 0,
+        "legacy_c111_main": 0,
         "official_update": 0,
         "same_size_other": 0,
         "unavailable_candidates": 0,
@@ -94,7 +95,7 @@ def locate(directory):
             item = info(folder, name)
             if not item or not stat.S_ISREG(item.st_mode) or item.st_dev != base.st_dev:
                 continue
-            if item.st_size not in (s.MAIN_SIZE, s.UPDATE_SIZE):
+            if item.st_size not in (s.MAIN_SIZE, s.UPDATE_SIZE, s.LEGACY_MAIN_SIZE):
                 continue
             if getattr(item, "st_flags", 0) & DATALESS:
                 tree["unavailable_candidates"] += 1
@@ -110,6 +111,8 @@ def locate(directory):
                     selected = Path(current) / name
             elif item.st_size == s.UPDATE_SIZE and marker == s.UPDATE:
                 tree["official_update"] += 1
+            elif item.st_size == s.LEGACY_MAIN_SIZE and marker == s.LEGACY_MAIN:
+                tree["legacy_c111_main"] += 1
             else:
                 tree["same_size_other"] += 1
     s.need(seen_root and os.path.samestat(base, path.lstat()), "无法核对所选目录。")

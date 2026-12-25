@@ -183,9 +183,15 @@ def verify(folder):
         [("zr-gui", 2, True, False), ("z8-qemu", 1, True, False)] * 4,
     )
     clean = read(folder, "clean.json")
+    # Preserve the original observation and the precise runner used at 41bd58b.
+    # The current CLI is checked separately against the cold-start records.
+    exact(
+        s.digest(folder / "clean.json", limit=16384),
+        "9267d28d55471ca028d5ea60401ffbeec62fb28b125b76c7b6e25928c5e0b97d",
+    )
     exact(
         clean["runner_sha256"],
-        s.digest(Path(__file__).resolve().parents[1] / "five/run.py"),
+        "bf3536f83cd6612dfb47aa5c80f4adf087d2f7a9a68f824a2e3a0e183bddeb2b",
     )
     exact(
         [r["main"] for _, r in sorted(clean["runs"]["current"].items())],

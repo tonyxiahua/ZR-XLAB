@@ -26,6 +26,8 @@ def classify(path):
             return "missing"
         if size == s.UPDATE_SIZE and s.digest(path, length=size) == s.UPDATE:
             return "official_update"
+        if size == s.LEGACY_MAIN_SIZE and s.digest(path, length=size) == s.LEGACY_MAIN:
+            return "legacy_c111_main"
         if size != s.MAIN_SIZE:
             return "other_size"
         return (

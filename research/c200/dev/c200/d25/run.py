@@ -154,7 +154,7 @@ def observe(
     no_view,
     *,
     fragments=None,
-    verify_registration=None,
+    start=None,
 ):
     # Normal D2.5 sessions always require exactly eight banks. The independent
     # sparse model supplies its exact ordered loader tuple instead.
@@ -208,8 +208,8 @@ def observe(
             if fragments is not None:
                 check_optional_models(q, pr)
                 report["board_options_checked"] = True
-            if verify_registration is not None:
-                report["registration"] = verify_registration(q)
+            if start is not None:
+                start.release(machine, report)
             with screen.display(machine, not no_view):
                 io = navigation.Live(machine, ocr, recognize)
                 nav = navigation.Walk(io, report)
@@ -219,9 +219,15 @@ def observe(
                     io.available_models = available_models
                     nav.survey_languages()
                 else:
-                    nav.version()
+                    if start is not None:
+                        nav.row_trip()
+                        nav.version_from_setup()
+                    else:
+                        nav.version()
                     if probe:
                         nav.observe_languages()
+            if start is not None:
+                start.confirm(machine, report)
         finally:
             try:
                 report["device_observation"] = host.session_summary(
@@ -255,7 +261,7 @@ def observe(
         and report["peripheral_log"]["unknown_lines"] == 0,
         "菜单会话证据不完整。",
     )
-    if early or (probe and probe.get("scan_cycle")):
+    if early or start is not None or (probe and probe.get("scan_cycle")):
         report["responsive_menu_confirmed"] = True
 
 
@@ -322,6 +328,7 @@ def describe(report):
                 "missing": "缺少独立主程序",
                 "verified_main": "主程序匹配",
                 "official_update": "所选文件是原厂更新包",
+                "legacy_c111_main": "所选文件是 C 1.11 旧版主程序，不能用于 C 2.00",
             }.get(report["main"], "文件未通过核对")
         )
         print(

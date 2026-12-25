@@ -12,7 +12,7 @@ from pathlib import Path
 
 from dev.c200.d25 import archive, compat, profile, qualify, stage
 from dev.c200.d25 import run as menu
-from dev.c200.main_source import registration
+from dev.c200.main_source import cold, registration
 from dev.c200.native import host, inputs
 from dev.c200.native import source as s
 
@@ -100,14 +100,18 @@ def checked(fw, fragments, chosen):
             )
 
 
-def command(pr, work, kernel, fw, plugin):
+def command(pr, work, kernel, fw, plugin, *, hold=False):
     argv, sock, serial, ppm = profile.argv(
         pr, "timed", True, work, kernel, fw, pr.banks, paused=False
     )
+    # Retain the live serial sink and the complete live device plan.
+    if hold:
+        argv.append("-S")
     if plugin:
         argv += watch.arguments(plugin)
     s.need(
         host.value(argv, "-accel") == "tcg,thread=single"
+        and argv.count("-S") == int(hold)
         and host.value(argv, "-icount") == host.CLOCK
         and host.value(argv, "-nic") == "none"
         and host.value(argv, "-kernel") == str(kernel)
@@ -253,19 +257,19 @@ def camera(a, report, *, same_inputs=None):
                 return 0
             machine = host.machine(mod, root / "work")
 
-            def builder(work):
+            kernel = fw / profile.MAIN_NAME
+
+            def recheck():
                 checked(fw, fragments, chosen)
-                return command(pr, work, fw / profile.MAIN_NAME, fw, plugin)
+
+            def builder(work):
+                recheck()
+                return command(pr, work, kernel, fw, plugin, hold=True)
 
             bind(machine, fw, builder)
             report["stage"] = "command_validated"
             if a.stage_only:
                 return 0
-
-            def verify_registration(q):
-                return registration.inventory(
-                    q, mapping, fw, fw / profile.MAIN_NAME, fragments
-                )
 
             try:
                 menu.observe(
@@ -276,7 +280,7 @@ def camera(a, report, *, same_inputs=None):
                     report,
                     a.no_view,
                     fragments=fragments,
-                    verify_registration=verify_registration,
+                    start=cold.Start(mapping, fw, kernel, fragments, recheck),
                 )
             finally:
                 trace(root, mapping, report)

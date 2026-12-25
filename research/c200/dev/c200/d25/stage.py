@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import stat
 from pathlib import Path
 
 from dev.c200.native import inputs
@@ -15,6 +16,22 @@ OLD = s.ROOT / "payloads/official-2.00" / p.MAIN_NAME
 UPDATE = Path.home() / "Downloads/ZR__0200.bin"
 
 
+def downloaded_mains():
+    """Two specific public aliases only. Never scan an unrelated Downloads/main.bin."""
+    folder = UPDATE.parent
+    if not inputs.path_under_user_control(folder):
+        return
+    dataless = getattr(stat, "SF_DATALESS", 0x40000000)
+    for name in (p.MAIN_NAME, "main-c200.bin"):
+        path = folder / name
+        try:
+            info = path.lstat()
+        except OSError:
+            continue
+        if stat.S_ISREG(info.st_mode) and not getattr(info, "st_flags", 0) & dataless:
+            yield path
+
+
 def selected_main(folder, explicit):
     if explicit is not None:
         return explicit
@@ -22,7 +39,7 @@ def selected_main(folder, explicit):
         OLD,
         *(folder / n for n in inputs.REGISTERED),
         *(inputs.DEFAULT / n for n in inputs.REGISTERED),
-        UPDATE.parent / p.MAIN_NAME,
+        *downloaded_mains(),
     ]
     first = None
     for file in candidates:

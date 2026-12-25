@@ -1,0 +1,301 @@
+{
+  "command_sha256": "95872fe804b331b6bdb98fca1594f33bae89dbc9f8033dba07e9421caf4e2afb",
+  "runner_sha256": "b65f51359ce79fceac860d30422be9e09c41baa024ebb5b485320184acc62f91",
+  "schema": "zr-portable-preflight/1",
+  "trials": {
+    "downloads": {
+      "exit": 2,
+      "report": {
+        "can_stage": false,
+        "directory_check": {
+          "errors": 0,
+          "incomplete": false,
+          "legacy_c111_main": 0,
+          "official_update": 1,
+          "same_size_other": 0,
+          "unavailable_candidates": 0,
+          "unavailable_folders": 0,
+          "verified_main": 0
+        },
+        "native_menu_confirmed": false,
+        "process_created": false,
+        "responsive_menu_confirmed": false,
+        "schema": "zr-main-folder/1",
+        "stage": "directory_check"
+      }
+    },
+    "languages": {
+      "exit": 2,
+      "report": {
+        "binary_verified": true,
+        "board_sha256": "f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05",
+        "can_stage": false,
+        "configuration": "public",
+        "counter": true,
+        "download": "official_update",
+        "language_probe": {
+          "candidate_codes": [],
+          "change_requested": false,
+          "complete_inventory_confirmed": false,
+          "cycle_returned": false,
+          "ocr": "auto",
+          "persistence_verified": false,
+          "scan_cycle": true,
+          "status": "not_started"
+        },
+        "level": "off",
+        "loaders_planned": 11,
+        "main": "missing",
+        "menu_check": false,
+        "native_menu_confirmed": false,
+        "omitted": [],
+        "partial_groups": [
+          "13",
+          "43",
+          "56",
+          "5A",
+          "64"
+        ],
+        "process_created": false,
+        "responsive_menu_confirmed": false,
+        "schema": "zr-five-preflight/1",
+        "simulated": null,
+        "stage": "preflight",
+        "tx_first": true
+      }
+    },
+    "legacy_load": {
+      "exit": 2,
+      "report": {
+        "binary_verified": true,
+        "board_sha256": "f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05",
+        "can_stage": false,
+        "configuration": "only09",
+        "counter": false,
+        "download": "official_update",
+        "level": "off",
+        "load_only": true,
+        "loaders_planned": 1,
+        "main": "missing",
+        "menu_check": false,
+        "native_menu_confirmed": false,
+        "omitted": [
+          "13",
+          "43",
+          "56",
+          "5A",
+          "64"
+        ],
+        "partial_groups": [
+          "13",
+          "43",
+          "56",
+          "5A",
+          "64"
+        ],
+        "process_created": false,
+        "responsive_menu_confirmed": false,
+        "schema": "zr-five-preflight/1",
+        "simulated": null,
+        "stage": "preflight",
+        "tx_first": true
+      }
+    },
+    "legacy_menu": {
+      "exit": 2,
+      "report": {
+        "binary_verified": true,
+        "board_sha256": "f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05",
+        "can_stage": false,
+        "configuration": "only09",
+        "counter": true,
+        "download": "official_update",
+        "level": "off",
+        "loaders_planned": 1,
+        "main": "missing",
+        "menu_check": true,
+        "native_menu_confirmed": false,
+        "omitted": [
+          "13",
+          "43",
+          "56",
+          "5A",
+          "64"
+        ],
+        "partial_groups": [
+          "13",
+          "43",
+          "56",
+          "5A",
+          "64"
+        ],
+        "process_created": false,
+        "responsive_menu_confirmed": false,
+        "schema": "zr-five-preflight/1",
+        "simulated": null,
+        "stage": "preflight",
+        "tx_first": true
+      }
+    },
+    "prepared": {
+      "exit": 2,
+      "report": {
+        "banks": {
+          "09": "need_main",
+          "13": "missing",
+          "43": "missing",
+          "50": "public",
+          "56": "missing",
+          "5A": "missing",
+          "62": "public",
+          "64": "missing"
+        },
+        "binary_verified": true,
+        "board_sha256": "f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05",
+        "can_stage": false,
+        "configuration": "prepared",
+        "counter": true,
+        "download": "official_update",
+        "level": "off",
+        "loaders_planned": 8,
+        "main": "missing",
+        "menu_check": true,
+        "native_menu_confirmed": false,
+        "omitted": [],
+        "partial_groups": [],
+        "process_created": false,
+        "responsive_menu_confirmed": false,
+        "schema": "zr-five-preflight/1",
+        "simulated": null,
+        "stage": "preflight",
+        "tx_first": true
+      }
+    },
+    "project": {
+      "exit": 2,
+      "report": {
+        "can_stage": false,
+        "directory_check": {
+          "errors": 0,
+          "incomplete": false,
+          "legacy_c111_main": 0,
+          "official_update": 1,
+          "same_size_other": 0,
+          "unavailable_candidates": 0,
+          "unavailable_folders": 0,
+          "verified_main": 0
+        },
+        "native_menu_confirmed": false,
+        "process_created": false,
+        "responsive_menu_confirmed": false,
+        "schema": "zr-main-folder/1",
+        "stage": "directory_check"
+      }
+    },
+    "public_load": {
+      "exit": 2,
+      "report": {
+        "binary_verified": true,
+        "board_sha256": "f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05",
+        "can_stage": false,
+        "configuration": "public",
+        "counter": false,
+        "download": "official_update",
+        "level": "off",
+        "load_only": true,
+        "loaders_planned": 11,
+        "main": "missing",
+        "menu_check": false,
+        "native_menu_confirmed": false,
+        "omitted": [],
+        "partial_groups": [
+          "13",
+          "43",
+          "56",
+          "5A",
+          "64"
+        ],
+        "process_created": false,
+        "responsive_menu_confirmed": false,
+        "schema": "zr-five-preflight/1",
+        "simulated": null,
+        "stage": "preflight",
+        "tx_first": true
+      }
+    },
+    "public_menu": {
+      "exit": 2,
+      "report": {
+        "binary_verified": true,
+        "board_sha256": "f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05",
+        "can_stage": false,
+        "configuration": "public",
+        "counter": true,
+        "download": "official_update",
+        "level": "off",
+        "loaders_planned": 11,
+        "main": "missing",
+        "menu_check": true,
+        "native_menu_confirmed": false,
+        "omitted": [],
+        "partial_groups": [
+          "13",
+          "43",
+          "56",
+          "5A",
+          "64"
+        ],
+        "process_created": false,
+        "responsive_menu_confirmed": false,
+        "schema": "zr-five-preflight/1",
+        "simulated": null,
+        "stage": "preflight",
+        "tx_first": true
+      }
+    },
+    "update_not_program": {
+      "exit": 2,
+      "report": {
+        "can_stage": false,
+        "main": "official_update",
+        "native_menu_confirmed": false,
+        "process_created": false,
+        "responsive_menu_confirmed": false,
+        "schema": "zr-main-identity/1",
+        "stage": "main_identity"
+      }
+    },
+    "version": {
+      "exit": 2,
+      "report": {
+        "binary_verified": true,
+        "board_sha256": "f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05",
+        "can_stage": false,
+        "configuration": "public",
+        "counter": true,
+        "download": "official_update",
+        "level": "off",
+        "loaders_planned": 11,
+        "main": "missing",
+        "menu_check": false,
+        "native_menu_confirmed": false,
+        "omitted": [],
+        "partial_groups": [
+          "13",
+          "43",
+          "56",
+          "5A",
+          "64"
+        ],
+        "process_created": false,
+        "responsive_menu_confirmed": false,
+        "schema": "zr-five-preflight/1",
+        "simulated": null,
+        "stage": "preflight",
+        "tx_first": true
+      }
+    }
+  },
+  "update_after": "official_update",
+  "update_before": "official_update"
+}

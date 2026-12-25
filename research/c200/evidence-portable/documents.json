@@ -1,0 +1,191 @@
+{
+  "application_files_downloaded": 0,
+  "documents": {
+    "fork": {
+      "commit": "657f22fc52c54bb28ffb70e2ed33b17811f35a92",
+      "document_sha256": "715d5a3510ef8c175aa67178498c5f0c7bf3f3310d3755041fd9e65e7ba4072e",
+      "matches": {
+        "c111_main": {
+          "length_lines": [
+            8
+          ],
+          "sha256_lines": [
+            9
+          ]
+        }
+      },
+      "path": "docs/zr-inputs.md",
+      "repo": "admbe/zr-qemu"
+    },
+    "gui": {
+      "commit": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+      "document_sha256": "34c406e7c570d9bcdf9ef6082c895040f5972f45d691967b22bc7acb38025b85",
+      "matches": {
+        "c200_main": {
+          "length_lines": [
+            9
+          ],
+          "sha256_lines": [
+            12
+          ]
+        }
+      },
+      "path": "docs/firmware-files.md",
+      "repo": "kaconAh/zr-gui"
+    },
+    "lab": {
+      "commit": "277bdd9fb9dbd8d6fca6e6cc9bea92609c8cc02c",
+      "document_sha256": "44dffd3e3c4c22a314e4d39b627fb51f5666d29bb431315fb263944bd3ece26b",
+      "matches": {
+        "c111_main": {
+          "length_lines": [
+            46
+          ],
+          "sha256_lines": [
+            48
+          ]
+        },
+        "c200_main": {
+          "length_lines": [
+            35
+          ],
+          "sha256_lines": []
+        },
+        "c200_update": {
+          "length_lines": [
+            31
+          ],
+          "sha256_lines": [
+            32
+          ]
+        }
+      },
+      "path": "firmware/original/MANIFEST.json",
+      "repo": "Anasshlaibi/nikon-zr-opengate-lab"
+    },
+    "registry": {
+      "commit": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+      "document_sha256": "6ce4986e84f43cd0cd142586030cd3bbbe23466ea6589ecff59915e8de7adfe5",
+      "matches": {
+        "c111_main": {
+          "length_lines": [
+            34
+          ],
+          "sha256_lines": [
+            35
+          ]
+        },
+        "c200_main": {
+          "length_lines": [
+            34,
+            117
+          ],
+          "sha256_lines": [
+            35
+          ]
+        }
+      },
+      "path": "docs/zr-qemu-c200-inputs.md",
+      "repo": "tonyxiahua/ZR-XLAB"
+    },
+    "upstream": {
+      "commit": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+      "document_sha256": "715d5a3510ef8c175aa67178498c5f0c7bf3f3310d3755041fd9e65e7ba4072e",
+      "matches": {
+        "c111_main": {
+          "length_lines": [
+            8
+          ],
+          "sha256_lines": [
+            9
+          ]
+        }
+      },
+      "path": "docs/zr-inputs.md",
+      "repo": "WonderLantern/zr-qemu"
+    },
+    "z8": {
+      "commit": "c24e33460ab311b8b120b19ba25f532ccef1b391",
+      "document_sha256": "98b81a0ce1ecf9607107e7a1f113401b7079da6d7ca8a546c90b865771edc6ea",
+      "matches": {
+        "z8_c311_main": {
+          "length_lines": [
+            5
+          ],
+          "sha256_lines": [
+            6
+          ]
+        }
+      },
+      "path": "docs/firmware.md",
+      "repo": "WonderLantern/z8-qemu"
+    }
+  },
+  "manifest_history": [
+    {
+      "commit": "d83e1bf6e819de80b7c624d7a7e02d38e79459a1",
+      "committed_unix": 1795824342,
+      "manifest_blob": "571cf20559efcb6b47aeb1afbe671982447cdeda"
+    },
+    {
+      "commit": "c1c43f8eaa7f4d6612b857684fe081d242212069",
+      "committed_unix": 1795828379,
+      "manifest_blob": "571cf20559efcb6b47aeb1afbe671982447cdeda"
+    },
+    {
+      "commit": "8b5b8ae88e1840f1f284761864b01bb2378b8779",
+      "committed_unix": 1795873489,
+      "manifest_blob": "571cf20559efcb6b47aeb1afbe671982447cdeda"
+    },
+    {
+      "commit": "ea062f9b8d14f7555a387bef69910caf262f06f1",
+      "committed_unix": 1795873585,
+      "manifest_blob": "571cf20559efcb6b47aeb1afbe671982447cdeda"
+    },
+    {
+      "commit": "fcd58c0acb3040744557d71ba538930b7d891373",
+      "committed_unix": 1795873821,
+      "manifest_blob": "571cf20559efcb6b47aeb1afbe671982447cdeda"
+    },
+    {
+      "commit": "8ca6b5655eb6f1d7d523a24f4a7cd86cb4f3b3d3",
+      "committed_unix": 1795875216,
+      "manifest_blob": "571cf20559efcb6b47aeb1afbe671982447cdeda"
+    },
+    {
+      "commit": "e5c88cdeddbba5a8d76a5150dc7f790e01abcedc",
+      "committed_unix": 1795877225,
+      "manifest_blob": "571cf20559efcb6b47aeb1afbe671982447cdeda"
+    },
+    {
+      "commit": "314b8245db69192bbbd491691420f80e7325df34",
+      "committed_unix": 1795878682,
+      "manifest_blob": "571cf20559efcb6b47aeb1afbe671982447cdeda"
+    },
+    {
+      "commit": "277bdd9fb9dbd8d6fca6e6cc9bea92609c8cc02c",
+      "committed_unix": 1795881398,
+      "manifest_blob": "571cf20559efcb6b47aeb1afbe671982447cdeda"
+    }
+  ],
+  "matched_identities": {
+    "c111_main": {
+      "bytes": 88157349,
+      "sha256": "9ac53c082e1d7cc841c458465c08bb49223b36cf9d381b8206076751d7b42c8f"
+    },
+    "c200_main": {
+      "bytes": 89067221,
+      "sha256": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978"
+    },
+    "c200_update": {
+      "bytes": 118069856,
+      "sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50"
+    },
+    "z8_c311_main": {
+      "bytes": 81807709,
+      "sha256": "2b43a31c9de838f84b12416de4348a7004e65be07f853ec56ec2b10f3a8e3853"
+    }
+  },
+  "native_menu_confirmed": false,
+  "schema": "zr-public-input-tables/1"
+}
