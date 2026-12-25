@@ -1,0 +1,115 @@
+{
+  "camera_inputs_supplied": false,
+  "native_menu_confirmed": false,
+  "schema": "zr-gui-empty-install/1",
+  "snapshots": [
+    {
+      "auto": {
+        "exit": 1,
+        "guest_artifacts": {
+          "qmp.sock": false,
+          "scanout.ppm": false,
+          "serial.log": false
+        },
+        "launch_record_written": false,
+        "missing_launch_error": true,
+        "qemu_on_disk_verified": true,
+        "screenshot_directory": true,
+        "server_record_written": true,
+        "status": null
+      },
+      "passive": {
+        "exit": 0,
+        "guest_artifacts": {
+          "qmp.sock": false,
+          "scanout.ppm": false,
+          "serial.log": false
+        },
+        "launch_record_written": false,
+        "missing_launch_error": false,
+        "qemu_on_disk_verified": true,
+        "screenshot_directory": false,
+        "server_record_written": true,
+        "status": {
+          "composed_frames": 0,
+          "height": 800,
+          "http": 200,
+          "pid": null,
+          "run_id": "",
+          "seq": 0,
+          "state": "off",
+          "uptime_s": 0,
+          "width": 1280
+        }
+      },
+      "revision": "4fe4c789905744196f6d0845e966e6e23e1db326",
+      "window": {
+        "app_launched": false,
+        "file_bytes": {
+          "Contents/Info.plist": 871,
+          "Contents/MacOS/ZR": 109456,
+          "Contents/Resources/AppIcon.icns": 165998,
+          "Contents/Resources/en.lproj/InfoPlist.strings": 57
+        },
+        "files_at_main_size": 0,
+        "resource_signature_diagnostic": true,
+        "strict_verification_exit": 1,
+        "total_bytes": 276382
+      }
+    },
+    {
+      "auto": {
+        "exit": 1,
+        "guest_artifacts": {
+          "qmp.sock": false,
+          "scanout.ppm": false,
+          "serial.log": false
+        },
+        "launch_record_written": false,
+        "missing_launch_error": true,
+        "qemu_on_disk_verified": true,
+        "screenshot_directory": true,
+        "server_record_written": true,
+        "status": null
+      },
+      "passive": {
+        "exit": 0,
+        "guest_artifacts": {
+          "qmp.sock": false,
+          "scanout.ppm": false,
+          "serial.log": false
+        },
+        "launch_record_written": false,
+        "missing_launch_error": false,
+        "qemu_on_disk_verified": true,
+        "screenshot_directory": false,
+        "server_record_written": true,
+        "status": {
+          "composed_frames": 0,
+          "height": 800,
+          "http": 200,
+          "pid": null,
+          "run_id": "",
+          "seq": 0,
+          "state": "off",
+          "uptime_s": 0,
+          "width": 1280
+        }
+      },
+      "revision": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+      "window": {
+        "app_launched": false,
+        "file_bytes": {
+          "Contents/Info.plist": 871,
+          "Contents/MacOS/ZR": 109456,
+          "Contents/Resources/AppIcon.icns": 165998,
+          "Contents/Resources/en.lproj/InfoPlist.strings": 57
+        },
+        "files_at_main_size": 0,
+        "resource_signature_diagnostic": true,
+        "strict_verification_exit": 1,
+        "total_bytes": 276382
+      }
+    }
+  ]
+}

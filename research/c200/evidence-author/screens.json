@@ -1,0 +1,57 @@
+{
+  "capture_date_established": false,
+  "firmware_version_established": false,
+  "native_menu_confirmed": false,
+  "pictures": {
+    "live-view": {
+      "bytes": 944796,
+      "center_menu": {
+        "focus": null,
+        "menu_open": false,
+        "row": null,
+        "tab": null
+      },
+      "center_recording": false,
+      "menu_matches_center": 25,
+      "png_time_chunk": false,
+      "recording_matches_center": 25,
+      "sample_positions": 25,
+      "sha256": "a60b2772abd9bf20c39c6a28ea80affc5578a4a60e37d9d6f491751556fe42ed"
+    },
+    "menu": {
+      "bytes": 574810,
+      "center_menu": {
+        "focus": "list",
+        "menu_open": true,
+        "row": 3,
+        "tab": 1
+      },
+      "center_recording": false,
+      "menu_matches_center": 25,
+      "png_time_chunk": false,
+      "recording_matches_center": 25,
+      "sample_positions": 25,
+      "sha256": "1407e4743ea7321e50dd13f437a706142db0feeae9f4c71089c58145b11fc4ef"
+    },
+    "recording": {
+      "bytes": 941796,
+      "center_menu": {
+        "focus": null,
+        "menu_open": false,
+        "row": null,
+        "tab": null
+      },
+      "center_recording": true,
+      "menu_matches_center": 25,
+      "png_time_chunk": false,
+      "recording_matches_center": 25,
+      "sample_positions": 25,
+      "sha256": "dadee1fafbdf3d2df0f513ae2a60cdb7e5ac348da32888105b5050d531fedc32"
+    }
+  },
+  "public_snapshots": [
+    "4fe4c789905744196f6d0845e966e6e23e1db326",
+    "fb2815b6c8a584e8e0d8a00fe18af24964ebd915"
+  ],
+  "schema": "zr-gui-readme-images/1"
+}

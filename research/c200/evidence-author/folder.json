@@ -1,0 +1,32 @@
+{
+  "camera_resources_checked": false,
+  "directory_check": {
+    "errors": 0,
+    "incomplete": false,
+    "legacy_c111_main": 0,
+    "official_update": 0,
+    "same_size_other": 0,
+    "unavailable_candidates": 0,
+    "unavailable_folders": 0,
+    "verified_main": 0
+  },
+  "main_identity_verified": false,
+  "native_menu_confirmed": false,
+  "process_created": false,
+  "record_commands_executed": false,
+  "records": {
+    "firmware/launch.json": {
+      "status": "missing"
+    },
+    "launch.json": {
+      "status": "missing"
+    },
+    "runs/server.json": {
+      "status": "missing"
+    },
+    "server.json": {
+      "status": "missing"
+    }
+  },
+  "schema": "zr-gui-folder/1"
+}

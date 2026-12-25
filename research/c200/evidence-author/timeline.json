@@ -1,0 +1,171 @@
+{
+  "gui": {
+    "all_history": {
+      "inherited_commits": 12,
+      "inherited_text_hits": 0,
+      "inherited_text_queries": [
+        "name",
+        "alias",
+        "updater",
+        "update_sha256",
+        "main_sha256",
+        "main_prefix_8",
+        "launch",
+        "frontend",
+        "gui_account"
+      ],
+      "largest_blob_bytes": 6500384,
+      "matched_main_size": 0,
+      "unique_blobs": 507
+    },
+    "changes_between_gui_revisions": [
+      "README.md"
+    ],
+    "reachable_commits": 14,
+    "snapshots": [
+      {
+        "committed_utc": "2026-12-15T12:41:16+00:00",
+        "files": 161,
+        "largest_file_bytes": 6500384,
+        "matched_main_file_size": 0,
+        "parent": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+        "preparer_outputs": {
+          "copied_main": false,
+          "kernel": "input_path",
+          "main_identity_before_body": true,
+          "output_classes": [
+            "resources",
+            "bars",
+            "launch_record"
+          ]
+        },
+        "readme_menu_image_lines": [
+          60
+        ],
+        "requires_main_and_camera_input": true,
+        "revision": "4fe4c789905744196f6d0845e966e6e23e1db326",
+        "text_hits": {
+          "alias": [
+            {
+              "line": 99,
+              "path": "README.md"
+            },
+            {
+              "line": 19,
+              "path": "docs/firmware-files.md"
+            }
+          ],
+          "main_sha256": [
+            {
+              "line": 12,
+              "path": "docs/firmware-files.md"
+            },
+            {
+              "line": 22,
+              "path": "tools/prepare_firmware.py"
+            }
+          ],
+          "name": [],
+          "update_sha256": [],
+          "updater": []
+        },
+        "tree": "9246666e018e29e21a6b40928ee4e669f04e221e"
+      },
+      {
+        "committed_utc": "2026-12-15T12:47:08+00:00",
+        "files": 161,
+        "largest_file_bytes": 6500384,
+        "matched_main_file_size": 0,
+        "parent": "4fe4c789905744196f6d0845e966e6e23e1db326",
+        "preparer_outputs": {
+          "copied_main": false,
+          "kernel": "input_path",
+          "main_identity_before_body": true,
+          "output_classes": [
+            "resources",
+            "bars",
+            "launch_record"
+          ]
+        },
+        "readme_menu_image_lines": [],
+        "requires_main_and_camera_input": true,
+        "revision": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+        "text_hits": {
+          "alias": [
+            {
+              "line": 45,
+              "path": "README.md"
+            },
+            {
+              "line": 19,
+              "path": "docs/firmware-files.md"
+            }
+          ],
+          "main_sha256": [
+            {
+              "line": 12,
+              "path": "docs/firmware-files.md"
+            },
+            {
+              "line": 22,
+              "path": "tools/prepare_firmware.py"
+            }
+          ],
+          "name": [],
+          "update_sha256": [],
+          "updater": []
+        },
+        "tree": "b548c528f7a2b1f0be34fe0d551d6beafd9efc87"
+      }
+    ]
+  },
+  "native_menu_confirmed": false,
+  "original_image_creation_reproduced": false,
+  "schema": "zr-gui-authorship/1",
+  "shared_private_input_proven": false,
+  "xlab": {
+    "commit": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+    "separate_table_sha256_line": 35,
+    "sessions_by_note_date": {
+      "2026-11-28": {
+        "converted_on_2026_12_05": 6,
+        "literal_counts": {
+          "alias": 0,
+          "frontend": 0,
+          "gui": 0,
+          "gui_account": 0,
+          "launch": 0,
+          "main_prefix_8": 0,
+          "main_sha256": 0,
+          "name": 3,
+          "update_sha256": 0,
+          "updater": 4
+        },
+        "name_and_prefix_same_line": [],
+        "sessions": 6
+      },
+      "2026-11-29": {
+        "converted_on_2026_12_05": 20,
+        "literal_counts": {
+          "alias": 0,
+          "frontend": 0,
+          "gui": 0,
+          "gui_account": 0,
+          "launch": 0,
+          "main_prefix_8": 1,
+          "main_sha256": 0,
+          "name": 19,
+          "update_sha256": 2,
+          "updater": 3
+        },
+        "name_and_prefix_same_line": [
+          {
+            "document": "2026-11-29-option-a-step1-step2.md",
+            "line": 34
+          }
+        ],
+        "sessions": 20
+      }
+    }
+  }
+}

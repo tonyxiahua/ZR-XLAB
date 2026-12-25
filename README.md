@@ -1,8 +1,8 @@
 ## [Nikon ZR C 2.00 research and tests](research/c200/)
 
-[11 月 28 日版本对照与同进程启动](research/c200/docs/zr-main-portable.md) · [MAIN 输入与 Z8 对照](research/c200/docs/zr-main-input.md) · [11 月 28 日文件来源与原生菜单复验](research/c200/docs/zr-nov28.md) · [MAIN 来源与装载实测](research/c200/docs/zr-main-source.md) · [复验方法](research/c200/README.md) · [语言与机内录像目标](research/c200/docs/zr-release-direction.md)
+[11 月 28–29 日记录、zr-gui 和 MAIN 加载实测](research/c200/docs/zr-main-author.md) · [版本对照与同进程启动](research/c200/docs/zr-main-portable.md) · [MAIN 输入与 Z8 对照](research/c200/docs/zr-main-input.md) · [11 月 28 日文件来源](research/c200/docs/zr-nov28.md) · [装载实测](research/c200/docs/zr-main-source.md) · [复验方法](research/c200/README.md) · [语言与机内录像目标](research/c200/docs/zr-release-direction.md)
 
-This branch adds a host-side research snapshot under `research/c200/`. Two QEMU builds passed the same paused-start controls with original numeric test programs. The new input table identifies which SHA-256 belongs to C 1.11, C 2.00 and the updater. The Nikon application has not booted in this environment. This snapshot provides no installable firmware. The original project description follows.
+Two locally built QEMU binaries reached the attempt to open the C 2.00 application. Both stopped because the standalone file was absent. The Nikon application has not booted here. This branch adds host-side research and reproducible checks under `research/c200/`. It contains no installable firmware. The original project description follows.
 
 ---
 

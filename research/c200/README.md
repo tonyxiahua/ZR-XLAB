@@ -1,15 +1,17 @@
 # Nikon ZR C 2.00 testing and research
 
-**Status · 2026-12-24**
+**Status · 2026-12-25**
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**本机尚缺获准在模拟器使用的独立 MAIN。** 新增 11 月 28 日的清单并逐版核对。C 2.00 条目记录了更新件指纹与 MAIN 字节数，清单中的独立程序指纹属于相邻的 C 1.11 条目。两套模拟器均通过自写程序的同进程验证和空屏对照。尼康原生菜单、版本页、全原厂语种及实机刷写均未验证。
+**仍缺获准在模拟器中使用的独立 MAIN。** 已核对 11 月 28–29 日的 26 份笔记与 12 月 15 日公开的 zr-gui。两套 QEMU 都走到尝试打开 MAIN 的位置，按两种名称均报告缺文件。没有验证尼康原生菜单、版本页、所有原厂语言或机身刷写。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 11 月 28–29 日与 zr-gui | [署名、主机条件与完整报告](docs/zr-main-author.md) · [历史对照](evidence-author/timeline.json) · [账号与事件](evidence-author/accounts.json) · [原版服务](evidence-author/host.json) |
+| GUI 调用 QEMU | [第一套](evidence-author/trace.json) · [第二套](evidence-author/trace-cold.json) · [目录扫描](evidence-author/folder.json) · [公开插图对照](evidence-author/screens.json) · [复验入口](dev/c200/main_source/author.py) |
 | 11 月 28 日版本对照 | [清单和证据边界](docs/zr-main-portable.md) · [六份输入文档](evidence-portable/documents.json) · [发行附件核对](evidence-portable/channels.json) |
 | 同进程冷启动 | [三种装载布局](evidence-portable/cold.json) · [空屏对照](evidence-portable/blank.json) · [真实入口预检](evidence-portable/retry.json) |
 | MAIN 和 Z8 验证 | [本轮结论与复验](docs/zr-main-input.md) · [两批报告去重](evidence-input/menus.json) · [公开范围](evidence-input/scope.json) · [上游输入反例](evidence-input/controls.json) |
@@ -31,6 +33,7 @@ Run from the repository root with Python 3.12. The checks below read the archive
 ```sh
 cd research/c200
 shasum -a 256 -c SHA256SUMS
+python3.12 -I -B dev/c200/main_source/verify_author.py evidence-author
 python3.12 -I -B dev/c200/main_source/verify_cold.py evidence-portable
 python3.12 -I -B dev/c200/main_source/verify_input.py evidence-input
 python3.12 -I -B dev/c200/main_source/verify.py evidence-main
@@ -40,7 +43,7 @@ python3.12 -I -B dev/c200/origins/verify.py sources-check
 python3.12 -I -B dev/c200/d25/verify.py previous
 ```
 
-For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. The release check covered 806 tests in this directory.
+For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. This research snapshot passed 903 tests in this directory.
 
 ```sh
 python3.12 -m venv .venv
@@ -49,6 +52,8 @@ python3.12 -m venv .venv
 ```
 
 ## Reproducing the board tests
+
+The [GUI tests](docs/zr-main-author.md#如何复核) distinguish an HTTP status response from a running guest. The optional `--trace` control uses only an empty directory and a test pattern. It runs a locally qualified QEMU build and checks where it stops. The historical screenshots are a separate recognition test.
 
 See the [cold-start notes](docs/zr-main-portable.md#复验方法) for the six-document comparison and the numeric controls. The cold-start test accepts no camera files. A separate menu attempt requires an independently authorized C 2.00 MAIN. The launcher checks file identity and defaults to preflight only.
 

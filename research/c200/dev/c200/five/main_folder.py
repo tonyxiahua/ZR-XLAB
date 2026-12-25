@@ -35,7 +35,7 @@ def digest(folder, name, info):
         return result
 
 
-def locate(directory):
+def locate(directory, *, exclude_names=()):
     path = directory.expanduser().absolute()
     base = path.lstat()
     s.need(stat.S_ISDIR(base.st_mode), "请选择普通目录，不能使用符号链接。")
@@ -92,6 +92,8 @@ def locate(directory):
                 keep.append(name)
         dirs[:] = keep
         for name in sorted(names):
+            if name in exclude_names:
+                continue
             item = info(folder, name)
             if not item or not stat.S_ISREG(item.st_mode) or item.st_dev != base.st_dev:
                 continue
