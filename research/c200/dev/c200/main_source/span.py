@@ -34,7 +34,7 @@ IMAGE_PINS = (
 )
 
 
-def header(root, *, slot_offset=None):
+def header(root, *, slot_offset=None, upstream_board=None):
     """Build one of the two pinned, camera-free fixtures only."""
     defines = []
     source = Path(__file__).with_name("span.S" if slot_offset is None else "paired.S")
@@ -53,7 +53,7 @@ def header(root, *, slot_offset=None):
         s.sha(data) == expected and TAIL == 5 and sys.byteorder == "little",
         "自测源码、尾段长度或字节序不符。",
     )
-    board.compile_programs(root)
+    board.compile_programs(root, upstream_board=upstream_board)
     board.check_program(root / "pose.img", "pose")
     inputs.private_file(root / "span.S", data)
     watch.tool(

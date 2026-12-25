@@ -4,12 +4,14 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**仍缺获许可的独立 MAIN。** 上游 12 次提交均核对 C 1.11 的输入。11 月 28 日的 PR 没有改变这一要求。新 Linux 镜像修复了构建路径与归档缺项，Linux 与 macOS 的 32 组反例结果一致。另在 macOS 实跑 ZR-XLAB 的拍摄页和版本页入口共 24 次，发现连接错误可能掩盖 MAIN 缺失。尼康原生菜单、全部原厂语言和可刷写性均未验证。
+**未取得独立 MAIN，尚未进入原生菜单。** 11 月 28 日的记录提到更新包和独立程序名称，29 日的输入表和版本页笔记分别标记主程序和截屏。未找到能把两者对应到同一次运行的原始回执。原版会话程序在 macOS 与 Linux 各运行 15 组自写程序对照。现用启动器新增了观察结束时的输入复核。十项真实入口预检均在启动前停止。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 11 月 28–29 日的文件与画面 | [MAIN 到版本页的证据](docs/zr-main-receipts.md) · [三次快照](evidence-receipts/history.json) · [公开附件计数](evidence-receipts/channels.json) · [复核工具](dev/c200/main_source/verify_receipts.py) |
+| 原版会话与新启动检查 | [Linux](evidence-receipts/linux.json) · [macOS](evidence-receipts/macos.json) · [第一套结束复核](evidence-receipts/first-final.json) · [第二套结束复核](evidence-receipts/final.json) · [真实输入](evidence-portable/retry.json) |
 | 11 月 28–29 日与 zr-qemu | [上游与原版会话实测](docs/zr-main-upstream.md) · [Git 对象](evidence-upstream/history.json) · [工作流](evidence-upstream/ci.json) · [复核工具](dev/c200/main_source/verify_upstream.py) |
 | 无固件输入对照 | [旧容器](evidence-upstream/legacy.json) · [修复后的 Linux](evidence-upstream/linux.json) · [macOS 与原版入口](evidence-upstream/macos.json) · [独立主程序预检](evidence-portable/retry.json) |
 | 11 月 28–29 日与 zr-gui | [署名、主机条件与完整报告](docs/zr-main-author.md) · [历史对照](evidence-author/timeline.json) · [账号与事件](evidence-author/accounts.json) · [原版服务](evidence-author/host.json) |
@@ -36,6 +38,7 @@ Run from the repository root with Python 3.12. The checks below read the archive
 ```sh
 cd research/c200
 shasum -a 256 -c SHA256SUMS
+python3.12 -I -B dev/c200/main_source/verify_receipts.py evidence-receipts
 python3.12 -I -B dev/c200/main_source/verify_upstream.py evidence-upstream
 python3.12 -I -B dev/c200/main_source/verify_author.py evidence-author
 python3.12 -I -B dev/c200/main_source/verify_cold.py evidence-portable
@@ -47,7 +50,7 @@ python3.12 -I -B dev/c200/origins/verify.py sources-check
 python3.12 -I -B dev/c200/d25/verify.py previous
 ```
 
-For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. This research snapshot passed 972 tests in this directory.
+For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. This research snapshot passed 999 tests in this directory.
 
 ```sh
 python3.12 -m venv .venv
@@ -56,6 +59,8 @@ python3.12 -m venv .venv
 ```
 
 ## Reproducing the board tests
+
+The [November receipt study](docs/zr-main-receipts.md#如何复核) uses two clean Git checkouts and an original counter program. Its Linux and macOS tests run the archived session manager. The separate end-of-run controls check for changes to temporary files after execution begins.
 
 The [upstream checks](docs/zr-main-upstream.md#如何复核) compare the fixed Git trees, run negative input tests on Linux and macOS and independently exercise both historical host modes with the application absent. The last ten local preflights matched the earlier portable record exactly and reuse that file.
 

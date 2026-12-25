@@ -381,6 +381,14 @@ def test_historical_navigation_order(attempt):
     )
     assert set(io.keys) == menu.KEYS and io.reads == 2 and not io.series
     assert not r["matches_prior_note"]
+    first, second = r["version_observations"]
+    for field in ("scan_frames", "composed_frames"):
+        a, b = first[field]
+        c, d = second[field]
+        assert a < b == c < d
+    for pair in (first, second):
+        assert set(pair) == {"scan_frames", "composed_frames", "heading_and_c200"}
+        assert pair["heading_and_c200"] is True
 
 
 def test_late_response_prevents_closing_menu():

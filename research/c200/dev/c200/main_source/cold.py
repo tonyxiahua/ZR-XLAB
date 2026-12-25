@@ -24,6 +24,8 @@ class Start:
     _proc: object = field(init=False, default=None)
     _qmp: object = field(init=False, default=None)
     _entries: dict | None = field(init=False, default=None)
+    _report: dict | None = field(init=False, default=None, repr=False)
+    _status: dict | None = field(init=False, default=None, repr=False)
     _running: bool = field(init=False, default=False)
 
     def _same(self, m, expected):
@@ -41,9 +43,10 @@ class Start:
 
     def release(self, m, report):
         s.need(self._proc is None and m.proc is not None, "启动记录不可重用。")
-        self._proc, self._qmp = m.proc, m.qmp
+        self._proc, self._qmp, self._report = m.proc, m.qmp, report
+        report["final_inputs_rechecked"] = False
         report["stage"] = "checking_parked_guest"
-        status = report["cold_start"] = {
+        status = self._status = report["cold_start"] = {
             "paused_verified": False,
             "staged_files_rechecked": False,
             "resume_requested": False,
@@ -83,18 +86,49 @@ class Start:
         status["running_confirmed"] = True
 
     def confirm(self, m, report):
-        """Require the same connection, process and inventory after observation."""
+        """Bind the final observation to the same report, process and staged bytes."""
         s.need(self._running, "未确认执行状态。")
-        self._same(m, board.READY)
-        s.need(
-            registration.inventory(
-                m.qmp, self.mapping, self.folder, self.kernel, self.banks
-            )
-            == self._entries
-            == report["registration"]
-            and board.elapsed(m.qmp) > 0,
-            "观测后的加载清单或计时不符。",
-        )
-        self._same(m, board.READY)
         self._running = False
-        report["cold_start"]["same_process_at_end"] = True
+        original = self._report
+        accepted = False
+        try:
+            s.need(
+                report is original and report.get("cold_start") is self._status,
+                "观测回执不属于本次启动。",
+            )
+            self._same(m, board.READY)
+            s.need(
+                registration.inventory(
+                    m.qmp, self.mapping, self.folder, self.kernel, self.banks
+                )
+                == self._entries
+                == report["registration"]
+                and board.elapsed(m.qmp) > 0,
+                "观测后的加载清单或计时不符。",
+            )
+            # The monitor does not report file digests. Repeat the staging check
+            # on disk while this very process and connection are still live.
+            self.recheck()
+            self._same(m, board.READY)
+            report["final_inputs_rechecked"] = True
+            self._status["same_process_at_end"] = True
+            accepted = True
+        finally:
+            if not accepted:
+                self._status["same_process_at_end"] = False
+                original.update(
+                    native_menu_confirmed=False,
+                    responsive_menu_confirmed=False,
+                    final_inputs_rechecked=False,
+                )
+                for key in (
+                    "version_c200_read_twice",
+                    "matches_prior_note",
+                    "version_observations",
+                ):
+                    original.pop(key, None)
+                probe_state = original.get("language_probe")
+                if probe_state and probe_state.get("status") == "observed":
+                    probe_state.update(status="inconclusive", candidate_codes=[])
+                    if probe_state.get("scan_cycle"):
+                        probe_state["cycle_returned"] = False

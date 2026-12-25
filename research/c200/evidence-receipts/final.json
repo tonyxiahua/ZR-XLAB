@@ -1,0 +1,285 @@
+{
+  "board_sha256": "f478f486fe4febfdc5b28f303c72dd78a0048746fef3009a0821fa150aba2b05",
+  "camera_files": 0,
+  "camera_program_started": false,
+  "native_menu_confirmed": false,
+  "schema": "zr-final-numeric/1",
+  "test_program_sha256": "bc59d2fa43e98ada66caca597db74e68c64482dd7235edaca6e01132e0e8bdb6",
+  "trials": [
+    {
+      "buttons": 0,
+      "case": "unchanged",
+      "closed": true,
+      "final_inputs_rechecked": true,
+      "mode": "only09",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 1,
+        "other_registered_bytes": 131072
+      },
+      "rejected_at_end": false,
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": true,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "program",
+      "closed": true,
+      "final_inputs_rechecked": false,
+      "mode": "only09",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 1,
+        "other_registered_bytes": 131072
+      },
+      "rejected_at_end": true,
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": false,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "second",
+      "closed": true,
+      "final_inputs_rechecked": false,
+      "mode": "only09",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 1,
+        "other_registered_bytes": 131072
+      },
+      "rejected_at_end": true,
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": false,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "unchanged",
+      "closed": true,
+      "final_inputs_rechecked": true,
+      "mode": "public",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 11,
+        "other_registered_bytes": 3010593
+      },
+      "rejected_at_end": false,
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": true,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "program",
+      "closed": true,
+      "final_inputs_rechecked": false,
+      "mode": "public",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 11,
+        "other_registered_bytes": 3010593
+      },
+      "rejected_at_end": true,
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": false,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "second",
+      "closed": true,
+      "final_inputs_rechecked": false,
+      "mode": "public",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 11,
+        "other_registered_bytes": 3010593
+      },
+      "rejected_at_end": true,
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": false,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "last_loader",
+      "closed": true,
+      "final_inputs_rechecked": false,
+      "mode": "public",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 11,
+        "other_registered_bytes": 3010593
+      },
+      "rejected_at_end": true,
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": false,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "unchanged",
+      "closed": true,
+      "final_inputs_rechecked": true,
+      "mode": "eight_slots",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 8,
+        "other_registered_bytes": 5505280
+      },
+      "rejected_at_end": false,
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": true,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "program",
+      "closed": true,
+      "final_inputs_rechecked": false,
+      "mode": "eight_slots",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 8,
+        "other_registered_bytes": 5505280
+      },
+      "rejected_at_end": true,
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": false,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "second",
+      "closed": true,
+      "final_inputs_rechecked": false,
+      "mode": "eight_slots",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 8,
+        "other_registered_bytes": 5505280
+      },
+      "rejected_at_end": true,
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": false,
+        "staged_files_rechecked": true
+      }
+    },
+    {
+      "buttons": 0,
+      "case": "last_loader",
+      "closed": true,
+      "final_inputs_rechecked": false,
+      "mode": "eight_slots",
+      "registration": {
+        "in_bounds_without_overlap": true,
+        "kernel_registered_bytes": 89067221,
+        "other_files": 8,
+        "other_registered_bytes": 5505280
+      },
+      "rejected_at_end": true,
+      "slot_bytes_read": 131072,
+      "stopped_before_execution": false,
+      "transition": {
+        "initial_lcd_frames": 0,
+        "initial_virtual_ns": 0,
+        "paused_verified": true,
+        "resume_requested": true,
+        "running_confirmed": true,
+        "same_process_at_end": false,
+        "staged_files_rechecked": true
+      }
+    }
+  ]
+}

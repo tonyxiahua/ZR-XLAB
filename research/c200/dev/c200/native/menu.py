@@ -200,6 +200,7 @@ class Walk:
         anchor = self.cur
         self.press("right")
         self.report["stage"] = "version_page"
+        observations = []
         for _ in range(2):
             s.need(not self.cur.listed(SETUP), "仍处于设定列表。")
             frame = self.cur
@@ -210,12 +211,22 @@ class Walk:
                 frame.rgb == self.cur.rgb and frame.seq == self.cur.seq,
                 "版本页在读取期间变化。",
             )
+            # Frame.ticks is the scanout frame counter returned by camera_clock.
+            # Keep no screenshot, OCR text, PID, path or device identifier.
+            observations.append(
+                {
+                    "scan_frames": [frame.ticks, self.cur.ticks],
+                    "composed_frames": [frame.count, self.cur.count],
+                    "heading_and_c200": True,
+                }
+            )
         self.report["version_c200_read_twice"] = True
         self.report["matches_prior_note"] = (
             s.sha(screen.PPM + self.cur.rgb) == screen.PRIOR
         )
         self.report["stage"] = "return"
         self.back_to("firmware", anchor)
+        self.report["version_observations"] = observations
         self.report["native_menu_confirmed"] = True
         self.report["stage"] = "native_menu"
 

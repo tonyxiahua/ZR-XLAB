@@ -1,8 +1,8 @@
 ## [Nikon ZR C 2.00 research and tests](research/c200/)
 
-[11 月 28–29 日上游记录、构建修复与原版入口复验](research/c200/docs/zr-main-upstream.md) · [zr-gui 和 MAIN 加载实测](research/c200/docs/zr-main-author.md) · [版本对照与同进程启动](research/c200/docs/zr-main-portable.md) · [MAIN 输入与 Z8 对照](research/c200/docs/zr-main-input.md) · [11 月 28 日文件来源](research/c200/docs/zr-nov28.md) · [装载实测](research/c200/docs/zr-main-source.md) · [复验方法](research/c200/README.md) · [语言与机内录像目标](research/c200/docs/zr-release-direction.md)
+[11 月 28–29 日 MAIN、拍摄界面与版本页](research/c200/docs/zr-main-receipts.md) · [11 月 28–29 日上游记录、构建修复与原版入口复验](research/c200/docs/zr-main-upstream.md) · [zr-gui 和 MAIN 加载实测](research/c200/docs/zr-main-author.md) · [版本对照与同进程启动](research/c200/docs/zr-main-portable.md) · [MAIN 输入与 Z8 对照](research/c200/docs/zr-main-input.md) · [11 月 28 日文件来源](research/c200/docs/zr-nov28.md) · [装载实测](research/c200/docs/zr-main-source.md) · [复验方法](research/c200/README.md) · [语言与机内录像目标](research/c200/docs/zr-release-direction.md)
 
-The November 28 proposal left the ZR launcher unchanged. The upstream launcher still expects an existing C 1.11 program. The archived ZR-XLAB version-page launcher reproduced a control socket error when the C 2.00 program was missing. The [new checks](research/c200/docs/zr-main-upstream.md) pair the launcher receipt with the simulator log and test the repaired Linux build alongside macOS. No Nikon application has booted here. This research branch contains no installable firmware. The original project description follows.
+The November 29 input table identifies the program. The version-page notes identify a screenshot. The [receipt study](research/c200/docs/zr-main-receipts.md) found no archived run binding those two identities. On Linux and macOS the original session manager ran self-written ARM64 counters. The updated launcher checks staged files before and after observation. The Nikon application has not booted here. No installable firmware is included. The original project description follows.
 
 ---
 

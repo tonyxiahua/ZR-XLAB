@@ -226,7 +226,8 @@ def test_verified_prelaunch_before_single_continue(fixture):
         f.start.confirm(f.machine, f.report)
     with pytest.raises(s.Stop):
         f.start.release(f.machine, f.report)
-    assert f.events == ["inspect", "recheck", "continue", "again"]
+    assert f.events == ["inspect", "recheck", "continue", "again", "recheck"]
+    assert f.report["final_inputs_rechecked"] is True
     assert str(f.machine.run_dir) not in json.dumps(f.report)
 
 
@@ -318,6 +319,72 @@ def test_session_replacement_cannot_complete(fixture, kind, monkeypatch):
     assert not f.report["cold_start"]["same_process_at_end"]
 
 
+@pytest.mark.parametrize(
+    "change", ["equal_size", "removed", "swapped", "report", "status", "quit"]
+)
+def test_final_input_identity_and_observations_are_one_use(fixture, change):
+    f = fixture
+    original = b"these bytes are a test"
+    f.start.kernel.write_bytes(original)
+    checked = []
+
+    def recheck():
+        checked.append(f.machine.qmp.cmd("query-status"))
+        s.need(s.digest(f.start.kernel) == s.sha(original), "test data changed")
+        if len(checked) == 2 and change == "quit":
+            f.machine.proc = None
+
+    f.start.recheck = recheck
+    f.start.release(f.machine, f.report)
+    f.report.update(
+        native_menu_confirmed=True,
+        responsive_menu_confirmed=True,
+        version_c200_read_twice=True,
+        matches_prior_note=True,
+        version_observations=[{}, {}],
+        language_probe={
+            "status": "observed",
+            "candidate_codes": ["sample"],
+            "scan_cycle": True,
+            "cycle_returned": True,
+        },
+    )
+    assert not f.report["final_inputs_rechecked"]
+    if change == "equal_size":
+        f.start.kernel.write_bytes(b"X" * len(original))
+    elif change in ("removed", "swapped"):
+        f.start.kernel.unlink()
+        if change == "swapped":
+            other = f.machine.run_dir / "other"
+            other.write_bytes(original)
+            f.start.kernel.symlink_to(other)
+    elif change == "status":
+        f.report["cold_start"] = f.report["cold_start"].copy()
+    submitted = f.report.copy() if change == "report" else f.report
+    with pytest.raises((s.Stop, FileNotFoundError)):
+        f.start.confirm(f.machine, submitted)
+    assert not f.report["cold_start"]["same_process_at_end"]
+    assert not f.report["final_inputs_rechecked"]
+    assert not f.report["native_menu_confirmed"]
+    assert not f.report["responsive_menu_confirmed"]
+    assert set(f.report).isdisjoint(
+        {"matches_prior_note", "version_c200_read_twice", "version_observations"}
+    )
+    assert f.report["language_probe"] == {
+        "status": "inconclusive",
+        "candidate_codes": [],
+        "scan_cycle": True,
+        "cycle_returned": False,
+    }
+    assert checked == (
+        [probe.PAUSED]
+        if change in ("report", "status")
+        else [probe.PAUSED, board.READY]
+    )
+    with pytest.raises(s.Stop):
+        f.start.confirm(f.machine, f.report)
+
+
 @pytest.mark.parametrize("action", ["menu", "version", "language", "survey", "timeout"])
 def test_real_observer_orders_steps_but_fixture_is_not_lcd_evidence(
     fixture, action, monkeypatch
@@ -395,7 +462,8 @@ def test_real_observer_orders_steps_but_fixture_is_not_lcd_evidence(
             order.append("version")
         if action in ("language", "survey"):
             order.append("language")
-        assert f.events == [*order, "again", "close"]
+        assert f.events == [*order, "again", "recheck", "close"]
+        assert report["final_inputs_rechecked"] is True
         assert (
             report["responsive_menu_confirmed"]
             and report["cold_start"]["same_process_at_end"]

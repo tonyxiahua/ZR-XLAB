@@ -21,7 +21,7 @@ CHANGES = ("unchanged", "program", "second", "last_loader")
 
 
 class Changed(s.Stop):
-    """A staged numeric fixture changed while QEMU was parked."""
+    """A staged numeric fixture changed at one of the two observation points."""
 
 
 def numbers(length):
@@ -41,10 +41,11 @@ def flip(path):
         path.chmod(0o400)
 
 
-def trial(local, code, header, mode, change):
+def trial(local, code, header, mode, change, *, late=False):
     s.need(
         mode in PLANS
         and change in (*CHANGES, "blank")
+        and not (late and change == "blank")
         and not (mode == "only09" and change == "last_loader"),
         "自测计划不符。",
     )
@@ -108,11 +109,21 @@ def trial(local, code, header, mode, change):
             return live.command(pr, work, kernel, fw, plugin, hold=True)
 
         def recheck():
-            if target is not None:
+            running = machine.qmp.cmd("query-status") == board.READY
+            if target is not None and running == late:
                 flip(target)
             try:
                 check()
             except Changed:
+                if late:
+                    s.need(
+                        running
+                        and board.elapsed(machine.qmp) >= 110_000_000
+                        and machine.composed_frames == 0,
+                        "结束复核必须在计数程序完成后进行。",
+                    )
+                    receipt["rejected_at_end"] = True
+                    raise
                 s.need(
                     machine.qmp.cmd("query-status") == probe.PAUSED
                     and board.elapsed(machine.qmp) == machine.composed_frames == 0,
@@ -152,7 +163,7 @@ def trial(local, code, header, mode, change):
                 frontend.check_machine(machine, fw, pr, receipt, start=gate)
             except Changed:
                 s.need(target is not None, "意外的自测输入变化。")
-        parked = target is not None
+        parked = target is not None and not late
         transition = receipt["cold_start"]
         s.need(
             receipt["process_created"]
@@ -165,7 +176,9 @@ def trial(local, code, header, mode, change):
             and transition["resume_requested"] is not parked
             and transition["staged_files_rechecked"] is not parked
             and transition["same_process_at_end"] is (change == "unchanged")
-            and receipt.get("stopped_before_execution", False) is parked,
+            and receipt.get("stopped_before_execution", False) is parked
+            and receipt.get("rejected_at_end", False) is (target is not None and late)
+            and receipt["final_inputs_rechecked"] is (change == "unchanged"),
             "计数自测启动记录不完整。",
         )
         result = {
@@ -178,6 +191,24 @@ def trial(local, code, header, mode, change):
             "buttons": 0,
         }
         access = watch.record(root, mapping.regions)
+        if late:
+            slot = access["09_main"]
+            s.need(
+                slot
+                == {
+                    "loads": paired.SLOT // 8,
+                    "bytes": paired.SLOT,
+                    "unique": paired.SLOT,
+                    "stores": 0,
+                },
+                "计数程序未完成整段读取。",
+            )
+            return {
+                **result,
+                "slot_bytes_read": slot["unique"],
+                "final_inputs_rechecked": receipt["final_inputs_rechecked"],
+                "rejected_at_end": receipt.get("rejected_at_end", False),
+            }
         if parked:
             s.need(
                 all(not any(row.values()) for row in access.values()),
@@ -204,7 +235,8 @@ def trial(local, code, header, mode, change):
         }
 
 
-def run(*, blank=False):
+def run(*, blank=False, late=False):
+    s.need(not (blank and late), "两种自测必须分别运行。")
     local = qualify.read(qualify.ORDER, order=True)
     with s.dependencies() as (root, prepare, specs), host.isolated(root):
         mapping = layout.read(specs, prepare=prepare)
@@ -213,13 +245,13 @@ def run(*, blank=False):
         )
     header = watch.header()
     trials = [
-        trial(local, code, header, mode, change)
+        trial(local, code, header, mode, change, late=late)
         for mode in PLANS
         for change in (("blank",) if blank else CHANGES)
         if not (mode == "only09" and change == "last_loader")
     ]
     return {
-        "schema": "zr-cold-numeric/1",
+        "schema": "zr-final-numeric/1" if late else "zr-cold-numeric/1",
         "board_sha256": local[1]["timed"],
         "test_program_sha256": paired.KERNEL[0],
         "camera_files": 0,
@@ -230,6 +262,12 @@ def run(*, blank=False):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in ([], ["--blank"]):
+    if sys.argv[1:] not in ([], ["--blank"], ["--late"]):
         raise SystemExit("冷启动自测不接收外部文件。")
-    print(json.dumps(run(blank=len(sys.argv) == 2), indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            run(blank="--blank" in sys.argv, late="--late" in sys.argv),
+            indent=2,
+            sort_keys=True,
+        )
+    )

@@ -284,6 +284,14 @@ def camera(a, report, *, same_inputs=None):
                 )
             finally:
                 trace(root, mapping, report)
+            s.need(
+                report.get("final_inputs_rechecked") is True
+                and report["cold_start"]["same_process_at_end"] is True,
+                "结束时未能将观测结果与本次输入对应。",
+            )
+            # checked() just confirmed this public reference again. No private
+            # file paths, camera-specific digests or screen contents are logged.
+            report["verified_main_sha256"] = s.MAIN
             if a.languages and report["language_probe"]["status"] != "observed":
                 return 3
     return 0

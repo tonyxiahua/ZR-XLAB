@@ -39,9 +39,18 @@ def check_program(path, kind):
     s.need(s.digest(path, length=length) == digest, "仅能使用固定的自写 ARM 程序。")
 
 
-def compile_programs(root):
+def compile_programs(root, *, upstream_board=None):
     # The simulator's public virtual I2C model is the sole source of this address.
-    source = lineage.pinned(lineage.BOARD)
+    if upstream_board is None:
+        source = lineage.pinned(lineage.BOARD)
+    else:
+        from dev.c200.d25 import build
+
+        s.need(
+            type(upstream_board) is bytes and s.sha(upstream_board) == build.ORIGINAL,
+            "上游模拟器板级源码与固定版本不符。",
+        )
+        source = upstream_board.decode()
     block = source[
         source.index("static int i2c_channel(") : source.index(
             "static void i2c_update_irq("

@@ -1,0 +1,28 @@
+{
+  "logs_or_artifacts_downloaded": false,
+  "observed_utc": "2026-12-25T20:47:44+00:00",
+  "schema": "zr-public-receipt-counts/1",
+  "visible": {
+    "gui": {
+      "actions/artifacts": 0,
+      "actions/runs": 0,
+      "branches": 1,
+      "releases": 0,
+      "tags": 0
+    },
+    "parent_notice": {
+      "actions/artifacts": 0,
+      "actions/runs": 0,
+      "branches": 1,
+      "releases": 0,
+      "tags": 0
+    },
+    "retained_project": {
+      "actions/artifacts": 0,
+      "actions/runs": 0,
+      "branches": 2,
+      "releases": 0,
+      "tags": 0
+    }
+  }
+}
