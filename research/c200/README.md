@@ -4,12 +4,14 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**仍缺获准在模拟器中使用的独立 MAIN。** 已核对 11 月 28–29 日的 26 份笔记与 12 月 15 日公开的 zr-gui。保留作者原版服务和板级代码，独立重编后均走到打开 MAIN 的位置，按两种名称均报告缺文件。没有验证尼康原生菜单、版本页、所有原厂语言或机身刷写。
+**仍缺获许可的独立 MAIN。** 上游 12 次提交均核对 C 1.11 的输入。11 月 28 日的 PR 没有改变这一要求。新 Linux 镜像修复了构建路径与归档缺项，Linux 与 macOS 的 32 组反例结果一致。另在 macOS 实跑 ZR-XLAB 的拍摄页和版本页入口共 24 次，发现连接错误可能掩盖 MAIN 缺失。尼康原生菜单、全部原厂语言和可刷写性均未验证。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 11 月 28–29 日与 zr-qemu | [上游与原版会话实测](docs/zr-main-upstream.md) · [Git 对象](evidence-upstream/history.json) · [工作流](evidence-upstream/ci.json) · [复核工具](dev/c200/main_source/verify_upstream.py) |
+| 无固件输入对照 | [旧容器](evidence-upstream/legacy.json) · [修复后的 Linux](evidence-upstream/linux.json) · [macOS 与原版入口](evidence-upstream/macos.json) · [独立主程序预检](evidence-portable/retry.json) |
 | 11 月 28–29 日与 zr-gui | [署名、主机条件与完整报告](docs/zr-main-author.md) · [历史对照](evidence-author/timeline.json) · [账号与事件](evidence-author/accounts.json) · [原版服务](evidence-author/host.json) |
 | 原版主机和临时虚拟卡 | [首版模拟器重编](evidence-author/pristine.json) · [独立复测](evidence-author/pristine-repeat.json) · [原版源码核对与构建](dev/c200/main_source/author_stock.py) |
 | 项目时序调整版 | [第一套](evidence-author/trace.json) · [第二套](evidence-author/trace-cold.json) · [目录扫描](evidence-author/folder.json) · [公开插图对照](evidence-author/screens.json) · [复验入口](dev/c200/main_source/author.py) |
@@ -34,6 +36,7 @@ Run from the repository root with Python 3.12. The checks below read the archive
 ```sh
 cd research/c200
 shasum -a 256 -c SHA256SUMS
+python3.12 -I -B dev/c200/main_source/verify_upstream.py evidence-upstream
 python3.12 -I -B dev/c200/main_source/verify_author.py evidence-author
 python3.12 -I -B dev/c200/main_source/verify_cold.py evidence-portable
 python3.12 -I -B dev/c200/main_source/verify_input.py evidence-input
@@ -44,7 +47,7 @@ python3.12 -I -B dev/c200/origins/verify.py sources-check
 python3.12 -I -B dev/c200/d25/verify.py previous
 ```
 
-For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. This research snapshot passed 930 tests in this directory.
+For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. This research snapshot passed 972 tests in this directory.
 
 ```sh
 python3.12 -m venv .venv
@@ -53,6 +56,8 @@ python3.12 -m venv .venv
 ```
 
 ## Reproducing the board tests
+
+The [upstream checks](docs/zr-main-upstream.md#如何复核) compare the fixed Git trees, run negative input tests on Linux and macOS and independently exercise both historical host modes with the application absent. The last ten local preflights matched the earlier portable record exactly and reuse that file.
 
 The [GUI tests](docs/zr-main-author.md#如何复核) distinguish an HTTP status response from a running guest. The optional `--trace` control uses only an empty directory and a test pattern. It runs a locally qualified QEMU build and checks where it stops. The optional `--pristine` check uses the pinned QEMU source archive, rebuilds the original zr-gui board, and repeats the file checks with a temporary blank virtual card. The historical screenshots are a separate recognition test.
 

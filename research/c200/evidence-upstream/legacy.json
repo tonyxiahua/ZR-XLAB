@@ -1,0 +1,48 @@
+{
+  "archive": null,
+  "binary_sha256": "5815e6c6c92c625fc82ed3b3907119b61cd09ce12986752d53e0d48a5b903481",
+  "board": null,
+  "camera_files": 0,
+  "compiled_inventory_sha256": "04ab624d014c3b1b644d48298f719bba4b06aacdda5a9a9e2abd6b3da5edd519",
+  "controls": {
+    "main10": {
+      "empty": {
+        "exit": 1,
+        "input_opens": 0,
+        "stop": "legacy_manifest"
+      }
+    },
+    "photo": {
+      "empty": {
+        "exit": 1,
+        "input_opens": 0,
+        "stop": "legacy_manifest"
+      }
+    },
+    "preview": {
+      "empty": {
+        "exit": 1,
+        "input_opens": 0,
+        "stop": "legacy_manifest"
+      }
+    },
+    "r3d": {
+      "empty": {
+        "exit": 1,
+        "input_opens": 0,
+        "stop": "legacy_manifest"
+      }
+    }
+  },
+  "disposable_preview_sha256": null,
+  "guest_program_started": false,
+  "manifest_path_live": false,
+  "native_menu_confirmed": false,
+  "native_menu_frames": 0,
+  "preview_sha256": "8df16b647c3be53601e85555178b8850a00d65cbbe31935dd753ead7d9e88804",
+  "schema": "zr-upstream-host/1",
+  "stock_inputs_sha256": "1f79f89b70abb8eb8c20f1e052c723bd119891fb703892843301b20dfc96c75d",
+  "system": "linux",
+  "test_pattern_sha256": "93cb9fb7747f69d22c0b2d191507afd706971be85d523d7a81d2a3317afcc60a",
+  "upstream_files_unchanged": true
+}

@@ -1,0 +1,356 @@
+{
+  "proposal_2": {
+    "commit": "657f22fc52c54bb28ffb70e2ed33b17811f35a92",
+    "committed_utc": "2026-11-28T06:25:35+00:00",
+    "delta": {
+      "publication-manifest.json": "M",
+      "tests/test_isobmff_raw_index.py": "A",
+      "tools/audit_publication.py": "M",
+      "tools/isobmff_raw_index.py": "M"
+    },
+    "parent": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+    "preflight_identical": true,
+    "unchanged_paths": 286,
+    "unchanged_qemu_tree": true
+  },
+  "schema": "zr-upstream-history/1",
+  "upstream": {
+    "checked": [
+      {
+        "checks_postshot_timeout": false,
+        "commit": "ab3c4ca30dd36612c080960d369506d017c465c7",
+        "committed": "2026-10-13T20:16:41+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "733b18ae5754711276d9a25a30a41daad1ce13bf",
+          "tools/zr/contract_guest.py": "6560dd096610c58bb79e6a04b6c8a6b3854c0b3e",
+          "tools/zr/probe.py": "b4271a13fd325d6f60f2c51519e2270559d1f210",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "02115910764d8e3b0206c6b22f9e6094af6213f3",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "9fe77d73504ff0ac05f755fa4eb1039caf4ddeb6"
+        }
+      },
+      {
+        "checks_postshot_timeout": false,
+        "commit": "07058c01c70f56c302f2d43bad157c6cd20a8604",
+        "committed": "2026-10-13T22:24:23+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "db6543b85bfd07a7584643030fd30329a9537cd4",
+          "tools/zr/contract_guest.py": "6560dd096610c58bb79e6a04b6c8a6b3854c0b3e",
+          "tools/zr/probe.py": "b4271a13fd325d6f60f2c51519e2270559d1f210",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "b8de1fd45524e78d4aee23ee1c2b91c99eb5f8c0",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "9fe77d73504ff0ac05f755fa4eb1039caf4ddeb6"
+        }
+      },
+      {
+        "checks_postshot_timeout": false,
+        "commit": "aa9f58cf35a088f2764e0c5f3c8388246888c960",
+        "committed": "2026-10-14T05:42:26+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "2088b5a836787ec459dbf90fb2c7423ecc4c0781",
+          "tools/zr/contract_guest.py": "6560dd096610c58bb79e6a04b6c8a6b3854c0b3e",
+          "tools/zr/probe.py": "b4271a13fd325d6f60f2c51519e2270559d1f210",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "bb4bef6a0f5a743e999aefbad19092e3f4959a93",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "9fe77d73504ff0ac05f755fa4eb1039caf4ddeb6"
+        }
+      },
+      {
+        "checks_postshot_timeout": false,
+        "commit": "22d9049eb4f586c45f3fbf769454b55e35a8db3b",
+        "committed": "2026-10-14T07:30:51+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "d779d8031111ba8b64dd0351c32a4528e98e19d0",
+          "tools/zr/contract_guest.py": "6560dd096610c58bb79e6a04b6c8a6b3854c0b3e",
+          "tools/zr/probe.py": "b4271a13fd325d6f60f2c51519e2270559d1f210",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "4d8e81bb9cec6dcb2505360c03cbbbe19f0b24f2",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "9fe77d73504ff0ac05f755fa4eb1039caf4ddeb6"
+        }
+      },
+      {
+        "checks_postshot_timeout": false,
+        "commit": "3e0874f0f5906651c6c262dccb99740d71c2aadc",
+        "committed": "2026-10-14T08:32:57+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "d779d8031111ba8b64dd0351c32a4528e98e19d0",
+          "tools/zr/contract_guest.py": "6560dd096610c58bb79e6a04b6c8a6b3854c0b3e",
+          "tools/zr/probe.py": "b4271a13fd325d6f60f2c51519e2270559d1f210",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "4d8e81bb9cec6dcb2505360c03cbbbe19f0b24f2",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "9fe77d73504ff0ac05f755fa4eb1039caf4ddeb6"
+        }
+      },
+      {
+        "checks_postshot_timeout": false,
+        "commit": "f9cc5d1f0c7dc06c275a08c16f668c6eb087869b",
+        "committed": "2026-10-14T08:46:34+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "d779d8031111ba8b64dd0351c32a4528e98e19d0",
+          "tools/zr/contract_guest.py": "6560dd096610c58bb79e6a04b6c8a6b3854c0b3e",
+          "tools/zr/probe.py": "b4271a13fd325d6f60f2c51519e2270559d1f210",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "4d8e81bb9cec6dcb2505360c03cbbbe19f0b24f2",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "9fe77d73504ff0ac05f755fa4eb1039caf4ddeb6"
+        }
+      },
+      {
+        "checks_postshot_timeout": false,
+        "commit": "1c07d6d5b04b73544aaac36b3e78999c68bf7893",
+        "committed": "2026-10-14T09:39:11+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "d779d8031111ba8b64dd0351c32a4528e98e19d0",
+          "tools/zr/contract_guest.py": "6560dd096610c58bb79e6a04b6c8a6b3854c0b3e",
+          "tools/zr/probe.py": "b4271a13fd325d6f60f2c51519e2270559d1f210",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "4d8e81bb9cec6dcb2505360c03cbbbe19f0b24f2",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "9fe77d73504ff0ac05f755fa4eb1039caf4ddeb6"
+        }
+      },
+      {
+        "checks_postshot_timeout": false,
+        "commit": "a3f4e1f8a3422d639df1383e839417eaac4937ac",
+        "committed": "2026-10-14T09:58:07+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "d779d8031111ba8b64dd0351c32a4528e98e19d0",
+          "tools/zr/contract_guest.py": "6560dd096610c58bb79e6a04b6c8a6b3854c0b3e",
+          "tools/zr/probe.py": "b4271a13fd325d6f60f2c51519e2270559d1f210",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "4d8e81bb9cec6dcb2505360c03cbbbe19f0b24f2",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "9fe77d73504ff0ac05f755fa4eb1039caf4ddeb6"
+        }
+      },
+      {
+        "checks_postshot_timeout": false,
+        "commit": "b4f8e3eb722ccbf7aa7f86352c39df1889fe1300",
+        "committed": "2026-10-14T11:12:06+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "5aeec7dcf2cbdf6c78ab0c59ae372a0b9bb3d15a",
+          "tools/zr/contract_guest.py": "6560dd096610c58bb79e6a04b6c8a6b3854c0b3e",
+          "tools/zr/probe.py": "b4271a13fd325d6f60f2c51519e2270559d1f210",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "4d8e81bb9cec6dcb2505360c03cbbbe19f0b24f2",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "9fe77d73504ff0ac05f755fa4eb1039caf4ddeb6"
+        }
+      },
+      {
+        "checks_postshot_timeout": true,
+        "commit": "8a00ceda6a7111e5e08220f9cc3889f57fce9d0f",
+        "committed": "2026-10-16T12:19:41+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "ec680ce14dc008f37161874d0b7becdfb927ca83",
+          "tools/zr/contract_guest.py": "2fe725129947bd622add09283cc3c07680c5235b",
+          "tools/zr/probe.py": "17ac5545f3ff4db4d3d64481f65d59bf29e2344a",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "33ef226b78294eb2c7d6b701a4e16173a65fe0ef",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "ff155467c229afcef370d6216519e7a03fee73c7"
+        }
+      },
+      {
+        "checks_postshot_timeout": true,
+        "commit": "11560720b40d87dedae353108842a77aeb1d8593",
+        "committed": "2026-10-23T10:10:12+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "ec680ce14dc008f37161874d0b7becdfb927ca83",
+          "tools/zr/contract_guest.py": "2fe725129947bd622add09283cc3c07680c5235b",
+          "tools/zr/probe.py": "17ac5545f3ff4db4d3d64481f65d59bf29e2344a",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "33ef226b78294eb2c7d6b701a4e16173a65fe0ef",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "ff155467c229afcef370d6216519e7a03fee73c7"
+        }
+      },
+      {
+        "checks_postshot_timeout": true,
+        "commit": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+        "committed": "2026-10-23T10:13:32+08:00",
+        "preflight_source_blobs": {
+          "docs/zr-inputs.md": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+          "tools/run_zr.py": "ec680ce14dc008f37161874d0b7becdfb927ca83",
+          "tools/zr/contract_guest.py": "2fe725129947bd622add09283cc3c07680c5235b",
+          "tools/zr/probe.py": "17ac5545f3ff4db4d3d64481f65d59bf29e2344a",
+          "tools/zr/probe_zr_boot.py": "26515bf7547595aaa3251f2fea70135b148eb86c",
+          "tools/zr/probe_zr_mcu.py": "33ef226b78294eb2c7d6b701a4e16173a65fe0ef",
+          "tools/zr/profiles/zr-native-preview.json": "766bd96bcf9c98c9d87aa1b9e8638050828e6b40",
+          "tools/zr/zr_key_sequence.py": "ff155467c229afcef370d6216519e7a03fee73c7"
+        }
+      }
+    ],
+    "file_count_at_tip": 289,
+    "main_bytes_declared": 88157349,
+    "main_sha256_checked": "9ac53c082e1d7cc841c458465c08bb49223b36cf9d381b8206076751d7b42c8f",
+    "variants": {
+      "docs/zr-inputs.md": 1,
+      "tools/run_zr.py": 6,
+      "tools/zr/contract_guest.py": 2,
+      "tools/zr/probe.py": 2,
+      "tools/zr/probe_zr_boot.py": 1,
+      "tools/zr/probe_zr_mcu.py": 5,
+      "tools/zr/profiles/zr-native-preview.json": 1,
+      "tools/zr/zr_key_sequence.py": 2
+    }
+  },
+  "xlab": {
+    "artifacts_by_basename_present": {
+      "build-manifest.json": false,
+      "c200-roms-manifest.json": false,
+      "c200_boot_receipt.json": false,
+      "d2_4_ui_receipt.json": false,
+      "d2_5_update_page_receipt.json": false,
+      "emu02_qualification_receipt.json": false,
+      "screen-019-firmware_version_final.png": false,
+      "screen-019-firmware_version_final.ppm": false
+    },
+    "counts_by_session_date": {
+      "28": {
+        "07058c01": 0,
+        "11560720": 0,
+        "1c07d6d5": 0,
+        "22d9049e": 0,
+        "2a575f28": 0,
+        "3816aedf": 0,
+        "3e0874f0": 0,
+        "8a00ceda": 0,
+        "9ac53c08": 0,
+        "a188b372": 0,
+        "a3f4e1f8": 0,
+        "aa9f58cf": 0,
+        "ab3c4ca3": 0,
+        "b4f8e3eb": 0,
+        "build-manifest.json": 0,
+        "c200-roms-manifest.json": 0,
+        "c200_boot_receipt.json": 0,
+        "d2_4_ui_receipt.json": 0,
+        "d2_5_update_page_receipt.json": 0,
+        "eg2210_0200i0.b": 3,
+        "emu02_qualification_receipt.json": 0,
+        "f9cc5d1f": 0,
+        "probe_zr_boot.py": 1,
+        "probe_zr_mcu.py": 0,
+        "run_zr.py": 0,
+        "screen-019-firmware_version_final.png": 0,
+        "screen-019-firmware_version_final.ppm": 0,
+        "zr-native-preview.json": 0,
+        "zr_mcu_peer.py": 0,
+        "zr_qemu_session.py": 0
+      },
+      "29": {
+        "07058c01": 0,
+        "11560720": 0,
+        "1c07d6d5": 0,
+        "22d9049e": 0,
+        "2a575f28": 2,
+        "3816aedf": 1,
+        "3e0874f0": 0,
+        "8a00ceda": 0,
+        "9ac53c08": 0,
+        "a188b372": 3,
+        "a3f4e1f8": 0,
+        "aa9f58cf": 0,
+        "ab3c4ca3": 0,
+        "b4f8e3eb": 0,
+        "build-manifest.json": 1,
+        "c200-roms-manifest.json": 2,
+        "c200_boot_receipt.json": 2,
+        "d2_4_ui_receipt.json": 1,
+        "d2_5_update_page_receipt.json": 1,
+        "eg2210_0200i0.b": 19,
+        "emu02_qualification_receipt.json": 1,
+        "f9cc5d1f": 0,
+        "probe_zr_boot.py": 0,
+        "probe_zr_mcu.py": 0,
+        "run_zr.py": 0,
+        "screen-019-firmware_version_final.png": 1,
+        "screen-019-firmware_version_final.ppm": 1,
+        "zr-native-preview.json": 0,
+        "zr_mcu_peer.py": 4,
+        "zr_qemu_session.py": 2
+      }
+    },
+    "early_report_qemu_sha256": "2a575f28a7b5425e3cce30a4b9c639c822a6c61e906abaaa751a037a13ecdb20",
+    "full_ids": {
+      "host": [
+        [
+          "docs/zr-qemu-c200-boot.md",
+          14
+        ]
+      ],
+      "main": [
+        [
+          "docs/zr-qemu-c200-inputs.md",
+          35
+        ]
+      ],
+      "revision": [
+        [
+          "docs/zr-qemu-c200-boot.md",
+          13
+        ],
+        [
+          "docs/zr-qemu-c200-inputs.md",
+          14
+        ]
+      ]
+    },
+    "public_snapshots": [
+      "f80ad885131dbbaabd9d6292f7b83b951af68157",
+      "d8a23844d2c8f351ed89c6c146922aca0ce59e57",
+      "ce45e335d2e764b6600d47bb0d9824ee7511c560"
+    ],
+    "revision_and_binary_prefix_same_line": [
+      [
+        "2026-11-29-option-a-step1-step2.md",
+        28
+      ],
+      [
+        "2026-11-29-option-a-step3-boot.md",
+        25
+      ]
+    ],
+    "unchanged_document_count": 28,
+    "version_page_note_references": [
+      [
+        "c200-roms-manifest.json",
+        13
+      ],
+      [
+        "d2_5_update_page_receipt.json",
+        14
+      ],
+      [
+        "screen-019-firmware_version_final.png",
+        22
+      ],
+      [
+        "screen-019-firmware_version_final.ppm",
+        22
+      ],
+      [
+        "zr_mcu_peer.py",
+        13
+      ]
+    ],
+    "xlab": "f80ad885131dbbaabd9d6292f7b83b951af68157"
+  }
+}

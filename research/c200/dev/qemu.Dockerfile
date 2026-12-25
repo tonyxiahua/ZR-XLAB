@@ -14,8 +14,29 @@ RUN chown 1000:1000 /src
 USER 1000:1000
 ENV HOME=/tmp
 RUN sh tests/run.sh
-# Discard the upstream tarball and object tree with the temporary build mount.
-RUN --mount=type=tmpfs,target=/tmp ln -s /tmp/qbuild .build && mkdir /tmp/qbuild && \
+# build.py records the resolved work directory. Keep it identical at build
+# and runtime, including the sources read by shared_z9_build.archive().
+RUN --mount=type=tmpfs,target=/src/.build \
     python3 tools/build.py --work-dir .build --jobs 2 && \
-    unlink .build && mkdir -p .build/build && cp /tmp/qbuild/build/qemu-system-aarch64 .build/build/
+    mkdir -p .installed/build .installed/qemu-10.2.4/hw/arm && \
+    cp .build/build/qemu-system-aarch64 .installed/build/ && \
+    cp .build/qemu-10.2.4/hw/arm/nikon-*.[ch] .installed/qemu-10.2.4/hw/arm/
+RUN mv .installed .build
+# Use the original validator and archiver without starting a guest.
+RUN python3 -I -B - <<'PY'
+import os, sys, tempfile
+from pathlib import Path
+from types import SimpleNamespace
+
+os.environ.update(WL_ZR_WORK="/src/.build", WL_ZR_FIRMWARE="/dev/null")
+sys.path.insert(0, "/src/tools/zr")
+import shared_z9_build
+
+with tempfile.TemporaryDirectory() as directory:
+    receipt = shared_z9_build.validate()
+    shared_z9_build.archive(SimpleNamespace(out=Path(directory), data={}), receipt)
+    copied = [p for p in Path(directory).rglob("*") if p.is_file()]
+    if len(copied) != 70 or len(receipt["compiled_sources"]) != 29:
+        raise RuntimeError("Incomplete ZR build archive")
+PY
 CMD ["sh","-ec","python3 tools/smoke_qemu.py .build/build/qemu-system-aarch64 && python3 tools/check_video_options.py --qemu .build/build/qemu-system-aarch64 --output /tmp/video-options.json && cat /tmp/video-options.json"]

@@ -1,0 +1,674 @@
+{
+  "board": "44c8a749da37535a1bf025d49132355b84cda01adca411c1d5518230f22d3471",
+  "historical_peer": {
+    "binary_sha256": "ed9899d0b2ede9c63029c6148b918e31272684523a466886f190a5bf38d72e3b",
+    "camera_files": 0,
+    "checks": {
+      "firmware-version": {
+        "09": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "0C": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": true,
+          "socket_error": true,
+          "stop": "missing_main"
+        },
+        "13": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "43": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "50": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "56": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "5A": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "62": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "64": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "alias": {
+          "exit": 2,
+          "item_count": 0,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": true,
+          "socket_error": true,
+          "stop": "missing_main"
+        },
+        "empty": {
+          "exit": 2,
+          "item_count": 0,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": true,
+          "socket_error": true,
+          "stop": "missing_main"
+        },
+        "no-manifest": {
+          "exit": 2,
+          "item_count": null,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_manifest"
+        }
+      },
+      "shooting-ui": {
+        "09": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "0C": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": true,
+          "socket_error": true,
+          "stop": "missing_main"
+        },
+        "13": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "43": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "50": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "56": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "5A": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "62": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "64": {
+          "exit": 2,
+          "item_count": 1,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_listed_file"
+        },
+        "alias": {
+          "exit": 2,
+          "item_count": 0,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": true,
+          "socket_error": true,
+          "stop": "missing_main"
+        },
+        "empty": {
+          "exit": 2,
+          "item_count": 0,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": true,
+          "socket_error": true,
+          "stop": "missing_main"
+        },
+        "no-manifest": {
+          "exit": 2,
+          "item_count": null,
+          "peer_ids": [
+            "0x13",
+            "0x43",
+            "0x50",
+            "0x56",
+            "0x5a",
+            "0x62",
+            "0x64",
+            "0x9"
+          ],
+          "qemu_log": false,
+          "socket_error": false,
+          "stop": "missing_manifest"
+        }
+      }
+    },
+    "commit": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+    "guest_program_started": false,
+    "host_source_sha256": {
+      "tools/zr_mcu_deliver.py": "f369a5c904b5b8414089ac41a187e33deaf8a1e1f57debf58db6624ab2cdc95f",
+      "tools/zr_mcu_frames.py": "f5175a3f63b2d0e964993cbc9673f071ff0c8a62a2e26fd17f11b364d2a90457",
+      "tools/zr_mcu_peer.py": "3333ea535bbdbbbf3982d320f5dd5c3788c47eacf3e62f46a1c82af4eb63f5f9",
+      "tools/zr_qemu_session.py": "8959aadd004d81c8ee5a90ae0172758d2e010fff73b05cc797d282113a28464a"
+    },
+    "native_menu_confirmed": false,
+    "native_menu_frames": 0,
+    "schema": "zr-upstream-peer/1"
+  },
+  "qemu_source": "821b545b92f165e57dddccac5077d76d4d436a226595b8813ad59306bbfd0746",
+  "revision": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+  "runner": {
+    "archive": {
+      "all_identical": true,
+      "compiled_sources": 29,
+      "he_sources": 40,
+      "manifest": 1
+    },
+    "binary_sha256": "ed9899d0b2ede9c63029c6148b918e31272684523a466886f190a5bf38d72e3b",
+    "board": {
+      "advertised": 260,
+      "cpu_paused_requested": true,
+      "machine_options_sha256": "639773b4ac450e3b733fa5eceec4912f965a06d3c4f7a1b1666c9d6aeeb3a40d",
+      "observations": {
+        "eg2210_0200i0.b": [
+          {
+            "exit": 1,
+            "icount": false,
+            "stop": "clock"
+          },
+          {
+            "exit": 1,
+            "icount": true,
+            "stop": "missing_main"
+          }
+        ],
+        "main-c200.bin": [
+          {
+            "exit": 1,
+            "icount": false,
+            "stop": "clock"
+          },
+          {
+            "exit": 1,
+            "icount": true,
+            "stop": "missing_main"
+          }
+        ]
+      },
+      "resources_supplied": 0,
+      "selected": 45,
+      "selected_missing": 0
+    },
+    "camera_files": 0,
+    "compiled_inventory_sha256": "04ab624d014c3b1b644d48298f719bba4b06aacdda5a9a9e2abd6b3da5edd519",
+    "controls": {
+      "main10": {
+        "empty": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "missing": {
+          "exit": 2,
+          "input_opens": 0,
+          "stop": "path"
+        },
+        "zeros_alias": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_c111": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_c200": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_update_length": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        }
+      },
+      "photo": {
+        "empty": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "missing": {
+          "exit": 2,
+          "input_opens": 0,
+          "stop": "path"
+        },
+        "zeros_alias": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_c111": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_c200": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_update_length": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        }
+      },
+      "preview": {
+        "empty": {
+          "exit": 1,
+          "input_opens": 0,
+          "stop": "continuous"
+        },
+        "missing": {
+          "exit": 2,
+          "input_opens": 0,
+          "stop": "path"
+        },
+        "zeros_alias": {
+          "exit": 1,
+          "input_opens": 0,
+          "stop": "continuous"
+        },
+        "zeros_c111": {
+          "exit": 1,
+          "input_opens": 0,
+          "stop": "continuous"
+        },
+        "zeros_c200": {
+          "exit": 1,
+          "input_opens": 0,
+          "stop": "continuous"
+        },
+        "zeros_update_length": {
+          "exit": 1,
+          "input_opens": 0,
+          "stop": "continuous"
+        }
+      },
+      "preview_1": {
+        "empty": {
+          "exit": 2,
+          "input_opens": 0,
+          "stop": "timeout"
+        }
+      },
+      "preview_2": {
+        "empty": {
+          "exit": 2,
+          "input_opens": 0,
+          "stop": "focus"
+        }
+      },
+      "preview_3": {
+        "empty": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "missing": {
+          "exit": 2,
+          "input_opens": 0,
+          "stop": "path"
+        },
+        "zeros_alias": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_c111": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_c200": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_update_length": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        }
+      },
+      "r3d": {
+        "empty": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "missing": {
+          "exit": 2,
+          "input_opens": 0,
+          "stop": "path"
+        },
+        "zeros_alias": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_c111": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_c200": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        },
+        "zeros_update_length": {
+          "exit": 1,
+          "input_opens": 1,
+          "stop": "identity"
+        }
+      }
+    },
+    "disposable_preview_sha256": "0e80118aecaaa865fa66eeeaa1af738c032cfff1f43254070c38f25b49e7d137",
+    "guest_program_started": false,
+    "manifest_path_live": true,
+    "native_menu_confirmed": false,
+    "native_menu_frames": 0,
+    "preview_sha256": "8df16b647c3be53601e85555178b8850a00d65cbbe31935dd753ead7d9e88804",
+    "schema": "zr-upstream-host/1",
+    "stock_inputs_sha256": "1f79f89b70abb8eb8c20f1e052c723bd119891fb703892843301b20dfc96c75d",
+    "system": "darwin",
+    "test_pattern_sha256": "93cb9fb7747f69d22c0b2d191507afd706971be85d523d7a81d2a3317afcc60a",
+    "upstream_files_unchanged": true
+  },
+  "schema": "zr-upstream-macos/1",
+  "signature": {
+    "installed_bytes_identical": true,
+    "installed_strict_exit": 0,
+    "original_resource_diagnostic": true,
+    "original_strict_exit": 1,
+    "original_verification_exit": 0
+  }
+}

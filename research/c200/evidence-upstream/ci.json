@@ -1,0 +1,223 @@
+{
+  "artifacts": 0,
+  "branches": {
+    "main": "a188b3726b91eab6ae7ea217d0550f62887d10cf"
+  },
+  "checked_utc": "2026-12-25",
+  "forks": [
+    {
+      "created_at": "2026-12-15T12:40:49Z",
+      "is_gui": true,
+      "is_pr_source": false,
+      "pushed_at": "2026-12-15T12:47:08Z"
+    },
+    {
+      "created_at": "2026-11-28T06:27:59Z",
+      "is_gui": false,
+      "is_pr_source": true,
+      "pushed_at": "2026-11-28T06:28:02Z"
+    }
+  ],
+  "issue_1": [
+    {
+      "created_at": "2026-11-27T23:32:38Z",
+      "id": 7230221427,
+      "same_public_account_as_parent": true,
+      "same_public_account_as_pr": false
+    }
+  ],
+  "main_tip": {
+    "artifacts": 0,
+    "count": 1,
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Run actions/setup-python@v5",
+        "success"
+      ],
+      [
+        "Dependencies",
+        "success"
+      ],
+      [
+        "Reviewed source and history",
+        "success"
+      ],
+      [
+        "Synthetic contracts",
+        "success"
+      ],
+      [
+        "Build pinned QEMU overlay",
+        "success"
+      ],
+      [
+        "Firmware-free realization",
+        "success"
+      ],
+      [
+        "Shared video options, default off and immutable",
+        "success"
+      ],
+      [
+        "Authored service-core event program",
+        "success"
+      ],
+      [
+        "Post Run actions/setup-python@v5",
+        "success"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ]
+  },
+  "pull_2": {
+    "base": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+    "changed_files": 4,
+    "commits": 1,
+    "created_at": "2026-11-28T06:28:18Z",
+    "head": "657f22fc52c54bb28ffb70e2ed33b17811f35a92",
+    "merged_at": null,
+    "state": "open"
+  },
+  "pull_request": {
+    "artifacts": 0,
+    "count": 0,
+    "steps": []
+  },
+  "releases": 0,
+  "runs": [
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-13T12:17:07Z",
+      "event": "push",
+      "head_sha": "ab3c4ca30dd36612c080960d369506d017c465c7",
+      "id": 38396167480,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-13T14:24:48Z",
+      "event": "push",
+      "head_sha": "07058c01c70f56c302f2d43bad157c6cd20a8604",
+      "id": 38413121832,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-13T21:42:45Z",
+      "event": "push",
+      "head_sha": "aa9f58cf35a088f2764e0c5f3c8388246888c960",
+      "id": 38472637213,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-13T23:31:11Z",
+      "event": "push",
+      "head_sha": "22d9049eb4f586c45f3fbf769454b55e35a8db3b",
+      "id": 38484737754,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-14T00:33:16Z",
+      "event": "push",
+      "head_sha": "3e0874f0f5906651c6c262dccb99740d71c2aadc",
+      "id": 38490833177,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-14T00:46:53Z",
+      "event": "push",
+      "head_sha": "f9cc5d1f0c7dc06c275a08c16f668c6eb087869b",
+      "id": 38492087139,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-14T01:39:31Z",
+      "event": "push",
+      "head_sha": "1c07d6d5b04b73544aaac36b3e78999c68bf7893",
+      "id": 38496906216,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-14T01:58:26Z",
+      "event": "push",
+      "head_sha": "a3f4e1f8a3422d639df1383e839417eaac4937ac",
+      "id": 38498571313,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-14T03:12:29Z",
+      "event": "push",
+      "head_sha": "b4f8e3eb722ccbf7aa7f86352c39df1889fe1300",
+      "id": 38505047469,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-16T04:20:17Z",
+      "event": "push",
+      "head_sha": "8a00ceda6a7111e5e08220f9cc3889f57fce9d0f",
+      "id": 38850097293,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-23T02:10:59Z",
+      "event": "push",
+      "head_sha": "11560720b40d87dedae353108842a77aeb1d8593",
+      "id": 39888166943,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-10-23T02:14:14Z",
+      "event": "push",
+      "head_sha": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+      "id": 39888464225,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    },
+    {
+      "conclusion": "action_required",
+      "created_at": "2026-11-28T06:28:22Z",
+      "event": "pull_request",
+      "head_sha": "657f22fc52c54bb28ffb70e2ed33b17811f35a92",
+      "id": 46116752882,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1
+    }
+  ],
+  "schema": "zr-upstream-ci/1",
+  "tags": 0
+}
