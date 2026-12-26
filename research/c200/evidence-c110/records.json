@@ -1,0 +1,214 @@
+{
+  "date_utc": "2026-12-26",
+  "scope": "Public text provenance, Git metadata, Nikon open-source archive inventories and local file metadata. No camera application, simulator or synthetic guest was run.",
+  "xlab": {
+    "snapshots": [
+      {
+        "commit": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+        "committed_utc": "2026-12-07T05:14:03Z",
+        "tree": "aa57fe6ac3cce1e211b4c514d42765b29a03554b",
+        "parents": 1
+      },
+      {
+        "commit": "d8a23844d2c8f351ed89c6c146922aca0ce59e57",
+        "committed_utc": "2026-12-07T05:12:42Z",
+        "tree": "1d60e989de026b0ce703b952b45d86aef9dcdf75",
+        "parents": 1
+      },
+      {
+        "commit": "ce45e335d2e764b6600d47bb0d9824ee7511c560",
+        "committed_utc": "2026-12-07T05:10:36Z",
+        "tree": "d54896b47b0a13b2ad742a9181df9f5678c42c49",
+        "parents": 0
+      }
+    ],
+    "old_full_name_text_search": {
+      "files_per_tree": 5,
+      "distinct_matching_lines_per_tree": 6,
+      "occurrences_per_tree": 7,
+      "unique_archived_versions_of_each_record": 1,
+      "records": [
+        {
+          "role": "research summary",
+          "research_date_label": "2026-11-27",
+          "research_label_lines": [
+            6,
+            327
+          ],
+          "move_note_line": 3,
+          "move_date": "2026-12-05",
+          "old_name_lines": [
+            18
+          ],
+          "section_marked_unverified_line": 11,
+          "explicit_c110_literal_on_name_line": false
+        },
+        {
+          "role": "dated session",
+          "session_label": "2026-11-27",
+          "old_name_lines": [],
+          "older_size_lines": [
+            65,
+            69,
+            217,
+            294
+          ],
+          "version_111_lines": [
+            135,
+            137
+          ],
+          "explicit_c110_literal_in_record": false
+        },
+        {
+          "role": "verification note",
+          "session_label": "2026-11-28",
+          "old_name_lines": [
+            130,
+            188
+          ],
+          "occurrences_on_line_188": 2,
+          "explicit_c110_on_lines": [
+            130,
+            188
+          ]
+        },
+        {
+          "role": "comment in a source file",
+          "claim_lines": [
+            67,
+            68
+          ],
+          "claim_date_mentioned": "2026-11-28",
+          "old_name_lines": [
+            71
+          ],
+          "url_or_contiguous_64_hex_digest_on_lines_67_to_71": false
+        },
+        {
+          "role": "later document A",
+          "document_date_label": "2026-11-29",
+          "old_name_lines": [
+            88
+          ]
+        },
+        {
+          "role": "later document B",
+          "document_date_label": "2026-11-30",
+          "old_name_lines": [
+            461
+          ]
+        }
+      ],
+      "interpretation": "Labels describe archived records. They do not timestamp the introduction or verification of each line."
+    }
+  },
+  "declarations": {
+    "scope": "The four document paths in the preceding reference report, in each commit reachable from the four fixed main tips. A missing path is counted separately. File identity checked with git hash-object --no-filters against the Git tree.",
+    "total_revision_rows": 38,
+    "unique_commits": 26,
+    "common_qemu_gui_commits": 12,
+    "rows": [
+      {
+        "repository": "WonderLantern/zr-qemu",
+        "revision": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+        "document": "docs/zr-inputs.md",
+        "revisions": 12,
+        "present": 12,
+        "absent": 0,
+        "unique_git_file_object": "1cd4bebd33bdfb8192ab12494a3180b648f4a5c0",
+        "sha256_of_document": "715d5a3510ef8c175aa67178498c5f0c7bf3f3310d3755041fd9e65e7ba4072e",
+        "c110_name_appears": false
+      },
+      {
+        "repository": "Anasshlaibi/nikon-zr-opengate-lab",
+        "revision": "277bdd9fb9dbd8d6fca6e6cc9bea92609c8cc02c",
+        "document": "firmware/original/MANIFEST.json",
+        "revisions": 9,
+        "present": 9,
+        "absent": 0,
+        "unique_git_file_object": "571cf20559efcb6b47aeb1afbe671982447cdeda",
+        "sha256_of_document": "44dffd3e3c4c22a314e4d39b627fb51f5666d29bb431315fb263944bd3ece26b",
+        "c110_name_appears": false
+      },
+      {
+        "repository": "tonyxiahua/ZR-XLAB",
+        "revision": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+        "document": "docs/zr-qemu-c200-inputs.md",
+        "revisions": 3,
+        "present": 3,
+        "absent": 0,
+        "unique_git_file_object": "51938c9563b2dcba15da6a5be5e1d49a03af1e6b",
+        "sha256_of_document": "6ce4986e84f43cd0cd142586030cd3bbbe23466ea6589ecff59915e8de7adfe5",
+        "c110_name_appears": false
+      },
+      {
+        "repository": "kaconAh/zr-gui",
+        "revision": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+        "document": "docs/firmware-files.md",
+        "revisions": 14,
+        "present": 2,
+        "absent": 12,
+        "unique_git_file_object": "ee31f053dcacf9cb5ea656fa178feac5a6228413",
+        "sha256_of_document": "34c406e7c570d9bcdf9ef6082c895040f5972f45d691967b22bc7acb38025b85",
+        "c110_name_appears": false
+      }
+    ]
+  },
+  "upstream_review": {
+    "reachable_commits": 12,
+    "matched_c110_name_in_git_grep_text": 0,
+    "matched_c110_version_stem_in_git_grep_text": 0,
+    "c111_size_literal_present_in_input_document": 12,
+    "unique_file_objects_in_history": 410,
+    "largest_file_object_bytes": 1138212
+  },
+  "nikon_public_oss": {
+    "archive_equality": "cmp compared C 1.10 with both other downloads. All three were byte-identical. Counts below cover one set.",
+    "downloads": [
+      {
+        "version": "1.10",
+        "source": "https://imaging.nikon.com/imaging/oss/en/download/ZR_v1.10.html",
+        "file": "ZR_v1.10-GPL_sources.tar.xz",
+        "bytes": 123649884,
+        "sha256": "876ec9b7baf279fabf2e2fbd9f1d6bdb53da250e096949703d5d1c94973f518d"
+      },
+      {
+        "version": "1.11",
+        "source": "https://imaging.nikon.com/imaging/oss/en/download/ZR_v1.11.html",
+        "file": "ZR_v1.11-GPL_sources.tar.xz",
+        "bytes": 123649884,
+        "sha256": "876ec9b7baf279fabf2e2fbd9f1d6bdb53da250e096949703d5d1c94973f518d"
+      },
+      {
+        "version": "2.00",
+        "source": "https://imaging.nikon.com/imaging/oss/en/download/ZR_v2.00.html",
+        "file": "ZR_v2.00-GPL_sources.tar.xz",
+        "bytes": 123649884,
+        "sha256": "876ec9b7baf279fabf2e2fbd9f1d6bdb53da250e096949703d5d1c94973f518d"
+      }
+    ],
+    "outer_directory_entries": 1,
+    "component_archives": 12,
+    "component_archive_bytes": 123634656,
+    "inner_entries": 78053,
+    "regular_files": 72486,
+    "directories": 5514,
+    "symlinks": 53,
+    "largest_regular_file_bytes": 14151474,
+    "matching_name_entries": 0,
+    "older_length_matches": 0,
+    "c200_length_matches": 0,
+    "scope": "Member names and declared sizes in the outer archive and the twelve component tar listings. Name filter includes eg2210, main-c200.bin and ZR__ plus four digits and .bin, case-insensitive. Lengths 88157349 and 89067221 bytes. No content search or execution. No recursive inspection of further nested files."
+  },
+  "local_search": {
+    "covered": [
+      "Downloads",
+      "project work directory"
+    ],
+    "conditions": "Each folder on its original filesystem, excluding .git, .venv and node_modules, without following symbolic links. Checked both C 2.00 MAIN names and regular files of 89067221 bytes. No search inside user archives.",
+    "matching_main_candidates": 0,
+    "update_name_in_both_locations": true,
+    "version_page_observed": false
+  },
+  "status": "No authorized bootable C 2.00 MAIN established by this review."
+}
