@@ -1,0 +1,6 @@
+scope	commits	distinct_texts	texts_with_write_pattern	texts_with_zr_target_name	texts_with_1_10	texts_with_2_00	texts_matching_pair_1	texts_matching_pair_2	texts_matching_pair_3	texts_matching_pair_4
+cited_ancestry	7	1	1	1	1	0	1	1	0	1
+main	8	1	1	1	1	0	1	1	0	1
+before_nov28_utc	31	7	7	7	7	0	7	7	0	7
+before_nov29_utc	31	7	7	7	7	0	7	7	0	7
+all_heads_and_tags	265	28	27	27	28	7	27	27	0	27

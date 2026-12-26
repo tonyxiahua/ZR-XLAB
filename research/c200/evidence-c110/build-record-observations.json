@@ -1,0 +1,120 @@
+{
+  "checked_utc": "2026-12-26",
+  "method": "Static review of build-report provenance. The source was inspected without running the builder, guest or emulator.",
+  "evidence_kind": "Research observations only. This file is not a build.json, boot receipt, camera dump or deliverable firmware.",
+  "note": {
+    "path": "notes/research/PITFALLS.md",
+    "first_preserved_xlab_revision": "ce45e335d2e764b6600d47bb0d9824ee7511c560",
+    "observation_line": 20,
+    "reference_line": 320,
+    "research_date_label": "2026-11-27",
+    "cited_project": "Fenestra",
+    "cited_revision_committed_utc": "2026-11-20T12:37:54Z",
+    "python_name_occurrences": 5,
+    "distinct_python_basenames": 4,
+    "unique_basename_matches_in_cited_revision": 4
+  },
+  "target_check": {
+    "path": "targets/nikon-zr.json",
+    "model": "Nikon ZR",
+    "version_label": "C 1.10",
+    "c200_literal_in_string_values": false,
+    "build_json_literal_in_string_values": false,
+    "target_file_object_count": 1,
+    "reachable_commits_with_target": 265
+  },
+  "cited_snapshot": {
+    "selection": "The target descriptor and eight selected host texts, including the four distinct Python files mentioned on line 20. Every inspected file was checked against its Git file identifier.",
+    "selected_host_texts": 8,
+    "selected_texts_with_literal_json_write": 3,
+    "writers_among_four_documents_mentioned": 2,
+    "selected_texts_with_literal_json_read_and_parse": 1,
+    "target_reference_and_report_write_within_same_function": true,
+    "earliest_retained_writer_commit_utc": "2026-10-29T08:07:15Z",
+    "same_file_at_root_cited_and_main": true,
+    "role": "The writer serializes an in-memory record as build.json. A separate check reads and parses a report with that basename. The name alone does not identify a single run.",
+    "note_boolean_pairs_in_order": [
+      {
+        "position": 1,
+        "matching_literal": true,
+        "form": "literal in initial record"
+      },
+      {
+        "position": 2,
+        "matching_literal": true,
+        "form": "subsequent assignment on the serialized record"
+      },
+      {
+        "position": 3,
+        "matching_literal": false,
+        "form": "no exact field name in the compared writer texts"
+      },
+      {
+        "position": 4,
+        "matching_literal": true,
+        "form": "literal in a nested record inside a conditional block"
+      }
+    ],
+    "field_limits": "Matches describe source text. Runtime values and final object structure were not observed. An unmatched name cannot be treated as false."
+  },
+  "history": {
+    "table": "build-record-scopes.tsv",
+    "by": "One host writer path, deduplicated by Git file ID inside each overlapping scope. The target file was tracked separately.",
+    "branches": 9,
+    "tags": 1,
+    "commits": 265,
+    "distinct_writer_texts": 28,
+    "distinct_texts_with_direct_literal_write": 27,
+    "date_boundary": "Use strict UTC committer-time cutoffs across the selected branches and tag. These are not dates of public availability.",
+    "cited_history_commits": 7,
+    "main_commits": 8,
+    "through_november_28_utc": {
+      "commits": 31,
+      "distinct_writer_texts": 7,
+      "with_literal_write": 7,
+      "with_2_00_literal": 0,
+      "pair_matches": [
+        7,
+        7,
+        0,
+        7
+      ]
+    },
+    "later_2_00_texts": {
+      "first_observed_committer_utc": "2026-12-22T08:53:19Z",
+      "distinct_writer_texts": 7,
+      "reachable_from_main": false,
+      "reachable_from_cited_revision": false,
+      "branch_histories_containing_them": 1,
+      "scope": "Version labels and help text. This comparison does not test execution or support."
+    },
+    "limitations": "Filename and literal matches are case-insensitive text checks. They do not locate every indirect write or dynamically constructed key. The history table does not cover other paths or every fork.",
+    "main_tip_committed_utc": "2026-12-05T08:39:39Z"
+  },
+  "upstream_recheck": {
+    "zr_gui": {
+      "head_prefix": "fb2815b",
+      "observed_public_heads": 1,
+      "observed_public_tags": 0,
+      "public_releases": 0
+    },
+    "zr_qemu": {
+      "head_prefix": "a188b37",
+      "observed_public_heads": 1,
+      "observed_public_tags": 0,
+      "public_releases": 0
+    },
+    "conclusion": "The two default branch IDs match the previous review. No new standalone application was verified."
+  },
+  "local_observation": {
+    "matching_build_json_in_project_workspace": 0,
+    "independent_c200_main_match": false,
+    "official_update_unchanged": true,
+    "scope": "Known standalone input names and recorded size in Downloads and the project work area. build.json was checked only in the project workspace.",
+    "authorized_public_c200_main_procedure_verified": false,
+    "camera_guest_run": false,
+    "native_menu_seen": false,
+    "languages_tested": false,
+    "flash_tested": false
+  }
+}
