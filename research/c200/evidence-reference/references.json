@@ -1,0 +1,163 @@
+{
+  "checked_utc": "2026-12-26",
+  "scope": "Published version labels, document history and local file metadata. No guest launched in this review.",
+  "source_note": {
+    "repository": "tonyxiahua/ZR-XLAB",
+    "snapshots": [
+      "ce45e335d2e764b6600d47bb0d9824ee7511c560",
+      "d8a23844d2c8f351ed89c6c146922aca0ce59e57",
+      "f80ad885131dbbaabd9d6292f7b83b951af68157"
+    ],
+    "git_blob": "ca56286f3f878f019b9036406e1b6c291e350363",
+    "distinct_copies_of_note_by_git_blob": 1,
+    "session_label": "2026-11-28",
+    "snapshot_date_utc": "2026-12-07",
+    "summary_lines": [
+      130,
+      131,
+      132,
+      133
+    ],
+    "header_line": 185,
+    "columns": [
+      "Check",
+      "Result"
+    ],
+    "version_observations": [
+      {
+        "line": 187,
+        "versions_mentioned": [
+          "1.11",
+          "2.00"
+        ],
+        "c200_name_in": "Result",
+        "version_basis": "version labels embedded in update filenames"
+      },
+      {
+        "line": 188,
+        "versions_mentioned": [
+          "1.10",
+          "2.00"
+        ],
+        "c200_name_in": "Result",
+        "c110_name_in": [
+          "Check",
+          "Result"
+        ],
+        "scope": "2.00 name confirmed",
+        "mentions_same_tool": true
+      },
+      {
+        "line": 189,
+        "versions_mentioned": [
+          "1.10",
+          "1.11"
+        ],
+        "c200_name_in": null,
+        "mentions_same_tool": true
+      }
+    ],
+    "c200_name": "eg2210_0200i0.b",
+    "c200_name_lines": [
+      131,
+      187,
+      188
+    ],
+    "c200_length_lines_in_note": [
+      133
+    ],
+    "c200_sha256_lines_in_note": [],
+    "known_c200_length_lines_in_rows_187_to_189": [],
+    "contiguous_hex64_lines_in_rows_187_to_189": [],
+    "distinct_licensed_c200_inputs_established_by_these_rows": 0
+  },
+  "nikon_oss_listing": {
+    "source": "https://imaging.nikon.com/imaging/oss/en/index.html",
+    "dates": {
+      "1.10": "2026-01-27",
+      "1.11": "2026-03-17",
+      "2.00": "2026-11-24"
+    }
+  },
+  "document_history_scope": "Earliest commit returned for each fixed file path at the listed revision. Times are Git committer dates, not discovery, public release or acquisition times. Line numbers are 1-based. Null means no match for that exact identity in this document.",
+  "documents": [
+    {
+      "repository": "WonderLantern/zr-qemu",
+      "path": "docs/zr-inputs.md",
+      "tracked_history_at": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+      "earliest_path_commit": "ab3c4ca30dd36612c080960d369506d017c465c7",
+      "committed_utc": "2026-10-13T12:16:41Z",
+      "document_sha256": "715d5a3510ef8c175aa67178498c5f0c7bf3f3310d3755041fd9e65e7ba4072e",
+      "same_bytes_at_both_commits": true,
+      "matched_fields_by_line": {
+        "c111_main_length": 8,
+        "c111_main_sha256": 9,
+        "c200_main_length": null,
+        "c200_main_sha256": null
+      }
+    },
+    {
+      "repository": "Anasshlaibi/nikon-zr-opengate-lab",
+      "path": "firmware/original/MANIFEST.json",
+      "tracked_history_at": "277bdd9fb9dbd8d6fca6e6cc9bea92609c8cc02c",
+      "earliest_path_commit": "d83e1bf6e819de80b7c624d7a7e02d38e79459a1",
+      "committed_utc": "2026-11-28T00:05:42Z",
+      "document_sha256": "44dffd3e3c4c22a314e4d39b627fb51f5666d29bb431315fb263944bd3ece26b",
+      "same_bytes_at_both_commits": true,
+      "matched_fields_by_line": {
+        "c111_main_length": 46,
+        "c111_main_sha256": 48,
+        "c200_main_length": 35,
+        "c200_main_sha256": null
+      }
+    },
+    {
+      "repository": "tonyxiahua/ZR-XLAB",
+      "path": "docs/zr-qemu-c200-inputs.md",
+      "tracked_history_at": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+      "earliest_path_commit": "ce45e335d2e764b6600d47bb0d9824ee7511c560",
+      "committed_utc": "2026-12-07T05:10:36Z",
+      "document_sha256": "6ce4986e84f43cd0cd142586030cd3bbbe23466ea6589ecff59915e8de7adfe5",
+      "same_bytes_at_both_commits": true,
+      "matched_fields_by_line": {
+        "c111_main_length": 34,
+        "c111_main_sha256": 35,
+        "c200_main_length": 34,
+        "c200_main_sha256": 35
+      }
+    },
+    {
+      "repository": "kaconAh/zr-gui",
+      "path": "docs/firmware-files.md",
+      "tracked_history_at": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+      "earliest_path_commit": "4fe4c789905744196f6d0845e966e6e23e1db326",
+      "committed_utc": "2026-12-15T12:41:16Z",
+      "document_sha256": "34c406e7c570d9bcdf9ef6082c895040f5972f45d691967b22bc7acb38025b85",
+      "same_bytes_at_both_commits": true,
+      "matched_fields_by_line": {
+        "c111_main_length": null,
+        "c111_main_sha256": null,
+        "c200_main_length": 9,
+        "c200_main_sha256": 12
+      }
+    }
+  ],
+  "local_check": {
+    "scope": "Local Downloads and project work directory on their respective filesystems. No symlink following. Excluded .git, node_modules and .venv. The two directory counts cannot establish how many distinct file contents exist.",
+    "names_checked": [
+      "eg2210_0200i0.b",
+      "main-c200.bin"
+    ],
+    "main_size_bytes": 89067221,
+    "downloads": {
+      "update_name_count": 1,
+      "main_name_or_length_count": 0
+    },
+    "workspace": {
+      "update_name_count": 1,
+      "main_name_or_length_count": 0
+    },
+    "guest_launched": false,
+    "native_menu_observed": false
+  }
+}

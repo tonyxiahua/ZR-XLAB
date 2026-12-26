@@ -2,6 +2,8 @@
 
 2026-12-26 UTC · [文件指纹、逐行定位、Git 目录树和本次预检](../evidence-provenance/provenance.json)
 
+[第 188 行的后续核对](zr-main-reference.md)补充了两个旧版本在验证表中的位置，以及四份输入清单的最早可见提交。
+
 **可复核的启动流程从作者本地已有 MAIN 开始。** 11 月 28 日的记录把更新包 `ZR__0200.bin` 和结果名 `eg2210_0200i0.b` 写在同一行。次日的[本地输入清单](https://github.com/tonyxiahua/ZR-XLAB/blob/f80ad885131dbbaabd9d6292f7b83b951af68157/docs/zr-qemu-c200-inputs.md#L114-L121)把后者列为已存在且被 Git 忽略的文件。已查公开材料仍缺可直接使用的授权 MAIN、厂商运行环境或能复核两份文件关系的原始凭据。**本机停在 `main: missing`，尼康程序没有启动。**
 
 ## 11 月 28 日的三种证据

@@ -4,12 +4,13 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**本机缺独立 MAIN，尚未进入尼康原生菜单。** 11 月 28 日验证表把更新包名和 MAIN 名写在同一行，下一行独立确认的是名称。29 日的清单已将 MAIN 列为本地文件。三次公开快照都没有找到这个文件或三份原始运行回执。版本页入口在创建模拟器进程前停止。本次仅更新研究记录，暂停自写程序测试。
+**本机仍缺独立 MAIN，未进入尼康原生菜单。** 11 月 28 日验证表第 187、188 行分别提到 C 1.11 和 C 1.10，两行都报告了同一个 C 2.00 文件名。四份清单的历史版本已逐字节比对。本轮未运行自写客体或模拟器。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 第 188 行拿什么作对照 | [版本、名称和证据范围](docs/zr-main-reference.md) · [逐行核对及四份清单的最早提交](evidence-reference/references.json) |
 | 11 月 28 日的验证表和 MAIN 来源 | [逐行核对与本地输入来源](docs/zr-main-provenance.md) · [三次 GitHub 目录、忽略规则与版本预检](evidence-provenance/provenance.json) |
 | 11 月 28–29 日的文件与画面 | [MAIN 到版本页的证据](docs/zr-main-receipts.md) · [三次快照](evidence-receipts/history.json) · [公开附件计数](evidence-receipts/channels.json) · [复核工具](dev/c200/main_source/verify_receipts.py) |
 | 原版会话与新启动检查 | [Linux](evidence-receipts/linux.json) · [macOS](evidence-receipts/macos.json) · [第一套结束复核](evidence-receipts/first-final.json) · [第二套结束复核](evidence-receipts/final.json) · [真实输入](evidence-portable/retry.json) |
@@ -51,7 +52,7 @@ python3.12 -I -B dev/c200/origins/verify.py sources-check
 python3.12 -I -B dev/c200/d25/verify.py previous
 ```
 
-For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. The previous revision `f6ba3e7` recorded 999 passing tests. This documentation update did not rerun the suite.
+For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. Revision `f6ba3e7` recorded 999 passing tests. Subsequent documentation updates did not rerun the suite.
 
 ```sh
 python3.12 -m venv .venv

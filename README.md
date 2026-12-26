@@ -1,8 +1,8 @@
 ## [Nikon ZR C 2.00 research and tests](research/c200/)
 
-[11 月 28 日验证表和 MAIN 来源](research/c200/docs/zr-main-provenance.md) · [11 月 28–29 日 MAIN、拍摄界面与版本页](research/c200/docs/zr-main-receipts.md) · [11 月 28–29 日上游记录、构建修复与原版入口复验](research/c200/docs/zr-main-upstream.md) · [zr-gui 和 MAIN 加载实测](research/c200/docs/zr-main-author.md) · [版本对照与同进程启动](research/c200/docs/zr-main-portable.md) · [MAIN 输入与 Z8 对照](research/c200/docs/zr-main-input.md) · [11 月 28 日文件来源](research/c200/docs/zr-nov28.md) · [装载实测](research/c200/docs/zr-main-source.md) · [复验方法](research/c200/README.md) · [语言与机内录像目标](research/c200/docs/zr-release-direction.md)
+[第 188 行的对照版本](research/c200/docs/zr-main-reference.md) · [11 月 28 日验证表和 MAIN 来源](research/c200/docs/zr-main-provenance.md) · [11 月 28–29 日 MAIN、拍摄界面与版本页](research/c200/docs/zr-main-receipts.md) · [11 月 28–29 日上游记录、构建修复与原版入口复验](research/c200/docs/zr-main-upstream.md) · [zr-gui 和 MAIN 加载实测](research/c200/docs/zr-main-author.md) · [版本对照与同进程启动](research/c200/docs/zr-main-portable.md) · [MAIN 输入与 Z8 对照](research/c200/docs/zr-main-input.md) · [11 月 28 日文件来源](research/c200/docs/zr-nov28.md) · [装载实测](research/c200/docs/zr-main-source.md) · [复验方法](research/c200/README.md) · [语言与机内录像目标](research/c200/docs/zr-release-direction.md)
 
-The [November 28 verification table](research/c200/docs/zr-main-provenance.md) connects two filenames. The next day's inventory lists MAIN as a local file. All three public snapshots omit the program and the original run receipts. The version-page preflight stopped before launching QEMU because MAIN was missing. No installable firmware is included. The original project description follows.
+The [November 28 record](research/c200/docs/zr-main-reference.md) reports the same C 2.00 filename in two comparisons, one mentioning C 1.11 and the other C 1.10. The original MAIN and session receipts are absent from all three public snapshots. The last version-page preflight stopped before QEMU started. No installable firmware is included. The original project description follows.
 
 ---
 
