@@ -1,15 +1,16 @@
 # Nikon ZR C 2.00 testing and research
 
-**Status · 2026-12-25**
+**Status · 2026-12-26 UTC**
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**未取得独立 MAIN，尚未进入原生菜单。** 11 月 28 日的记录提到更新包和独立程序名称，29 日的输入表和版本页笔记分别标记主程序和截屏。未找到能把两者对应到同一次运行的原始回执。原版会话程序在 macOS 与 Linux 各运行 15 组自写程序对照。现用启动器新增了观察结束时的输入复核。十项真实入口预检均在启动前停止。
+**本机缺独立 MAIN，尚未进入尼康原生菜单。** 11 月 28 日验证表把更新包名和 MAIN 名写在同一行，下一行独立确认的是名称。29 日的清单已将 MAIN 列为本地文件。三次公开快照都没有找到这个文件或三份原始运行回执。版本页入口在创建模拟器进程前停止。本次仅更新研究记录，暂停自写程序测试。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 11 月 28 日的验证表和 MAIN 来源 | [逐行核对与本地输入来源](docs/zr-main-provenance.md) · [三次 GitHub 目录、忽略规则与版本预检](evidence-provenance/provenance.json) |
 | 11 月 28–29 日的文件与画面 | [MAIN 到版本页的证据](docs/zr-main-receipts.md) · [三次快照](evidence-receipts/history.json) · [公开附件计数](evidence-receipts/channels.json) · [复核工具](dev/c200/main_source/verify_receipts.py) |
 | 原版会话与新启动检查 | [Linux](evidence-receipts/linux.json) · [macOS](evidence-receipts/macos.json) · [第一套结束复核](evidence-receipts/first-final.json) · [第二套结束复核](evidence-receipts/final.json) · [真实输入](evidence-portable/retry.json) |
 | 11 月 28–29 日与 zr-qemu | [上游与原版会话实测](docs/zr-main-upstream.md) · [Git 对象](evidence-upstream/history.json) · [工作流](evidence-upstream/ci.json) · [复核工具](dev/c200/main_source/verify_upstream.py) |
@@ -50,7 +51,7 @@ python3.12 -I -B dev/c200/origins/verify.py sources-check
 python3.12 -I -B dev/c200/d25/verify.py previous
 ```
 
-For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. This research snapshot passed 999 tests in this directory.
+For the test suite, use a Python 3.12 environment with pytest. If installing dependencies, the pip step needs access to the pinned packages. The tests themselves run offline. The previous revision `f6ba3e7` recorded 999 passing tests. This documentation update did not rerun the suite.
 
 ```sh
 python3.12 -m venv .venv

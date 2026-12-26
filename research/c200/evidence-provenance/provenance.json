@@ -1,0 +1,373 @@
+{
+  "checked_utc": "2026-12-26",
+  "scope": "Public text and Git metadata, local file identities and the native version-page preflight. No guest program was run.",
+  "file_identities": {
+    "update": {
+      "file": "ZR__0200.bin",
+      "bytes": 118069856,
+      "sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+      "basis": "whole local file, unchanged before and after preflight. Also listed in the lab manifest"
+    },
+    "main": {
+      "file": "eg2210_0200i0.b",
+      "alternate_name": "main-c200.bin",
+      "bytes": 89067221,
+      "sha256": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+      "basis": "input table C 2.00 column, matched in zr-gui documentation. No local copy verified"
+    }
+  },
+  "repository": "tonyxiahua/ZR-XLAB",
+  "snapshots": [
+    {
+      "commit": "ce45e335d2e764b6600d47bb0d9824ee7511c560",
+      "committed_at": "2026-12-07T08:10:36+03:00",
+      "tree": "d54896b47b0a13b2ad742a9181df9f5678c42c49",
+      "github_tree_truncated": false,
+      "github_matches_git": true,
+      "blob_paths": 156,
+      "unique_blobs": 156,
+      "max_blob_bytes": 98391,
+      "basename_counts": {
+        "main": 0,
+        "alias": 0,
+        "update": 0,
+        "boot_receipt": 0,
+        "hud_receipt": 0,
+        "version_receipt": 0,
+        "boot_probe": 0
+      },
+      "recorded_main_size_matches": 0,
+      "validation_note_blob": "ca56286f3f878f019b9036406e1b6c291e350363",
+      "ignore_blob": "722035e8bdfc280a2b02498ae2b1692566d8ea2c"
+    },
+    {
+      "commit": "d8a23844d2c8f351ed89c6c146922aca0ce59e57",
+      "committed_at": "2026-12-07T08:12:42+03:00",
+      "tree": "1d60e989de026b0ce703b952b45d86aef9dcdf75",
+      "github_tree_truncated": false,
+      "github_matches_git": true,
+      "blob_paths": 156,
+      "unique_blobs": 156,
+      "max_blob_bytes": 98391,
+      "basename_counts": {
+        "main": 0,
+        "alias": 0,
+        "update": 0,
+        "boot_receipt": 0,
+        "hud_receipt": 0,
+        "version_receipt": 0,
+        "boot_probe": 0
+      },
+      "recorded_main_size_matches": 0,
+      "validation_note_blob": "ca56286f3f878f019b9036406e1b6c291e350363",
+      "ignore_blob": "722035e8bdfc280a2b02498ae2b1692566d8ea2c"
+    },
+    {
+      "commit": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+      "committed_at": "2026-12-07T08:14:03+03:00",
+      "tree": "aa57fe6ac3cce1e211b4c514d42765b29a03554b",
+      "github_tree_truncated": false,
+      "github_matches_git": true,
+      "blob_paths": 156,
+      "unique_blobs": 156,
+      "max_blob_bytes": 98391,
+      "basename_counts": {
+        "main": 0,
+        "alias": 0,
+        "update": 0,
+        "boot_receipt": 0,
+        "hud_receipt": 0,
+        "version_receipt": 0,
+        "boot_probe": 0
+      },
+      "recorded_main_size_matches": 0,
+      "validation_note_blob": "ca56286f3f878f019b9036406e1b6c291e350363",
+      "ignore_blob": "722035e8bdfc280a2b02498ae2b1692566d8ea2c"
+    }
+  ],
+  "all_snapshots": {
+    "git_tree_check": "GitHub recursive Git Trees API and git ls-tree -rl, compared path, mode, object type, blob ID and byte length for all files. Case-insensitive basename counts. A count of zero does not cover archives or private storage.",
+    "lfs_pointer_v1_literal_matches_per_snapshot": 0,
+    "gitmodules_and_gitattributes_paths_per_snapshot": 0,
+    "unique_blobs_across_snapshots": 158,
+    "blobs_in_all_snapshots": 155,
+    "other_record_blobs": {
+      "input_registry": {
+        "path": "docs/zr-qemu-c200-inputs.md",
+        "blob": "51938c9563b2dcba15da6a5be5e1d49a03af1e6b"
+      },
+      "boot_report": {
+        "path": "docs/zr-qemu-c200-boot.md",
+        "blob": "06cdf640ae7f41725086a721611d6508dccb9e48"
+      },
+      "input_note": {
+        "path": "notes/sessions/2026-11-29-option-a-step1-step2.md",
+        "blob": "75ce06147d9a3ea5075ef7cb2ac57c7f8e4be3b4"
+      },
+      "guest_note": {
+        "path": "notes/sessions/2026-11-29-option-a-step3-boot.md",
+        "blob": "20f344127ed1f51d78cded8f45b45eb976c8c72d"
+      },
+      "hud_note": {
+        "path": "notes/sessions/2026-11-29-d2-4-shooting-ui.md",
+        "blob": "709681359672cc5c2472b9ab4f1a1585eda45136"
+      },
+      "version_note": {
+        "path": "notes/sessions/2026-11-29-d2-5-firmware-version-page.md",
+        "blob": "79b0b8b173f004b2388cce6ad2fa0c92036d203d"
+      }
+    },
+    "literal_search": "Case-insensitive fixed strings with git grep -I --no-textconv. Each tree counted separately. File counts are distinct paths. Prefixes are the first eight hex characters. The length search uses 89,067,221 and 89067221.",
+    "nov_28_scope": "notes/sessions/2026-11-28-*.md",
+    "per_snapshot": {
+      "counts": {
+        "tree": {
+          "update_name_files": 19,
+          "main_name_files": 38,
+          "both_names_files": 3,
+          "both_names_same_line_count": 1,
+          "update_sha256_files": 5,
+          "main_sha256_files": 1,
+          "both_sha256_files": 0,
+          "main_name_with_update_sha256_files": 0,
+          "update_name_with_main_sha256_files": 0,
+          "both_prefix8_files": 0,
+          "main_prefix8_files": 2,
+          "update_prefix8_files": 5,
+          "main_bytes_text_files": 13
+        },
+        "session_notes_1128": {
+          "update_name_files": 2,
+          "main_name_files": 1,
+          "both_names_files": 1,
+          "both_names_same_line_count": 1,
+          "update_sha256_files": 0,
+          "main_sha256_files": 0,
+          "both_sha256_files": 0,
+          "main_name_with_update_sha256_files": 0,
+          "update_name_with_main_sha256_files": 0,
+          "both_prefix8_files": 0,
+          "main_prefix8_files": 0,
+          "update_prefix8_files": 0,
+          "main_bytes_text_files": 2
+        }
+      },
+      "session_note_blobs": [
+        "80f1313db3bed9ddbd08bc1c2b893885bf50cec6",
+        "85354acc809141201947a5d2b830d987f6784ed9",
+        "a415260ff48d1e4e3301aded0f108bb5e35e4b57",
+        "af4b2c286424dcd817ac0c62e302080037ff6686",
+        "ca56286f3f878f019b9036406e1b6c291e350363",
+        "e7543a776335b34330ffadf252375870b59fde1a"
+      ],
+      "length_wildcard_note_blob": "e7543a776335b34330ffadf252375870b59fde1a"
+    },
+    "ignore_check": "git check-ignore --no-index -v in a temporary Git repository containing each snapshot's only .gitignore, no global or system excludes. Tracked state determined separately by git ls-tree. These rules do not prove any path existed.",
+    "ignore_results_per_snapshot": {
+      "early_boot_probe": {
+        "ignored": true,
+        "pattern": "runs/",
+        "rule_line": 12,
+        "tracked": false
+      },
+      "early_boot_receipt": {
+        "ignored": true,
+        "pattern": "build/",
+        "rule_line": 11,
+        "tracked": false
+      },
+      "early_boot_report": {
+        "ignored": false,
+        "pattern": null,
+        "rule_line": null,
+        "tracked": true
+      },
+      "guest_note": {
+        "ignored": false,
+        "pattern": null,
+        "rule_line": null,
+        "tracked": true
+      },
+      "hud_receipt": {
+        "ignored": true,
+        "pattern": "build/",
+        "rule_line": 11,
+        "tracked": false
+      },
+      "input_table": {
+        "ignored": false,
+        "pattern": null,
+        "rule_line": null,
+        "tracked": true
+      },
+      "staged_main": {
+        "ignored": true,
+        "pattern": "payloads/",
+        "rule_line": 10,
+        "tracked": false
+      },
+      "steps_note": {
+        "ignored": false,
+        "pattern": null,
+        "rule_line": null,
+        "tracked": true
+      },
+      "validation_note": {
+        "ignored": false,
+        "pattern": null,
+        "rule_line": null,
+        "tracked": true
+      },
+      "version_receipt": {
+        "ignored": true,
+        "pattern": "build/",
+        "rule_line": 11,
+        "tracked": false
+      }
+    }
+  },
+  "nov_28_validation_note": {
+    "locator": "Only November 28 session note containing both exact names on one line. The three trees share its Git blob ID.",
+    "earlier_section": {
+      "starts": 122,
+      "main_name": 131,
+      "main_size": 133
+    },
+    "verification_section": {
+      "starts": 183,
+      "table_header": 185,
+      "row_187": {
+        "check_contains": "ZR__0200.bin",
+        "result_contains": "eg2210_0200i0.b"
+      },
+      "row_188": {
+        "result_contains": "eg2210_0200i0.b",
+        "scope": "name confirmed"
+      },
+      "row_195": {
+        "scope": "firmware files reported as ignored"
+      },
+      "matching_main_length_mentions_in_rows_185_to_195": 0
+    },
+    "other_length_record": {
+      "line": 60,
+      "name_pattern": "eg2210_*.b",
+      "exact_name_on_line": false
+    }
+  },
+  "nov_29_reports": {
+    "steps_name_length_prefix8": "https://github.com/tonyxiahua/ZR-XLAB/blob/f80ad885131dbbaabd9d6292f7b83b951af68157/notes/sessions/2026-11-29-option-a-step1-step2.md#L33-L34",
+    "identity_table": "https://github.com/tonyxiahua/ZR-XLAB/blob/f80ad885131dbbaabd9d6292f7b83b951af68157/docs/zr-qemu-c200-inputs.md#L30-L35",
+    "present_locally": "https://github.com/tonyxiahua/ZR-XLAB/blob/f80ad885131dbbaabd9d6292f7b83b951af68157/docs/zr-qemu-c200-inputs.md#L114-L121",
+    "guest_copy_plan": "https://github.com/tonyxiahua/ZR-XLAB/blob/f80ad885131dbbaabd9d6292f7b83b951af68157/notes/sessions/2026-11-29-option-a-step3-boot.md#L5-L18",
+    "early_boot_report": "https://github.com/tonyxiahua/ZR-XLAB/blob/f80ad885131dbbaabd9d6292f7b83b951af68157/docs/zr-qemu-c200-boot.md#L9-L17",
+    "later_version_page_report": "https://github.com/tonyxiahua/ZR-XLAB/blob/f80ad885131dbbaabd9d6292f7b83b951af68157/notes/sessions/2026-11-29-d2-5-firmware-version-page.md#L13-L23"
+  },
+  "pinned_document_checks": {
+    "lab": {
+      "commit": "277bdd9fb9dbd8d6fca6e6cc9bea92609c8cc02c",
+      "file": "https://github.com/Anasshlaibi/nikon-zr-opengate-lab/blob/277bdd9fb9dbd8d6fca6e6cc9bea92609c8cc02c/firmware/original/MANIFEST.json",
+      "document_sha256": "44dffd3e3c4c22a314e4d39b627fb51f5666d29bb431315fb263944bd3ece26b",
+      "literal_lines": {
+        "update_name": [
+          28
+        ],
+        "update_sha256": [
+          32
+        ],
+        "main_name": [],
+        "main_sha256": [],
+        "main_alias": [],
+        "main_length": [
+          35
+        ],
+        "update_length": [
+          31
+        ]
+      }
+    },
+    "gui": {
+      "commit": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+      "file": "https://github.com/kaconAh/zr-gui/blob/fb2815b6c8a584e8e0d8a00fe18af24964ebd915/docs/firmware-files.md",
+      "document_sha256": "34c406e7c570d9bcdf9ef6082c895040f5972f45d691967b22bc7acb38025b85",
+      "literal_lines": {
+        "update_name": [],
+        "update_sha256": [],
+        "main_name": [],
+        "main_sha256": [
+          12
+        ],
+        "main_alias": [
+          19
+        ],
+        "main_length": [
+          9
+        ],
+        "update_length": []
+      }
+    },
+    "registry": {
+      "commit": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+      "file": "https://github.com/tonyxiahua/ZR-XLAB/blob/f80ad885131dbbaabd9d6292f7b83b951af68157/docs/zr-qemu-c200-inputs.md",
+      "document_sha256": "6ce4986e84f43cd0cd142586030cd3bbbe23466ea6589ecff59915e8de7adfe5",
+      "literal_lines": {
+        "update_name": [],
+        "update_sha256": [],
+        "main_name": [
+          5,
+          32,
+          42,
+          117,
+          134,
+          149
+        ],
+        "main_sha256": [
+          35
+        ],
+        "main_alias": [],
+        "main_length": [
+          34,
+          117
+        ],
+        "update_length": []
+      }
+    }
+  },
+  "local_observation": {
+    "directories_checked_separately": {
+      "downloads": {
+        "errors": 0,
+        "incomplete": false,
+        "legacy_c111_main": 0,
+        "official_update": 1,
+        "same_size_other": 0,
+        "unavailable_candidates": 0,
+        "unavailable_folders": 0,
+        "verified_main": 0
+      },
+      "project": {
+        "errors": 0,
+        "incomplete": false,
+        "legacy_c111_main": 0,
+        "official_update": 1,
+        "same_size_other": 0,
+        "unavailable_candidates": 0,
+        "unavailable_folders": 0,
+        "verified_main": 0
+      }
+    },
+    "version_preflight": {
+      "stage": "preflight",
+      "binary_verified": true,
+      "download": "official_update",
+      "main": "missing",
+      "can_stage": false,
+      "process_created": false,
+      "native_menu_confirmed": false,
+      "responsive_menu_confirmed": false
+    },
+    "exit_code": 2,
+    "binary_verified_refers_to": "host emulator executable"
+  },
+  "result": "No authorized standalone input or vendor-hosted menu runtime verified through the sources examined. No native boot, menu or language coverage verified."
+}
