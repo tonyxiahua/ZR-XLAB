@@ -1,0 +1,258 @@
+{
+  "observed_utc": "2026-12-26",
+  "scope": "Fenestra public ZR compatibility statements and GitHub checks. No firmware execution.",
+  "git": {
+    "branches": 9,
+    "tags": 1,
+    "commits_from_branches_and_tags": 265,
+    "pull_request_heads": 15,
+    "additional_commits_from_pull_requests": 64,
+    "distinct_commits": 329,
+    "paths_ever_seen": 1359,
+    "before_2026_11_29_utc": {
+      "branches_and_tags": 31,
+      "with_pull_requests": 91,
+      "zr_profile_texts": 1,
+      "zr_profile_versions": [
+        "C 1.10"
+      ]
+    },
+    "main": {
+      "commits": 8,
+      "latest_commit_utc": "2026-12-05T08:39:39Z"
+    },
+    "reviewed_branch": {
+      "history_commits": 250,
+      "first_parent_commits": 249,
+      "merge_commits": 1,
+      "commits_outside_main": 242,
+      "tip_commit_utc": "2026-12-26T07:32:46Z",
+      "commits_with_c200_profile": 40,
+      "commits_with_explicit_zr_c2_00_identity_list_entry": 15
+    },
+    "public_commit_messages": {
+      "version_match": 7,
+      "menu_or_version_page_phrase_match": 5,
+      "both": 0,
+      "matched_known_input_names": 0
+    },
+    "note": "A commit time is not a publication timestamp. Pull request heads expand the reference set. File reuse is counted separately from distinct texts."
+  },
+  "first_parent": {
+    "table": "c200-timeline.tsv",
+    "base": 1,
+    "order": "Oldest first by ancestry. Ties in UTC timestamps retain Git parent order.",
+    "fields": "A 1 denotes a text or file presence in that snapshot, never a completed test. The prior file uses the previously reviewed single-path observations. The message column searches only that commit's message.",
+    "first_c200_message": 97,
+    "previously_observed_text": [
+      98,
+      212
+    ],
+    "short_label_compatibility": [
+      108,
+      249
+    ],
+    "short_label_validation": [
+      179,
+      249
+    ],
+    "dedicated_version_profile": [
+      210,
+      249
+    ],
+    "dotted_identity_list": [
+      235,
+      249
+    ],
+    "profile_and_previous_text": 3,
+    "profile_after_previous_text": 37,
+    "heading_and_path_notes": [
+      {
+        "index": 100,
+        "topic": "display",
+        "source_files_changed": 6,
+        "other_files_changed": 0
+      },
+      {
+        "index": 101,
+        "topic": "menu and UI",
+        "source_files_changed": 1,
+        "other_files_changed": 0
+      }
+    ],
+    "interval_convention": "Inclusive. Indices refer to the reviewed branch only. The ordinal is not an issue or pull request number."
+  },
+  "text_review": {
+    "documents": "README, compatibility and validation. Public texts matched their Git file IDs. Short label checked independently of the dotted form.",
+    "distinct_texts_by_scope": [
+      {
+        "scope": "first parent",
+        "readme": 22,
+        "compatibility": 11,
+        "validation": 40,
+        "total": 73
+      },
+      {
+        "scope": "all ancestors of reviewed branch",
+        "readme": 23,
+        "compatibility": 11,
+        "validation": 40,
+        "total": 74
+      },
+      {
+        "scope": "all branches, tags and pull request heads",
+        "readme": 42,
+        "compatibility": 11,
+        "validation": 41,
+        "total": 94
+      }
+    ],
+    "short_version_label_texts": {
+      "readme": 0,
+      "compatibility": 2,
+      "validation": 7
+    },
+    "explicit_dotted_zr_c2_00_texts": {
+      "readme": 0,
+      "compatibility": 0,
+      "validation": 3
+    },
+    "validation_identity_list_line_numbers_in_order": [
+      47,
+      47,
+      48
+    ],
+    "zr_native_menu_rows_by_version": {
+      "C 1.10": 42,
+      "C 2.00": 0
+    },
+    "profiles_in_tip": [
+      {
+        "model": "Nikon ZR",
+        "version": "C 1.10",
+        "kind": "legacy"
+      },
+      {
+        "model": "Nikon ZR",
+        "version": "C 1.10",
+        "kind": "separate"
+      },
+      {
+        "model": "Nikon ZR",
+        "version": "C 2.00",
+        "kind": "separate"
+      }
+    ],
+    "additional_text_counts": {
+      "publication": 5,
+      "release_manifest": 1,
+      "fixture_metadata": 3,
+      "version_mentions_in_these_texts": 0
+    },
+    "literal_names_checked": [
+      "ZR__0200.bin",
+      "eg2210_0200i0.b",
+      "main-c200.bin"
+    ],
+    "exact_name_matches": {
+      "three_public_profiles": 0,
+      "three_document_families": 0,
+      "paths_across_329_commits": 0
+    },
+    "native_menu_phrase_includes": [
+      "native menu",
+      "Nikon menu",
+      "version page",
+      "version screen",
+      "原生菜单",
+      "版本页"
+    ],
+    "scope_limit": "No conclusions about unexamined source text, private runs, renamed inputs, embedded file contents, deleted or expired materials."
+  },
+  "public_activity": {
+    "issues_reviewed": 12,
+    "pull_requests_reviewed": 15,
+    "issue_and_pr_comments": 23,
+    "review_comments": 0,
+    "c200_issue": {
+      "created_utc": "2026-12-12T04:36:08Z",
+      "member_reply_utc": "2026-12-13T12:04:25Z",
+      "language": "future intent",
+      "state_at_review": "open"
+    },
+    "titles_and_descriptions_with_menu_or_version_page_phrase": 5,
+    "titles_and_descriptions_with_both_menu_phrase_and_version": 0,
+    "releases_at_review": 1,
+    "release_utc": "2026-10-29T05:10:17Z",
+    "release_texts_with_version": 0,
+    "visible_actions_artifacts": 0
+  },
+  "ci": {
+    "table": "c200-ci.tsv",
+    "repository_runs_reviewed": 165,
+    "selection": "GitHub Actions head_sha linked to a first-parent position from 97 to 249 inclusive. The push and pull_request triggers are separate events, potentially for the same head. A pull request may run against a merge result.",
+    "unique_heads": 6,
+    "runs": 12,
+    "push": 6,
+    "pull_request": 6,
+    "run_results": {
+      "success": 2,
+      "failure": 10
+    },
+    "successful_heads": 1,
+    "successful_head_index": 249,
+    "jobs": 24,
+    "synthetic_named_jobs": {
+      "windows": 12,
+      "ubuntu": 12
+    },
+    "steps": 360,
+    "step_results": {
+      "success": 245,
+      "skipped": 95,
+      "failure": 14,
+      "cancelled": 6
+    },
+    "steps_naming_qemu_installation": {
+      "success": 8,
+      "skipped": 8
+    },
+    "job_or_step_names_explicitly_naming_zr_c200_or_menu": 0,
+    "status_limit": "Only public run, job and step metadata. No inference about specific assertions inside a step, failure causes or successful native operation. not_listed denotes an absent installation step in the returned metadata."
+  },
+  "inputs": {
+    "gui_head": "fb2815b",
+    "qemu_head": "a188b37",
+    "gui_and_qemu_public_release_counts": [
+      0,
+      0
+    ],
+    "local_scope": "Downloads and project workspace. Case-insensitive name and known-length checks on regular files, excluding dependency folders, caches and Git internals. No scan of arbitrary archives or backups.",
+    "official_update_bytes": 118069856,
+    "official_update_files_matching_existing_local_digest": 2,
+    "known_standalone_name_or_length_candidates": 0,
+    "known_receipt_filenames_found": 0,
+    "authorized_standalone_main_source_confirmed": false,
+    "authorized_emulator_session_confirmed": false
+  },
+  "current_work": {
+    "simulator_launched": false,
+    "custom_programs_tested": false,
+    "camera_firmware_executed": false,
+    "camera_updated": false,
+    "menu_observed": false,
+    "p0_languages": "pending",
+    "flashability": "unverified"
+  },
+  "sources": {
+    "prior_report": "../docs/zr-build-record.md",
+    "gui_review": "../docs/zr-main-author.md",
+    "qemu_review": "../docs/zr-main-upstream.md",
+    "nikon": "https://downloadcenter.nikonimglib.com/zh-cn/download/fw/611.html",
+    "sdk": "https://sdk.nikonimaging.com/apply/",
+    "open_source": "https://imaging.nikon.com/imaging/oss/en/download/ZR_v2.00.html",
+    "workflow_runs": "https://docs.github.com/en/rest/actions/workflow-runs",
+    "workflow_jobs": "https://docs.github.com/en/rest/actions/workflow-jobs",
+    "actions_artifacts": "https://docs.github.com/en/rest/actions/artifacts"
+  }
+}

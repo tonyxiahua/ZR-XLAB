@@ -4,12 +4,13 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**仍缺获授权的 C 2.00 MAIN，未进入尼康原生菜单。** 已确认第 20 行所述 `build.json` 可由构建过程写出。引用版本的目标描述标明 Nikon ZR C 1.10，四项布尔记录中有三项与源码文字相符。没有取得当次生成的报告。本轮未运行构建器、自写客体或模拟器。
+**已确认独立的 ZR C 2.00 目标描述，尚未取得获授权的独立 MAIN。** 12 月 25 日新增的版本描述与旧文件并存。公开检查中最后两次通过对应同一个提交，均为合成测试。README 的 ZR 菜单说明仍对应 C 1.10。未在本机观察到尼康原生菜单，未验证可刷写性。本轮只核对公开记录和本地文件身份。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| ZR C 2.00 分支的支持范围 | [结论与时间线](docs/zr-c200-branch.md) · [范围与统计](evidence-c110/c200-support.json) · [249 项提交记录](evidence-c110/c200-timeline.tsv) · [12 次自动检查](evidence-c110/c200-ci.tsv) |
 | 第 20 行与 `build.json` | [生成证据和版本判断](docs/zr-build-record.md) · [静态观察](evidence-c110/build-record-observations.json) · [时间范围统计](evidence-c110/build-record-scopes.tsv) |
 | 启动验证计划与两份 JSON | [来源、机型与时间](docs/zr-plan-origin.md) · [核对记录](evidence-c110/plan-origin.json) · [908 个提交的分组统计](evidence-c110/plan-history.tsv) |
 | C 1.10 旧名与第 18 行 | [引文核对和 Z8 标签更正](docs/zr-c110-records.md) · [五份笔记及五库版本](evidence-c110/citations.json) · [52 个提交的 README](evidence-c110/root-readmes.tsv) |

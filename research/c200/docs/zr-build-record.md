@@ -32,6 +32,8 @@
 
 核对覆盖 Fenestra 2026 年 12 月 26 日可见的 9 个分支和 1 个标签，共 265 个不同提交。在这些提交中，目标 JSON 的 Git 文件标识始终相同。所查写入文件共有 28 版，其中 27 版命中直接写入语句。统计表各行的时间范围有重叠。每行先按提交标识去重，再按文件标识统计不同文本。各字段列的数字表示匹配的文本版本数，不代表实际构建次数。静态检索可能漏掉间接写入、动态生成的字段和改名后的文件。提交日期不等于首次公开日期。
 
+**后续核对**　这里始终不变的是旧目标文件。12 月 25 日的非主分支另增了 ZR C 1.10 和 C 2.00 两份独立描述。见[版本声明、自动检查和原生菜单证据](zr-c200-branch.md)。
+
 ## 对 C 2.00 原生菜单的判断
 
 [尼康下载中心](https://downloadcenter.nikonimglib.com/zh-cn/products/659/ZR.html)将 ZR C 2.00 的日期列为 2026 年 11 月 24 日。[更新说明](https://downloadcenter.nikonimglib.com/zh-cn/download/fw/611.html)把 `ZR__0200.bin` 列为机身更新文件。[开发者目录](https://sdk.nikonimaging.com/apply/)和 [C 2.00 开源披露页](https://imaging.nikon.com/imaging/oss/en/download/ZR_v2.00.html)没有提供本次所需的独立主程序或可复现的授权获取流程。
