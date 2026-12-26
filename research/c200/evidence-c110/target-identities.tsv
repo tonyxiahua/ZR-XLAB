@@ -1,0 +1,7 @@
+source	date_kind	date_utc	role	name_in_source	declared_or_measured_bytes	sha256_hex_chars_compared	sha256_vs_registered_c200_main	observed_payload_here
+ZR-XLAB_Nov29_note_line_34	first_preserved_commit	2026-12-07T05:10:36Z	historical_note	eg2210_0200i0.b	89067221	8	prefix_only	no
+ZR-XLAB_input_table_lines_32_to_35	first_preserved_commit	2026-12-07T05:10:36Z	declared_MAIN	eg2210_0200i0.b	89067221	64	reference	no
+zr-gui_firmware_files_lines_9_to_12	first_preserved_commit	2026-12-15T12:41:16Z	declared_MAIN	main-c200.bin_example_line_19	89067221	64	match	no
+zr-gui_firmware_files_lines_10_to_14	first_preserved_commit	2026-12-15T12:41:16Z	body_specific_input	memory_image	268435456	0	not_applicable	not_assessed
+Fenestra_C200_profile	first_preserved_commit	2026-12-25T00:20:41Z	declared_target_identity	no_known_filename	89067221	64	match	no
+Nikon_C200_camera_update	local_file_check	2026-12-26	measured_update	ZR__0200.bin	118069856	64	different	yes

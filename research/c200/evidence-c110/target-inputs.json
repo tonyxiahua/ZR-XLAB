@@ -1,0 +1,181 @@
+{
+  "checked_utc": "2026-12-26",
+  "model": "Nikon ZR",
+  "camera_firmware": "C 2.00",
+  "summary": "Matched a declared standalone MAIN identity across three projects. No independent MAIN was available for byte-level verification or launch.",
+  "comparison": "target-identities.tsv",
+  "baseline": {
+    "source": "ZR-XLAB input table, lines 32-35, C 2.00 column",
+    "image_name": "eg2210_0200i0.b",
+    "bytes": 89067221,
+    "sha256_display_prefix": "3816aedf",
+    "sha256_hex_characters_compared": 64,
+    "source_is_reference_not_local_application": true
+  },
+  "history": {
+    "scope": "First appearances in the reviewed histories, using UTC committer time. Dates do not establish original possession or who supplied the file.",
+    "xlab": {
+      "previous_note_date": "2026-11-29",
+      "note_line": 34,
+      "sha256_prefix_characters": 8,
+      "first_commit_utc": "2026-12-07T05:10:36Z",
+      "first_revision": "ce45e33",
+      "head": "f80ad88",
+      "history_commits": 3,
+      "commits_with_input_table": 3,
+      "distinct_input_table_versions": 1,
+      "documents_containing_full_main_digest_at_head": 1
+    },
+    "gui": {
+      "first_firmware_doc_utc": "2026-12-15T12:41:16Z",
+      "first_revision": "4fe4c78",
+      "head": "fb2815b",
+      "history_commits": 14,
+      "shared_upstream_commits": 12,
+      "commits_with_input_document": 2,
+      "distinct_input_document_versions": 1,
+      "standalone_bytes_and_full_digest_match": true,
+      "same_identity_in_host_source": true,
+      "body_memory_bytes_for_documented_route": 268435456,
+      "main_referenced_by_path": true
+    },
+    "profile": {
+      "first_author_utc": "2026-12-24T23:13:49Z",
+      "first_commit_utc": "2026-12-25T00:20:41Z",
+      "latest_reviewed_commit_utc": "2026-12-26T07:32:46Z",
+      "branches": 9,
+      "tags": 1,
+      "pull_request_heads": 15,
+      "distinct_commits": 329,
+      "first_parent_indices_inclusive": [
+        210,
+        249
+      ],
+      "consecutive_snapshots": 40,
+      "distinct_c200_profile_versions": 1,
+      "profile_file_bytes": 31739,
+      "first_and_last_match_git_object": true
+    }
+  },
+  "profile_check": {
+    "model_matches": true,
+    "version_matches": true,
+    "top_level_bytes_is_number": true,
+    "top_level_sha256_is_64_hex_characters": true,
+    "top_level_matches": {
+      "main": {
+        "bytes": true,
+        "sha256": true
+      },
+      "camera_update": {
+        "bytes": false,
+        "sha256": false
+      },
+      "older_c111": {
+        "bytes": false,
+        "sha256": false
+      }
+    },
+    "matched_main_digest_scalar_values": 5,
+    "matched_main_length_scalar_values": 2,
+    "objects_with_both_named_fields_matching": 1,
+    "interpretation": "Repeated values in one metadata document count as one declaration.",
+    "compared_names": [
+      "eg2210_0200i0.b",
+      "main-c200.bin",
+      "ZR__0200.bin"
+    ],
+    "known_filename_matches_in_values": 0,
+    "http_or_https_links_in_values": 0,
+    "possible_inputs": "The profile identifies a standalone application. It does not prove what every runtime path requires or establish a means to obtain the application.",
+    "cross_version_check": {
+      "left": "Fenestra separate ZR C 1.10 identity",
+      "right": "ZR-XLAB C 1.11 column",
+      "same_byte_count": 88157349,
+      "sha256_hex_characters_compared": 64,
+      "sha256_equal": false,
+      "legacy_c110_descriptor_excluded_from_this_pair": true
+    }
+  },
+  "public_documents": {
+    "selected_distinct_texts": {
+      "readme": 42,
+      "compatibility": 11,
+      "validation": 41,
+      "publication": 5,
+      "release_manifest": 1,
+      "fixture_metadata": 3
+    },
+    "texts_checked": 103,
+    "checked_against_git_file_ids": true,
+    "exact_main_or_updater_digest_hits": 0,
+    "known_filename_hits": 0,
+    "main_or_updater_decimal_length_hits": 0,
+    "scope": "These 103 texts exclude target descriptors. No claim about other source files or runtime tests.",
+    "contexts": [
+      "README lines 9, 42, 48-49",
+      "Validation lines 22 and 48",
+      "Publication lines 15, 19 and 23-24"
+    ],
+    "conclusion": "Original firmware is treated as a local input. Synthetic tests and public version records do not supply a camera application."
+  },
+  "local_check": {
+    "regular_files": {
+      "roots": [
+        "downloads",
+        "project workspace"
+      ],
+      "exclusions": [
+        "Git internals",
+        "dependency folders",
+        "virtual environments",
+        "caches"
+      ],
+      "official_update_files": 2,
+      "official_update_bytes_each": 118069856,
+      "same_sha256_both_copies": true,
+      "sha256_matches_previous_local_observation": true,
+      "sha256_is_vendor_attestation": false,
+      "matching_application_name_or_length": 0,
+      "matched_receipt_names": 0
+    },
+    "candidate_archives": {
+      "scope": "Names containing ZR, eg2210 or c200, case-insensitive. Only matching archives within the two roots. Central directory names and uncompressed sizes only.",
+      "archive_files": 33,
+      "unique_archives_by_sha256": 25,
+      "entries_before_deduplication": 4445,
+      "entries_after_archive_deduplication": 3064,
+      "largest_uncompressed_entry_bytes": 8238765,
+      "application_name_matches": 0,
+      "application_length_matches": 0,
+      "receipt_name_matches": 0,
+      "extracted": false
+    },
+    "receipt_base_names": [
+      "c200_boot_receipt.json",
+      "d2_5_update_page_receipt.json"
+    ],
+    "limitation": "Not an inventory of all private files, differently named archives or remote backups. No camera memory was sought by contents."
+  },
+  "outcome": {
+    "public_authorized_standalone_source_confirmed": false,
+    "authorized_native_emulator_session_confirmed": false,
+    "custom_program_tests_run": false,
+    "simulator_started": false,
+    "native_menu_observed": false,
+    "camera_written": false,
+    "p0_languages_verified": false,
+    "flashability": "unverified"
+  },
+  "sources": {
+    "nikon_release": "https://downloadcenter.nikonimglib.com/zh-cn/products/659/ZR.html",
+    "nikon_package": "https://downloadcenter.nikonimglib.com/zh-cn/download/fw/611.html",
+    "sdk": "https://sdk.nikonimaging.com/information/en/",
+    "open_source": "https://imaging.nikon.com/imaging/oss/en/download/ZR_v2.00.html",
+    "note": "https://github.com/tonyxiahua/ZR-XLAB/blob/ce45e335d2e764b6600d47bb0d9824ee7511c560/notes/sessions/2026-11-29-option-a-step1-step2.md#L34",
+    "reference": "https://github.com/tonyxiahua/ZR-XLAB/blob/ce45e335d2e764b6600d47bb0d9824ee7511c560/docs/zr-qemu-c200-inputs.md#L32-L35",
+    "gui_reference": "https://github.com/kaconAh/zr-gui/blob/4fe4c789905744196f6d0845e966e6e23e1db326/docs/firmware-files.md#L5-L14",
+    "history": "c200-timeline.tsv",
+    "ci": "c200-ci.tsv"
+  }
+}
