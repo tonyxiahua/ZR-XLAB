@@ -1,0 +1,10 @@
+history_group	unique_commits	before_2026_11_27_utc	before_2026_11_28_utc	plan_path_hits	zr_json_path_hits	build_json_basename_hits
+PITFALLS L323 family	2	1	1	2	0	0
+PITFALLS L320 family	360	104	111	0	360	0
+zr-qemu including shared gui commits	14	12	12	0	0	0
+zr-gui unique	2	0	0	0	0	0
+Z8 comparison family	504	268	318	0	0	0
+Independent open gate notes	9	0	0	0	0	0
+ZR-XLAB current public parent	1	0	0	0	0	0
+ZR-XLAB original main	3	0	0	0	0	0
+ZR-XLAB research branch unique	13	0	0	0	0	0

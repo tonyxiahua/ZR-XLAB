@@ -1,0 +1,180 @@
+{
+  "checked_utc": "2026-12-26",
+  "scope": "Historical document attribution and official product references. No guest or camera application executed.",
+  "note": {
+    "path": "notes/research/PITFALLS.md",
+    "research_date_label": "2026-11-27",
+    "preserved_in": "ce45e335d2e764b6600d47bb0d9824ee7511c560",
+    "first_preserved_commit_utc": "2026-12-07T05:10:36Z",
+    "reference_table_lines": [
+      320,
+      321,
+      322,
+      323
+    ],
+    "source_labels_matched_to_unique_commits": 4,
+    "ignored_reference_directory": {
+      "rule": "refs/",
+      "line": 13,
+      "original_snapshots": 3,
+      "tracked_reference_entries": 0,
+      "tracked_submodule_entries": 0
+    },
+    "caveat": "Each archived revision was matched by its citation and directory entry. Author and committer dates do not establish first public availability."
+  },
+  "documents": [
+    {
+      "name": "docs/plan.md",
+      "project_label": "NLoader",
+      "reference_line": 323,
+      "other_reference_lines": {
+        "ARCHITECTURE.md": 357,
+        "FEATURES.md": 231,
+        "SUMMARY.md": 165
+      },
+      "mentioned_in": "PITFALLS.md line 18",
+      "in_cited_tree": true,
+      "first_observed_author_utc": "2026-10-19T13:27:59Z",
+      "first_observed_commit_utc": "2026-10-20T11:51:13Z",
+      "cited_commit_utc": "2026-10-20T11:51:13Z",
+      "in_root_commit": true,
+      "cited_ancestry_paths_present": 1,
+      "distinct_commits_with_path": 2,
+      "unique_git_blobs": 1,
+      "label_check": {
+        "lines": 459,
+        "contains_zr_case_insensitive": false,
+        "contains_requested_c200_filename_case_insensitive": false,
+        "z6iii_adjacent_to_2_00_lines": [
+          14,
+          377,
+          422,
+          426
+        ],
+        "all_lines_containing_2_00": [
+          14,
+          377,
+          422,
+          426
+        ],
+        "z8_line_count": 13,
+        "z9_line_count": 2,
+        "plain_1_10_line_count": 0,
+        "interpretation": "The four lines containing 2.00 refer to Z6III. There is no ZR version-page observation in this evidence."
+      }
+    },
+    {
+      "name": "targets/nikon-zr.json",
+      "project_label": "Fenestra",
+      "reference_line": 320,
+      "other_reference_lines": {
+        "ARCHITECTURE.md": 356,
+        "FEATURES.md": 229,
+        "SUMMARY.md": 163
+      },
+      "mentioned_in": "PITFALLS.md lines 17 and 21",
+      "in_cited_tree": true,
+      "first_observed_author_utc": "2026-10-29T07:33:29Z",
+      "first_observed_commit_utc": "2026-10-29T08:07:15Z",
+      "cited_commit_utc": "2026-11-20T12:37:54Z",
+      "in_root_commit": true,
+      "cited_ancestry_paths_present": 7,
+      "distinct_commits_with_path": 360,
+      "unique_git_blobs": 1,
+      "content_examined": false,
+      "interpretation": "Only directory entries and file IDs were compared. This cannot establish version support, possession of an application, or a successful boot."
+    },
+    {
+      "name": "build.json",
+      "project_label": null,
+      "reference_line": null,
+      "mentioned_in": "PITFALLS.md line 20",
+      "in_cited_tree": false,
+      "first_observed_commit_utc": null,
+      "distinct_commits_with_basename": 0,
+      "distinct_git_blobs_observed": 0,
+      "occurrences_per_original_xlab_snapshot": 1,
+      "original_archived_document_hint": "Bare filename only, no directory. In the inspected sources the earliest preserved occurrence is a reference in the note, not a file.",
+      "root_ignore_rules_at_citations": {
+        "root_filename_matches": [],
+        "under_build_directory_matches": [
+          320,
+          322,
+          323
+        ],
+        "control_under_docs_matches": [],
+        "scope": "Only the cited root .gitignore at each revision, with no user exclusions. The hypothetical positions do not establish the real path."
+      }
+    }
+  ],
+  "coverage": {
+    "history_groups": "plan-history.tsv",
+    "deduplication": "Deduplicate by commit ID across the repositories. Count each file version by Git blob ID. Shared zr-gui and zr-qemu commits are counted in the upstream group.",
+    "repositories": 148,
+    "refs": {
+      "heads": 219,
+      "tags": 153,
+      "pull_request_heads": 29,
+      "merge_snapshots": 19,
+      "unique_reference_targets": 135,
+      "unresolved": 0
+    },
+    "commits": 908,
+    "own_research_commits": 13,
+    "commits_excluding_own_research": 895,
+    "committed_before_2026_11_27_utc": 385,
+    "committed_before_2026_11_28_utc": 442,
+    "path_method": "For the three names, compare case-insensitive exact paths and final path components. Cross-check the entries in each tree by exact path. No additional basename-only matches.",
+    "markdown_at_cited_revisions_and_their_ancestors": {
+      "commit_entries": 44,
+      "markdown_file_entries": 614,
+      "unique_blobs_verified": 206,
+      "unread_blobs": 0,
+      "matching_distinct_blobs": 0,
+      "check": "Case-insensitive, standalone build.json excluding a longer filename such as rebuild.json. Markdown only, not program source.",
+      "by_reference": [
+        {
+          "line": 320,
+          "commits": 7,
+          "markdown_blobs": 18
+        },
+        {
+          "line": 321,
+          "commits": 12,
+          "markdown_blobs": 52
+        },
+        {
+          "line": 322,
+          "commits": 24,
+          "markdown_blobs": 129
+        },
+        {
+          "line": 323,
+          "commits": 1,
+          "markdown_blobs": 7
+        }
+      ]
+    },
+    "release_lists_at_four_repositories": {
+      "public_releases": 9,
+      "listed_assets": 28,
+      "visible_actions_artifacts": 0,
+      "exact_build_json_names": 0,
+      "asset_bodies_examined": false
+    },
+    "exclusions": "No assertion about unpublished, renamed, unreferenced, removed, generated or archived files. The time of the first push cannot be inferred from the Git dates."
+  },
+  "product_dates": {
+    "z6iii_2_00_announcement": "2025-08-27",
+    "zr_2_00_download_center_listing": "2026-11-24"
+  },
+  "session": {
+    "matched_local_standalone_main": false,
+    "local_scope": "Downloads and project work tree, known filenames and size only. The official update was kept unchanged.",
+    "native_menu_observed": false,
+    "emulator_run": false,
+    "all_languages_tested": false,
+    "flash_or_recovery_tested": false,
+    "public_authorized_main_procedure_verified": false
+  }
+}
