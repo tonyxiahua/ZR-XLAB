@@ -27,7 +27,9 @@ GitHub 的[分支元数据](https://api.github.com/repos/tonyxiahua/ZR-XLAB)当�
 | [zr-qemu](https://github.com/WonderLantern/zr-qemu/blob/a188b3726b91eab6ae7ea217d0550f62887d10cf/docs/zr-inputs.md#L1-L12) | 当时 `a188b37` 要求用户提供 C 1.11 的独立程序，88,157,349 字节。该配置核对的是旧版程序。 |
 | [zr-gui](https://github.com/kaconAh/zr-gui/blob/fb2815b6c8a584e8e0d8a00fe18af24964ebd915/docs/firmware-files.md#L5-L38) | `prepare_firmware.py` 到 12 月 15 日的 `4fe4c78` 才进入这条提交链。[准备程序](https://github.com/kaconAh/zr-gui/blob/fb2815b6c8a584e8e0d8a00fe18af24964ebd915/tools/prepare_firmware.py#L141-L166)先核对 MAIN，后处理机身输入。输出为资源、测试色条和启动清单。清单指向已经存在的 MAIN，菜单、字体和图标由它提供。只复制输出目录不会带上 MAIN，清单仍依赖原路径。 |
 | [Z8 模拟器](https://github.com/WonderLantern/z8-qemu/blob/c24e33460ab311b8b120b19ba25f532ccef1b391/tools/runtime.py#L7-L21) | 11 月 8 日的 `d50b07d` 与链接版本的运行器完全相同，要求本地 Z8 C 3.11 MAIN，81,807,709 字节。外设建模无法提供 ZR 应用程序。 |
-| [NikonFirmwarePatch 当时的 v0.5.1](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/8ef50cbc30fce8a0633eed94e04a4a051d036e07/docs/validation.md#L32-L36) | [作者的验证表](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/8ef50cbc30fce8a0633eed94e04a4a051d036e07/docs/validation-summary.json)中 15 组有限启动检查标为通过，14 组为模拟器，1 组为真机。可以借鉴冷启动、版本读数和菜单往返的验收步骤。本轮没有运行 Z8 固件。 |
+| [NikonFirmwarePatch v0.5.1 的验证说明](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/25fefa1e17f321ee285bea77b3c54427f9912e4b/docs/validation.md#L32-L36) | [作者的验证表](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/25fefa1e17f321ee285bea77b3c54427f9912e4b/docs/validation-summary.json)中 15 组有限启动检查标为通过，14 组为模拟器，1 组为真机。可以借鉴冷启动、版本读数和菜单往返的验收步骤。本轮没有运行 Z8 固件。 |
+
+2026-12-26 更正　`v0.5.1` 标签指向 `25fefa1`。原时间线里的 `8ef50cb` 是它的直接子提交。上表已改用标签对应的文档。两个提交的验证表与验证说明内容相同，README 有变化。[文件标识对照](zr-c110-records.md)说明了这次更正。
 
 [公开文件表](https://api.github.com/repos/tonyxiahua/ZR-XLAB/git/trees/f80ad885131dbbaabd9d6292f7b83b951af68157?recursive=1)和本机 Git 一致。ZR-XLAB 156 个文件，最大 98,391 字节。两个更早提交只有 README 不同。zr-qemu 固定版 289 个文件，最大 1,138,212 字节。zr-gui `fb2815b` 有 161 个文件，最大 6,500,384 字节。按长度也未发现改名的完整独立 MAIN。此检查只覆盖这些 Git 文件，不涵盖私人电脑和未发布的材料。
 

@@ -4,13 +4,14 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**仍缺获授权的 C 2.00 MAIN，未进入尼康原生菜单。** C 1.10 旧名见于标注 11 月 27 日的研究汇总，28 日记录明确列出版本和名称。尼康三版 GPL 源码包逐字节相同。12 个组件的文件目录未匹配目标主程序。本轮未运行自写程序测试或模拟器。
+**仍缺获授权的 C 2.00 MAIN，未进入尼康原生菜单。** 旧名见于标注 11 月 27 日的 `PITFALLS.md` 第 18 行。那一行引用的计划涉及实机验证，旧名的首个公开出处仍待证实。五个仓库的 42 版根目录 README 均未命中旧全名。本轮未运行自写客体或模拟器。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
-| C 1.10 旧名的早期记录 | [笔记日期与官方源码归档](docs/zr-c110-records.md) · [文档与目录核对](evidence-c110/records.json) · [12 份组件清单](evidence-c110/components.tsv) |
+| C 1.10 旧名与第 18 行 | [引文核对和 Z8 标签更正](docs/zr-c110-records.md) · [五份笔记及五库版本](evidence-c110/citations.json) · [52 个提交的 README](evidence-c110/root-readmes.tsv) |
+| 版本日期和尼康公开归档 | [早期文件记录](evidence-c110/records.json) · [12 份组件清单](evidence-c110/components.tsv) |
 | 第 188 行拿什么作对照 | [版本、名称和证据范围](docs/zr-main-reference.md) · [逐行核对及四份清单的最早提交](evidence-reference/references.json) |
 | 11 月 28 日的验证表和 MAIN 来源 | [逐行核对与本地输入来源](docs/zr-main-provenance.md) · [三次 GitHub 目录、忽略规则与版本预检](evidence-provenance/provenance.json) |
 | 11 月 28–29 日的文件与画面 | [MAIN 到版本页的证据](docs/zr-main-receipts.md) · [三次快照](evidence-receipts/history.json) · [公开附件计数](evidence-receipts/channels.json) · [复核工具](dev/c200/main_source/verify_receipts.py) |

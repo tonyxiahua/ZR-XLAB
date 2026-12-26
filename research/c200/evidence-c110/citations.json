@@ -1,0 +1,245 @@
+{
+  "date_utc": "2026-12-26",
+  "scope": "Public document attribution, Git metadata and local file inventory. No guest execution.",
+  "note_identity": {
+    "mapping": "The generic role 'research summary' in records.json denotes PITFALLS.md. SUMMARY.md is a different file.",
+    "folder": "notes/research",
+    "research_date_label": "2026-11-27",
+    "move_date_label": "2026-12-05",
+    "first_preserved_commit": "ce45e335d2e764b6600d47bb0d9824ee7511c560",
+    "first_preserved_commit_utc": "2026-12-07T05:10:36Z",
+    "dated_notes_compared": [
+      {
+        "file": "ARCHITECTURE.md",
+        "git_blob": "0ca108275f2df05195d481c1a0cfd82818772381",
+        "old_full_name_lines": [],
+        "plan_bibliography_line": 357
+      },
+      {
+        "file": "FEATURES.md",
+        "git_blob": "67d2c0f63c3eacde705a58a36fbab0e65a2dd13b",
+        "old_full_name_lines": [],
+        "plan_bibliography_line": 231
+      },
+      {
+        "file": "PITFALLS.md",
+        "git_blob": "895375fb13616761de6855949167273fef10a007",
+        "old_full_name_lines": [
+          18
+        ],
+        "plan_bibliography_line": 323
+      },
+      {
+        "file": "STACK.md",
+        "git_blob": "38cefded1d30adc0200f19ac94391cd0ee95515a",
+        "old_full_name_lines": [],
+        "plan_bibliography_line": null
+      },
+      {
+        "file": "SUMMARY.md",
+        "git_blob": "7cda0bc0ba48774017054f0ca02f27330ccc26d5",
+        "old_full_name_lines": [],
+        "plan_bibliography_line": 165
+      }
+    ],
+    "pitfalls": {
+      "general_background_line": 7,
+      "old_name_line": 18,
+      "same_line_explicit_version": false,
+      "plan_context": "Physical boot verification. No attribution of the full historical filename to the plan was established.",
+      "source_list_lines": [
+        320,
+        321,
+        322,
+        323
+      ]
+    },
+    "other_records": [
+      {
+        "file": "FEATURES.md",
+        "line": 229,
+        "scope": "A C 1.10 resource reference. No old MAIN filename."
+      },
+      {
+        "date_label": "2026-11-28",
+        "lines": [
+          130,
+          188
+        ],
+        "scope": "Earliest explicit C 1.10 pairing by document date in the examined archive. Not an independent timestamp."
+      },
+      {
+        "record": "source comment",
+        "statement_lines": [67, 68],
+        "date_mentioned": "2026-11-28",
+        "old_name_line": 71,
+        "scope": "The passage mentions public material without a direct URL or full SHA-256 there. The date mentioned is not a file creation timestamp.",
+        "line_range_inclusive": [
+          67,
+          71
+        ]
+      }
+    ]
+  },
+  "git_inventory": {
+    "method": "Commits reachable from these fixed revisions, deduplicated by commit ID. History labels in root-readmes.tsv joined with + indicate shared ancestry.",
+    "histories": [
+      {
+        "key": "xlab",
+        "repository": "tonyxiahua/ZR-XLAB",
+        "tip": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+        "commits": 3,
+        "distinct_root_readmes": 3
+      },
+      {
+        "key": "qemu",
+        "repository": "WonderLantern/zr-qemu",
+        "tip": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+        "commits": 12,
+        "distinct_root_readmes": 7
+      },
+      {
+        "key": "gui",
+        "repository": "kaconAh/zr-gui",
+        "tip": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+        "commits": 14,
+        "distinct_root_readmes": 9
+      },
+      {
+        "key": "patch",
+        "repository": "XinmiaoZhao/NikonFirmwarePatch",
+        "tip": "b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf",
+        "commits": 26,
+        "distinct_root_readmes": 25
+      },
+      {
+        "key": "lab",
+        "repository": "Anasshlaibi/nikon-zr-opengate-lab",
+        "tip": "277bdd9fb9dbd8d6fca6e6cc9bea92609c8cc02c",
+        "commits": 9,
+        "distinct_root_readmes": 5
+      }
+    ],
+    "commit_rows": 64,
+    "unique_commits": 52,
+    "shared_commits_qemu_gui": 12,
+    "md_json_distinct_path_spellings": 233,
+    "path_match": "Five distinct Markdown or JSON references in PITFALLS.md lines 17-21. Compare paths and basenames case-insensitively. Counts are commits, not authors or independent sources.",
+    "cited_paths": [
+      {
+        "kind": "root README",
+        "lines": [
+          17,
+          21
+        ],
+        "exact": 52,
+        "other_basename_only_commits": 0
+      },
+      {
+        "kind": "first JSON",
+        "lines": [
+          17,
+          21
+        ],
+        "exact": 0,
+        "other_basename_only_commits": 0
+      },
+      {
+        "kind": "architecture Markdown",
+        "lines": [
+          17,
+          19
+        ],
+        "exact": 12,
+        "other_basename_only_commits": 3,
+        "exact_blob": "7e5e0e1abcb973577dbc9585325d22c4b377384f",
+        "basename_only_note": "ARCHITECTURE.md"
+      },
+      {
+        "kind": "verification plan Markdown",
+        "lines": [
+          18
+        ],
+        "exact": 0,
+        "other_basename_only_commits": 0
+      },
+      {
+        "kind": "second JSON",
+        "lines": [
+          20
+        ],
+        "exact": 0,
+        "other_basename_only_commits": 0
+      }
+    ],
+    "path_limits": "A basename-only commit lacks the exact path. Other repositories, files under different basenames, uncommitted material and unobserved revisions are outside this comparison."
+  },
+  "root_readmes": {
+    "inventory": "root-readmes.tsv",
+    "method": "Root README.md only. Verify the Git blob ID for each distinct file, then count case-insensitive literal full filename matches. No nested README body search.",
+    "committer_time_only": "UTC cutoffs are exclusive. They do not date public visibility or the author's reading of any file.",
+    "before_2026_11_27_utc": {
+      "commits": 36,
+      "distinct_root_readmes": 30
+    },
+    "before_2026_11_28_utc": {
+      "commits": 37,
+      "distinct_root_readmes": 31
+    },
+    "all": {
+      "commits": 52,
+      "distinct_root_readmes": 42
+    },
+    "verified_distinct_blobs": 42,
+    "c110_matching_blobs": 0,
+    "c200_matching_blobs": 0
+  },
+  "z8_document_revision": {
+    "tag": "v0.5.1",
+    "tag_object": "23cdedb84b390bc095aff268ae4eacb6bc8ea259",
+    "tag_time_utc": "2026-11-22T18:10:58Z",
+    "tag_commit": "25fefa1e17f321ee285bea77b3c54427f9912e4b",
+    "published_utc": "2026-11-22T18:11:45Z",
+    "later_commit": "8ef50cbc30fce8a0633eed94e04a4a051d036e07",
+    "later_commit_parent": "25fefa1e17f321ee285bea77b3c54427f9912e4b",
+    "later_commit_utc": "2026-11-27T17:38:18Z",
+    "documents": [
+      {
+        "path": "README.md",
+        "tag_blob": "78e115e177c9e57dae64b3b0efd49191e3831acc",
+        "later_blob": "735cba4e0e6a40129f0979c0ff4cc6696e3fe3f6",
+        "identical": false
+      },
+      {
+        "path": "CHANGELOG.md",
+        "tag_blob": "98e169d4ed25c1b1fd912cb7889be07e30499e98",
+        "later_blob": "98e169d4ed25c1b1fd912cb7889be07e30499e98",
+        "identical": true
+      },
+      {
+        "path": "docs/validation.md",
+        "tag_blob": "5bcf7da32176f71ea48058c704b2a1beae87efd2",
+        "later_blob": "5bcf7da32176f71ea48058c704b2a1beae87efd2",
+        "identical": true
+      },
+      {
+        "path": "docs/validation-summary.json",
+        "tag_blob": "41921d6044c394dd4eb001902f8f8d633cb6ba7a",
+        "later_blob": "41921d6044c394dd4eb001902f8f8d633cb6ba7a",
+        "identical": true
+      }
+    ],
+    "full_name_matches_in_these_files": 0,
+    "interpretation": "The historical comparison used the later snapshot. Only the README differs among these four documents. The reported Z8 checks are not ZR results."
+  },
+  "conclusion": {
+    "first_public_source_established": false,
+    "publicly_documented_authorized_c200_main_route_found": false,
+    "local_scope": "Downloads and the project work tree. File name and size checks excluded .git, .venv and node_modules. Links were not followed and the search stayed on the starting filesystem.",
+    "standalone_main_found": false,
+    "emulator_started_this_pass": false,
+    "native_menu_verified": false,
+    "p0_languages_verified": false,
+    "flashable_build_verified": false
+  }
+}
