@@ -4,12 +4,13 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**三处记录指向同一份独立 MAIN，仍未取得可加载的文件。** 新增的 ZR C 2.00 目标描述与 ZR-XLAB 和 zr-gui 的登记长度、完整 SHA-256 相同。原厂更新包两项都不同。已核对两种输入的用途及公开来源。本轮未运行自写程序测试或模拟器，未进入尼康原生菜单，未验证可刷写性。
+**11 月 29 日的摘要核对开始前，任务已经列出独立 MAIN。** 项目日志第 96 行链接的笔记第 27 行把文件名和长度写在一起。第 98 行链接的笔记第 34 行又列出摘要前缀。两者都没有说明怎样取得文件。目前仍缺获授权的独立 MAIN。本轮未运行自写程序或模拟器，未进入尼康原生菜单，未验证可刷写性。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 第 34 行之前的 MAIN 记录 | [历史核对](docs/zr-prefix-history.md) · [19 条逐项对照](evidence-c110/prefix-rows.tsv) · [公开历史与统计](evidence-c110/prefix-history.json) |
 | C 2.00 独立 MAIN 与更新包 | [三处登记和输入要求](docs/zr-target-inputs.md) · [文件对照](evidence-c110/target-identities.tsv) · [核对数据](evidence-c110/target-inputs.json) |
 | ZR C 2.00 分支的支持范围 | [结论与时间线](docs/zr-c200-branch.md) · [范围与统计](evidence-c110/c200-support.json) · [249 项提交记录](evidence-c110/c200-timeline.tsv) · [12 次自动检查](evidence-c110/c200-ci.tsv) |
 | 第 20 行与 `build.json` | [生成证据和版本判断](docs/zr-build-record.md) · [静态观察](evidence-c110/build-record-observations.json) · [时间范围统计](evidence-c110/build-record-scopes.tsv) |

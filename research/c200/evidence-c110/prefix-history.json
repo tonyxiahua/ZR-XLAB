@@ -1,0 +1,162 @@
+{
+  "checked_utc": "2026-12-26",
+  "scope": "Fixed public Git tips before this research update. No execution of the Nikon application, simulator or custom test programs.",
+  "repository": "tonyxiahua/ZR-XLAB",
+  "public_history": {
+    "main": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+    "research": "2b269142d73b53e823db0d03939c75953a3e80c8",
+    "parent_tip": "ebf826de2a50734ee6fc761a6a81a64f66d20635",
+    "counts": {
+      "main": 3,
+      "research": 20,
+      "parent": 4,
+      "unique": 21,
+      "roots": 1
+    },
+    "root": "ce45e335d2e764b6600d47bb0d9824ee7511c560",
+    "root_committed_utc": "2026-12-07T05:10:36Z",
+    "shallow": false,
+    "root_paths": 156,
+    "trees": {
+      "notes": {
+        "id": "f0e98792d141dc9e570d0eb4d73a7c5b21e05bea",
+        "commits": 20,
+        "variants": 1,
+        "markdown": 57
+      },
+      "docs": {
+        "id": "576166d650c8ed9a3e9cbc42d4243435807938db",
+        "commits": 20,
+        "variants": 1,
+        "markdown": 27
+      }
+    },
+    "old_planning_tree_found": false,
+    "referenced_handoff_file_found": false,
+    "public_parent_tip_has_only_readme": true
+  },
+  "session_index": {
+    "path": "notes/project-log.md",
+    "line_range": [
+      86,
+      104
+    ],
+    "linked_notes": 19,
+    "resolved": 19,
+    "total_session_notes": 32,
+    "other_notes": 13,
+    "other_notes_dated_nov29": 10,
+    "other_notes_with_main_name": 1,
+    "other_notes_with_main_prefix": 0,
+    "metadata_heading_present_log_lines": [
+      86,
+      97
+    ],
+    "metadata_heading_absent_log_lines": [
+      98,
+      104
+    ],
+    "metadata_heading_other_notes": 0,
+    "log_and_filename_date_differ": [
+      103
+    ],
+    "line_order_not_a_clock": true
+  },
+  "public_commit_checks": {
+    "repository": "tonyxiahua/ZR-XLAB",
+    "method": "GET /repos/{owner}/{repo}/commits/{ref} without credentials, seven hex characters",
+    "log_ids": 13,
+    "log_ids_found_in_history": 0,
+    "log_ids_http_422_no_commit": 13,
+    "additional_ids_http_422_no_commit": [
+      "1cde79d",
+      "7d01b9c",
+      "ef10d10"
+    ],
+    "controls_http_200_matching_prefix": [
+      "ce45e33",
+      "f80ad88"
+    ],
+    "not_a_global_absence_test": true
+  },
+  "markdown_review": {
+    "documents": 84,
+    "case_insensitive": true,
+    "unit": "lines",
+    "main_name_and_length_same_line": 6,
+    "main_prefix_occurrences_by_line": 2,
+    "handoff_filename_lines": 7,
+    "handoff_filename_and_section_6_1_lines": 4,
+    "full_updater_sha256_lines": 2,
+    "main_name_and_length_in_indexed_notes": [
+      {
+        "log_line": 96,
+        "note_line": 27,
+        "sha256_hex_characters": 0
+      },
+      {
+        "log_line": 98,
+        "note_line": 34,
+        "sha256_hex_characters": 8
+      }
+    ],
+    "main_identity_references": [
+      {
+        "file": "notes/sessions/2026-11-29-option-a-step1-step2.md",
+        "task_line": 15,
+        "result_line": 34,
+        "sha256_hex_characters": 8
+      },
+      {
+        "file": "docs/zr-qemu-c200-inputs.md",
+        "heading_line": 32,
+        "size_line": 34,
+        "digest_line": 35,
+        "sha256_hex_characters": 64
+      }
+    ],
+    "updater_name_and_full_sha256_in_indexed_notes": [
+      {
+        "log_line": 93,
+        "note_line": 57
+      },
+      {
+        "log_line": 94,
+        "note_line": 102
+      }
+    ]
+  },
+  "main": {
+    "name": "eg2210_0200i0.b",
+    "declared_bytes": 89067221,
+    "declared_prefix": "3816aedf",
+    "file_obtained": false,
+    "locally_rehashed": false,
+    "authorized_reproducible_source_identified": false
+  },
+  "updater": {
+    "name": "ZR__0200.bin",
+    "observed_bytes": 118069856,
+    "observed_prefix": "3a0fc6a5",
+    "matches_both_updater_references": true,
+    "observed_hash_is_not_a_vendor_claim": true
+  },
+  "local_project_archive_directories": {
+    "checked": 33,
+    "entries_before_dedup": 4445,
+    "distinct_archives_by_file_sha256": 25,
+    "entries_after_dedup": 3064,
+    "old_planning_or_handoff_path_hits": 0,
+    "known_main_name_hits": 0,
+    "known_boot_or_version_receipt_name_hits": 0,
+    "scope": "Member paths only. No recursive search of nested files."
+  },
+  "session_results": {
+    "self_written_program_run": false,
+    "emulator_started": false,
+    "native_menu_observed": false,
+    "c200_version_seen_twice": false,
+    "language_coverage_verified": false,
+    "flashability_verified": false
+  }
+}
