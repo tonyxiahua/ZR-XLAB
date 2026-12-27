@@ -1,0 +1,8 @@
+source	date_label	log_line	source_line	part	form	section	filename_occurrences	main_name	main_bytes	main_prefix	updater_name
+input_inventory	2026-11-29	NA	4	doc	local_link	6.1	2	0	0	0	0
+open_gate_plan	2026-11-29	NA	4	doc	local_link	6.1	2	1	0	0	0
+log_95	2026-11-29	95	56	result	inline_path	NA	1	0	0	0	0
+log_95	2026-11-29	95	104	result	inline_path	NA	1	0	0	0	0
+log_97	2026-11-29	97	14	task	inline_path	5	1	1	0	0	0
+log_98	2026-11-29	98	10	task	inline_path	6.1	1	0	0	0	0
+log_99	2026-11-29	99	10	task	inline_path	6.1	1	1	0	0	0

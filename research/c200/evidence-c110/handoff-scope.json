@@ -1,0 +1,142 @@
+{
+  "checked_utc": "2026-12-27",
+  "scope": "Public repository metadata and retained documentation before this research update. No code from the examined firmware projects was booted.",
+  "target": "docs/handoff-antigravity-next-steps.md",
+  "public_record": {
+    "project_title": "zr-opengate",
+    "title_location": "docs/GETTING-STARTED.md:1",
+    "release_date_as_reported": "2026-12-07",
+    "original_made_private_as_reported": "2026-12-13",
+    "earliest_preserved_commit": "ce45e335d2e764b6600d47bb0d9824ee7511c560",
+    "root_tree": "d54896b47b0a13b2ad742a9181df9f5678c42c49",
+    "commit_utc": "2026-12-07T05:10:36Z",
+    "latest_research_tip_before_review": "1c3ab58f150f9e407d784cd50bc4c6a442f9a402",
+    "shared_commits_xlab_parent": 3,
+    "original_repository_of_handoff_confirmed": false
+  },
+  "repo_keys": {
+    "xlab": "ZR-XLAB",
+    "parent": "Current public parent of ZR-XLAB",
+    "lab": "Nikon ZR Open Gate Lab",
+    "gui": "zr-gui",
+    "qemu": "zr-qemu",
+    "z8": "z8-qemu",
+    "patch": "NikonFirmwarePatch",
+    "fen": "Fenestra",
+    "adm": "November 28 public fork of zr-qemu"
+  },
+  "git_coverage": {
+    "projects": 9,
+    "branches": 24,
+    "tags": 11,
+    "pull_request_heads": 48,
+    "repository_commit_pairs": 637,
+    "distinct_commits": 609,
+    "commit_path_pairs": 229688,
+    "non_shallow": true,
+    "object_matches": "Exact Git blob IDs for the six records containing the handoff filename, independent of their paths.",
+    "distinct_commits_with_all_six": 21,
+    "earlier_than_root_utc": 346,
+    "utc_november_28_committer": 10,
+    "utc_november_29_committer": 0,
+    "utc_november_29_author": 0,
+    "utc_plus_03_november_29_committer": 0,
+    "utc_plus_03_november_29_author": 0,
+    "antigravity_commit_message_hits": 0,
+    "matching_handoff_paths": 0
+  },
+  "public_checks": {
+    "file_history_api_main_tip": {
+      "target_positive": 0,
+      "readme_positive": 9
+    },
+    "releases": 9,
+    "release_assets": 28,
+    "title_or_body_matching_target": 0,
+    "assets_named_as_target": 0,
+    "assets_named_as_known_main": 0,
+    "issue_collections": [
+      "xlab",
+      "parent",
+      "qemu",
+      "lab",
+      "gui",
+      "adm"
+    ],
+    "public_issues_including_pull_requests": 3,
+    "public_issue_comments": 1,
+    "issue_or_comment_target_mentions": 0,
+    "wiki_disabled": 2,
+    "wiki_without_anonymously_resolved_refs": 7
+  },
+  "snapshot": {
+    "markdown_files_in_notes_and_docs": 84,
+    "all_root_files": 156,
+    "distinct_documents_with_target": 6,
+    "source_lines_with_target": 7,
+    "filename_occurrences": 9,
+    "link_label_duplicates": 2,
+    "inline_paths": 5,
+    "local_links": 2,
+    "http_links_on_those_lines": 0,
+    "section_6_1_citations": 4,
+    "section_5_citations": 1,
+    "unsectioned_mentions": 2,
+    "main_filename_on_reference_line": 3,
+    "main_length_on_reference_line": 0,
+    "main_digest_prefix_on_reference_line": 0,
+    "updater_filename_on_reference_line": 0,
+    "headings_containing_6_1": 10,
+    "headings_containing_B6_1": 7,
+    "headings_numbered_6_1": 3,
+    "numbered_heading_documents_mentioning_target": 0,
+    "related_handoff_names": 3,
+    "tracked_ignore_matches_for_three_paths": 0,
+    "ignore_positive_control": "docs/.DS_Store",
+    "source_ignore_blob": "722035e8bdfc280a2b02498ae2b1692566d8ea2c"
+  },
+  "placeholder_links": {
+    "scope": "Markdown links with a file URL rooted at the repo placeholder, in the retained notes and docs.",
+    "links": 16,
+    "paths": 14,
+    "found_as_written": {
+      "paths": 7,
+      "links": 7
+    },
+    "mapped_research_notes": {
+      "paths": 4,
+      "links": 5,
+      "documented_mapping": ".planning/research/ to notes/research/"
+    },
+    "missing_markdown": {
+      "paths": 1,
+      "links": 2,
+      "only_target": true
+    },
+    "other_unresolved": {
+      "paths": 2,
+      "links": 2
+    },
+    "caveat": "A matching path alone cannot authenticate original content."
+  },
+  "local_check": {
+    "archive_directories": 33,
+    "unique_archives": 25,
+    "distinct_archive_set_member_entries": 3064,
+    "handoff_name_hits": 0,
+    "known_main_name_hits": 0,
+    "scope": "Project archive directory listings and regular files in the project and Downloads. No nested archive extraction.",
+    "standalone_main_candidates_by_name_or_declared_size": 0,
+    "updater_observed_bytes": 118069856,
+    "main_declared_bytes": 89067221
+  },
+  "runtime": {
+    "authorized_reproducible_main_identified": false,
+    "standalone_main_verified": false,
+    "custom_test_program_run": false,
+    "emulator_launched": false,
+    "native_menu_observed": false,
+    "languages_verified": false,
+    "flashability_verified": false
+  }
+}
