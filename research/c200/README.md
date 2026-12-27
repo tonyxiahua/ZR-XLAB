@@ -4,14 +4,16 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**11 月 29 日第二步已将 MAIN 列作输入。** 默认设置 `09` 与参数表是后续产物，机身登记表样本用于核对。缺少授权 MAIN 和匹配输入，本轮未运行自写测试或模拟器，未进入尼康原生菜单，未验证刷写。
+**11 月 28 日的两份笔记能对应到同一轮工作。** 5,120 字节的登记表记录无法确定 MAIN 取得时间。29 日输入表才明确列出本地已有的主程序。仍缺授权 MAIN 和匹配输入，本轮未运行自写程序或模拟器，未进入尼康原生菜单，未验证刷写。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
-| 输入表第 117–120 行 | [另外三项的来历](docs/zr-inventory-sources.md) · [21 行文件名对照](evidence-c110/inventory-locations.tsv) · [核对范围和数据](evidence-c110/inventory-sources.json) |
-| 交给 Antigravity 之前的准备情况 | [前七项与文件清单](docs/zr-handoff-records.md) · [27 份笔记](evidence-c110/pre-handoff.tsv) · [公开快照和渠道](evidence-c110/pre-handoff-scope.json) |\n| 两份交接文档与 MAIN | [第 55、56 和 104 行](docs/zr-handoff-records.md) · [10 处路径记录](evidence-c110/handoff-pair.tsv) · [段落与历史核对](evidence-c110/handoff-pair-scope.json) |
+| 11 月 28 日登记表与 MAIN | [采表时间能确定什么](docs/zr-inventory-sources.md) · [14 行对照](evidence-c110/registry-dates.tsv) · [提交、时刻和核对范围](evidence-c110/registry-timeline.json) |
+| 输入表第 117–120 行 | [另外三项的来历](docs/zr-inventory-sources.md#11-月-29-日输入表逐项追查) · [21 行文件名对照](evidence-c110/inventory-locations.tsv) · [核对范围和数据](evidence-c110/inventory-sources.json) |
+| 交给 Antigravity 之前的准备情况 | [前七项与文件清单](docs/zr-handoff-records.md) · [27 份笔记](evidence-c110/pre-handoff.tsv) · [公开快照和渠道](evidence-c110/pre-handoff-scope.json) |
+| 两份交接文档与 MAIN | [第 55、56 和 104 行](docs/zr-handoff-records.md) · [10 处路径记录](evidence-c110/handoff-pair.tsv) · [段落与历史核对](evidence-c110/handoff-pair-scope.json) |
 | 交接文档第 6.1 节与项目归属 | [7 行引用](evidence-c110/handoff-citations.tsv) · [9 个仓库](evidence-c110/handoff-repos.tsv) · [核对范围](evidence-c110/handoff-scope.json) |
 | 第 34 行之前的 MAIN 记录 | [历史核对](docs/zr-prefix-history.md) · [19 条逐项对照](evidence-c110/prefix-rows.tsv) · [公开历史与统计](evidence-c110/prefix-history.json) |
 | C 2.00 独立 MAIN 与更新包 | [三处登记和输入要求](docs/zr-target-inputs.md) · [文件对照](evidence-c110/target-identities.tsv) · [核对数据](evidence-c110/target-inputs.json) |

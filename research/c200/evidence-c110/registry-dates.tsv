@@ -1,0 +1,15 @@
+note_date	record	line	main_name	family_pattern	main_length	main_prefix8	main_full_sha256	registry_5120	comment_id	clock_text	fact
+2026-11-28	log89	60	0	1	1	0	0	0	0	0	family_and_length
+2026-11-28	log89	65	0	0	0	0	0	0	1	0	public_comment_reference
+2026-11-28	log89	77	0	0	0	0	0	1	0	0	camera_registry
+2026-11-28	log89	87	0	1	0	0	0	0	0	0	family_only
+2026-11-28	log89	106	0	0	0	0	0	0	0	0	local_storage_statement
+2026-11-29	log98	15	1	0	0	0	0	0	0	0	task_input
+2026-11-29	log98	34	1	0	1	1	0	0	0	0	result_prefix
+2026-11-29	log98	39	0	0	0	0	0	1	0	0	registry_cross_check
+2026-11-29	inventory	26	0	0	0	0	0	1	0	0	registry_comparison
+2026-11-29	inventory	32	1	0	0	0	0	0	0	0	column_heading
+2026-11-29	inventory	34	0	0	1	0	0	0	0	0	length
+2026-11-29	inventory	35	0	0	0	1	1	0	0	0	digest
+2026-11-29	inventory	117	1	0	1	0	0	0	0	0	reported_local_main
+2026-11-29	inventory	120	0	0	0	0	0	1	0	0	reported_local_registry
