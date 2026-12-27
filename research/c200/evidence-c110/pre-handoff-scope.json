@@ -1,0 +1,165 @@
+{
+  "checked_utc": "2026-12-27T09:10:12Z",
+  "base_research_revision": "2a66eceeaf501a6e22c2ac40eef157492f2916ca",
+  "scope": "Recorded file identities, host status, provenance and release metadata. The dates on the notes do not order work within a day or establish a time of transfer.",
+  "notes": {
+    "table": "pre-handoff.tsv",
+    "linked_log_lines": [
+      86,
+      102
+    ],
+    "other": "Notes dated November 29 without a direct link in the 19-row session index.",
+    "date_basis": "Session note date labels. Excludes separate research and input documents.",
+    "units": "Count matching text lines per file for each field. Ignore case and accept the main length with or without thousands separators. Count filenames separately from lines.",
+    "linked_files": 17,
+    "other_files": 10,
+    "pre_nov29_files": 7,
+    "nov29_files": 20,
+    "extra_nov29_main_name": {
+      "note": "D2.4 shooting UI",
+      "line": 9,
+      "main_prefix8_present": false,
+      "screen_digest_line": 40
+    },
+    "linked_table": "prefix-rows.tsv",
+    "all_sessions_reference": "../evidence-receipts/history.json"
+  },
+  "owner_list": {
+    "log_line": 95,
+    "heading_line": 46,
+    "first_seven_lines": [
+      48,
+      54
+    ],
+    "handoff_document_lines": [
+      55,
+      56
+    ],
+    "handoff_document_items": [
+      8,
+      9
+    ],
+    "first_seven_identity_hits": {
+      "main_full_name": 0,
+      "main_length": 0,
+      "main_prefix8": 0,
+      "main_full_sha256": 0,
+      "updater_full_name": 0,
+      "updater_full_sha256": 0
+    },
+    "whole_note_known_main_length_lines": [
+      74
+    ],
+    "scope": "Counts for the two known file names, MAIN byte count and known digests only. No inference about completion, possession or delivery.",
+    "basis": [
+      "handoff-pair-scope.json",
+      "handoff-pair.tsv",
+      "prefix-rows.tsv"
+    ]
+  },
+  "host": {
+    "qualification_date_as_reported": "2026-11-27",
+    "reported_vm_checks": 10,
+    "reported_qemu_checks": 9,
+    "original_checks_independently_replayed_here": false,
+    "inventory_host_state_line": 12,
+    "inventory_host_state": "Stopped",
+    "qualification_summary_line": 14,
+    "inventory_guest_check_skipped_line": 17,
+    "guest_check_in_this_inventory": false
+  },
+  "inventory": {
+    "path": "docs/zr-qemu-c200-inputs.md",
+    "date_label": "2026-11-29",
+    "cites_handoff_plan_line": 4,
+    "main_digest_line": 35,
+    "reported_local_lines": [
+      117,
+      118,
+      119,
+      120
+    ],
+    "main_line": 117,
+    "parameter_table_line": 119,
+    "reported_missing_external_group_lines": [
+      122,
+      123,
+      124,
+      125,
+      126,
+      127
+    ],
+    "reported_camera_reads_in_inventory": 0,
+    "meaning": "Four locally listed entries and six missing groups. These are not counts of proven boot requirements.",
+    "blob_id": "51938c9563b2dcba15da6a5be5e1d49a03af1e6b",
+    "snapshots": [
+      "ce45e335d2e764b6600d47bb0d9824ee7511c560",
+      "d8a23844d2c8f351ed89c6c146922aca0ce59e57",
+      "f80ad885131dbbaabd9d6292f7b83b951af68157"
+    ],
+    "tracked_files_per_snapshot": 156,
+    "matching_local_paths_per_snapshot": [
+      0,
+      0,
+      0
+    ],
+    "matching_local_basenames_per_snapshot": [
+      0,
+      0,
+      0
+    ],
+    "distinct_local_basenames": 4,
+    "tree_comparison": "Exact paths and final path components. For each revision the GitHub recursive tree was complete and matched the local Git list of blob paths and IDs. Same inventory blob in all three.",
+    "delivery_time_verified": false,
+    "all_inputs_available_before_handoff_verified": false
+  },
+  "public_review": {
+    "baseline": "handoff-pair-scope.json",
+    "prior_repository_count": 9,
+    "ref_sets_unchanged": 7,
+    "changed_repository": "ZR-XLAB",
+    "changed_ref": "refs/heads/zr-c200-research",
+    "change": "The previous report added six research paths or changed their content.",
+    "unavailable_now": "admbe/zr-qemu",
+    "anonymous_api_http": 404,
+    "previous_tip_ids_still_advertised_by_upstream": [
+      "refs/heads/main",
+      "refs/pull/2/head"
+    ],
+    "independently_available_repositories": 8,
+    "release_listings": 9,
+    "release_assets": 28,
+    "assets_matching_known_main_or_handoff_names": 0,
+    "assets_matching_main_byte_count": 0,
+    "attachment_contents_checked": false,
+    "scope": "Only the visible heads, tags, pull heads and release metadata. A missing response gives no information about later changes in that repository."
+  },
+  "publication_channels": {
+    "nikon_zr_supplement": "https://onlinemanual.nikonimglib.com/zr/zh-cn-prc/80-01.html",
+    "download_center": "https://downloadcenter.nikonimglib.com/zh-cn/download/fw/611.html",
+    "snapbridge": "https://nikonimglib.com/snbr/onlinehelp/en/downloading_new_firmware_to_the_camera_33.html",
+    "camera_update_menu": "https://onlinemanual.nikonimglib.com/zr/en/09-06-35.html",
+    "scope": "Computer download, SnapBridge and Nikon Imaging Cloud are documented for updating the camera. No standalone emulator input identified there."
+  },
+  "runtime": {
+    "search_roots": [
+      "Downloads",
+      "project workspace"
+    ],
+    "search_scope": "Regular files by the two known MAIN names or byte length, two handoff names and two known session receipt names. No nested archive expansion or inspection of other volumes.",
+    "local_updater_bytes": 118069856,
+    "local_updater_sha256_matches_prior_record": true,
+    "declared_main_bytes": 89067221,
+    "main_candidates": 0,
+    "handoff_originals_found": 0,
+    "original_boot_or_version_receipts_found": 0,
+    "main_locally_rehashed": false,
+    "approved_standalone_main_source_found": false,
+    "approved_ready_to_run_environment_found": false,
+    "custom_test_program_run": false,
+    "emulator_run": false,
+    "interactive_nikon_menu_observed": false,
+    "language_coverage_verified": false,
+    "flashability_verified": false
+  }
+}
