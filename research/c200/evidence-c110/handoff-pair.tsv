@@ -1,0 +1,11 @@
+record	line	part	ordered_item	analysis_path	next_steps_path	paths_in_quotes	request_in_quotes
+journal	26	index	NA	1	0	0	0
+log_95	55	owner_list	8	1	0	0	1
+log_95	56	owner_list	9	0	1	0	1
+log_95	104	next_steps	NA	1	1	0	0
+log_96	14	task	NA	1	0	0	0
+log_97	14	task	NA	0	1	0	0
+log_98	10	task	NA	0	1	0	0
+log_99	10	task	NA	0	1	0	0
+input_inventory	4	document	NA	0	1	0	0
+open_gate_plan	4	document	NA	0	1	0	0
