@@ -1,0 +1,205 @@
+{
+  "checked_utc": "2026-12-27T10:28:01Z",
+  "research_base": "13beaf51a79be4e4379d3b70ad04dee08d7ec3ec",
+  "note_dates_are_not_commit_or_delivery_times": true,
+  "primary_snapshots": [
+    "ce45e335d2e764b6600d47bb0d9824ee7511c560",
+    "d8a23844d2c8f351ed89c6c146922aca0ce59e57",
+    "f80ad885131dbbaabd9d6292f7b83b951af68157"
+  ],
+  "observations": {
+    "table": "inventory-locations.tsv",
+    "matching_files": 10,
+    "matching_lines": 21,
+    "unit": "Lines containing the literal basename, ignoring case. A line may contain two names. Counts are per original snapshot, not multiplied by three.",
+    "column_hits": {
+      "default09": 9,
+      "pin_table": 2,
+      "registry_sample": 5,
+      "step2_tool": 3,
+      "later_registry": 1,
+      "rom_manifest": 3
+    },
+    "log_reference": "The log number identifies a row of notes/project-log.md. The line number is inside its linked session note.",
+    "record_aliases": {
+      "early_boot": "docs/zr-qemu-c200-boot.md",
+      "input_inventory": "docs/zr-qemu-c200-inputs.md",
+      "c3_d1": "C3 and D1 resource boot note",
+      "d2_5": "D2.5 firmware version page note",
+      "optional_test": "tests/test_zr_c200_resources.py",
+      "resource_source": "tools/zr_c200_resources.py"
+    },
+    "selected_files_compared": 14,
+    "same_blob_for_each_selected_file_in_all_three_snapshots": true
+  },
+  "inventory": {
+    "main": {
+      "row": 117,
+      "task_already_names_main_line": 15,
+      "result_before_staging_line": 34,
+      "declared_bytes": 89067221
+    },
+    "default09": {
+      "row": 118,
+      "role": "Settings default from the pre-existing program, documented with added framing.",
+      "staged_in_log_98_line": 40,
+      "declared_file_bytes": 131072,
+      "content_bytes_from_published_table": 131068,
+      "early_boot_loaded_line": 16,
+      "content_digest_references_per_snapshot": 1,
+      "full_file_identity_confirmed": false
+    },
+    "pin_table": {
+      "row": 119,
+      "role": "Step 2 parameter report, listed alongside the default settings file. Not identified as the boot manifest.",
+      "step2_request_log_98_line": 15,
+      "staging_log_98_line": 40,
+      "producer_source_present_at_recorded_path": false,
+      "exact_json_schema_recovered": false
+    },
+    "registry_sample": {
+      "row": 120,
+      "role": "Recorded live metadata used for comparison.",
+      "reported_bytes": 5120,
+      "prior_note": {
+        "log": 89,
+        "line": 77,
+        "label": "2026-11-28",
+        "live_session_heading": 67,
+        "reported_records": 101,
+        "same_kind_length_and_location_as_nov29": true,
+        "exact_basename_on_line": false,
+        "same_bytes_established": false
+      },
+      "input_table_cross_check_line": 26,
+      "later_note_refers_to_differently_named_sample": true,
+      "optional_test_lines": [
+        126,
+        131
+      ],
+      "absent_file_behavior": "skip",
+      "synthetic_test_uses_real_sample": false
+    },
+    "later_manifest": {
+      "role": "Per-file resource metadata and loader arguments. Writer and consumer checked statically.",
+      "writer_lines": [
+        342,
+        351
+      ],
+      "reader_lines": [
+        309,
+        320
+      ],
+      "report_c3_d1_line": 30,
+      "version_page_note_filename_correction_line": 13,
+      "same_session_raw_evidence_obtained": false
+    }
+  },
+  "resource_counts": {
+    "published_table_lines": [
+      34,
+      46
+    ],
+    "total_entries": 12,
+    "total_content_bytes": 7188154,
+    "entries_with_same_content_length_as_default": 2,
+    "excluded_from_live_total_by_source_line": 209,
+    "default_entry_line": 35,
+    "live_entries": 11,
+    "live_content_bytes": 7057086,
+    "review_report_log_102_line": 29,
+    "registry_field_check_lines": [
+      134,
+      153
+    ],
+    "meaning": "The verifier checks resource metadata for the full set. The live byte total excludes the default. Neither quantity proves availability of the underlying files."
+  },
+  "ignore_rules": {
+    "blob": "722035e8bdfc280a2b02498ae2b1692566d8ea2c",
+    "method": "Git check-ignore with original rules, no index and no user or system excludes. Logical labels replace local artifact paths.",
+    "matching_line_per_input": {
+      "main": 10,
+      "default09": 12,
+      "pin_table": 12,
+      "registry_sample": 9,
+      "step2_tool": 12
+    },
+    "non_matching_controls": [
+      "input_inventory",
+      "resource_source",
+      "optional_test"
+    ],
+    "tool_path_mentions": 3,
+    "unique_reported_tool_paths": 1,
+    "proves_historical_file_presence": false
+  },
+  "public_search": {
+    "repositories_rechecked": 9,
+    "repositories_accessible": 8,
+    "unavailable": "admbe/zr-qemu",
+    "unavailable_http": 404,
+    "reference_count": 81,
+    "commits": 612,
+    "distinct_root_trees": 600,
+    "paths_summed_across_distinct_trees": 227776,
+    "trees_containing_all_three_control_files": 24,
+    "matched_target_basenames": 0,
+    "releases": 9,
+    "release_assets": 28,
+    "release_asset_name_hits": 0,
+    "release_asset_main_length_hits": 0,
+    "release_contents_opened": false,
+    "scope": "Advertised heads, tags and pull request heads in the eight accessible repositories. Exact final file names, ignoring case. No claim for renamed items, expired artifacts, inaccessible history or private distributions.",
+    "heads": 22,
+    "tags": 11,
+    "pull_heads": 48,
+    "repository_ids_from_prior_register": [
+      "xlab",
+      "parent",
+      "lab",
+      "gui",
+      "qemu",
+      "z8",
+      "patch",
+      "fen"
+    ],
+    "register": "handoff-scope.json"
+  },
+  "target_name_groups": {
+    "main": 2,
+    "default09_including_gui_name": 2,
+    "pin_table": 1,
+    "registry_early_and_later_names": 2,
+    "step2_tool": 1,
+    "later_rom_manifest": 1,
+    "receipts_early_d1_d24_d25": 4
+  },
+  "local_search": {
+    "regular_file_roots": [
+      "project workspace",
+      "Downloads"
+    ],
+    "known_name_hits": 0,
+    "independent_main_size_or_name_candidates": 0,
+    "updater_bytes": 118069856,
+    "updater_sha256_matches_prior_check": true,
+    "archive_scope": "Project files only. Listed member names without running contents. Zip, tar, tar.gz, tgz, tar.xz, tar.zst and 7z at the top level.",
+    "archives": 47,
+    "unique_archive_hashes": 31,
+    "outer_entries_after_deduplication": 88532,
+    "nested_archives_checked": 23,
+    "nested_parent": "QEMU 10.2.4 source",
+    "nested_entries": 953,
+    "archive_name_hits": 0
+  },
+  "runtime": {
+    "authorized_standalone_input_found": false,
+    "authorized_ready_to_run_system_found": false,
+    "custom_program_run": false,
+    "emulator_run": false,
+    "real_main_verified": false,
+    "interactive_nikon_menu_observed": false,
+    "all_languages_tested": false,
+    "flashability_verified": false
+  }
+}
