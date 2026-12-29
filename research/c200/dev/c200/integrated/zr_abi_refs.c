@@ -38,4 +38,9 @@ const zr_link_ref zr_controller_refs[] = {
     (zr_link_ref)zr_send_event,
     (zr_link_ref)zr_send_open,
     (zr_link_ref)zr_send_pump,
+#ifdef zr_send_open_checked
+    (zr_link_ref)zr_send_open_checked,
+    (zr_link_ref)zr_send_receipt,
+    (zr_link_ref)zr_send_released,
+#endif
 };

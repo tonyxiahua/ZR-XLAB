@@ -18,7 +18,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 | 基础 ISO | [R3D NE、H.265 与基础档证据](docs/zr-base-iso.md) · [基础档接口](dev/c200/integrated/zr_iso.h) · [回读检查](dev/c200/integrated/zr_iso_contract.inc) |
 | 录像菜单与 10 位图像写入 | [语言回读和画面布局](docs/zr-menu-main10.md) · [跨分块写入](dev/c200/integrated/zr_model10.inc) · [颜色核对](dev/c200/integrated/zr_colour_check.inc) |
 | zr-gui 12 月 29 日更新 | [MAIN、语言与主片核对](docs/zr-gui-dec29.md) · [合并后的宿主补丁](dev/c200/gui29/zr-gui-dec29.patch) · [两次构建与静态检查](dev/c200/gui29/verification.json) |
-| 分享与拍摄功能集成 | [MAIN 来源、真机边界与构建](docs/zr-airdrop-main.md) · [统一接口](dev/c200/integrated/zr_control.h) · [源码和编译核对](dev/c200/airdrop/verification.json) · [历史比对](dev/c200/airdrop/provenance.json) |
+| 分享与拍摄功能集成 | [JPEG 回执与再次发送](docs/zr-photo-share.md) · [MAIN 来源、真机边界与构建](docs/zr-airdrop-main.md) · [统一接口](dev/c200/integrated/zr_control.h) · [源码和编译核对](dev/c200/airdrop/verification.json) · [历史比对](dev/c200/airdrop/provenance.json) |
 | zr-gui 12 月 28 日更新 | [MAIN、机身输入与验证顺序](docs/zr-gui-c200-inputs.md) · [上游与文件身份](dev/c200/inputs28/provenance.json) · [第二份补丁](dev/c200/inputs28/zr-gui-inputs.patch) · [静态复核](dev/c200/inputs28/verification.json) |
 | ZR 主片录制 | [H.265 10 位接入与限制](docs/zr-h265-record.md) · [模拟器补丁](dev/c200/record/zr-gui-main10.patch) · [14 位场景](dev/c200/record/scene14.S) · [构建核对](dev/c200/record/build-evidence.json) |
 | Z8 功能向 ZR 移植 | [实现范围与编译](docs/zr-in-camera.md) · [S-Log3](dev/c200/color/zr_log.cpp) · [裁切与反挤压](dev/c200/capture/zr_frame.cpp) · [预拍](dev/c200/capture/zr_preroll.cpp) · [监看 LUT 对照](dev/c200/color/preview-check.tsv) |

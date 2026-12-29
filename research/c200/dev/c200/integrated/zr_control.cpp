@@ -1,12 +1,7 @@
 #include "zr_control.h"
 
 namespace {
-constexpr bool available(const zr_control *c, zr_activity mode) {
-    return c && c->activity == mode && c->generation != UINT64_MAX;
-}
-constexpr bool owns(const zr_control *c, zr_activity mode, uint64_t id) {
-    return c && id && c->activity == mode && c->generation == id;
-}
+#include "zr_control_storage.inc"
 constexpr bool current(const zr_control *c, uint64_t id, uint64_t frame) {
     return owns(c, ZR_RECORDING, id) && c->progress.open && frame && c->frame == frame;
 }
@@ -96,27 +91,7 @@ constexpr bool room(const zr_rows &d, unsigned width) {
     return width && !(width & 1U) && d.input_count >= width * 2 &&
            d.y_count >= width * 2 && d.cb_count >= width / 2 && d.cr_count >= width / 2;
 }
-struct span {
-    uintptr_t start, bytes, alignment;
-};
-constexpr bool valid(const span &s) {
-    return s.start && s.bytes && !(s.start % s.alignment) && s.bytes <= UINTPTR_MAX - s.start;
-}
-template <unsigned N> constexpr bool disjoint(const span (&buffers)[N]) {
-    for (unsigned i = 0; i < N; ++i) {
-        const auto &a = buffers[i];
-        if (!valid(a)) return false;
-        for (unsigned j = 0; j < i; ++j) {
-            const auto &b = buffers[j];
-            if (a.start < b.start + b.bytes && b.start < a.start + a.bytes) return false;
-        }
-    }
-    return true;
-}
 constexpr bool separate(const span (&buffers)[4]) { return disjoint(buffers); }
-template <typename T> span region(const T *data, unsigned n) {
-    return {reinterpret_cast<uintptr_t>(data), sizeof(T) * n, alignof(T)};
-}
 bool encode(const zr_observed &o, const zr_rows &d, unsigned w) {
     if (!room(d, w) || !separate({region(d.input, w * 2), region(d.y, w * 2),
                                   region(d.cb, w / 2), region(d.cr, w / 2)}))
@@ -343,22 +318,4 @@ extern "C" int zr_pre_released(zr_control *c, uint64_t id, uint32_t lease) {
     c->outstanding_lease = 0;
     drained(*c);
     return 1;
-}
-extern "C" uint64_t zr_send_open(zr_control *c, const zr_photo *p, uint64_t now, uint64_t deadline) {
-    if (!available(c, ZR_PLAYBACK) || !c->words ||
-        zr_share_open(&c->share, p, c->generation + 1, now, deadline) != ZR_SELECT_RECEIVER)
-        return 0;
-    c->activity = ZR_SHARING;
-    return ++c->generation;
-}
-extern "C" zr_share_action zr_send_event(zr_control *c, const zr_share_event *e) {
-    if (!e || !owns(c, ZR_SHARING, e->attempt)) return ZR_NO_CHANGE;
-    const auto result = zr_share_step(&c->share, e);
-    if (result == ZR_RETURN_TO_PLAYBACK) c->activity = ZR_PLAYBACK;
-    return result;
-}
-extern "C" zr_share_action zr_send_pump(zr_control *c, const zr_share_binding *binding,
-                                         const zr_share_io *io, uint8_t *scratch, uint32_t capacity) {
-    if (!binding || !owns(c, ZR_SHARING, binding->attempt)) return ZR_NO_CHANGE;
-    return zr_share_pump(&c->share, binding, io, scratch, capacity);
 }

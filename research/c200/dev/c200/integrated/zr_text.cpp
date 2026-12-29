@@ -111,8 +111,13 @@ constexpr const char *message(const zr_words &w, const zr_share &s) {
     case ZR_SHARE_PICK: return w.choose;
     case ZR_SHARE_CONFIRM: return w.send;
     case ZR_SHARE_SENDING: return w.sending;
+    case ZR_SHARE_RELEASING:
+        if (s.status == ZR_SHARE_MATCHED) return w.sending;
+        if (s.status == ZR_SHARE_UNTRUSTED) return w.untrusted;
+        return s.status == ZR_SHARE_CANCELLED ? w.share : w.failed;
     case ZR_SHARE_CLOSING:
     case ZR_SHARE_IDLE:
+        if (s.phase == ZR_SHARE_IDLE && s.status == ZR_SHARE_MATCHED) return w.sent;
         if (s.status == ZR_SHARE_OK) return w.sent;
         if (s.status == ZR_SHARE_UNTRUSTED) return w.untrusted;
         if (s.status == ZR_SHARE_PENDING || s.status == ZR_SHARE_CANCELLED) return w.share;
@@ -120,6 +125,24 @@ constexpr const char *message(const zr_words &w, const zr_share &s) {
     }
     return nullptr;
 }
+constexpr bool receipt_labels() {
+    zr_share s{};
+    for (const auto &w : words) {
+        s.phase = ZR_SHARE_RELEASING;
+        s.status = ZR_SHARE_MATCHED;
+        if (message(w, s) != w.sending) return false;
+        s.phase = ZR_SHARE_IDLE;
+        if (message(w, s) != w.sent) return false;
+        s.status = ZR_SHARE_MISMATCH;
+        if (message(w, s) != w.failed) return false;
+        s.phase = ZR_SHARE_RELEASING;
+        if (message(w, s) != w.failed) return false;
+        s.status = ZR_SHARE_UNTRUSTED;
+        if (message(w, s) != w.untrusted) return false;
+    }
+    return true;
+}
+static_assert(receipt_labels());
 #include "zr_language.inc"
 #include "zr_language_contract.inc"
 } // namespace

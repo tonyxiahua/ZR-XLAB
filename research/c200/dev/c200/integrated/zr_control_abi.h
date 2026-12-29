@@ -29,5 +29,8 @@
 #define zr_review zr_v3_review
 #define zr_send_event zr_v3_send_event
 #define zr_send_open zr_v3_send_open
+#define zr_send_open_checked zr_v3_send_open_checked
 #define zr_send_pump zr_v3_send_pump
+#define zr_send_receipt zr_v3_send_receipt
+#define zr_send_released zr_v3_send_released
 #endif

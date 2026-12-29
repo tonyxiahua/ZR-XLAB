@@ -13,22 +13,22 @@
   "compilers": [
     {
       "tool": "Homebrew Clang 23.1.8",
-      "bytes": 76198,
-      "archive_sha256": "2c822867b9b5bd4e35240bb5ef351780ae0585b9fa7e6c5a4793b725f97cd7ed"
+      "bytes": 78912,
+      "archive_sha256": "2337880a5d426a3a7d21f12475a2920d0db9cabc5d915391cdb356aa35f77db4"
     },
     {
       "tool": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
-      "bytes": 76678,
-      "archive_sha256": "f896bcc218e31a79be9eae2bf88ca0a0331fd83b8ebccd64ae5087dbbe7426df"
+      "bytes": 78832,
+      "archive_sha256": "315a18bd853e72c6a53dffd1c40e934447edecfbd993a63efc3ed62d3d188f90"
     }
   ],
   "observations": {
     "objects": 8,
-    "global_exports": 52,
+    "global_exports": 55,
     "undefined_symbols_after_relocatable_link": 0,
     "header_dialect": "C11",
     "source_dialect": "C++17",
-    "compile_time_assertions": 145,
+    "compile_time_assertions": 155,
     "analyzer_diagnostics": 0,
     "clang_tidy_check_groups": [
       "clang-analyzer-*",
@@ -86,7 +86,12 @@
       "sizeof_zr_video_request": 32,
       "sizeof_zr_observed": 96,
       "sizeof_zr_language_view": 56,
-      "sizeof_zr_language_session": 48
+      "sizeof_zr_language_session": 48,
+      "sizeof_zr_share": 72,
+      "sizeof_zr_jpeg_digest": 32,
+      "sizeof_zr_share_source": 16,
+      "sizeof_zr_share_receipt": 96,
+      "sizeof_zr_share_release": 48
     },
     "example_cost": {
       "assumptions": "Planar interface only. Equal 6048x4032 rasters, two 16-bit readouts, 16-bit merged output, scene-linear RGB in three 32-bit channels and planar 4:2:0 in 16-bit words. No alignment padding or encoder overhead.",
@@ -109,14 +114,13 @@
       "3:2 Open Gate"
     ],
     "unchanged_objects_per_compiler": {
-      "baseline": "6baa7624a7949888d23178e9835f9414cf3f9a9f",
+      "baseline": "e7c6dea882bb95578de858ee8093b4254b754347",
       "objects": [
         "zr_frame.o",
         "zr_gain.o",
         "zr_iso.o",
         "zr_log.o",
-        "zr_preroll.o",
-        "zr_share.o"
+        "zr_preroll.o"
       ]
     },
     "model10": {
@@ -617,17 +621,25 @@
         "headers_2_archive_2": 0,
         "headers_2_archive_3": 24,
         "headers_2_archive_plus": 24,
+        "headers_2_archive_checked": 24,
         "headers_3_archive_2": 25,
         "headers_3_archive_3": 0,
         "headers_3_archive_plus": 0,
+        "headers_3_archive_checked": 0,
         "headers_plus_archive_2": 26,
         "headers_plus_archive_3": 1,
-        "headers_plus_archive_plus": 0
+        "headers_plus_archive_plus": 0,
+        "headers_plus_archive_checked": 0,
+        "headers_checked_archive_2": 29,
+        "headers_checked_archive_3": 4,
+        "headers_checked_archive_plus": 3,
+        "headers_checked_archive_checked": 0
       },
       "probe_labels": {
         "2": "ced5dd6a8581a9c16276fb9d6354a30d21921f5a",
         "3": "6baa7624a7949888d23178e9835f9414cf3f9a9f",
-        "plus": "Current ABI 3 with one additional explicit native-language function"
+        "plus": "e7c6dea882bb95578de858ee8093b4254b754347",
+        "checked": "Current ABI 3 including the three optional controller entries for checked sharing"
       },
       "record_layout_matches_previous_3": true
     },
@@ -836,12 +848,241 @@
           }
         ]
       }
+    },
+    "checked_sharing": {
+      "entries": [
+        "zr_v3_send_open_checked",
+        "zr_v3_send_receipt",
+        "zr_v3_send_released"
+      ],
+      "source": "Independent controller only. No wireless transport, peer authentication, cryptographic implementation, or file digest from a real receiver.",
+      "legacy": "ZR_SHARE_OK is a byte-count acknowledgement.",
+      "checked": "ZR_SHARE_MATCHED requires the immutable JPEG lease and a stored file report for the same authenticated attempt. ZR_RETURN_TO_PLAYBACK requires a complete release observation.",
+      "source_reference": {
+        "repository": "kaconAh/zr-airdrop",
+        "revision": "59548f2c22db7ca12cb0c7918e92a7ac5ad0c055",
+        "readme_blob": "bf632bc959e86b3f06ea1efd4598ff8328c8c81f",
+        "lines": "10-38",
+        "scope": "Upstream report only. A single JPEG after startup, second dialog failed. No evidence of an authenticated receipt for the stored file."
+      },
+      "compile_only": {
+        "checked_cycles": 4,
+        "legacy_cycles": 4,
+        "distinct_digest_byte_positions_rejected": 32,
+        "other_receipt_rejections": 8,
+        "read_write_or_buffer_errors": 7,
+        "partial_or_misbound_release_cases": 6,
+        "label_sets": 32,
+        "real_jpegs": 0
+      },
+      "negative_checks": {
+        "method": "One substitution per temporary copy, rejected by static assertion with both compilers.",
+        "count_per_compiler": 28,
+        "changes": [
+          {
+            "id": "count-only",
+            "file": "zr_share.cpp",
+            "original": "if (s.status == ZR_SHARE_CHECK_REQUIRED) return ZR_WAIT_FOR_RECEIPT;",
+            "replacement": "if (s.status == ZR_SHARE_CHECK_REQUIRED) return close(s, ZR_SHARE_MATCHED);",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "early-release",
+            "file": "zr_share.cpp",
+            "original": "s.phase == ZR_SHARE_RELEASING ||",
+            "replacement": "false ||",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "early-close",
+            "file": "zr_share.cpp",
+            "original": "? ZR_SHARE_RELEASING : ZR_SHARE_CLOSING",
+            "replacement": "? ZR_SHARE_CLOSING : ZR_SHARE_CLOSING",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "short-read",
+            "file": "zr_share.cpp",
+            "original": "port.write(b, s.submitted, bytes)",
+            "replacement": "port.write(b, s.submitted, n)",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "short-write",
+            "file": "zr_share.cpp",
+            "original": "s.submitted += static_cast<uint32_t>(consumed);",
+            "replacement": "s.submitted += offered;",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "partial-wipe",
+            "file": "zr_share.cpp",
+            "original": "port.clear(n);\n    return account",
+            "replacement": "port.clear(bytes);\n    return account",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "read-failure-wipe",
+            "file": "zr_share.cpp",
+            "original": "port.clear(n);\n        return close",
+            "replacement": "port.clear(0);\n        return close",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "wrong-offset",
+            "file": "zr_share.cpp",
+            "original": "port.read(b, s.submitted, n)",
+            "replacement": "port.read(b, 0, n)",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "bad-region",
+            "file": "zr_share.cpp",
+            "original": "if (!capacity || !port.safe(capacity))",
+            "replacement": "if (!capacity)",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "write-overrun",
+            "file": "zr_share.cpp",
+            "original": "static_cast<uint32_t>(consumed) > offered",
+            "replacement": "false",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "digest-tail",
+            "file": "zr_share_verified.inc",
+            "original": "i < sizeof(a.sha256);",
+            "replacement": "i + 1 < sizeof(a.sha256);",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "digest-zero",
+            "file": "zr_share_verified.inc",
+            "original": "return present && !different;",
+            "replacement": "(void)present; return !different;",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "before-close",
+            "file": "zr_share_verified.inc",
+            "original": "r.file_closed != 1 ||",
+            "replacement": "false ||",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "wrong-size",
+            "file": "zr_share_verified.inc",
+            "original": "r.received_bytes != s.jpeg_bytes",
+            "replacement": "false",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "lost-lease",
+            "file": "zr_share_verified.inc",
+            "original": "if (!source.digest(r.transfer, s.jpeg_bytes, original))",
+            "replacement": "if (!source.digest(r.transfer, s.jpeg_bytes, original) && false)",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "no-match",
+            "file": "zr_share_verified.inc",
+            "original": "if (!same_content(original, r.stored))",
+            "replacement": "if (!same_content(original, r.stored) && false)",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "legacy-upgrade",
+            "file": "zr_share_verified.inc",
+            "original": "s.status != ZR_SHARE_CHECK_REQUIRED",
+            "replacement": "false",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "no-epoch",
+            "file": "zr_share_verified.inc",
+            "original": "r.volume_epoch != s.volume_epoch ||",
+            "replacement": "false ||",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "no-handle",
+            "file": "zr_share_verified.inc",
+            "original": "r.jpeg_handle != s.jpeg_handle ||",
+            "replacement": "false ||",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "no-peer",
+            "file": "zr_share_verified.inc",
+            "original": "r.peer_session != s.peer_session",
+            "replacement": "false",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "jpeg-still-held",
+            "file": "zr_share_verified.inc",
+            "original": "r.jpeg_free != 1 ||",
+            "replacement": "false ||",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "channel-still-open",
+            "file": "zr_share_verified.inc",
+            "original": "r.channel_free != 1 ||",
+            "replacement": "false ||",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "radio-in-use",
+            "file": "zr_share_verified.inc",
+            "original": "r.radio_free != 1",
+            "replacement": "false",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "stale-release",
+            "file": "zr_share_verified.inc",
+            "original": "r.now_ms < s.last_ms ||",
+            "replacement": "false ||",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "release-replay",
+            "file": "zr_share_verified.inc",
+            "original": "s.last_ms = r.now_ms;",
+            "replacement": "(void)r.now_ms;",
+            "translation_unit": "zr_share.cpp"
+          },
+          {
+            "id": "unlock-early",
+            "file": "zr_text.cpp",
+            "original": "if (s.status == ZR_SHARE_MATCHED) return w.sending;",
+            "replacement": "if (s.status == ZR_SHARE_MATCHED) return w.sent;",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "pending-content",
+            "file": "zr_text.cpp",
+            "original": "if (s.phase == ZR_SHARE_IDLE && s.status == ZR_SHARE_MATCHED) return w.sent;",
+            "replacement": "if (s.phase == ZR_SHARE_IDLE && s.status == ZR_SHARE_MATCHED) return w.failed;",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "touching-state",
+            "file": "zr_control_storage.inc",
+            "original": "a.start < b.start + b.bytes && b.start < a.start + a.bytes",
+            "replacement": "a.start < b.start + b.bytes && b.start + 1 < a.start + a.bytes",
+            "translation_unit": "zr_share.cpp"
+          }
+        ]
+      }
     }
   },
   "external_dependencies_unverified": [
     "Authorized MAIN, matching machine resources and same-session native menu navigation",
     "Native menu integration, all supported languages, fonts and persistence by region",
-    "Real playback leases, verified peer transport and repeated transfers after re-open",
+    "Live JPEG lease, trusted channel, confirmed release, authenticated stored file digest if supported, and repeated real transfers",
     "Sensor mode, full-height readout, gain locks, simultaneous taps and calibration",
     "Demosaic, calibrated scene-linear RWG, encoder interface, HEVC Main 10 MOV and in-camera playback",
     "Storage, RAW writer, thermal limits, shutdown and cold restart",
@@ -859,7 +1100,10 @@
     "hardware_base_lock_verified": false,
     "simultaneous_gain_readout_verified": false,
     "native_language_switch_verified": false,
-    "native_language_persistence_verified": false
+    "native_language_persistence_verified": false,
+    "receiver_identified": false,
+    "stored_jpeg_matched": false,
+    "same_boot_reopen_verified": false
   },
   "exports": [
     "zr_base_matches",
@@ -912,7 +1156,10 @@
     "zr_v3_review",
     "zr_v3_send_event",
     "zr_v3_send_open",
+    "zr_v3_send_open_checked",
     "zr_v3_send_pump",
+    "zr_v3_send_receipt",
+    "zr_v3_send_released",
     "zr_video_caption"
   ],
   "sources": [
@@ -946,7 +1193,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_abi_refs.c",
-      "sha256": "6e615a66ebcee32d1d3f6c63d6d16555fa13382e988d1bd3995edc8ab4bd4269"
+      "sha256": "f3a9dbe9933838a64ccc1ba4441ef46d7e695f5059c3a67ba6dfc247ed6c9279"
     },
     {
       "path": "dev/c200/integrated/zr_colour_check.inc",
@@ -958,15 +1205,19 @@
     },
     {
       "path": "dev/c200/integrated/zr_control.cpp",
-      "sha256": "287382d787459ae877e726c980eeee6df4597c7bfd69ac3323e941e5a74ba974"
+      "sha256": "92558833d98781e1334c6034d2557b679f3696a919b35eaa5086ced91136c4dc"
     },
     {
       "path": "dev/c200/integrated/zr_control.h",
-      "sha256": "0f1a69bc0cf77e18a760223e5002245f8a1f04b26d773c18d035ba34e5fc5c33"
+      "sha256": "cd5b46437bc0669ae8ac8038022c965df63068f03c16a2ac862c1bf140edd387"
     },
     {
       "path": "dev/c200/integrated/zr_control_abi.h",
-      "sha256": "36fd48267229f6fe0ee37a698fc38403020a8c05bed949cce2e78c23379cab12"
+      "sha256": "2d5e72843191973bd052b03167d7ba13c33c6547c2b8023bdad868677a95162b"
+    },
+    {
+      "path": "dev/c200/integrated/zr_control_storage.inc",
+      "sha256": "2dffced8f0366d72e963e1ebeeba98ef9b571f953cf058a3c2c48bfa42e43272"
     },
     {
       "path": "dev/c200/integrated/zr_gain.cpp",
@@ -1022,11 +1273,19 @@
     },
     {
       "path": "dev/c200/integrated/zr_share.cpp",
-      "sha256": "4994b92e3ab4815f0544d73ee9d6451a63ceae6a2553f2f74c5a7c92211697f5"
+      "sha256": "9d8b9bf91e25d88ffc61ab69910c2fd9473a3583b3327b70626dd0af904bc04a"
     },
     {
       "path": "dev/c200/integrated/zr_share.h",
-      "sha256": "2431658cba6749aabc9ea9e13b0cd1192ceacba05f500401d6bf1a1b0e531f8f"
+      "sha256": "3355b0f816b472400891d826d96369671e964274d5de8985637df0d167b5057d"
+    },
+    {
+      "path": "dev/c200/integrated/zr_share_contract.inc",
+      "sha256": "515453cae44b41477c25449cd1174238d9fdd55ef1e906355d6c633394e50131"
+    },
+    {
+      "path": "dev/c200/integrated/zr_share_verified.inc",
+      "sha256": "26993c61f75c3f457928e63fb04146beb0789f651ead974ca0e3d02f8ae3a888"
     },
     {
       "path": "dev/c200/integrated/zr_stream.inc",
@@ -1034,7 +1293,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_text.cpp",
-      "sha256": "9fb40ea716dd2319e814ada6d8ad5b7c2d2c37b7c086159e94db5821ec058bd8"
+      "sha256": "a2862e44ea1d74392764a894c7d63d87eccf8c771c3365577ede489371c1c610"
     },
     {
       "path": "dev/c200/integrated/zr_text.h",

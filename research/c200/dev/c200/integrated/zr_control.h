@@ -189,12 +189,24 @@ enum zr_take_status zr_pre_next(struct zr_control *c, uint64_t generation, struc
 int zr_pre_released(struct zr_control *c, uint64_t generation, uint32_t lease);
 
 /* Open from playback only. Dispatch through the real authenticated adapter.
-   A zero result means no transfer has begun. */
+   Zero means no transfer has begun. This legacy path only checks counts. */
 uint64_t zr_send_open(struct zr_control *c, const struct zr_photo *file,
                       uint64_t now_ms, uint64_t deadline_ms);
 enum zr_share_action zr_send_event(struct zr_control *c, const struct zr_share_event *event);
 enum zr_share_action zr_send_pump(struct zr_control *c, const struct zr_share_binding *binding,
                                  const struct zr_share_io *io, uint8_t *scratch, uint32_t capacity);
+
+/* Prefer the checked path only when the adapter supports a receipt for the
+   closed destination file. After open use the same send_event and send_pump
+   calls for the selection, explicit confirmation and transfer. A byte-count
+   event cannot finish a checked send. Never downgrade a pending attempt to
+   the legacy path. Always retire it with zr_send_released after cleanup,
+   including after a timeout or a cancellation before peer selection. */
+uint64_t zr_send_open_checked(struct zr_control *c, const struct zr_photo *file,
+                              uint64_t now_ms, uint64_t deadline_ms);
+enum zr_share_action zr_send_receipt(struct zr_control *c, const struct zr_share_receipt *receipt,
+                                    const struct zr_share_source *source);
+enum zr_share_action zr_send_released(struct zr_control *c, const struct zr_share_release *release);
 #ifdef __cplusplus
 }
 #endif

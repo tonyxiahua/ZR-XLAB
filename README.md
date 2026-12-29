@@ -4,6 +4,8 @@
 
 The optional [PHOTO menu setup](research/c200/docs/zr-menu-boot.md) keeps a fixed scene and records the lens and eight related model settings around each LCD sample. The changes apply to three host builds. Native C 2.00 boot, language coverage and installation remain unverified.
 
+The [photo sharing controller](research/c200/docs/zr-photo-share.md) can require a matching JPEG digest and confirmation that the camera has released the file, connection and radio. This depends on an authenticated file receipt. AirDrop support and a second transfer on hardware remain unverified.
+
 The [language study](research/c200/docs/zr-language-review.md) separates factory choices from add-on translations. It covers 49 compile-time selection pairs and adds a per-language screenshot review. No Nikon menu has been observed in this work.
 
 The [3:2 field-of-view study](research/c200/docs/zr-gate14.md) compares two original full-height scenes with identical 16:9 centres. The new host can inspect their edge markers if a matching 6048×4032 main recording becomes available. Native Open Gate recording remains unverified.

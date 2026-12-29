@@ -1,6 +1,7 @@
-#include "zr_share.h"
+#include "zr_control.h"
 
 namespace {
+#include "zr_control_storage.inc"
 constexpr zr_share_action begin(zr_share &s, const zr_photo &photo, uint64_t id, uint64_t now, uint64_t deadline) {
     if (s.phase != ZR_SHARE_IDLE || id <= s.attempt || now < s.last_ms || now >= deadline ||
         (photo.kind != ZR_JPEG && photo.kind != ZR_NEF_JPEG) || !photo.volume_epoch ||
@@ -20,22 +21,26 @@ constexpr zr_share_action begin(zr_share &s, const zr_photo &photo, uint64_t id,
 }
 
 constexpr zr_share_action close(zr_share &s, zr_share_status status) {
+    s.phase = s.status == ZR_SHARE_CHECK_REQUIRED ? ZR_SHARE_RELEASING : ZR_SHARE_CLOSING;
     s.status = status;
-    s.phase = ZR_SHARE_CLOSING;
-    return status == ZR_SHARE_OK ? ZR_CLOSE : ZR_ABORT_AND_CLOSE;
+    return status == ZR_SHARE_OK || status == ZR_SHARE_MATCHED ? ZR_CLOSE : ZR_ABORT_AND_CLOSE;
+}
+constexpr zr_share_action retire(zr_share &s) {
+    s.phase = ZR_SHARE_IDLE;
+    s.volume_epoch = s.jpeg_handle = s.jpeg_bytes = s.peer_session = s.deadline_ms = s.submitted = 0;
+    return ZR_RETURN_TO_PLAYBACK;
 }
 
 constexpr zr_share_action step(zr_share &s, const zr_share_event &e) {
-    if (s.phase == ZR_SHARE_IDLE || e.attempt != s.attempt || e.now_ms < s.last_ms)
+    if (s.phase == ZR_SHARE_IDLE || s.phase == ZR_SHARE_RELEASING ||
+        e.attempt != s.attempt || e.now_ms < s.last_ms)
         return ZR_NO_CHANGE;
-    s.last_ms = e.now_ms;
     if (s.phase == ZR_SHARE_CLOSING) {
-        if (e.type != ZR_RELEASED)
-            return ZR_NO_CHANGE;
-        s.phase = ZR_SHARE_IDLE;
-        s.volume_epoch = s.jpeg_handle = s.jpeg_bytes = s.peer_session = s.deadline_ms = s.submitted = 0;
-        return ZR_RETURN_TO_PLAYBACK;
+        if (e.type != ZR_RELEASED) return ZR_NO_CHANGE;
+        s.last_ms = e.now_ms;
+        return retire(s);
     }
+    s.last_ms = e.now_ms;
     if (e.type == ZR_MEDIA_LOST) return close(s, ZR_SHARE_MEDIA_CHANGED);
     if (e.type == ZR_USER_CANCELLED) return close(s, ZR_SHARE_CANCELLED);
     if (e.type == ZR_TRANSPORT_ERROR) return close(s, ZR_SHARE_FAILED);
@@ -57,7 +62,9 @@ constexpr zr_share_action step(zr_share &s, const zr_share_event &e) {
         return ZR_SEND_JPEG;
     }
     const bool delivered = e.received_bytes == s.jpeg_bytes && s.submitted == s.jpeg_bytes;
-    return close(s, delivered ? ZR_SHARE_OK : ZR_SHARE_INCOMPLETE);
+    if (!delivered) return close(s, ZR_SHARE_INCOMPLETE);
+    if (s.status == ZR_SHARE_CHECK_REQUIRED) return ZR_WAIT_FOR_RECEIPT;
+    return close(s, ZR_SHARE_OK);
 }
 
 constexpr zr_share_action authorize(zr_share &s, const zr_share_binding &b) {
@@ -89,9 +96,50 @@ constexpr zr_share_action account(zr_share &s, uint32_t offered, int32_t consume
     s.submitted += static_cast<uint32_t>(consumed);
     return s.submitted == s.jpeg_bytes ? ZR_WAIT_FOR_RECEIPT : ZR_WRITE_AGAIN;
 }
-void erase(volatile uint8_t *data, uint32_t n) {
-    for (uint32_t i = 0; i < n; ++i) data[i] = 0;
+
+// No callback, data access or wipe on a stale attempt or an invalid span.
+struct transport {
+    span owner;
+    const zr_share_binding *original;
+    const zr_share_io *io;
+    uint8_t *scratch;
+    bool safe(uint32_t capacity) const {
+        const auto window = region(scratch, capacity);
+        if (!disjoint<4>({owner, region(original, 1), region(io, 1), window})) return false;
+        // An opaque context has no size in this ABI. Reject a base address
+        // inside scratch. The adapter owns the remaining allocation checks.
+        return io->read_at && io->write_at &&
+               (!io->context || disjoint<2>({window, region(static_cast<uint8_t *>(io->context), 1)}));
+    }
+    int32_t read(const zr_share_binding &b, uint64_t offset, uint32_t n) const {
+        return io->read_at(io->context, &b, offset, scratch, n);
+    }
+    int32_t write(const zr_share_binding &b, uint64_t offset, uint32_t n) const {
+        return io->write_at(io->context, &b, offset, scratch, n);
+    }
+    void clear(uint32_t n) const {
+        volatile uint8_t *bytes = scratch;
+        for (uint32_t i = 0; i < n; ++i) bytes[i] = 0;
+    }
+};
+template<class Port>
+constexpr zr_share_action pump(zr_share &s, zr_share_binding b, Port &port, uint32_t capacity) {
+    const auto permission = authorize(s, b);
+    if (permission != ZR_WRITE_AGAIN) return permission;
+    if (!capacity || !port.safe(capacity)) return close(s, ZR_SHARE_FAILED);
+    const auto n = limit({s.jpeg_bytes - s.submitted, capacity});
+    const auto got = port.read(b, s.submitted, n);
+    if (got <= 0 || static_cast<uint32_t>(got) > n) {
+        port.clear(n);
+        return close(s, ZR_SHARE_INCOMPLETE);
+    }
+    const auto bytes = static_cast<uint32_t>(got);
+    const auto consumed = port.write(b, s.submitted, bytes);
+    port.clear(n);
+    return account(s, bytes, consumed);
 }
+
+#include "zr_share_verified.inc"
 
 constexpr zr_photo jpeg{ZR_NEF_JPEG, 3, 10, 12345, 1, 1};
 constexpr zr_share_event evt(zr_share_event_type type, uint64_t id, uint64_t t) {
@@ -198,6 +246,7 @@ static_assert(blocked(ZR_TIMER, ZR_SHARE_TIMED_OUT));
 static_assert(blocked(ZR_MEDIA_LOST, ZR_SHARE_MEDIA_CHANGED));
 static_assert(blocked(ZR_USER_CANCELLED, ZR_SHARE_CANCELLED));
 static_assert(blocked(ZR_TRANSPORT_ERROR, ZR_SHARE_FAILED));
+#include "zr_share_contract.inc"
 } // namespace
 
 extern "C" zr_share_action zr_share_open(zr_share *s, const zr_photo *p, uint64_t id,
@@ -210,19 +259,31 @@ extern "C" zr_share_action zr_share_step(zr_share *s, const zr_share_event *e) {
 extern "C" zr_share_action zr_share_pump(zr_share *s, const zr_share_binding *binding,
                                          const zr_share_io *io, uint8_t *scratch, uint32_t capacity) {
     if (!s || !binding) return ZR_NO_CHANGE;
-    const auto b = *binding;
-    const auto permission = authorize(*s, b);
-    if (permission != ZR_WRITE_AGAIN) return permission;
-    if (!io || !io->read_at || !io->write_at || !scratch || !capacity)
-        return close(*s, ZR_SHARE_FAILED);
-    const auto n = limit({s->jpeg_bytes - s->submitted, capacity});
-    const auto got = io->read_at(io->context, &b, s->submitted, scratch, n);
-    if (got <= 0 || static_cast<uint32_t>(got) > n) {
-        erase(scratch, n);
-        return close(*s, ZR_SHARE_INCOMPLETE);
-    }
-    const auto bytes = static_cast<uint32_t>(got);
-    const auto consumed = io->write_at(io->context, &b, s->submitted, scratch, bytes);
-    erase(scratch, n);
-    return account(*s, bytes, consumed);
+    transport port{region(s, 1), binding, io, scratch};
+    return pump(*s, *binding, port, capacity);
+}
+
+extern "C" uint64_t zr_send_open(zr_control *c, const zr_photo *p, uint64_t now, uint64_t deadline) {
+    return c && p ? open_send(*c, *p, now, deadline, false) : 0;
+}
+extern "C" uint64_t zr_send_open_checked(zr_control *c, const zr_photo *p, uint64_t now, uint64_t deadline) {
+    return c && p ? open_send(*c, *p, now, deadline, true) : 0;
+}
+extern "C" zr_share_action zr_send_event(zr_control *c, const zr_share_event *e) {
+    return c && e ? event(*c, *e) : ZR_NO_CHANGE;
+}
+extern "C" zr_share_action zr_send_pump(zr_control *c, const zr_share_binding *binding,
+                                        const zr_share_io *io, uint8_t *scratch, uint32_t capacity) {
+    if (!binding || !owns(c, ZR_SHARING, binding->attempt)) return ZR_NO_CHANGE;
+    transport port{region(c, 1), binding, io, scratch};
+    return pump(c->share, *binding, port, capacity);
+}
+extern "C" zr_share_action zr_send_receipt(zr_control *c, const zr_share_receipt *r,
+                                           const zr_share_source *source) {
+    if (!r || !owns(c, ZR_SHARING, r->transfer.attempt)) return ZR_NO_CHANGE;
+    lease_source lease{source};
+    return receipt(c->share, *r, lease);
+}
+extern "C" zr_share_action zr_send_released(zr_control *c, const zr_share_release *r) {
+    return c && r ? released(*c, *r) : ZR_NO_CHANGE;
 }
