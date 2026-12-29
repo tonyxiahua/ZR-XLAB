@@ -84,10 +84,10 @@
     "sources_sha256": {
       "build.mk": "083aaf887e70d9d608f76f483471bc5749c3123ba3ef0de2948023e1bb8b8b58",
       "capture.ts": "194037ef3c3658cf66e51b85d984b4dfb8a86868cff405e156e8bd4d00c8c95f",
-      "index.html": "eea124f573baef927c29faf9270766301429d9b96e849dc7c87ba23d1372e8c1",
-      "review.css": "01a297affb88d32070bb978a6ea380d3fd37967fad05123d5a7fff822c81efbc",
-      "review.ts": "64d7063468f4a9eb4869347c701ce0e8f56e02dac2947c650057f6e87ef99e8b",
-      "screen.ts": "59106dac10003cf994c4330169a604885ec86cb19c3830702da8f457180f8e38"
+      "index.html": "95394b8db867033d588f060d82f58be0ad5119e1ffd62d6376a8846996e1423a",
+      "review.css": "801767b44e403d3c224c9653175a9766a6adeceb1640b0015c61b6c8869c31b5",
+      "review.ts": "83d7d833ed66dd2e23768c8acac56ebe9c54a9a548a58e9cdc73087c5ed520f1",
+      "screen.ts": "850de59d19f301211dc6894436050eaa5e18b545c1efae24a40f49875b445e56"
     },
     "build_file": "build.mk",
     "typescript": "5.9.3",
@@ -99,8 +99,8 @@
     "css_and_script_content_compared": true,
     "inline_csp_digests_checked": true,
     "review_html": {
-      "bytes": 39933,
-      "sha256": "fe982e3b7d50422e0bb672baceecf94ec3486bf09e03657683b61a3953c34a85"
+      "bytes": 49567,
+      "sha256": "5ef28e1bf816879f5e41152c19a592adf7e48b8266903b01917be8996c0afd8e"
     },
     "input_scope": "GUI29 native_menu_evidence schema 1, paired PNG and receipt only. Require the same approved local host across each save and restart.",
     "gui29_revision": "f63317b9497fa8ce58cd740c4468cf858392ee02",
@@ -109,7 +109,13 @@
     "additional_host_receipt": "../chart10/verification.json",
     "grid14_host_sha256": "7d99a3eb4d54998dc00ea45c41356886a559ec00c189de82923e9db928c1d7e8",
     "grid14_host_receipt": "../gate14/verification.json",
-    "lightningcss_cli_version_output": "1.0.0-alpha.72 (package 1.33.0)"
+    "lightningcss_cli_version_output": "1.0.0-alpha.72 (package 1.33.0)",
+    "ledger": {
+      "scope": "Manual observations in one contiguous sequence of linked guest restarts. The random boot_id identifies the GUI server.",
+      "group": "Require complete, equally ordered option lists, distinct guest identities and PIDs, one save link, increasing sample times, same host build, input group and binding.",
+      "single_attempt": "Switch to this language, four clear displays within the selection, matching first active name on linked restart, then return directly to the source language.",
+      "limits": "No factory count, region, unobserved option, physical reboot, rendering or firmware acceptance can be inferred."
+    }
   },
   "observed": {
     "reviewer_executed": false,

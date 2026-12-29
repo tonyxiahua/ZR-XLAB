@@ -154,6 +154,18 @@ constexpr bool movie_base_cases() {
     b.iso.observed_base = b.iso.supported.low;
     return !observed_mode(r, b, ZR_ISO_ROLLING) && !stable(r, a, b);
 }
+constexpr bool view_epoch_cases() {
+    zr_control c{};
+    if (!preview_allowed(c) || c.generation != 1 || !review(c, 1) || c.generation != 2 ||
+        !preview_allowed(c) || c.generation != 3 || !review(c, 0) || c.generation != 4 ||
+        review(c, 0) || c.generation != 4) return false;
+    c.activity = ZR_SHARING;
+    if (preview_allowed(c) || c.generation != 4) return false;
+    c.generation = UINT64_MAX;
+    c.activity = ZR_PLAYBACK;
+    return preview_allowed(c) && review(c, 0) && c.generation == UINT64_MAX;
+}
+static_assert(view_epoch_cases());
 static_assert(movie_base_cases());
 static_assert(serial_cases());
 static_assert(mode_cases());

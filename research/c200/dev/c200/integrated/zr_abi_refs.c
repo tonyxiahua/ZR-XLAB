@@ -11,6 +11,9 @@ const zr_link_ref zr_controller_refs[] = {
     (zr_link_ref)zr_choose_words,
     (zr_link_ref)zr_iso_change,
     (zr_link_ref)zr_language_follow,
+#ifdef zr_language_select_native
+    (zr_link_ref)zr_language_select_native,
+#endif
     (zr_link_ref)zr_movie_begin,
     (zr_link_ref)zr_movie_estimate,
     (zr_link_ref)zr_movie_frame,

@@ -86,7 +86,8 @@ struct zr_control {
 };
 
 /* Explicit draft lookup only, without a native observation. Use
-   zr_language_follow to bind captions to a verified camera selection. */
+   zr_language_follow to bind captions to a verified camera selection.
+   Preview or a switch into / out of playback invalidates the menu view. */
 int zr_choose_words(struct zr_control *c, const char *tag);
 int zr_review(struct zr_control *c, int enter);
 

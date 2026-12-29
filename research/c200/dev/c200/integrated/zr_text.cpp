@@ -131,6 +131,13 @@ extern "C" zr_language_result zr_language_follow(zr_control *control, zr_languag
     return language_follow(*control, *session, port, target);
 }
 
+extern "C" zr_language_result zr_language_select_native(zr_control *control,
+    zr_language_session *session, const zr_language_io *io,
+    const zr_language_view *displayed, uint16_t slot) {
+    if (!control || !session || !io || !io->read || !displayed) return ZR_LANGUAGE_INVALID;
+    return select_native(*control, *session, language_io{*io}, *displayed, slot);
+}
+
 extern "C" const zr_words *zr_text_for(const char *tag) { return lookup(tag); }
 extern "C" unsigned zr_text_count(void) { return count; }
 extern "C" const zr_words *zr_text_at(unsigned i) { return i < count ? &words[i] : nullptr; }

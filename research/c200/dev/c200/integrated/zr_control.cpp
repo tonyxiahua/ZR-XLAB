@@ -144,10 +144,21 @@ constexpr void drained(zr_control &c) {
     if (!c.outstanding_lease && c.raw.state == ZR_BURST_IDLE && !c.raw.count)
         c.activity = ZR_READY;
 }
+// A draft preview or a mode change invalidates a previous menu choice, even
+// when the new labels happen to use the same translation as the old labels.
+constexpr void forget_view(zr_control &c) {
+    if (c.generation != UINT64_MAX) ++c.generation;
+}
+constexpr bool preview_allowed(zr_control &c) {
+    if (c.activity != ZR_READY && c.activity != ZR_PLAYBACK) return false;
+    forget_view(c);
+    return true;
+}
 constexpr bool review(zr_control &c, int enter) {
     if (enter == 1 && c.activity == ZR_READY) c.activity = ZR_PLAYBACK;
     else if (!enter && c.activity == ZR_PLAYBACK) c.activity = ZR_READY;
     else return false;
+    forget_view(c);
     return true;
 }
 constexpr bool admit_plane(const zr_control *c, uint64_t id, const zr_readout &lo,
@@ -185,7 +196,7 @@ int merge_next(zr_control *c, uint64_t id, const zr_gain_calibration *cal, const
 } // namespace
 
 extern "C" int zr_choose_words(zr_control *c, const char *tag) {
-    if (!c || (c->activity != ZR_READY && c->activity != ZR_PLAYBACK)) return 0;
+    if (!c || !preview_allowed(*c)) return 0;
     c->words = zr_text_for(tag);
     return c->words != nullptr;
 }

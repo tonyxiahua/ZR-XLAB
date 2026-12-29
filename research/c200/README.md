@@ -13,7 +13,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 | 3∶2 全高取景 | [裁切与边缘对照](docs/zr-gate14.md) · [模拟器增量](dev/c200/gate14/grid14.patch) · [合成场景源码](dev/c200/gate14/gate14.S) · [静态核对](dev/c200/gate14/verification.json) |
 | 双增益和主片精度 | [算例、限制与接口变化](docs/zr-dual-gain.md) · [融合代码](dev/c200/integrated/zr_gain.cpp) · [10 位核对](dev/c200/integrated/zr_gain_colour_check.inc) · [版本核验](dev/c200/airdrop/verification.json) |
 | H.265 有效精度 | [两组灰阶与逐帧核对](docs/zr-main10-chart.md) · [增量补丁](dev/c200/chart10/chart10.patch) · [测量方法](dev/c200/chart10/chart10_evidence.py) · [构建与核对](dev/c200/chart10/verification.json) |
-| MAIN 与 P0 语言 | [同名输入时间线和完整系统证据](docs/zr-language-review.md) · [读取与切换](dev/c200/integrated/zr_language.h) · [离线复核](dev/c200/menu-review/) · [核验记录](dev/c200/menu-review/verification.json) |
+| MAIN 与 P0 语言 | [同名输入时间线和完整系统证据](docs/zr-language-review.md) · [原厂选择与译稿分离](dev/c200/integrated/zr_language.h) · [逐语种复核](dev/c200/menu-review/) · [核验记录](dev/c200/menu-review/verification.json) |
 | 基础 ISO | [R3D NE、H.265 与基础档证据](docs/zr-base-iso.md) · [基础档接口](dev/c200/integrated/zr_iso.h) · [回读检查](dev/c200/integrated/zr_iso_contract.inc) |
 | 录像菜单与 10 位图像写入 | [语言回读和画面布局](docs/zr-menu-main10.md) · [跨分块写入](dev/c200/integrated/zr_model10.inc) · [颜色核对](dev/c200/integrated/zr_colour_check.inc) |
 | zr-gui 12 月 29 日更新 | [MAIN、语言与主片核对](docs/zr-gui-dec29.md) · [合并后的宿主补丁](dev/c200/gui29/zr-gui-dec29.patch) · [两次构建与静态检查](dev/c200/gui29/verification.json) |
@@ -54,7 +54,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 | 原生菜单准备 | [当前可核对的早期记录](docs/zr-before-nov29.md) · [文件表和发行附件](dev/c200/before/public-lineage.json) · [八项资源](docs/zr-input-origins.md) · [五项机身参数实验](docs/zr-five-model.md) · [版本页记录复查](docs/zr-d25-boot.md) |
 | 语言与机内录像 | [研究范围和验收条件](docs/zr-release-direction.md) · [语言预检](checks/language-preflight.json) · [样片元数据](checks/iso.json) |
 
-多语言 P0 覆盖所有原厂支持语种。尼康[语言说明](https://onlinemanual.nikonimglib.com/zr/zh-cn/09-06-04.html)指出选项因原销售地而异。现有复验涵盖指南文本和图片的判读，机内可选列表、切换和重启保持仍待验证。3∶2 Open Gate、双基础 ISO 切换与锁定、同一次曝光双增益融合、机内 S-Log3 均为后续验证目标。
+P0 目标是覆盖所有原厂支持语种。尼康[语言说明](https://onlinemanual.nikonimglib.com/zr/zh-cn/09-06-04.html)指出选项因原销售地而异。独立库编译期核对 7 个假设标识的 49 种选择组合。离线页按原名逐项记录切入、四类画面、保存重启和切回。尚无本次尼康原生菜单画面，机内可选列表、切换和重启保持仍待验证。3∶2 Open Gate、双基础 ISO 切换与锁定、同一次曝光双增益融合、机内 S-Log3 均为后续验证目标。
 
 ## Offline verification
 

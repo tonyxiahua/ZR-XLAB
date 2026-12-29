@@ -13,7 +13,8 @@ namespace ZRMenu {
   const image = new Image(), enlarged = new Image(1280, 800);
   image.alt = "已核对文件和像素摘要的原始 LCD 截图";
   enlarged.alt = "放大显示的原始 LCD 截图";
-  get("zoom").append(image);
+  const zoom = get<HTMLButtonElement>("zoom");
+  zoom.append(image);
   dialog.append(enlarged);
   const next = get<HTMLButtonElement>("next"), prev = get<HTMLButtonElement>("prev");
   const role = get<HTMLSelectElement>("role"), edge = get<HTMLSelectElement>("edge");
@@ -22,6 +23,7 @@ namespace ZRMenu {
   const reset = get<HTMLButtonElement>("reset");
   const byId = new Map<string, Frame>();
   const buttons = new Map<string, HTMLButtonElement>();
+  const runNumbers = new Map<Frame, number>();
   let runs: Frame[][] = [], ordered: Frame[] = [], current: Frame | undefined;
   let picture = "", busy = false, dirty = false;
 
@@ -52,9 +54,73 @@ namespace ZRMenu {
     reset.disabled = value;
   }
 
+  function evidence(row: HTMLElement, label: string, action: string, f?: Frame, issue = false) {
+    const td = append(row, "td", f ? "" : "—");
+    if (!f) return;
+    const jump = document.createElement("button");
+    jump.type = "button";
+    jump.textContent = issue ? "有问题" : "#" + f.seq;
+    jump.classList.toggle("problem", issue);
+    const place = "启动 " + runNumbers.get(f) + " · 帧 " + f.seq;
+    jump.title = place;
+    jump.setAttribute("aria-label", [label, action, issue ? "有问题" : "", place].join(" "));
+    jump.onclick = () => {
+      if (busy) return;
+      select(f);
+      zoom.focus();
+      zoom.scrollIntoView({block: "center"});
+    };
+    td.append(jump);
+  }
+  function showLedger(observed: Observation[]) {
+    const groups = ledgers(observed);
+    if (!groups.length) {
+      append(reports, "p", "抄录完整列表后，这里会按本次观察的语言名逐项对照。");
+      return;
+    }
+    append(reports, "p", "点击帧号回看原图。横线表示待补，任一次显示问题都会保留。各列可来自不同尝试。");
+    for (const {series, rows} of groups) {
+      const indexes = series.map(r => r.index + 1).join("、");
+      const switched = rows.filter(row => row.changed).length;
+      const withIssues = rows.filter(row => [...row.displays.values()].some(f => f.mark.glyph === "issue")).length;
+      const box = append(reports, "div", "");
+      box.className = "ledger";
+      box.tabIndex = 0;
+      box.setAttribute("role", "region");
+      box.setAttribute("aria-label", "逐语种对照，启动 " + indexes);
+      const table = append(box, "table", "");
+      append(table, "caption", "启动 " + indexes + " · 列表 " + rows.length + " 项 · 记录切入 " +
+        switched + " 项 · 显示问题 " + withIssues + " 项");
+      const head = append(append(table, "thead", ""), "tr", "");
+      for (const t of ["语言原名", "实选", "切入", "设置", "拍摄", "回放", "提示", "重启实选", "切回", "同次记录"]) {
+        append(head, "th", t).setAttribute("scope", "col");
+      }
+      const body = append(table, "tbody", "");
+      for (const item of rows) {
+        const tr = append(body, "tr", "");
+        const th = append(tr, "th", "");
+        th.setAttribute("scope", "row");
+        append(th, "bdi", item.label).dir = "auto";
+        evidence(tr, item.label, "实选", item.active);
+        evidence(tr, item.label, "切入", item.changed);
+        for (const key of screens) {
+          const f = item.displays.get(key);
+          evidence(tr, item.label, roles[key], f, f?.mark.glyph === "issue");
+        }
+        evidence(tr, item.label, "重启后实选", item.restarted);
+        evidence(tr, item.label, "切回原语言", item.returned);
+        evidence(tr, item.label, "同次记录的切入点", item.together);
+      }
+    }
+    append(reports, "p", "「同次记录」指切入后四类画面均标为正常，保存重启后首次实选相同，随后切回原语言。仅适用于这一组人工记录。");
+  }
+
   function showReports() {
     reports.replaceChildren();
-    for (const [i, r] of compare(runs).entries()) {
+    const observed = compare(runs);
+    showLedger(observed);
+    append(reports, "h2", "各次启动").className = "reportTitle";
+    for (const [i, r] of observed.entries()) {
       const box = append(reports, "article", "");
       const a = append(box, "section", ""), b = append(box, "section", ""), c = append(box, "section", "");
       const start = at(r.run, 0);
@@ -89,7 +155,7 @@ namespace ZRMenu {
     const k = role.value;
     get("bounds").hidden = k !== "page";
     get("transcription").hidden = !["active", "page", "version"].includes(k);
-    get("displayCheck").hidden = !["setup", "shoot", "playback", "warning"].includes(k);
+    get("displayCheck").hidden = !screens.some(key => key === k);
     get("textLabel").textContent = k === "version" ? "标题和 C 版本号，各一行" :
       k === "page" ? "按显示顺序，每行一个语言名" : "带有实选标记的语言名";
     get("hint").textContent = k === "page" ? "上下翻页请保留重叠行，完全按原文字形记录。" :
@@ -128,7 +194,8 @@ namespace ZRMenu {
     buttons.get(f.id)?.setAttribute("aria-current", "true");
     buttons.get(f.id)?.scrollIntoView({block: "nearest"});
     const i = ordered.indexOf(f);
-    get("position").textContent = (i + 1) + " / " + ordered.length + "   ·   #" + f.seq;
+    get("position").textContent = "启动 " + runNumbers.get(f) + " · #" + f.seq +
+      "  (" + (i + 1) + " / " + ordered.length + ")";
     prev.disabled = i <= 0;
     next.disabled = i + 1 >= ordered.length;
     release();
@@ -147,12 +214,14 @@ namespace ZRMenu {
     editor.hidden = !ordered.length;
     frameList.replaceChildren();
     buttons.clear();
+    runNumbers.clear();
     runs.forEach((run, index) => {
       append(frameList, "p", "启动 " + (index + 1));
       for (const f of run) {
         const b = document.createElement("button");
         b.type = "button";
         buttons.set(f.id, b);
+        runNumbers.set(f, index + 1);
         caption(f);
         b.onclick = () => select(f);
         frameList.append(b);
@@ -177,7 +246,7 @@ namespace ZRMenu {
   }
   prev.onclick = () => move(-1);
   next.onclick = () => move(1);
-  get("zoom").onclick = () => {
+  zoom.onclick = () => {
     if (picture) { enlarged.src = picture; dialog.showModal(); }
   };
   dialog.onclose = () => enlarged.removeAttribute("src");
