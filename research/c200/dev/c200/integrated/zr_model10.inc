@@ -62,10 +62,11 @@ constexpr void clear_padding(const zr_model10_surface &d, zr_size active, zr_mod
     pad_plane(d.uv, {d.stride, s.active_row_bytes, active.h / 2U, d.storage_height / 2U});
 }
 constexpr bool model10_order(const zr_model10_writer &w, uint64_t id, uint64_t frame,
-                              const zr_linear_tile &t) {
+                              const zr_linear_tile &t, uint8_t input = 1) {
     const auto *c = w.owner;
     if (id != w.generation || frame != w.frame || !current(c, id, frame) ||
-        c->route != ZR_LOG_APPLY_CINE || !c->progress.model10 || t.count < 2U * t.width ||
+        c->route != ZR_LOG_APPLY_CINE || !input || c->progress.model10 != input ||
+        t.count < 2U * t.width ||
         !next_tile(*c, {t.row, t.column, t.width})) return false;
     return w.next == (t.row / 2U) * c->initial.master.w + t.column;
 }

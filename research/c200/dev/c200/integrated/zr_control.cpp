@@ -1,4 +1,5 @@
 #include "zr_control.h"
+#include "zr_bayer.h"
 
 namespace {
 #include "zr_control_storage.inc"
@@ -166,6 +167,8 @@ int merge_next(zr_control *c, uint64_t id, const zr_gain_calibration *cal, const
 }
 #include "zr_stream.inc"
 #include "zr_model10.inc"
+#include "zr_bayer.inc"
+#include "zr_bayer_contract.inc"
 #include "zr_model10_contract.inc"
 #include "zr_contract.inc"
 } // namespace
@@ -263,6 +266,24 @@ extern "C" int zr_movie_model10_frame(zr_control *c, uint64_t id, uint64_t frame
 extern "C" int zr_movie_model10_tile(zr_model10_writer *writer, uint64_t id, uint64_t frame,
                                       zr_linear_tile tile) {
     return writer && model10_order(*writer, id, frame, tile) && write_model10(*writer, tile);
+}
+extern "C" int zr_movie_bayer10_frame(zr_control *c, zr_bayer_key k, const zr_observed *o,
+                                       zr_model10_surface dst, const zr_bayer_calibration *p,
+                                       zr_bayer10_writer *w) {
+    if (!c || !o || !w || !p || !bayer::can_start(*c, *p, k)) return 0;
+    zr_model10_sizes s{};
+    if (!model10_storage(c->initial.master, dst, s) ||
+        !disjoint<6>({region(c, 1), region(w, 1), region(p, 1), region(o, 1),
+                      region(dst.y, s.y_bytes), region(dst.uv, s.uv_bytes)}) ||
+        !zr_movie_model10_frame(c, k.generation, k.frame, o, dst, &w->packed)) return 0;
+    bayer::bind(*w, *p, k);
+    return 1;
+}
+extern "C" int zr_movie_bayer10_tile(zr_bayer10_writer *w, uint64_t id, uint64_t frame,
+                                      const zr_bayer_block *b) {
+    return w && b && bayer::order(*w, id, frame, *b) && bayer::buffers(*w, *b) &&
+           bayer::develop(*w, *b) &&
+           write_model10_pixels(w->packed, bayer::tile(*w, *b), zr_log_encode_quad);
 }
 extern "C" int zr_movie_ready(const zr_control *c, uint64_t id, uint64_t frame) {
     return ready(c, id, frame);

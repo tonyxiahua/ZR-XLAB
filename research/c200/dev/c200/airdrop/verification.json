@@ -13,22 +13,22 @@
   "compilers": [
     {
       "tool": "Homebrew Clang 23.1.8",
-      "bytes": 78912,
-      "archive_sha256": "2337880a5d426a3a7d21f12475a2920d0db9cabc5d915391cdb356aa35f77db4"
+      "bytes": 83748,
+      "archive_sha256": "a492460007ee50e22df80c62f289660b745be7425b1e1e0ad512591f700bd13b"
     },
     {
       "tool": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
-      "bytes": 78832,
-      "archive_sha256": "315a18bd853e72c6a53dffd1c40e934447edecfbd993a63efc3ed62d3d188f90"
+      "bytes": 83820,
+      "archive_sha256": "f4cbcc594cfed2640ebcf8323f613617269e63b4385e052dbb5168ccc58b3a5b"
     }
   ],
   "observations": {
     "objects": 8,
-    "global_exports": 55,
+    "global_exports": 57,
     "undefined_symbols_after_relocatable_link": 0,
     "header_dialect": "C11",
     "source_dialect": "C++17",
-    "compile_time_assertions": 155,
+    "compile_time_assertions": 168,
     "analyzer_diagnostics": 0,
     "clang_tidy_check_groups": [
       "clang-analyzer-*",
@@ -79,7 +79,7 @@
     "locale_sources": "Guide language tags, with zh-cn-prc and zh-cn sharing one simplified Chinese row. No inference of availability on any body.",
     "llvm_aarch64": {
       "sizeof_zr_control": 2232,
-      "maximum_single_function_stack_bytes": 224,
+      "maximum_single_function_stack_bytes": 400,
       "stack_scope": "Clang -O2 -fstack-usage for eight library objects, excluding callees and external code.",
       "sizeof_zr_model10_writer": 72,
       "sizeof_zr_iso_reading": 56,
@@ -91,7 +91,13 @@
       "sizeof_zr_jpeg_digest": 32,
       "sizeof_zr_share_source": 16,
       "sizeof_zr_share_receipt": 96,
-      "sizeof_zr_share_release": 48
+      "sizeof_zr_share_release": 48,
+      "sizeof_zr_bayer_key": 40,
+      "sizeof_zr_bayer_calibration": 112,
+      "sizeof_zr_bayer_plane": 16,
+      "sizeof_zr_bayer_line": 80,
+      "sizeof_zr_bayer_block": 328,
+      "sizeof_zr_bayer10_writer": 2848
     },
     "example_cost": {
       "assumptions": "Planar interface only. Equal 6048x4032 rasters, two 16-bit readouts, 16-bit merged output, scene-linear RGB in three 32-bit channels and planar 4:2:0 in 16-bit words. No alignment padding or encoder overhead.",
@@ -114,13 +120,15 @@
       "3:2 Open Gate"
     ],
     "unchanged_objects_per_compiler": {
-      "baseline": "e7c6dea882bb95578de858ee8093b4254b754347",
+      "baseline": "0d953a36b4d60c0196ae518eca95af7d51b37cd3",
       "objects": [
         "zr_frame.o",
         "zr_gain.o",
         "zr_iso.o",
         "zr_log.o",
-        "zr_preroll.o"
+        "zr_preroll.o",
+        "zr_share.o",
+        "zr_text.o"
       ]
     },
     "model10": {
@@ -622,24 +630,34 @@
         "headers_2_archive_3": 24,
         "headers_2_archive_plus": 24,
         "headers_2_archive_checked": 24,
+        "headers_2_archive_bayer": 24,
         "headers_3_archive_2": 25,
         "headers_3_archive_3": 0,
         "headers_3_archive_plus": 0,
         "headers_3_archive_checked": 0,
+        "headers_3_archive_bayer": 0,
         "headers_plus_archive_2": 26,
         "headers_plus_archive_3": 1,
         "headers_plus_archive_plus": 0,
         "headers_plus_archive_checked": 0,
+        "headers_plus_archive_bayer": 0,
         "headers_checked_archive_2": 29,
         "headers_checked_archive_3": 4,
         "headers_checked_archive_plus": 3,
-        "headers_checked_archive_checked": 0
+        "headers_checked_archive_checked": 0,
+        "headers_checked_archive_bayer": 0,
+        "headers_bayer_archive_2": 31,
+        "headers_bayer_archive_3": 6,
+        "headers_bayer_archive_plus": 5,
+        "headers_bayer_archive_checked": 2,
+        "headers_bayer_archive_bayer": 0
       },
       "probe_labels": {
         "2": "ced5dd6a8581a9c16276fb9d6354a30d21921f5a",
         "3": "6baa7624a7949888d23178e9835f9414cf3f9a9f",
         "plus": "e7c6dea882bb95578de858ee8093b4254b754347",
-        "checked": "Current ABI 3 including the three optional controller entries for checked sharing"
+        "checked": "0d953a36b4d60c0196ae518eca95af7d51b37cd3",
+        "bayer": "Current ABI 3 with two optional Bayer entry points"
       },
       "record_layout_matches_previous_3": true
     },
@@ -1077,6 +1095,460 @@
           }
         ]
       }
+    },
+    "bayer": {
+      "scope": "Compile-time reference only. No camera profile or driver supplied. No file decoded into the writer and no encoder run.",
+      "entries": [
+        "zr_movie_bayer10_frame",
+        "zr_movie_bayer10_tile"
+      ],
+      "source": "Post-black single Q16 or same-exposure merged Q16 split planes. Active area, CFA phase, scale and matrix supplied by the caller.",
+      "sink": "Full-size bilinear linear RWG Q20 into the model's S-Log3 and S-Gamut3.Cine Main 10 layout.",
+      "public_still_reference": {
+        "source": "https://rawdb.dnglab.org/api/sets/Nikon/ZR",
+        "licence": "CC0, public still samples only",
+        "software": "Ver.01.11",
+        "raw": "14-bit RGGB per SubIFD, compression 34713",
+        "dimension_order": [
+          "raw_storage",
+          "embedded_jpeg",
+          "preview_jpeg"
+        ],
+        "dimensions": {
+          "FX": [
+            [
+              6064,
+              4040
+            ],
+            [
+              6048,
+              4032
+            ],
+            [
+              1620,
+              1080
+            ]
+          ],
+          "DX": [
+            [
+              4000,
+              2672
+            ],
+            [
+              3984,
+              2656
+            ],
+            [
+              1620,
+              1080
+            ]
+          ],
+          "16x9": [
+            [
+              6064,
+              3416
+            ],
+            [
+              6048,
+              3400
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "1x1": [
+            [
+              4048,
+              4040
+            ],
+            [
+              4032,
+              4032
+            ],
+            [
+              1080,
+              1080
+            ]
+          ]
+        },
+        "active_origin_known": false,
+        "video_readout_verified": false
+      },
+      "geometry": {
+        "storage": [
+          73,
+          9
+        ],
+        "active": [
+          70,
+          6
+        ],
+        "offsets": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "column_blocks": [
+          64,
+          6
+        ],
+        "positions": 1680,
+        "linear_components_checked": 5040
+      },
+      "synthetic_flat_fields": {
+        "reference": "D65 photo matrix, hypothetical exposure, gain and merge thresholds. No physical measurement.",
+        "patches": 12,
+        "values_per_patch": 6,
+        "packed_values_per_route": 72,
+        "matched_analytic_single": 72,
+        "matched_analytic_merged": 72,
+        "matched_ideal_merged": 71,
+        "only_delta_from_ideal": {
+          "patch": "linear Rec.709 red",
+          "location": "Gb",
+          "channel": "Y",
+          "ideal": 384,
+          "merged": 385,
+          "cb": 446,
+          "cr": 624
+        }
+      },
+      "build": {
+        "maximum_function_stack_bytes": {
+          "llvm": 400,
+          "apple": 448
+        },
+        "bayer_frame_stack_bytes": 256,
+        "includes_callees": false
+      },
+      "negative_checks": {
+        "method": "One substitution per temporary copy, rejected by static assertion with both compilers.",
+        "count_per_compiler": 44,
+        "changes": [
+          {
+            "id": "line-generation",
+            "file": "zr_bayer.inc",
+            "original": "a.generation == b.generation",
+            "replacement": "a.generation != 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "line-frame",
+            "file": "zr_bayer.inc",
+            "original": "a.frame == b.frame",
+            "replacement": "a.frame != 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "line-exposure-event",
+            "file": "zr_bayer.inc",
+            "original": "a.integration == b.integration",
+            "replacement": "a.integration != 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "line-time",
+            "file": "zr_bayer.inc",
+            "original": "a.exposure_ns == b.exposure_ns",
+            "replacement": "a.exposure_ns != 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "line-calibration",
+            "file": "zr_bayer.inc",
+            "original": "a.calibration == b.calibration",
+            "replacement": "a.calibration != 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "zero-exposure",
+            "file": "zr_bayer.inc",
+            "original": "k.integration && k.exposure_ns && k.calibration",
+            "replacement": "k.integration && k.calibration",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "wide-matrix",
+            "file": "zr_bayer.inc",
+            "original": "bound = 8 * ZR_LINEAR_ONE",
+            "replacement": "bound = 9 * ZR_LINEAR_ONE",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "neutral-axis",
+            "file": "zr_bayer.inc",
+            "original": "r[0] + r[1] + r[2] != ZR_LINEAR_ONE",
+            "replacement": "r[0] + r[1] + r[2] > ZR_LINEAR_ONE",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "singular",
+            "file": "zr_bayer.inc",
+            "original": "dr0 * (m[1][2] - m[2][2]) !=",
+            "replacement": "dr0 * (m[1][2] - m[2][2]) >=",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "zero-ceiling",
+            "file": "zr_bayer.inc",
+            "original": "!u || !limit ||",
+            "replacement": "!u ||",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "over-range",
+            "file": "zr_bayer.inc",
+            "original": "limit > 64ULL * u",
+            "replacement": "limit > 65ULL * u",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "clip-x",
+            "file": "zr_bayer.inc",
+            "original": "unsigned{p.x} + p.raster.w <= p.storage.w",
+            "replacement": "p.raster.w <= p.storage.w",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "clip-y",
+            "file": "zr_bayer.inc",
+            "original": "unsigned{p.y} + p.raster.h <= p.storage.h",
+            "replacement": "p.raster.h <= p.storage.h",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "cfa-offset",
+            "file": "zr_bayer.inc",
+            "original": "phase(p.stored_first, p.y, p.x)",
+            "replacement": "phase(p.stored_first, 0, p.x)",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "profile-format",
+            "file": "zr_bayer.inc",
+            "original": "p.format_id == r.format_id",
+            "replacement": "p.format_id != 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "profile-identity",
+            "file": "zr_bayer.inc",
+            "original": "p.calibration == k.calibration",
+            "replacement": "p.calibration != 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "base-readback",
+            "file": "zr_bayer.inc",
+            "original": "p.base_iso == (r.base == ZR_BASE_KEEP ? 0U : o.iso.observed_base)",
+            "replacement": "r.base == ZR_BASE_KEEP",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "no-scaler",
+            "file": "zr_bayer.inc",
+            "original": "equal(p.raster, o.master)",
+            "replacement": "even(o.master)",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "paired-route",
+            "file": "zr_bayer.inc",
+            "original": "p.source == ZR_MERGED_Q16 && r.gain_output == ZR_GAIN_Q16",
+            "replacement": "r.gain_output == ZR_GAIN_Q16",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "paired-q16",
+            "file": "zr_bayer.inc",
+            "original": "p.source == ZR_MERGED_Q16 && r.gain_output == ZR_GAIN_Q16",
+            "replacement": "p.source == ZR_MERGED_Q16",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "event-reuse",
+            "file": "zr_bayer.inc",
+            "original": "k.integration != c.progress.integration",
+            "replacement": "k.integration != 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "wrong-unity",
+            "file": "zr_bayer.inc",
+            "original": "<< 52U",
+            "replacement": "<< 51U",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "single-wb",
+            "file": "zr_bayer.inc",
+            "original": "reciprocal(p.unity_q16[i])",
+            "replacement": "reciprocal(p.unity_q16[0])",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "short-plane",
+            "file": "zr_bayer.inc",
+            "original": "l.odd.count >= p.storage.w / 2U",
+            "replacement": "l.odd.count + 1 >= p.storage.w / 2U",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "short-even",
+            "file": "zr_bayer.inc",
+            "original": "l.even.count >= (p.storage.w + 1U)",
+            "replacement": "l.even.count + 1 >= (p.storage.w + 1U)",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "repeated-row",
+            "file": "zr_bayer.inc",
+            "original": "l.row == row && same",
+            "replacement": "l.row <= row + 1 && same",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "wrong-cfa",
+            "file": "zr_bayer.inc",
+            "original": "unsigned(l.even.site) == 1U + phase(p.stored_first, row, 0)",
+            "replacement": "unsigned(l.even.site) > 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "missing-neighbour",
+            "file": "zr_bayer.inc",
+            "original": "g.merged_planes < 2U * stop",
+            "replacement": "g.merged_planes < 2U * (stop - 1U)",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "mismatched-merge",
+            "file": "zr_bayer.inc",
+            "original": "g.integration != w.key.integration",
+            "replacement": "!g.integration",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "mismatched-time",
+            "file": "zr_bayer.inc",
+            "original": "g.exposure_ns != w.key.exposure_ns",
+            "replacement": "!g.exposure_ns",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "merge-pattern",
+            "file": "zr_bayer.inc",
+            "original": "g.first_site != w.profile.first",
+            "replacement": "!g.first_site",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "off-by-one",
+            "file": "zr_bayer.inc",
+            "original": "pos > size ? size - 2U",
+            "replacement": "pos > size ? size - 1U",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "ignore-margin",
+            "file": "zr_bayer.inc",
+            "original": "p.x + mirror(b.column + j, p.raster.w)",
+            "replacement": "mirror(b.column + j, p.raster.w)",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "seam",
+            "file": "zr_bayer.inc",
+            "original": "p.x + mirror(b.column + j, p.raster.w)",
+            "replacement": "p.x + b.column + mirror(j, b.width)",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "headroom",
+            "file": "zr_bayer.inc",
+            "original": "sample > p.ceiling_q16[i]",
+            "replacement": "sample > p.unity_q16[i]",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "over-ceiling",
+            "file": "zr_bayer.inc",
+            "original": "sample > p.ceiling_q16[i]",
+            "replacement": "sample > p.ceiling_q16[i] + 1U",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "discard-fractions",
+            "file": "zr_bayer.inc",
+            "original": "uint64_t{sample} * w.scale[i]",
+            "replacement": "uint64_t{sample & 0xffff0000U} * w.scale[i]",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "swapped-green",
+            "file": "zr_bayer.inc",
+            "original": "case 1: return {half(m[x], m[x + 2U]), v, half(u[j], d[j])};",
+            "replacement": "case 1: return {half(u[j], d[j]), v, half(m[x], m[x + 2U])};",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "wrong-diagonal",
+            "file": "zr_bayer.inc",
+            "original": "quarter(u[x], u[x + 2U], d[x], d[x + 2U])",
+            "replacement": "quarter(u[x], u[x + 2U], u[x], u[x + 2U])",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "wrong-green-row",
+            "file": "zr_bayer.inc",
+            "original": "quarter(m[x], m[x + 2U], u[j], d[j])",
+            "replacement": "quarter(m[x], m[x + 2U], u[j], u[j])",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rgb-swap",
+            "file": "zr_bayer.inc",
+            "original": "dot(m[0], v), dot(m[1], v), dot(m[2], v)",
+            "replacement": "dot(m[2], v), dot(m[1], v), dot(m[0], v)",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "truncate-q20",
+            "file": "zr_bayer.inc",
+            "original": "(n + (n < 0 ? -ZR_LINEAR_ONE / 2 : ZR_LINEAR_ONE / 2)) / ZR_LINEAR_ONE",
+            "replacement": "(n / (ZR_LINEAR_ONE * 16)) * 16",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "mode-mix",
+            "file": "zr_model10.inc",
+            "original": "c->progress.model10 != input",
+            "replacement": "!c->progress.model10",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "premature-switch",
+            "file": "zr_model10.inc",
+            "original": "c->progress.model10 != input",
+            "replacement": "c->progress.model10 == input",
+            "translation_unit": "zr_control.cpp"
+          }
+        ]
+      }
     }
   },
   "external_dependencies_unverified": [
@@ -1084,7 +1556,7 @@
     "Native menu integration, all supported languages, fonts and persistence by region",
     "Live JPEG lease, trusted channel, confirmed release, authenticated stored file digest if supported, and repeated real transfers",
     "Sensor mode, full-height readout, gain locks, simultaneous taps and calibration",
-    "Demosaic, calibrated scene-linear RWG, encoder interface, HEVC Main 10 MOV and in-camera playback",
+    "Physical sensor origin, per-mode exposure, white balance, spectral calibration and ISP, encoder interface, HEVC Main 10 MOV and in-camera playback",
     "Storage, RAW writer, thermal limits, shutdown and cold restart",
     "Authorized installation and recovery for intended hardware and starting version"
   ],
@@ -1103,7 +1575,9 @@
     "native_language_persistence_verified": false,
     "receiver_identified": false,
     "stored_jpeg_matched": false,
-    "same_boot_reopen_verified": false
+    "same_boot_reopen_verified": false,
+    "calibrated_camera_input_verified": false,
+    "encoded_master_verified": false
   },
   "exports": [
     "zr_base_matches",
@@ -1135,6 +1609,8 @@
     "zr_v3_iso_change",
     "zr_v3_language_follow",
     "zr_v3_language_select_native",
+    "zr_v3_movie_bayer10_frame",
+    "zr_v3_movie_bayer10_tile",
     "zr_v3_movie_begin",
     "zr_v3_movie_estimate",
     "zr_v3_movie_frame",
@@ -1189,11 +1665,27 @@
     },
     {
       "path": "dev/c200/integrated/build.mk",
-      "sha256": "3abbccd29dc9f95bdadfc1b5e29dd1d5d91fdecd3bb1e48c50f491998f6c3c9c"
+      "sha256": "375892b606eda65736fea0c4031fe97bed19fcca6073ad2af945e00437df2fe9"
     },
     {
       "path": "dev/c200/integrated/zr_abi_refs.c",
-      "sha256": "f3a9dbe9933838a64ccc1ba4441ef46d7e695f5059c3a67ba6dfc247ed6c9279"
+      "sha256": "2367201ba1f41cf07734524c10dea253b05bb59ceb76c1ece4f77b14a4596ecf"
+    },
+    {
+      "path": "dev/c200/integrated/zr_bayer.h",
+      "sha256": "aff14c5311f5802fba1e78769dced7263dacc8d781ff0282c1c4cb0794825992"
+    },
+    {
+      "path": "dev/c200/integrated/zr_bayer.inc",
+      "sha256": "5e75c3e0676d46063b0a4cf85e79f92b6d9492fd8b7d6ce6c48900f69fcf2be7"
+    },
+    {
+      "path": "dev/c200/integrated/zr_bayer_colour_check.inc",
+      "sha256": "b7475e545c06084af452726f99aecbb931a78e83ef9515b05d150381a6244e21"
+    },
+    {
+      "path": "dev/c200/integrated/zr_bayer_contract.inc",
+      "sha256": "58417cec41e0443a59ff5426f244313a8fd703d549ecc95dd7e57145a5d30ec3"
     },
     {
       "path": "dev/c200/integrated/zr_colour_check.inc",
@@ -1205,7 +1697,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_control.cpp",
-      "sha256": "92558833d98781e1334c6034d2557b679f3696a919b35eaa5086ced91136c4dc"
+      "sha256": "5bc8113e59c3e3f44b2dfd5681345f0f45020072473c606b84ce72db145c37d5"
     },
     {
       "path": "dev/c200/integrated/zr_control.h",
@@ -1213,7 +1705,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_control_abi.h",
-      "sha256": "2d5e72843191973bd052b03167d7ba13c33c6547c2b8023bdad868677a95162b"
+      "sha256": "a03a640c2f69e42301f5f4c7cdecc45e9e215a18dbd53a6dd8ef8aff2d3b8172"
     },
     {
       "path": "dev/c200/integrated/zr_control_storage.inc",
@@ -1265,7 +1757,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_model10.inc",
-      "sha256": "3dacd61014660247a1e5c71d8bd5cecf421a7405b2b5655f98cb8c7cf76b3130"
+      "sha256": "53fc4807f5b72e1e19e22cc437ed8e8ffe2038d1162c737ecadc4188e4c7bc9e"
     },
     {
       "path": "dev/c200/integrated/zr_model10_contract.inc",

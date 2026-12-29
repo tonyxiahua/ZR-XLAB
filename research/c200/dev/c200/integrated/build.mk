@@ -29,7 +29,7 @@ $(OUT)/%.o: %.cpp $(HEADERS) $(MOD)/build.mk | $(OUT)
 	$(CLANGXX) $(CPPFLAGS_ZR) -c "$<" -o "$@"
 
 headers:
-	$(CLANGCC) $(COMMON) -std=c11 -x c -fsyntax-only "$(MOD)/zr_control.h"
+	$(CLANGCC) $(COMMON) -std=c11 -x c -fsyntax-only "$(MOD)/zr_control.h" "$(MOD)/zr_bayer.h"
 
 $(LIBRARY): $(OBJECTS)
 	test ! -e "$@.tmp"
@@ -39,7 +39,8 @@ $(LIBRARY): $(OBJECTS)
 # Make internal constexpr implementations visible to the compiler only.
 # This translation unit is neither emitted nor linked into the library.
 colour-check: $(COLOUR)/zr_log.cpp $(MOD)/zr_gain.cpp $(MOD)/zr_control.cpp \
-              $(MOD)/zr_colour_check.inc $(MOD)/zr_gain_colour_check.inc | $(OUT)
+              $(MOD)/zr_colour_check.inc $(MOD)/zr_gain_colour_check.inc \
+              $(MOD)/zr_bayer_colour_check.inc | $(OUT)
 	cat $^ > "$(OUT)/colour-check.cpp"
 	$(CLANGXX) $(CPPFLAGS_ZR) -I$(COLOUR) -I$(MOD) -fsyntax-only "$(OUT)/colour-check.cpp"
 

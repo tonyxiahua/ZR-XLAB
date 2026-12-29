@@ -2,7 +2,7 @@
 
 **Status · 2026-12-29 UTC**
 
-No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
+No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, private camera data or installable update.
 
 **没有可刷写的 ZR 改版固件。** 仍缺获授权的独立 MAIN 和配套机身资料。全高采样版已编译，用两张中心相同、上下不同的合成图核对了输入。尼康原生菜单、全部语言、机内 S-Log3、Open Gate、双增益、无线分享、安装及恢复都待实证。
 
@@ -10,6 +10,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 主片的线性输入 | [有效区与 S-Log3 像素](docs/zr-bayer-main10.md) · [单路与双路接口](dev/c200/integrated/zr_bayer.h) · [色块对照](dev/c200/integrated/zr_bayer_colour_check.inc) · 仅核对到编码前，未录制主片 |
 | 私有输入准备 | [缺启动记录时复用六项文件](docs/zr-six-inputs.md) · [独立入口](dev/c200/native/menu_set.py) · [资源校验](dev/c200/native/inputs.py) · 仍需经核对的原版 MAIN，未启动 |
 | P0 菜单启动 | [拍照模式、镜头与 LCD 刷新](docs/zr-menu-boot.md) · [尼康、RED 与 Z8 工具范围](docs/zr-gui-dec29.md#开发工具能否提供-main) · [宿主增量](dev/c200/menu-boot/menu-boot.patch) · [三种组合的静态核对](dev/c200/menu-boot/verification.json) |
 | 3∶2 全高取景 | [裁切与边缘对照](docs/zr-gate14.md) · [模拟器增量](dev/c200/gate14/grid14.patch) · [合成场景源码](dev/c200/gate14/gate14.S) · [静态核对](dev/c200/gate14/verification.json) |

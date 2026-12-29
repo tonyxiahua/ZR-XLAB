@@ -9,6 +9,8 @@
 #define zr_language_follow zr_v3_language_follow
 #define zr_language_select_native zr_v3_language_select_native
 #define zr_movie_begin zr_v3_movie_begin
+#define zr_movie_bayer10_frame zr_v3_movie_bayer10_frame
+#define zr_movie_bayer10_tile zr_v3_movie_bayer10_tile
 #define zr_movie_estimate zr_v3_movie_estimate
 #define zr_movie_frame zr_v3_movie_frame
 #define zr_movie_merge zr_v3_movie_merge

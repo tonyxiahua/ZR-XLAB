@@ -3,6 +3,9 @@
 #include <zr_iso.h>
 #include <zr_language.h>
 #include <zr_control.h>
+#ifdef zr_movie_bayer10_frame
+#include <zr_bayer.h>
+#endif
 #if ZR_CONTROL_API_VERSION != 2 && ZR_CONTROL_API_VERSION != 3
 #error "Review the public layout and symbol list"
 #endif
@@ -15,6 +18,10 @@ const zr_link_ref zr_controller_refs[] = {
     (zr_link_ref)zr_language_select_native,
 #endif
     (zr_link_ref)zr_movie_begin,
+#ifdef zr_movie_bayer10_frame
+    (zr_link_ref)zr_movie_bayer10_frame,
+    (zr_link_ref)zr_movie_bayer10_tile,
+#endif
     (zr_link_ref)zr_movie_estimate,
     (zr_link_ref)zr_movie_frame,
     (zr_link_ref)zr_movie_merge,
