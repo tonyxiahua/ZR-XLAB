@@ -1,0 +1,137 @@
+{
+  "date_utc": "2026-12-29",
+  "scope": "Static and build evidence only. Host-side EXPEED and Wave5 models.",
+  "base": {
+    "repository": "kaconAh/zr-gui",
+    "commit": "56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda",
+    "qemu": "10.2.4",
+    "qemu_tar_xz_sha256": "821b545b92f165e57dddccac5077d76d4d436a226595b8813ad59306bbfd0746",
+    "overlay_patch_sha256": "2f3b736a329c59e4d72418cd7a5f8339e90e62a18beb34987af4d3f6cb6f3785"
+  },
+  "inputs": {
+    "main_bytes_required": 89067221,
+    "main_sha256_required": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+    "body_image_bytes_for_upstream_preparation": 268435456,
+    "prepared_resource_count": 10,
+    "local_updater_bytes": 118069856,
+    "local_updater_sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+    "main_found": false,
+    "matching_body_inputs_found": false
+  },
+  "build": {
+    "architecture": "macOS arm64",
+    "host_compiler": "Apple clang 21.0.0",
+    "cross_compiler": "Homebrew clang 23.1.8 aarch64-none-elf",
+    "x265": "4.3+1-e9b8812 (8bit+10bit+12bit)",
+    "linked_binary_bytes": 13607984,
+    "local_binary_sha256": "04f2ba2071178343ec4c49fbfdd8aca44eb1d64aa7e6099ebd5d5dc9e571c93c",
+    "reapplied_patch": true,
+    "rebuilt_board_and_18_cpp_objects_in_same_qemu_build": true,
+    "identical_mach_o": true,
+    "verified_overlay_files": 131,
+    "verified_local_arm64_direct_dependencies": 15,
+    "host_adhoc_signature_verified": true,
+    "colour_static_analyzer_diagnostics": 0,
+    "default_colour_rodata_sha256": "4cf3208cb99a59bc1a58281566e9539a079bd20e00eef3656bc01683cc40020f",
+    "model_colour_rodata_sha256": "3c7a913daa59ea4b1f5315fab49b367b2addaccc5cfe46ee3e943d4b23f39eeb",
+    "baseline_link_warning": "GnuTLS 27.2 minimum versus host macOS 27.0. No runtime compatibility claim."
+  },
+  "scene": {
+    "format": "NZ9RAW1, RGGB14, black 0, white 16383, linear Rec.709 primaries",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 4718624,
+    "sha256": "667fca86f9939918a7356fd0baf649da9eb44a031e1a9644485b4d987a026fb3",
+    "raw_sample_layout_mismatches": 0,
+    "neutral_codes_checked_at_compile_time": [
+      96,
+      607
+    ],
+    "neutral_tile_count": 512,
+    "neutral_cb_cr": [
+      512,
+      512
+    ],
+    "grey_row_y": [
+      95,
+      171,
+      347,
+      420,
+      496,
+      573,
+      598,
+      610
+    ],
+    "colour_order": [
+      "red",
+      "green",
+      "blue",
+      "cyan",
+      "magenta",
+      "yellow",
+      "black",
+      "white"
+    ],
+    "colour_row_y_cb_cr": [
+      [
+        384,
+        446,
+        624
+      ],
+      [
+        540,
+        430,
+        461
+      ],
+      [
+        406,
+        611,
+        479
+      ],
+      [
+        577,
+        527,
+        459
+      ],
+      [
+        489,
+        569,
+        567
+      ],
+      [
+        580,
+        422,
+        524
+      ],
+      [
+        95,
+        512,
+        512
+      ],
+      [
+        610,
+        512,
+        512
+      ]
+    ]
+  },
+  "requested_encoder": {
+    "codec": "HEVC Main10",
+    "format": "I420",
+    "range": "full",
+    "primaries": 2,
+    "transfer": 2,
+    "matrix": 1,
+    "chroma_loc": 1
+  },
+  "runtime": {
+    "patched_qemu_executed": false,
+    "nikon_main_booted": false,
+    "native_menu_verified": false,
+    "preset_executed": false,
+    "encoded_frames_observed": 0,
+    "card_mov_verified": false,
+    "physical_camera_tested": false,
+    "flashable_package_produced": false
+  }
+}

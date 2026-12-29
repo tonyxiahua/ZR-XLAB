@@ -1,0 +1,469 @@
+diff --git a/qemu/nikon-expeed-main-output.h b/qemu/nikon-expeed-main-output.h
+index 8a24f3763f09f9403fbfd575639541104a0f4df4..4cc9565df202e74a48e681a5eb5cfe0f23324b54 100644
+--- a/qemu/nikon-expeed-main-output.h
++++ b/qemu/nikon-expeed-main-output.h
+@@ -43,5 +43,6 @@ static uint64_t video_raw_content_generation(const NikonZ9State *s,
+
+ typedef struct WlMainSurface {
+-    bool valid, leased, transported;
++    bool valid, leased, transported, xlab_slog3;
++    uint32_t xlab_crc; /* visible low-10 Y and interleaved CbCr, before packing */
+     unsigned width, height, storage_height, stride, table, table_row, source_format;
+     uint64_t alias[2], physical[2], bytes[2], epoch;
+@@ -65,6 +66,6 @@ typedef struct WlMainOutputState {
+     uint8_t *packed_packet[2];
+     uLongf packet_bytes[2];
+-    uint32_t cache_crc, packet_crc[2];
+-    bool cache_secondary, packet_crc_valid;
++    uint32_t cache_crc, packet_crc[2], cache_xlab_crc;
++    bool cache_secondary, packet_crc_valid, cache_xlab_slog3;
+     unsigned cache_w, cache_h, cache_storage_h, cache_stride, cache_format;
+     unsigned cache_roi_x, cache_roi_y, cache_roi_w, cache_roi_h;
+@@ -211,4 +212,27 @@ static uint8_t *main_pack(const uint8_t *from,uint64_t bytes,uLongf *packed)
+ }
+
++#include "nikon-xlab-main10.h"
++
++/* Immutable per QEMU process. No menu, persisted camera state or display
++ * curve is used to select this host experiment. */
++static bool xlab_slog3_enabled;
++static bool xlab_main10_active(NikonZ9State *s, unsigned width, unsigned height);
++
++static void xlab_slog3_rows(void *opaque, unsigned begin, unsigned end)
++{
++    NikonYuvRows *c = opaque;
++    const NikonRawPixels *p = c->p;
++    uint16_t *out = c->data, *uv = c->uv;
++    for (unsigned y = begin; y < end; y += 2) {
++        const uint16_t *top = p->samples + (size_t)c->sy_lut[y] * p->width;
++        const uint16_t *bottom = p->samples + (size_t)c->sy_lut[y + 1] * p->width;
++        if (!zr_xlab_slog3_pair(top, bottom, p->width, c->sx_lut, c->w,
++                                out + (size_t)y * c->w, uv + (size_t)(y / 2) * c->w)) {
++            g_atomic_int_set(&c->failed, 1);
++            return;
++        }
++    }
++}
++
+ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint64_t epoch,
+     const uint32_t *ring,unsigned bank,unsigned row,const uint64_t *preview,
+@@ -243,4 +267,8 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+     }
+     WlMainSurface f={.width=width,.height=height,.stride=stride,.epoch=epoch,.source_format=format};
++    f.xlab_slog3 = xlab_slog3_enabled && packed10 && xlab_main10_active(s, width, height);
++    if (f.xlab_slog3 && (!pixels->samples || pixels->black != 0 || pixels->white != 16383)) {
++        return main_reject(m, "XLAB needs declared linear sRGB RGGB14 (0..16383)");
++    }
+     unsigned off=(0x240+bank*0x200+row*0x80)/4,matches=0;
+     f.alias[0]=ring[off] | (uint64_t)ring[off+1]<<32;
+@@ -358,11 +386,19 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+         m->cache_secondary!=secondary || m->cache_source!=pixels || m->cache_crc!=s->video_raw_pixels_crc ||
+         m->cache_w!=width || m->cache_h!=height || m->cache_storage_h!=f.storage_height ||
+-        m->cache_stride!=stride || m->cache_format!=format ||
++        m->cache_stride!=stride || m->cache_format!=format || m->cache_xlab_slog3!=f.xlab_slog3 ||
+         m->cache_roi_x!=rx || m->cache_roi_y!=ry || m->cache_roi_w!=rw || m->cache_roi_h!=rh ||
+         m->source_w!=pixels->width || m->source_h!=pixels->height ||
+         m->source_white!=white) {
+         g_autofree uint8_t *nv12=packed10?NULL:nikon_raw_pixels_yuv_roi(pixels,rx,ry,rw,rh,width,height,width,true);
+-        g_autofree uint16_t *nv12_10=packed10?nikon_raw_pixels_yuv10_roi(pixels,rx,ry,rw,rh,width,height):NULL;
++        g_autofree uint16_t *nv12_10 = NULL;
++        if (f.xlab_slog3) {
++            nv12_10 = nikon_raw_pixels_yuv10_via(pixels, rx, ry, rw, rh, width, height,
++                                                 xlab_slog3_rows);
++        } else if (packed10) {
++            nv12_10 = nikon_raw_pixels_yuv10_roi(pixels,rx,ry,rw,rh,width,height);
++        }
+         if (packed10?!nv12_10:!nv12) { return main_reject(m,"main Bayer conversion failed"); }
++        m->cache_xlab_crc = f.xlab_slog3 ?
++            crc32(0, (const uint8_t *)nv12_10, (size_t)width * height * 3) : 0;
+         uint8_t *packed=g_malloc0(f.bytes[0]+f.bytes[1]);
+         for (unsigned p=0;p<2;p++) {
+@@ -396,5 +432,5 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+         m->cache_scene_epoch=scene_epoch;m->cache_secondary=secondary;
+         m->cache_w=width;m->cache_h=height;m->cache_storage_h=f.storage_height;
+-        m->cache_stride=stride;m->cache_format=format;
++        m->cache_stride=stride;m->cache_format=format;m->cache_xlab_slog3=f.xlab_slog3;
+         m->cache_roi_x=rx;m->cache_roi_y=ry;m->cache_roi_w=rw;m->cache_roi_h=rh;
+         m->source_w=pixels->width;m->source_h=pixels->height;
+@@ -431,4 +467,5 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+         }
+     }
++    f.xlab_crc = m->cache_xlab_crc;
+     plan->active=true;plan->slot=slot;plan->bank=bank;plan->row=row;plan->surface=f;
+     m->rejection=NULL;return 1;
+diff --git a/qemu/nikon-raw-pixels.h b/qemu/nikon-raw-pixels.h
+index 7753ba56dadec31f357097cba3abe08967bfdbe3..fdf157994b4b929281acdf29b78facbc0146377f 100644
+--- a/qemu/nikon-raw-pixels.h
++++ b/qemu/nikon-raw-pixels.h
+@@ -252,4 +252,5 @@ typedef struct NikonYuvRows {
+     unsigned w, stride;
+     bool uv_half;
++    gint failed; /* atomic, only for a checked recording converter */
+ } NikonYuvRows;
+
+@@ -416,11 +417,10 @@ static void nikon_yuv10_rows(void *opaque, unsigned begin, unsigned end)
+ }
+
+-/* Full-range functional BT.601 NV12 samples in host uint16_t containers from an
+- * even-phase RGGB Bayer ROI. Tone mapping and chroma reduction retain ten component
+- * bits throughout; this is authored functional processing, not the original Nikon ISP. */
+-static uint16_t *nikon_raw_pixels_yuv10_roi(const NikonRawPixels *p,
++/* Both converters use the same Bayer cell selection, scratch layout and
++ * row scheduler. Do not publish partial results from a rejected frame. */
++static uint16_t *nikon_raw_pixels_yuv10_via(const NikonRawPixels *p,
+                                             unsigned roi_x, unsigned roi_y,
+                                             unsigned roi_w, unsigned roi_h,
+-                                            unsigned w, unsigned h)
++                                            unsigned w, unsigned h, NikonRowsFn *fn)
+ {
+     if (!p || !p->tone10 || !w || !h || ((w | h) & 1) ||
+@@ -447,5 +447,9 @@ static uint16_t *nikon_raw_pixels_yuv10_roi(const NikonRawPixels *p,
+     }
+     NikonYuvRows rows = { .p = p, .sx_lut = sx_lut, .sy_lut = sy_lut, .data = data, .uv = uv, .w = w };
+-    nikon_rows_run(nikon_yuv10_rows, &rows, h, NIKON_YUV_ROWS_STEP);
++    nikon_rows_run(fn, &rows, h, NIKON_YUV_ROWS_STEP);
++    if (g_atomic_int_get(&rows.failed)) {
++        g_free(data);
++        return NULL;
++    }
+     nikon_perf_raw_yuv_us += (uint64_t)(g_get_monotonic_time() - t0);
+     nikon_perf_raw_yuv_frames++;
+@@ -453,4 +457,13 @@ static uint16_t *nikon_raw_pixels_yuv10_roi(const NikonRawPixels *p,
+ }
+
++/* Stock functional BT.601 conversion, including every non-recording user. */
++static uint16_t *nikon_raw_pixels_yuv10_roi(const NikonRawPixels *p,
++                                            unsigned roi_x, unsigned roi_y,
++                                            unsigned roi_w, unsigned roi_h,
++                                            unsigned w, unsigned h)
++{
++    return nikon_raw_pixels_yuv10_via(p, roi_x, roi_y, roi_w, roi_h, w, h, nikon_yuv10_rows);
++}
++
+ static inline uint16_t *nikon_raw_pixels_yuv10(const NikonRawPixels *p, unsigned w,
+                                                unsigned h)
+diff --git a/qemu/nikon-wave5-codec.h b/qemu/nikon-wave5-codec.h
+index a07573bc6a8f4ee252f0ed674ca5f8e874e2960d..1ce0f6723e90c5c40f142873bcc9575b3968a45b 100644
+--- a/qemu/nikon-wave5-codec.h
++++ b/qemu/nikon-wave5-codec.h
+@@ -32,4 +32,5 @@ typedef struct WlHevcCodec {
+     unsigned width, height, depth;
+     uint64_t frames;
++    bool xlab_slog3; /* set before the first headers are generated */
+ } WlHevcCodec;
+
+@@ -222,6 +223,8 @@ static unsigned wl_wave5_threads(unsigned preset)
+ static WlHevcCodec *wl_hevc_open(unsigned width, unsigned height, unsigned depth,
+                                unsigned fps_n, unsigned fps_d, bool lossless,
+-                               const unsigned crop[4], unsigned keyframe_period, bool high_tier)
++                               const unsigned crop[4], unsigned keyframe_period, bool high_tier,
++                               bool xlab_slog3)
+ {
++    if (xlab_slog3 && depth != 10) { return NULL; }
+     if (!width || !height || (width | height) & 1 || width > 8192 || height > 8192 ||
+         (depth != 8 && depth != 10) || !fps_n || !fps_d) { return NULL; }
+@@ -229,5 +232,5 @@ static WlHevcCodec *wl_hevc_open(unsigned width, unsigned height, unsigned depth
+     if (crop[0] || crop[1] || crop[2] >= width || crop[3] >= height) { return NULL; }
+     const char *hw = getenv("ZR_WAVE5_HW");
+-    if (hw && hw[0] == '1' && !lossless && !crop[2] && !crop[3]) {
++    if (!xlab_slog3 && hw && hw[0] == '1' && !lossless && !crop[2] && !crop[3]) {
+         WlHevcCodec *vt = wl_vt_open(1, width, height, depth, fps_n, fps_d, keyframe_period);
+         if (vt) { return vt; }
+@@ -248,4 +251,18 @@ static WlHevcCodec *wl_hevc_open(unsigned width, unsigned height, unsigned depth
+     p->confWinRightOffset = crop[2]; p->confWinBottomOffset = crop[3];
+     p->internalCsp = X265_CSP_I420; p->internalBitDepth = depth;
++    if (xlab_slog3) {
++        /* S-Gamut3.Cine and S-Log3 have no dedicated H.273 codes here.
++         * Only the conversion to Y'CbCr uses BT.709 coefficients. */
++        codec->xlab_slog3 = true;
++        p->vui.bEnableVideoSignalTypePresentFlag = 1;
++        p->vui.bEnableVideoFullRangeFlag = 1;
++        p->vui.bEnableColorDescriptionPresentFlag = 1;
++        p->vui.colorPrimaries = 2;
++        p->vui.transferCharacteristics = 2;
++        p->vui.matrixCoeffs = 1;
++        p->vui.bEnableChromaLocInfoPresentFlag = 1;
++        p->vui.chromaSampleLocTypeTopField = 1;
++        p->vui.chromaSampleLocTypeBottomField = 1;
++    }
+     p->fpsNum = fps_n; p->fpsDenom = fps_d;
+     p->frameNumThreads = 1;
+@@ -289,4 +306,19 @@ static WlHevcCodec *wl_hevc_open(unsigned width, unsigned height, unsigned depth
+     codec->encoder = api->encoder_open(p);
+     if (!codec->encoder) { wl_hevc_close(codec); return NULL; }
++    if (xlab_slog3) {
++        /* Check what x265 accepted before giving any headers to the guest. */
++        x265_param *active = api->param_alloc();
++        if (!active) { wl_hevc_close(codec); return NULL; }
++        api->encoder_parameters(codec->encoder, active);
++        bool ok = active->internalBitDepth == 10 && active->internalCsp == X265_CSP_I420 &&
++            active->vui.bEnableVideoSignalTypePresentFlag && active->vui.bEnableVideoFullRangeFlag &&
++            active->vui.bEnableColorDescriptionPresentFlag && active->vui.colorPrimaries == 2 &&
++            active->vui.transferCharacteristics == 2 && active->vui.matrixCoeffs == 1 &&
++            active->vui.bEnableChromaLocInfoPresentFlag &&
++            active->vui.chromaSampleLocTypeTopField == 1 &&
++            active->vui.chromaSampleLocTypeBottomField == 1;
++        api->param_free(active);
++        if (!ok) { wl_hevc_close(codec); return NULL; }
++    }
+     codec->width = width; codec->height = height; codec->depth = depth; codec->codec_mode = 1;
+     return codec;
+@@ -297,10 +329,12 @@ static WlHevcCodec *wl_video_open_rate(unsigned mode, unsigned width, unsigned h
+                                 unsigned fps_n, unsigned fps_d, bool lossless,
+                                 const unsigned crop[4], unsigned keyframe_period, bool high_tier,
+-                                const WlGopRequest *gop, const WlRateRequest *rate)
++                                const WlGopRequest *gop, const WlRateRequest *rate, bool xlab_slog3)
+ {
++    if (xlab_slog3 && (mode != 1 || depth != 10)) { return NULL; }
+     if (gop && gop->size && mode != 3) { return NULL; }
+     if (lossless) { rate = NULL; }
+     if (mode == 1) {
+-        WlHevcCodec *codec = wl_hevc_open(width, height, depth, fps_n, fps_d, lossless, crop, keyframe_period, high_tier);
++        WlHevcCodec *codec = wl_hevc_open(width, height, depth, fps_n, fps_d, lossless,
++                                          crop, keyframe_period, high_tier, xlab_slog3);
+         if (codec && !codec->vt_ctx) { codec->rate = wl_rate_new(rate, width, height, depth, fps_n, fps_d, keyframe_period, 1, .8); }
+         return codec;
+@@ -363,5 +397,6 @@ static G_GNUC_UNUSED WlHevcCodec *wl_video_open_gop(unsigned mode, unsigned widt
+                                 const WlGopRequest *gop)
+ {
+-    return wl_video_open_rate(mode, width, height, depth, fps_n, fps_d, lossless, crop, keyframe_period, high_tier, gop, NULL);
++    return wl_video_open_rate(mode, width, height, depth, fps_n, fps_d, lossless, crop,
++                              keyframe_period, high_tier, gop, NULL, false);
+ }
+
+diff --git a/qemu/nikon-z9-lab.c b/qemu/nikon-z9-lab.c
+index 3571fe45d7c2a436b8b1150b1f40c6275d871a8f..0f8beec6eb62319989727e567a41fd1ca9b36ae6 100644
+--- a/qemu/nikon-z9-lab.c
++++ b/qemu/nikon-z9-lab.c
+@@ -27449,4 +27449,18 @@ static void nikon_z9_init(MachineState *machine)
+     unsigned cpus = machine->smp.cpus;
+     const unsigned num_irq = 512; /* provisioned model capacity, not measured */
++    const char *main10 = getenv("ZR_XLAB_MAIN10");
++    if (main10 && *main10) {
++        if (strcmp(main10, "slog3-linear-srgb14") || G_BYTE_ORDER != G_LITTLE_ENDIAN ||
++            !object_dynamic_cast(OBJECT(s), MACHINE_TYPE_NAME("nikon-zr-lab")) ||
++            !s->video_main_model || !s->wave5_model || !s->wave5_host_codec_diagnostic ||
++            !g_strcmp0(getenv("ZRUI_SNAPSHOT"), "1")) {
++            error_report("ZR_XLAB_MAIN10 needs slog3-linear-srgb14, ZR, main output, "
++                         "Wave5 host codec and a cold boot");
++            exit(1);
++        }
++        xlab_slog3_enabled = true;
++        info_report("XLAB: ZR host HEVC Main10 experiment armed, linear sRGB RGGB14 "
++                    "declared by operator. No firmware changes.");
++    }
+     s->scan_period_ns = zr_test_period("ZR_TEST_LCD_HZ");
+     s->scan_period_fixed = getenv("ZR_TEST_LCD_HZ") && *getenv("ZR_TEST_LCD_HZ");
+diff --git a/qemu/nikon-z9-wave5.h b/qemu/nikon-z9-wave5.h
+index e798ea5b25e1f5e1590b6bb5196979285014c891..6ff6cb7705cf71d03f481ab53006ae2e2320e4f6 100644
+--- a/qemu/nikon-z9-wave5.h
++++ b/qemu/nikon-z9-wave5.h
+@@ -79,4 +79,6 @@ typedef struct WlWave5Job {
+     unsigned capacity, input_bytes, output_bus;
+     uint32_t input_crc;
++    uint32_t xlab_hist[4], xlab_crc;
++    uint64_t xlab_seq;
+     GByteArray *encoded;
+     unsigned stored;      /* encoded bytes already in guest RAM */
+@@ -109,4 +111,55 @@ typedef struct WlWave5State {
+ } WlWave5State;
+
++static bool xlab_main10_stream(const WlWave5Instance *i)
++{
++    return i->created && i->configured && !i->is_dec && i->codec_mode == 1 && i->depth == 10;
++}
++
++static bool xlab_main10_active(NikonZ9State *s, unsigned width, unsigned height)
++{
++    WlWave5State *w = s->wave5;
++    unsigned matches = 0;
++    if (!w) { return false; }
++    for (unsigned n = 0; n < WL_W5_INSTANCES; ++n) {
++        const WlWave5Instance *i = &w->instance[n];
++        if (!i->created || !i->configured || i->is_dec || i->depth != 10 ||
++            i->width != width || i->crop[0] || i->crop[1] || i->crop[2] ||
++            i->height - i->crop[3] != height) {
++            continue;
++        }
++        if (!xlab_main10_stream(i)) { return false; }
++        matches++;
++    }
++    return matches == 1;
++}
++
++/* Reconstruct the original visible NV12 order from actual x265 inputs.
++ * Never count hidden 1088-line padding as part of a 1080-line frame.
++ * This detects transfer mistakes, not optical precision or camera identity. */
++static bool xlab_main10_check(WlWave5Job *job, const WlMainSurface *f)
++{
++    const WlWave5Instance *i = job->instance;
++    size_t coded = (size_t)i->width * i->height;
++    size_t visible = (size_t)f->width * f->height;
++    const uint8_t *cb = job->input + 2 * coded, *cr = cb + coded / 2;
++    g_autofree uint16_t *uv = g_new(uint16_t, f->width);
++    uint32_t crc = crc32(0, job->input, visible * 2);
++    for (size_t x = 0; x < visible; ++x) {
++        job->xlab_hist[job->input[2 * x] & 3]++;
++    }
++    for (unsigned y = 0; y < f->height / 2; ++y) {
++        for (unsigned x = 0; x < f->width; x += 2) {
++            uv[x] = lduw_le_p(cb + x);
++            uv[x + 1] = lduw_le_p(cr + x);
++        }
++        crc = crc32(crc, (const uint8_t *)uv, f->width * 2);
++        cb += f->width;
++        cr += f->width;
++    }
++    job->xlab_seq = f->seq;
++    job->xlab_crc = crc;
++    return crc == f->xlab_crc;
++}
++
+ static const uint16_t wave5_fio_offsets[] = {
+     0x88f0,0x88f4,0xfe10,0xfe14,0x8e10,0x8e14,0x9e10,0x9e14,
+@@ -344,4 +397,12 @@ static void wave5_result(WlWave5State *w,WlWave5Instance *i,WlWave5Job *job)
+     } else { i->recon_index=job->recon_index; }
+     w->output_bytes+=i->bytes;w->output_crc=crc32(0,job->encoded->data,job->encoded->len);
++    if (job->picture && !job->flush && !job->coded.delayed && i->bytes &&
++        i->codec && i->codec->xlab_slog3 && job->coded.pts == job->pts) {
++        fprintf(stderr, "XLAB_MAIN10 RAM seq=%" PRIu64 " pts=%" PRIu64
++                " visible=%ux%u crc=%08x y_low2=%u,%u,%u,%u bytes=%u nal=%u\n",
++                job->xlab_seq, job->pts, i->width, i->height - i->crop[3],
++                job->xlab_crc, job->xlab_hist[0], job->xlab_hist[1],
++                job->xlab_hist[2], job->xlab_hist[3], i->bytes, i->nal_type);
++    }
+ }
+
+@@ -485,4 +546,11 @@ static bool wave5_snapshot(WlWave5State *w,WlWave5Instance *i,WlWave5Job *job)
+         sy,sc,format,addresses,&main_token);
+     if (main_mapping<0) { return false; }
++    const WlMainSurface *f = main_mapping ? &w->board->video_main->surface[main_token - 1] : NULL;
++    if (i->codec->xlab_slog3 ?
++        (!f || !f->xlab_slog3 || !xlab_main10_stream(i) || !interleaved || nv21 ||
++         !xlab_main10_active(w->board, f->width, f->height)) : (f && f->xlab_slog3)) {
++        w->source_rejection = "XLAB main10 source and codec mismatch";
++        return false;
++    }
+     /* The registered hardware reader changes byte lanes; the actual stored
+      * packet retains the producer's format. Direct RAM uses command endian. */
+@@ -527,4 +595,8 @@ static bool wave5_snapshot(WlWave5State *w,WlWave5Instance *i,WlWave5Job *job)
+         }
+     }
++    if (i->codec->xlab_slog3 && !xlab_main10_check(job, f)) {
++        w->source_rejection = "XLAB visible 10-bit samples changed in transit";
++        return false;
++    }
+     job->input_crc=crc32(0,job->input,total);
+     video_main_acquire(w->board,main_token);job->main_surface=main_token;
+@@ -1246,5 +1318,6 @@ static bool wave5_command_body(WlWave5State *w,unsigned command,bool core_start)
+         if (!i->codec) {
+             i->codec=wl_video_open_rate(i->codec_mode,i->width,i->height,i->depth,i->fps_n,i->fps_d,w->lossless,i->crop,
+-                                        i->keyframe_period,i->high_tier,&i->gop,&i->rate);
++                                        i->keyframe_period,i->high_tier,&i->gop,&i->rate,
++                                        xlab_slog3_enabled && xlab_main10_stream(i));
+             if (!i->codec) { fprintf(stderr,"Z9_WAVE5_ENCPIC_FAIL codec open %ux%u\n",i->width,i->height); return false; }
+         }
+diff --git a/tools/build_he_codec.py b/tools/build_he_codec.py
+index c9b6958278ad105d48fff10277499ab60585acb5..01b288c1df3f9715e5eb5aa0df562fe5746269a1 100644
+--- a/tools/build_he_codec.py
++++ b/tools/build_he_codec.py
+@@ -106,4 +106,5 @@ def build(work_root, jobs=1, *, stats=None):
+     receipt=json.loads((public/'runtime-source-receipt.json').read_text())
+     paths=[source/'nikon-he-runtime.cpp',source/'nikon-he-runtime.h',source/'nikon-he-forward.inc',source/'nikon-he-parallel.h']
++    paths += [source/name for name in ('zr_log.cpp', 'zr_log.h', 'zr_main10.inc', 'nikon-xlab-main10.h')]
+     paths+=sorted(p for p in public.iterdir() if p.is_file())
+     inventory={str(p.relative_to(source)):sha(p) for p in paths}
+@@ -131,9 +132,10 @@ def build(work_root, jobs=1, *, stats=None):
+     # Build a fresh archive in member order. Updating in place with ar rcs
+     # leaves deleted members behind, and exposes partial data on failure.
+-    units = [source / 'nikon-he-runtime.cpp', *sorted(public.glob('*.cpp'))]
++    units = [source / 'nikon-he-runtime.cpp', *sorted(public.glob('*.cpp')), source / 'zr_log.cpp']
+     with tempfile.TemporaryDirectory(dir=work) as tmp, (work/'build.log').open('w') as log:
+         def compile_one(p):
+             obj = Path(tmp) / (p.stem + '.o')
+-            subprocess.run(['g++', *CXX_FLAGS, '-c', str(p), '-o', str(obj)],
++            flags = ['-DZR_XLAB_MAIN10=1'] if p.name == 'zr_log.cpp' else []
++            subprocess.run(['g++', *CXX_FLAGS, *flags, '-c', str(p), '-o', str(obj)],
+                            stdout=log, stderr=subprocess.STDOUT, check=True)
+             return str(obj)
+diff --git a/zrui/presets.json b/zrui/presets.json
+index e7098b82de4e898fdba51693b9409faac996027c..883c8b7a5131122b73a9c2c94e1770816bd4790f 100644
+--- a/zrui/presets.json
++++ b/zrui/presets.json
+@@ -17,4 +17,9 @@
+       "h265"
+     ],
++    [
++      "Format",
++      "H.265 10-bit (check)",
++      "h265-main10"
++    ],
+     [
+       "Format",
+@@ -131,4 +136,15 @@
+     ]
+   },
++  "h265-main10": {
++    "description": "C2.00 native H.265 10-bit (MOV). Check the codec after closing the menu. No tone selection or REC.",
++    "steps": [
++      {"op": "mode", "mode": "video"},
++      {"op": "menu_item", "tab": 1, "item": 6},
++      {"op": "expect_enabled"},
++      {"op": "choose", "option": 4},
++      {"op": "close"},
++      {"op": "expect_codec", "codec": [3]}
++    ]
++  },
+   "photo": {
+     "description": "PHOTO live view, menu closed",
+diff --git a/zrui/server.py b/zrui/server.py
+index d0a5b4e0db84eda7c6f453633b53492144558849..73d6d1f1915e349940e82f443beabad421f243e3 100755
+--- a/zrui/server.py
++++ b/zrui/server.py
+@@ -104,4 +104,31 @@ def check_firmware(path: Path) -> dict:
+
+
++def check_xlab_main10(argv: list[str], caps: frozenset[bytes]) -> None:
++    """Check the effective -kernel after selection, before creating a card or booting."""
++    mode = os.environ.get("ZR_XLAB_MAIN10")
++    if not mode:
++        return
++    if mode != "slog3-linear-srgb14" or b"ZR_XLAB_MAIN10" not in caps:
++        raise ValueError("Select the XLAB Main10 QEMU build and declare slog3-linear-srgb14")
++    if snapshot.enabled():
++        raise ValueError("Use a cold boot for XLAB Main10")
++    if argv.count("-kernel") != 1 or argv[-1] == "-kernel":
++        raise ValueError("Expected one C2.00 MAIN selected by the launch record")
++    main = Path(argv[argv.index("-kernel") + 1])
++    if not main.is_file() or main.stat().st_size != C200_MAIN_SIZE:
++        raise ValueError("Need the standalone C2.00 MAIN (89,067,221 bytes). The updater cannot boot.")
++    if identity.STOCK.get(check_firmware(main)["sha256"]) != "stock C2.00":
++        raise ValueError("The selected MAIN does not match the supported stock C2.00 SHA-256")
++    # Scope this experiment to the current upstream preparation layout.
++    # Existence is checked here. Provenance of the camera data is still external.
++    expected = {"device-parameters.bin"} | {
++        f"resource-{n}.bin" for n in ("09", "0c", "13", "43", "50", "56", "5a", "62", "64")
++    }
++    inputs = [Path(arg.split(",", 2)[1][5:]) for arg in argv if arg.startswith("loader,file=")]
++    if len(inputs) != len(expected) or {p.name for p in inputs} != expected or any(
++            not p.is_file() or not p.stat().st_size for p in inputs):
++        raise ValueError("Expected the ten current zr-gui camera resources from the same authorized setup")
++
++
+ def boot_firmware() -> str | None:
+     return os.environ.get("ZRUI_FIRMWARE") or None
+@@ -658,4 +685,5 @@ class ZRNativeMachine:
+         if firmware:
+             argv[argv.index("-kernel") + 1] = firmware
++        check_xlab_main10(argv, caps)
+         try:        # fixed guest addresses are only valid on this MAIN
+             self.c200 = Path(argv[argv.index("-kernel") + 1]).stat().st_size == C200_MAIN_SIZE
+diff --git a/zrui/startup_inputs.py b/zrui/startup_inputs.py
+index 94d470ea1cc8881b856f1836ee890d786bff8ad5..156ddeca85eef66a5145ccaae0557baea7b49c53 100644
+--- a/zrui/startup_inputs.py
++++ b/zrui/startup_inputs.py
+@@ -72,3 +72,3 @@ def command(path: Path) -> list[str]:
+ _OPTIONS = (b"zr-no-standby-model", b"raw-source-pacing-model", b"zr-card-guest-time",
+-            b"zr-rgb-zone-model", b"zr-card-cache-sync")
++            b"zr-rgb-zone-model", b"zr-card-cache-sync", b"ZR_XLAB_MAIN10")
+ _CHUNK = 16 << 20

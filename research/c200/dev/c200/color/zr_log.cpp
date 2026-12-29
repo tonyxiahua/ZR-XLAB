@@ -3,7 +3,7 @@
 namespace {
 
 // Only the table builder uses floating point. All data is constant-initialized.
-// Match the monitor transform's two ACES conversions. Direct multiplication
+// Compose the two ACES conversions before quantization. Direct multiplication
 // of the two D65 primary bases gives a different blue column. These numerical
 // coefficients are from the ACES Studio 5.0.0 reference transforms (see docs).
 constexpr double rwg_to_ap0[3][3] = {{0.785058804068092, 0.0838587565440846, 0.131082439387823},
@@ -46,19 +46,23 @@ constexpr double code(double x) {
     return x < toe ? 95.0 + slope * x : 420.0 + 261.5 * log10_positive((x + 0.01) / 0.19);
 }
 
-constexpr zr_log_tables make_tables() {
-    zr_log_tables out{};
+constexpr void make_matrix(int32_t (&matrix)[3][3], const double (&to_ap0)[3][3]) {
     for (int i = 0; i < 3; ++i) {
-        auto &row = out.rwg_to_cine[i];
+        auto &row = matrix[i];
         for (int j = 0; j < 3; ++j) {
             double element = 0;
             for (int k = 0; k < 3; ++k)
-                element += ap0_to_cine[i][k] * rwg_to_ap0[k][j];
+                element += ap0_to_cine[i][k] * to_ap0[k][j];
             row[j] = nearest(element * ZR_LINEAR_ONE);
         }
         // Absorb the rounding residue in green to preserve neutrals exactly.
         row[1] = ZR_LINEAR_ONE - row[0] - row[2];
     }
+}
+
+constexpr zr_log_tables make_tables() {
+    zr_log_tables out{};
+    make_matrix(out.rwg_to_cine, rwg_to_ap0);
     out.toe_end_q20 = static_cast<int32_t>(toe * ZR_LINEAR_ONE);
     out.toe_slope_q16 = nearest(slope * 65536.0);
     for (int i = 0; i <= ZR_OCTAVES * ZR_STEPS; ++i) {
@@ -104,8 +108,7 @@ constexpr uint16_t channel(const int32_t (&m)[3], zr_linear_rgb v) {
     return encode((s + (s < 0 ? -ZR_LINEAR_ONE / 2 : ZR_LINEAR_ONE / 2)) / ZR_LINEAR_ONE);
 }
 
-constexpr zr_rgb10 convert(zr_linear_rgb v) {
-    const auto &m = tables.rwg_to_cine;
+constexpr zr_rgb10 convert(zr_linear_rgb v, const int32_t (&m)[3][3] = tables.rwg_to_cine) {
     return {channel(m[0], v), channel(m[1], v), channel(m[2], v)};
 }
 
@@ -295,3 +298,8 @@ extern "C" zr_log_route zr_log_encode_quad(zr_log_choice choice, zr_log_path pat
                                            const zr_linear_quad *input, zr_log_420 *output) {
     return encode_quad(choice, path, source, sink, input, output);
 }
+
+// Keep the emulator's declared linear sRGB input out of the device-facing API.
+#ifdef ZR_XLAB_MAIN10
+#include "zr_main10.inc"
+#endif
