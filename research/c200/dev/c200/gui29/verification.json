@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-29",
+  "scope": "Host build and static checks only. No firmware or camera operation.",
+  "upstream": {
+    "repository": "kaconAh/zr-gui",
+    "revision": "5d6c120dba52b3dd1d20010b188c6033467cc36e",
+    "tree": "4ce6b6e8d9999c4a82d14c795837bcfebe604eea",
+    "parent": "56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda",
+    "changed_paths": 46,
+    "tracked_files": 240,
+    "unchanged_git_blobs": {
+      "docs/firmware-files.md": "ee31f053dcacf9cb5ea656fa178feac5a6228413",
+      "tools/prepare_firmware.py": "13eb6f00999a9440b6f8f28d6a37c711960f82bc"
+    }
+  },
+  "required_inputs": {
+    "stock_main_bytes": 89067221,
+    "stock_main_sha256": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+    "body_bytes_for_upstream_preparation": 268435456,
+    "prepared_roms": 10,
+    "main_available": false,
+    "verified_body_set": false,
+    "public_installer": {
+      "bytes": 118069856,
+      "sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+      "copies_rechecked": 2,
+      "is_supported_main": false
+    }
+  },
+  "overlay": {
+    "file": "zr-gui-dec29.patch",
+    "sha256": "31e9e65f1592cc2a9ce12d74498e088e6e422393736d81a0211a9927a71f461c",
+    "paths": [
+      "qemu/nikon-expeed-main-output.h",
+      "qemu/nikon-raw-pixels.h",
+      "qemu/nikon-wave5-codec.h",
+      "qemu/nikon-z9-lab.c",
+      "qemu/nikon-z9-wave5.h",
+      "tests/live_short_rec.py",
+      "tools/build.py",
+      "tools/build_he_codec.py",
+      "tools/prepare_firmware.py",
+      "zrui/c200_inputs.py",
+      "zrui/main10_evidence.py",
+      "zrui/native_menu_evidence.py",
+      "zrui/presets.json",
+      "zrui/server.py",
+      "zrui/startup_inputs.py",
+      "zrui/web/app.js"
+    ],
+    "external_source_paths": [
+      "zr_log.cpp",
+      "zr_log.h",
+      "zr_main10.inc",
+      "nikon-xlab-main10.h"
+    ],
+    "fresh_application": "git apply --whitespace=error --check and git apply from the pinned revision",
+    "checked_files": 247,
+    "all_sources_list_sha256": "b76aa5bea01ef34aa05173e50eb45d5386009dbf19904d69ed20eb0882d6397b",
+    "model_sources": 137,
+    "model_list_sha256": "527e6a18977c41c8c1497850b0ebb00cb44127fbd4b12fa97fe5e818ca7a4908",
+    "list_format": "C locale sorted shasum -a 256 entries, relative to zr-gui, LF, no Git metadata or build output"
+  },
+  "build": {
+    "toolchain": {
+      "host": "macOS arm64",
+      "clang": "21.0.0",
+      "ninja": "1.13.2",
+      "python": "3.12.13",
+      "meson": "1.9.0"
+    },
+    "qemu": {
+      "version": "10.2.4",
+      "archive_sha256": "821b545b92f165e57dddccac5077d76d4d436a226595b8813ad59306bbfd0746",
+      "options": [
+        "--target-list=aarch64-softmmu",
+        "--without-default-devices",
+        "--disable-docs",
+        "--disable-tools",
+        "--disable-user",
+        "--disable-werror",
+        "--disable-gtk",
+        "--disable-sdl",
+        "--disable-vnc",
+        "--disable-opengl",
+        "--disable-guest-agent",
+        "--disable-slirp",
+        "--disable-rust",
+        "--disable-debug-info",
+        "--disable-cocoa",
+        "--disable-download",
+        "--extra-cflags=-I/opt/homebrew/opt/dtc/include",
+        "--extra-ldflags=-L/opt/homebrew/opt/dtc/lib",
+        "--disable-gnutls",
+        "--disable-nettle",
+        "--extra-cflags=-ffile-prefix-map=<work>=."
+      ],
+      "ninja_environment": {
+        "PYTHONHASHSEED": "29",
+        "ZERO_AR_DATE": "1"
+      }
+    },
+    "ffmpeg": {
+      "version": "9.0.2",
+      "archive_sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e",
+      "options": [
+        "--prefix=/opt/zr-av",
+        "--disable-autodetect",
+        "--disable-debug",
+        "--disable-doc",
+        "--disable-programs",
+        "--disable-network",
+        "--disable-shared",
+        "--enable-static",
+        "--enable-pic",
+        "--disable-avdevice",
+        "--disable-avfilter",
+        "--disable-avformat",
+        "--disable-swscale",
+        "--disable-swresample",
+        "--disable-everything",
+        "--enable-videotoolbox",
+        "--enable-pthreads",
+        "--enable-decoder=aac,h264,hevc",
+        "--enable-parser=h264,hevc",
+        "--enable-encoder=h264_videotoolbox,hevc_videotoolbox"
+      ],
+      "libavcodec_static_sha256": "368c5eb23b3a994624f4341f86561aeb32dad89ca051e8f171596a8f1ac9ac4a",
+      "libavutil_static_sha256": "f01398c01a2e94075285d1bc1dec5eabd1de9cf008d30228d8cdc3e752f8fd1a",
+      "both_archives_match_independent_build": true,
+      "programs_built": false
+    },
+    "he_runtime": {
+      "translation_units": 18,
+      "archive_sha256": "926abec4d9c5f97caf869403b1c57f0ae6cac4f95584c6e1feebfb0c843161b9"
+    },
+    "copied_model_headers_and_c_sources": 86,
+    "fresh_ninja_trees": 2,
+    "ninja_steps_per_tree": 1390,
+    "objects_compared_per_tree": 1059,
+    "object_map_sha256": "b42c457e73d354a1e8057f23223e1031f20dfc3cda4d503e89186462cabc3429",
+    "executable": {
+      "architecture": "Mach-O arm64",
+      "bytes": 16946512,
+      "sha256": "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d",
+      "byte_identical": true,
+      "strict_adhoc_verification": true,
+      "with_homebrew_dependencies": {
+        "direct": 13,
+        "including_transitive": 19,
+        "arm64": 19,
+        "minimum_os_no_higher_than_host": 19
+      }
+    },
+    "diagnostics": {
+      "qemu_warnings_per_build": 3,
+      "he_cpp_warnings_per_build": 5,
+      "ffmpeg_warnings_per_build": 0,
+      "note": "Two QEMU audio conversions, an unused raw-pixel helper and unused HE declarations. Meson warned about optional static iconv. GLib is linked dynamically."
+    }
+  },
+  "static": {
+    "python_files": 9,
+    "syntax": "py_compile",
+    "ruff": "0.17.8",
+    "rules": [
+      "F",
+      "E9",
+      "B006",
+      "B007",
+      "B023",
+      "B905"
+    ],
+    "node": "26.15.1 --check",
+    "preset_json_parsed": true,
+    "scene14_sha256": "667fca86f9939918a7356fd0baf649da9eb44a031e1a9644485b4d987a026fb3"
+  },
+  "intended_observations": {
+    "p0": "Same process, real LCD, two C 2.00 reads and manual review. Save/restart digest links settings only.",
+    "main10": "Read back Wave5 sync and fault state. Match ordered VCL payloads within takes. Inspect decoded samples separately."
+  },
+  "not_run": [
+    "modified Python entrypoints or JS UI",
+    "emulator or guest",
+    "native menu and language retention",
+    "Main10 recording and playback",
+    "physical sensors, transfer, install or recovery"
+  ],
+  "flashable": false
+}
