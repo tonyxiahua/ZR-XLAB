@@ -4,12 +4,13 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**没有可刷写的 ZR 改版固件。** 已追到 12 月 27 日的同名 MAIN 记录，仍缺获授权的文件和配套机身资料。独立 ARM64 库增加实选语言回读和切换确认，离线页面可供人工核对原生菜单。两者只完成编译和静态检查。尚未启动尼康程序，未验证实际语言、S-Log3 主片、无线分享、安装与恢复。
+**没有可刷写的 ZR 改版固件。** 仍缺获授权的独立 MAIN 和配套机身资料。模拟器测量版已编译，增加编码前、重建画面和卡内主片的逐帧对照。静态检查和既有合成素材的只读复核无法确认原生菜单、语言、机内 S-Log3、无线分享、安装或恢复。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| H.265 有效精度 | [两组灰阶与逐帧核对](docs/zr-main10-chart.md) · [增量补丁](dev/c200/chart10/chart10.patch) · [测量方法](dev/c200/chart10/chart10_evidence.py) · [构建与核对](dev/c200/chart10/verification.json) |
 | MAIN 与 P0 语言 | [同名输入时间线和完整系统证据](docs/zr-language-review.md) · [读取与切换](dev/c200/integrated/zr_language.h) · [离线复核](dev/c200/menu-review/) · [核验记录](dev/c200/menu-review/verification.json) |
 | 基础 ISO | [R3D NE、H.265 与基础档证据](docs/zr-base-iso.md) · [接口版本 2](dev/c200/integrated/zr_iso.h) · [回读检查](dev/c200/integrated/zr_iso_contract.inc) |
 | 录像菜单与 10 位图像写入 | [语言回读和画面布局](docs/zr-menu-main10.md) · [跨分块写入](dev/c200/integrated/zr_model10.inc) · [颜色核对](dev/c200/integrated/zr_colour_check.inc) |

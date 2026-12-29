@@ -83,11 +83,11 @@
   "viewer": {
     "sources_sha256": {
       "build.mk": "083aaf887e70d9d608f76f483471bc5749c3123ba3ef0de2948023e1bb8b8b58",
-      "capture.ts": "284d1f13fa096acd6d554bb764bf66689248f7d30d569c921aab60cc70cbc1b4",
-      "index.html": "e84a3fbe162563c6489a22e3d331b53975578849d5617008c800c833504ba578",
+      "capture.ts": "614962ce86dcca261ee3e95d9f5e0c35488952e591c3f5dae0fc81ab5ba8cce9",
+      "index.html": "7adcc9da8eb9ec15349e6837dbc78a65ad2e2fbf19b98c1e9ea6361ad66b1618",
       "review.css": "01a297affb88d32070bb978a6ea380d3fd37967fad05123d5a7fff822c81efbc",
-      "review.ts": "fa0fb46b6935ca8e05793e7e4f7b8c941f44a33445c9de99b4b4e8b6d83cabb3",
-      "screen.ts": "b0813464a62a713686fed12872d4ef15da18db7b65e5c9c2e9eccf0b2f88d143"
+      "review.ts": "64d7063468f4a9eb4869347c701ce0e8f56e02dac2947c650057f6e87ef99e8b",
+      "screen.ts": "59106dac10003cf994c4330169a604885ec86cb19c3830702da8f457180f8e38"
     },
     "build_file": "build.mk",
     "typescript": "5.9.3",
@@ -99,12 +99,14 @@
     "css_and_script_content_compared": true,
     "inline_csp_digests_checked": true,
     "review_html": {
-      "bytes": 39303,
-      "sha256": "256470d28154d4672d8e705e34f4fec42d5d1374e5dc0c8051e0c5899354f1b6"
+      "bytes": 39640,
+      "sha256": "5649b69284d5e4487932b47038b1fd6f198fe2134638102dabfd04fce712d09e"
     },
-    "input_scope": "GUI29 native_menu_evidence schema 1, matching local host build, paired PNG and receipt only",
+    "input_scope": "GUI29 native_menu_evidence schema 1, paired PNG and receipt only. Require the same approved local host across each save and restart.",
     "gui29_revision": "f63317b9497fa8ce58cd740c4468cf858392ee02",
-    "host_sha256": "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d"
+    "host_sha256": "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d",
+    "additional_host_sha256": "e13de6b52aa4650504bb3f1d7fda512661f3deae3b5e111030ca720a94e4c756",
+    "additional_host_receipt": "../chart10/verification.json"
   },
   "observed": {
     "reviewer_executed": false,

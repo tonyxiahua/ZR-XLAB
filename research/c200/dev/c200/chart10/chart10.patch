@@ -1,0 +1,279 @@
+diff --git a/qemu/nikon-wave5-codec.h b/qemu/nikon-wave5-codec.h
+index 626b1158d08a28d17786d1cf52278c581e191ba8..ae59695790cec70f203c6234c52ea2ab14562717 100644
+--- a/qemu/nikon-wave5-codec.h
++++ b/qemu/nikon-wave5-codec.h
+@@ -6,4 +6,5 @@
+  */
+ #include <x265.h>
++#include "nikon-xlab-chart10.h"
+ #include <x264.h>
+ #include <libavcodec/avcodec.h>
+@@ -33,4 +34,5 @@ typedef struct WlHevcCodec {
+     uint64_t frames;
+     bool xlab_slog3; /* set before the first headers are generated */
++    unsigned xlab_grid_w, xlab_grid_h; /* visible area, diagnostic only */
+ } WlHevcCodec;
+
+@@ -250,4 +252,8 @@ static WlHevcCodec *wl_hevc_open(unsigned width, unsigned height, unsigned depth
+     p->sourceWidth = width - crop[2]; p->sourceHeight = height - crop[3];
+     p->confWinRightOffset = crop[2]; p->confWinBottomOffset = crop[3];
++    if (depth == 10 && g_strcmp0(getenv("ZR_XLAB_GRID10"), ZR_GRID10_SCENE) == 0) {
++        codec->xlab_grid_w = width - crop[2];
++        codec->xlab_grid_h = height - crop[3];
++    }
+     p->internalCsp = X265_CSP_I420; p->internalBitDepth = depth;
+     if (xlab_slog3) {
+@@ -544,7 +550,54 @@ static bool wl_vt_picture(WlHevcCodec *codec, uint8_t *planes[3], const unsigned
+ }
+
++/* Observe x265's own I420 planes while the picture is owned by the caller.
++ * The output picture must be read before any subsequent encoder call. */
++static bool xlab_chart_plane(const WlHevcCodec *codec, const x265_picture *picture,
++                             ZrGridObservation *obs, GChecksum *pixels)
++{
++    if (!picture || picture->bitDepth != 10 || picture->colorSpace != X265_CSP_I420) {
++        return false;
++    }
++    ZrGridPlanes v = {.w = codec->xlab_grid_w, .h = codec->xlab_grid_h};
++    for (unsigned k = 0; k < 3; ++k) {
++        if (picture->stride[k] <= 0) { return false; }
++        v.step[k] = (size_t)picture->stride[k];
++        v.p[k] = picture->planes[k];
++    }
++    if (!zr_grid10_sample(&v, obs)) { return false; }
++    if (pixels) {
++        /* Only visible pixels. Never include a codec's margins or padded height. */
++        for (unsigned k = 0; k < 3; ++k) {
++            const unsigned bytes = k ? v.w : 2 * v.w;
++            const unsigned rows = k ? v.h / 2 : v.h;
++            for (unsigned y = 0; y < rows; ++y) {
++                g_checksum_update(pixels, v.p[k] + y * v.step[k], bytes);
++            }
++        }
++    }
++    return true;
++}
++
++static void xlab_chart_finish(const WlHevcCodec *codec, const ZrGridObservation *before,
++                              const x265_picture *output, uint64_t pts, char *line)
++{
++    if (!before || !output || output->pts < 0 || (uint64_t)output->pts != pts) { return; }
++    g_autofree ZrGridObservation *after = g_new(ZrGridObservation, 1);
++    g_autoptr(GChecksum) pixels = g_checksum_new(G_CHECKSUM_SHA256);
++    if (!pixels || !xlab_chart_plane(codec, output, after, pixels)) { return; }
++    g_autofree char *a = g_compute_checksum_for_data(G_CHECKSUM_SHA256, before->le, sizeof(before->le));
++    g_autofree char *b = g_compute_checksum_for_data(G_CHECKSUM_SHA256, after->le, sizeof(after->le));
++    if (!a || !b) { return; }
++    const ZrGridDelta d = zr_grid10_delta(before, after);
++    int size = g_snprintf(line, ZR_GRID10_CAP,
++                          "source=%s,%u,%u,%u recon=%s,%u,%u,%u delta=%u,%u,%u pixels=%s",
++                          a, before->distinct, before->exact, before->uniform,
++                          b, after->distinct, after->exact, after->uniform,
++                          d.same, d.sum, d.maximum, g_checksum_get_string(pixels));
++    if (size < 0 || size >= ZR_GRID10_CAP) { line[0] = 0; }
++}
++
+ static bool wl_hevc_picture(WlHevcCodec *codec, uint8_t *planes[3], const unsigned strides[3],
+                             uint64_t pts, GByteArray *output, unsigned *nal_type,
+-                            char xlab_vcl_sha256[65])
++                            char xlab_vcl_sha256[65], char grid[ZR_GRID10_CAP])
+ {
+     if (!codec || !planes[0] || !planes[1] || !planes[2]) { return false; }
+@@ -609,4 +662,10 @@ static bool wl_hevc_picture(WlHevcCodec *codec, uint8_t *planes[3], const unsign
+     }
+     x265_nal *nals = NULL; uint32_t count = 0;
++    g_autofree ZrGridObservation *before = NULL;
++    bool sampled = false;
++    if (codec->xlab_grid_w) {
++        before = g_new(ZrGridObservation, 1);
++        sampled = xlab_chart_plane(codec, input, before, NULL);
++    }
+     int produced = codec->api->encoder_encode(codec->encoder, &nals, &count, input, result);
+     bool valid = produced == 1 && count != 0;
+@@ -615,5 +674,7 @@ static bool wl_hevc_picture(WlHevcCodec *codec, uint8_t *planes[3], const unsign
+          * the AUD and headers and changes start codes to big-endian lengths.
+          * Preserve NAL boundaries, including multi-slice pictures. */
+-        g_autoptr(GChecksum) vcl = codec->xlab_slog3 ? g_checksum_new(G_CHECKSUM_SHA256) : NULL;
++        if (sampled) { xlab_chart_finish(codec, before, result, pts, grid); }
++        g_autoptr(GChecksum) vcl = (codec->xlab_slog3 || codec->xlab_grid_w)
++            ? g_checksum_new(G_CHECKSUM_SHA256) : NULL;
+         bool have_vcl = false;
+         *nal_type = nals[0].type;
+@@ -639,5 +700,5 @@ static bool wl_hevc_picture(WlHevcCodec *codec, uint8_t *planes[3], const unsign
+             }
+         }
+-        if (codec->xlab_slog3 && valid) {
++        if ((codec->xlab_slog3 || codec->xlab_grid_w) && valid) {
+             valid = have_vcl;
+             if (valid) {
+@@ -661,4 +722,5 @@ typedef struct WlVideoResult {
+     uint64_t pts;                /* the source this coded picture shows */
+     char xlab_vcl_sha256[65];    /* hexadecimal, only for the opt-in Main10 experiment */
++    char xlab_grid[ZR_GRID10_CAP];
+ } WlVideoResult;
+
+@@ -686,5 +748,5 @@ static bool wl_video_picture(WlHevcCodec *codec, uint8_t *planes[3], const unsig
+         if (!planes) { result->end = true; return true; }
+         if (!wl_hevc_picture(codec, planes, strides, pts, output, &result->nal_type,
+-                             result->xlab_vcl_sha256)) { return false; }
++                             result->xlab_vcl_sha256, result->xlab_grid)) { return false; }
+         wl_avc_first_delimiter(codec, output, start);
+         unsigned type = result->nal_type;
+diff --git a/qemu/nikon-z9-wave5.h b/qemu/nikon-z9-wave5.h
+index 9768ce597508ef1910bc12e7a356f83879b155ae..55de88c5b7db2176e108a15b001088df5ee271ea 100644
+--- a/qemu/nikon-z9-wave5.h
++++ b/qemu/nikon-z9-wave5.h
+@@ -411,4 +411,10 @@ static void wave5_result(WlWave5State *w,WlWave5Instance *i,WlWave5Job *job)
+                 job->coded.xlab_vcl_sha256);
+     }
++    if (job->picture && !job->flush && !job->coded.delayed && i->bytes && i->codec &&
++        i->codec->xlab_grid_w && job->coded.pts == job->pts) {
++        fprintf(stderr, "XLAB_GRID10 pts=%" PRIu64 " visible=%ux%u vcl=%s %s\n",
++                job->pts, i->codec->xlab_grid_w, i->codec->xlab_grid_h,
++                job->coded.xlab_vcl_sha256, job->coded.xlab_grid[0] ? job->coded.xlab_grid : "unavailable");
++    }
+ }
+
+diff --git a/tests/live_short_rec.py b/tests/live_short_rec.py
+index 1dec5d55f72ac0a6bab2ac05506ba60dd8ddc07e..41903ee2347188af4241ad8181277f52b960c310 100644
+--- a/tests/live_short_rec.py
++++ b/tests/live_short_rec.py
+@@ -230,4 +230,5 @@ def start(args, directory):
+         env = {k: v for k, v in env.items() if not k.startswith(("WL_ZR_", "QEMU_"))}
+         env.update(ZR_XLAB_C200_CHECK="1", ZRUI_SNAPSHOT="0", ZRUI_SCENE=str(args.scene14),
++                   ZR_XLAB_GRID10=evidence.CHART_SHA256, ZRUI_WAVE5_HW="0",
+                    ZRUI_WAVE5_SYNC="1", ZRUI_TIMING_PROFILE="fast", ZRUI_ICOUNT="shift=0,sleep=off",
+                    ZRUI_DIRECT_VIDEO="0")
+@@ -357,4 +358,21 @@ def run(args, directory):
+
+ def show(report):
++    grid = (report.get("main10") or {}).get("grid10", {})
++    for i, t in enumerate(grid.get("by_take", []), 1):
++        print(f"  chart {i}: matched input {t['source_matches']}/{t['frames']}, "
++              f"distinct Y levels {t['source_levels_min']}..{t['source_levels_max']} -> "
++              f"{t['reconstructed_levels_min']}..{t['reconstructed_levels_max']}, "
++              f"ramp MAE {t['ramp_mae']:.3f}, max {t['ramp_max_error']}")
++        if t["reconstructed_at_most_256"]:
++            print("  check precision: one or more reconstructed ramps have at most 256 levels")
++    decoded = grid.get("decoded")
++    if decoded:
++        if not decoded["unique_take_assignment"]:
++            print("  identical coded and decoded sequences, take assignment is ambiguous")
++        for d in decoded["by_clip"].values():
++            print(f"  decoded: {d['frames']} frames, {d['distinct_decoded_pictures']} distinct, "
++                  f"{d['adjacent_identical']} adjacent repeats")
++            if report["main10"]["mode"] == "slog3" and not d["full_range_709_center_reported"]:
++                print("  check signalling: expected full-range, BT.709 matrix and centred chroma")
+     for path, c in sorted(report["clips"].items()):
+         print(f"  {path}: {c.get('codec')} {c.get('width')}x{c.get('height')} {c.get('frames')} frames "
+diff --git a/zrui/main10_evidence.py b/zrui/main10_evidence.py
+index 9af7d69a9b0b17c35241c228e8d290108889788d..18453945c7b6e2a1a0334adddac07c0bf7d2cb04 100644
+--- a/zrui/main10_evidence.py
++++ b/zrui/main10_evidence.py
+@@ -5,17 +5,17 @@ The decoder supplies native planar samples to memory. No LUT, transfer
+ conversion, rescaling, retagging or derived movie is part of this check.
+ """
+-from collections import Counter
+ import hashlib
+-from itertools import pairwise
+ import json
+ import os
+-from pathlib import Path
+ import re
+ import shutil
+-from statistics import median
+ import subprocess
+ import sys
+ import tempfile
++from collections import Counter
++from itertools import pairwise
++from pathlib import Path
+
++import chart10_evidence as chart10
+ import clip_meta
+
+@@ -45,8 +45,11 @@ def measure(frame: bytes, width: int, height: int) -> dict:
+     planes = ((0, width, height), (n, width // 2, height // 2), (5 * n // 4, width // 2, height // 2))
+
+-    def centre(x, y, plane=0):
++    def centre(x: int, y: int, plane: int = 0) -> int:
+         offset, w, h = planes[plane]
+         base = offset + (y * h // 1152) * w + x * w // 2048
+-        return median(data[base + j * w + i] for j in range(-2, 3) for i in range(-2, 3))
++        codes = sorted(int(data[base + j * w + i]) for j in range(-2, 3) for i in range(-2, 3))
++        if len(codes) != 25 or codes[0] < 0 or codes[-1] > 1023:
++            raise ValueError("Invalid decoded ten-bit patch")
++        return codes[12]
+
+     ramp = [centre(32 + 64 * (i % 32), 24 + 48 * (i // 32)) for i in range(512)]
+@@ -74,5 +77,5 @@ def vcl_digest(file, frame: dict, lower_bound: int, eof: int) -> tuple[str, int]
+     pos, size = int(frame["pkt_pos"]), int(frame["pkt_size"])
+     if pos < lower_bound or not 0 < size <= (256 << 20) or pos + size > eof:
+-        raise ValueError("Missing, overlapping, reordered or out-of-file video packet")
++        raise ValueError("Missing, overlapping or out-of-file video packet")
+     file.seek(pos)
+     remaining = size
+@@ -139,6 +142,7 @@ def compare_vcl(rows: list, masters: dict, cycles: int) -> dict:
+ def decode(movie: Path, clip: dict) -> dict:
+     """Read every video PTS and format, sample the middle presentation frame."""
+-    columns = ("stream=codec_name,profile,pix_fmt,codec_tag_string,width,height,time_base,"
+-               "color_range,color_space,color_transfer,color_primaries:frame=pts,pix_fmt,width,height,pkt_pos,pkt_size")
++    columns = ("stream=codec_name,profile,pix_fmt,codec_tag_string,width,height,time_base,has_b_frames,"
++               "color_range,color_space,color_transfer,color_primaries,chroma_location:"
++               "frame=pts,pix_fmt,width,height,pkt_pos,pkt_size")
+     probe = subprocess.run(["ffprobe", "-v", "error", "-protocol_whitelist", "file", "-select_streams",
+                             "v:0", "-show_frames", "-show_streams", "-show_entries", columns,
+@@ -161,10 +165,13 @@ def decode(movie: Path, clip: dict) -> dict:
+     if any(b <= a for a, b in pairwise(pts)):
+         raise ValueError("Non-increasing presentation timestamps")
+-    vcl = []
++    # Packet byte order need not be presentation order. Check storage spans
++    # in file order, then compare pictures in the original decoder PTS order.
++    offsets = [int(f["pkt_pos"]) for f in frames]
++    backward = sum(b < a for a, b in pairwise(offsets))
++    vcl = [""] * len(frames)
+     with movie.open("rb") as file:
+         end, eof = 0, os.fstat(file.fileno()).st_size
+-        for f in frames:
+-            digest, end = vcl_digest(file, f, end, eof)
+-            vcl.append(digest)
++        for ordinal in sorted(range(len(frames)), key=offsets.__getitem__):
++            vcl[ordinal], end = vcl_digest(file, frames[ordinal], end, eof)
+     middle = len(pts) // 2
+     # A leading + forbids automatic pixel-format conversion even on fallback.
+@@ -176,5 +183,9 @@ def decode(movie: Path, clip: dict) -> dict:
+     if frame.stderr:
+         raise ValueError("Native sample read reported errors")
+-    return {"stream": stream, "pts": pts, "vcl_sha256": vcl,
++    pixels = chart10.visible_hashes(movie, stream, pts)
++    if hashlib.sha256(frame.stdout).hexdigest() != pixels[middle]:
++        raise ValueError("Selected and sequential decodes disagree on the middle frame")
++    return {"stream": stream, "pts": pts, "vcl_sha256": vcl, "visible_sha256": pixels,
++            "backward_packet_steps": backward,
+             "sample_index": middle, "chart": measure(frame.stdout, w, h)}
+
+@@ -274,4 +285,6 @@ def session(directory: Path, pid: int, args, binary_sha256: str) -> dict:
+             or report["effective"]["boot"] != "sequential"
+             or report["effective"]["scene"] != f"file:{args.scene14}"
++            or report["environment"].get("ZR_XLAB_GRID10") != CHART_SHA256
++            or report["environment"].get("ZR_WAVE5_HW", "0") != "0"
+             or report["environment"].get("ZR_XLAB_MAIN10") != (MODE if args.main10_check == "slog3" else None)):
+         raise ValueError("Wrong session, emulator, prepared inputs, chart or recording mode")
+@@ -308,7 +321,16 @@ def finish(directory: Path, log: str, args, report: dict) -> None:
+     if bool(matches) != (args.main10_check == "slog3"):
+         raise ValueError("RAM results disagree with the selected experiment")
++    target = chart10.reference(GREY_Y, COLOUR)
++    takes = chart10.observe(log, matches, args.cycles, target)
++    check["grid10"] = {"target": target, "pictures": takes,
++                       "by_take": [chart10.describe(t, target) for t in takes]}
+     check["masters"] = read_masters(directory, report["clips"], args.cycles)
++    check["grid10"]["decoded"] = chart10.match(takes, check["masters"])
+     if matches:
+         check["ram_vs_mov"] = compare_vcl(matches, check["masters"], args.cycles)
+     else:
+-        check["ram_vs_mov"] = "Reference. No experimental RAM or encoder instrumentation."
++        check["ram_vs_mov"] = "Reference. x265 observations enabled, no S-Log3 input adapter."
++    if any(m["stream"]["has_b_frames"] or m["backward_packet_steps"] for m in check["masters"].values()):
++        raise ValueError("Unexpected reordering for this zero-delay x265 experiment")
++    if matches and any(t["source_matches"] != t["frames"] for t in check["grid10"]["by_take"]):
++        raise ValueError("Source grid differs from scene14. Check registration, exposure and precision.")

@@ -1,6 +1,6 @@
 # ZR C 2.00 原生菜单和 H.265 主片的复核方法
 
-2026-12-29 UTC · [本次模拟器源码差异](../dev/c200/gui29/zr-gui-dec29.patch) · [构建与验证记录](../dev/c200/gui29/verification.json)
+2026-12-29 UTC · [本次模拟器源码差异](../dev/c200/gui29/zr-gui-dec29.patch) · [构建与验证记录](../dev/c200/gui29/verification.json) · [增量测量版与逐帧证据](zr-main10-chart.md)
 
 **尚未取得能加载的 MAIN 和对应机身输入，未进入尼康菜单。机内 S-Log3 还没录出，没有可刷写真机的改版固件。** 本轮交付物供 macOS ARM64 模拟器研究使用。已在 C 2.00 的机身无需为此重装原厂更新。
 

@@ -37,7 +37,7 @@ namespace ZRMenu {
       const run = runs.get(key) ?? [];
       const prev = run.at(-1);
       if (prev) {
-        requireThat(f.pid === prev.pid && f.identity === prev.identity &&
+        requireThat(f.pid === prev.pid && f.identity === prev.identity && f.host === prev.host &&
           f.bundle === prev.bundle && f.binding === prev.binding &&
           f.savedFrom === prev.savedFrom && f.settings === prev.settings &&
           f.caveats === prev.caveats, "同次启动的身份、输入或设置记录发生变化");
@@ -172,8 +172,8 @@ namespace ZRMenu {
       if (!a) continue;
       const prev = at(a.run, -1);
       if (prev.tick >= f.tick || prev.pid === f.pid || prev.bundle !== f.bundle ||
-          prev.binding !== f.binding || !f.settings) {
-        b.restart = "两次启动的时间、进程或输入组不符";
+          prev.host !== f.host || prev.binding !== f.binding || !f.settings) {
+        b.restart = "两次启动的时间、进程、模拟器版本或输入组不符";
       } else if (!a.coherent || !b.coherent) {
         b.restart = "需要两次导航记录和实选名称";
       } else if (a.last !== b.first) {
