@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZR C 2.00 · 原生菜单复核</title>
+  <link rel="stylesheet" href="review.css">
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><b>ZR</b> <span>C 2.00</span></div>
+    <div class="local"><i></i> 离线复核</div>
+    <nav aria-label="文件">
+      <button type="button" id="openNotes" disabled>载入标注</button>
+      <button type="button" id="exportNotes" disabled>保存标注</button>
+      <button type="button" id="openPairs" class="primary">选择截图与回执</button>
+    </nav>
+    <input id="pairs" type="file" accept=".png,.json" hidden multiple>
+    <input id="notes" type="file" accept=".json" hidden>
+  </header>
+  <main>
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <noscript>请使用本地编译过的版本和支持 JavaScript 的浏览器。</noscript>
+    <section id="intro">
+      <p class="eyebrow">GUI29 &nbsp; / &nbsp; NATIVE MENU</p>
+      <h1>原生菜单与语言复核</h1>
+      <p class="lead">在模拟器的 <code>screenshots</code> 目录中，同时选择同名的 PNG 与 JSON。可以分批追加重启后的截图。原件留在本机。</p>
+      <ol class="steps">
+        <li>
+          <span>01</span><h2>确认版本页</h2>
+          <p>记录版本行、相邻行和返回过程。两次打开版本页，分别看清标题和 C 版本。</p>
+        </li>
+        <li>
+          <span>02</span><h2>逐页记录语言</h2>
+          <p>从顶到底，连续两页保留至少一行重叠。按屏幕顺序抄录，不预填语种。</p>
+        </li>
+        <li>
+          <span>03</span><h2>对照重启结果</h2>
+          <p>分别标注初始、切换后和重启后的实选标记。光标停留的位置不能证明已选中。</p>
+        </li>
+      </ol>
+      <p class="footnote">只读本版 GUI29 的原生模式截图。请勿选择固件、机身文件、身份文件或设置备份。</p>
+    </section>
+    <section id="workspace" hidden>
+      <div class="heading"><h1>原生菜单复核</h1><span id="count"></span></div>
+      <div class="desk">
+        <aside><h2>截图序列</h2><div id="frames" role="group" aria-label="按启动分组的截图"></div></aside>
+        <section class="stage">
+          <div class="line">
+            <button type="button" id="prev" aria-label="上一帧">←</button>
+            <span id="position" class="mono"></span>
+            <button type="button" id="next" aria-label="下一帧">→</button>
+          </div>
+          <button type="button" class="view" id="zoom" aria-label="放大原始画面"></button>
+          <div class="line caption"><span>1280 × 800 · RGB</span><span>点击图像放大</span></div>
+        </section>
+        <section class="editor">
+          <h2>人工判读</h2>
+          <label for="role">画面类别</label>
+          <select id="role"></select>
+          <div id="bounds" hidden>
+            <label for="edge">可见列表边界</label><select id="edge"></select>
+          </div>
+          <div id="transcription" hidden>
+            <label for="text" id="textLabel">照屏抄录</label>
+            <textarea id="text" rows="5" maxlength="2048" spellcheck="false" dir="auto"></textarea>
+          </div>
+          <div id="displayCheck" hidden>
+            <label for="glyph">字形、排版与方向</label><select id="glyph"></select>
+          </div>
+          <p id="hint"></p>
+          <label for="note">备注</label>
+          <textarea id="note" rows="2" maxlength="500" dir="auto"></textarea>
+        </section>
+      </div>
+      <h2 class="reportTitle">启动与重启对照</h2>
+      <div id="reports"></div>
+      <details>
+        <summary>判读顺序和限制</summary>
+        <p id="route"></p>
+        <p>请用「已选语言标记」标注初始和切换后实选的名称。重启后先读当前实选，再做下一次切换。发生错误时保留原始截图和回执。</p>
+        <p>已核对 PNG 及 RGB 摘要，来源与操作仍需人工确认。人工记录只覆盖这次模拟器输入和实际看到的画面。不能据此确认地区、全球语种、真机行为或可刷写性。</p>
+        <p>标注只保留在当前页面。可保存独立的本地 JSON，重开时先载入对应截图和回执，再载入标注。不要上传原件或标注。</p>
+      </details>
+      <button type="button" id="reset">清空当前复核</button>
+    </section>
+  </main>
+  <dialog id="large" aria-label="原始尺寸 LCD">
+    <form method="dialog"><button type="submit">关闭</button></form>
+  </dialog>
+</body>
+</html>

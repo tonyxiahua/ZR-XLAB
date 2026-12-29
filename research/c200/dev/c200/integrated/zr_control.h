@@ -9,6 +9,7 @@
 #include "../color/zr_log.h"
 #include "zr_iso.h"
 #include "zr_text.h"
+#include "zr_language.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -16,7 +17,7 @@ extern "C" {
 
 enum zr_activity {
     ZR_READY = 0, ZR_RECORDING, ZR_FLUSHING, ZR_PREROLL, ZR_PLAYBACK, ZR_SHARING,
-    ZR_ADJUSTING_BASE
+    ZR_ADJUSTING_BASE, ZR_CHANGING_LANGUAGE
 };
 struct zr_video_request {
     enum zr_log_choice colour;
@@ -79,7 +80,8 @@ struct zr_control {
     const struct zr_words *words;
 };
 
-/* No implicit language fallback or changes to factory settings. */
+/* Explicit draft lookup only, without a native observation. Use
+   zr_language_follow to bind captions to a verified camera selection. */
 int zr_choose_words(struct zr_control *c, const char *tag);
 int zr_review(struct zr_control *c, int enter);
 

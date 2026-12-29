@@ -1,4 +1,4 @@
-#include "zr_text.h"
+#include "zr_control.h"
 namespace {
 constexpr zr_words words[] = {
 #include "zr_words.inc"
@@ -120,7 +120,16 @@ constexpr const char *message(const zr_words &w, const zr_share &s) {
     }
     return nullptr;
 }
+#include "zr_language.inc"
+#include "zr_language_contract.inc"
 } // namespace
+
+extern "C" zr_language_result zr_language_follow(zr_control *control, zr_language_session *session,
+                                                  const zr_language_io *io, const char *target) {
+    if (!control || !session || !io || !io->read) return ZR_LANGUAGE_INVALID;
+    const language_io port{*io};
+    return language_follow(*control, *session, port, target);
+}
 
 extern "C" const zr_words *zr_text_for(const char *tag) { return lookup(tag); }
 extern "C" unsigned zr_text_count(void) { return count; }

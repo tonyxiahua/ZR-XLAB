@@ -13,22 +13,22 @@
   "compilers": [
     {
       "tool": "Homebrew Clang 23.1.8",
-      "bytes": 70754,
-      "archive_sha256": "39d1cd8d5e7ffe93384ecefdef0dec4f66fc94007f6b69a45af1da4c90662439"
+      "bytes": 72888,
+      "archive_sha256": "4a26af9b10b667fd6fb581a20e44a42d071674347598f06f5374fd28956ecbcd"
     },
     {
       "tool": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
-      "bytes": 71146,
-      "archive_sha256": "30fc3b2786d2ffe001e5d7e68d5f18e17e9b6fc44e29a1488104412048fbedf2"
+      "bytes": 73320,
+      "archive_sha256": "5eb4942e66e094779188b19aef0ed00500b9313de5d6e96007931e237cbe7c30"
     }
   ],
   "observations": {
     "objects": 8,
-    "global_exports": 48,
+    "global_exports": 49,
     "undefined_symbols_after_relocatable_link": 0,
     "header_dialect": "C11",
     "source_dialect": "C++17",
-    "compile_time_assertions": 109,
+    "compile_time_assertions": 118,
     "analyzer_diagnostics": 0,
     "clang_tidy_check_groups": [
       "clang-analyzer-*",
@@ -84,7 +84,9 @@
       "sizeof_zr_model10_writer": 72,
       "sizeof_zr_iso_reading": 56,
       "sizeof_zr_video_request": 24,
-      "sizeof_zr_observed": 96
+      "sizeof_zr_observed": 96,
+      "sizeof_zr_language_view": 56,
+      "sizeof_zr_language_session": 48
     },
     "example_cost": {
       "assumptions": "Planar interface only. Equal 6048x4032 rasters, two 16-bit readouts, 16-bit merged output, scene-linear RGB in three 32-bit channels and planar 4:2:0 in 16-bit words. No alignment padding or encoder overhead.",
@@ -107,14 +109,15 @@
       "3:2 Open Gate"
     ],
     "unchanged_objects_per_compiler": {
-      "baseline": "71a27722586e8b6fb9ae3e72798e99a60c90ec1a",
+      "baseline": "585c0cc58f4953c46c381ac6344bfbe5c062aae9",
       "objects": [
+        "zr_control.o",
         "zr_frame.o",
         "zr_gain.o",
+        "zr_iso.o",
         "zr_log.o",
         "zr_preroll.o",
-        "zr_share.o",
-        "zr_text.o"
+        "zr_share.o"
       ]
     },
     "model10": {
@@ -335,6 +338,103 @@
           }
         ]
       }
+    },
+    "native_language": {
+      "adapter_bound": false,
+      "boot_or_display_observed": false,
+      "number_of_factory_options": null,
+      "source": "Direct active-language observation only. No locale data inferred from the preference model, firmware metadata, documentation order or a focus cursor.",
+      "selection": "Match a unique available tag and confirm selection in a fresh sample. Never use language aliases to select an entry.",
+      "negative_checks": {
+        "method": "One substitution per temporary copy, rejected by static assertion with both compilers.",
+        "count_per_compiler": 12,
+        "changes": [
+          {
+            "id": "origin",
+            "file": "zr_language.inc",
+            "original": "v.origin != ZR_LANGUAGE_ACTIVE",
+            "replacement": "false",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "serial",
+            "file": "zr_language.inc",
+            "original": "v.serial <= s.last_serial",
+            "replacement": "v.serial < s.last_serial",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "alias",
+            "file": "zr_language.inc",
+            "original": "if (!same(v.options[i], requested))",
+            "replacement": "if (lookup(v.options[i]) != lookup(requested))",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "duplicate",
+            "file": "zr_language.inc",
+            "original": "if (slot) return 0;",
+            "replacement": "if (slot) continue;",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "new-list",
+            "file": "zr_language.inc",
+            "original": "!same_list(v, after)",
+            "replacement": "(!same_list(v, after) && !slot)",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "no-adapter",
+            "file": "zr_language.inc",
+            "original": "!port.bound()",
+            "replacement": "false",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "lost-change",
+            "file": "zr_language.inc",
+            "original": "after.slot != slot || !same(after.selected, requested)",
+            "replacement": "false",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "disabled",
+            "file": "zr_language.inc",
+            "original": "!v.can_choose || v.serial",
+            "replacement": "false || v.serial",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "stale-session",
+            "file": "zr_language.inc",
+            "original": "s.generation == c.generation - 1",
+            "replacement": "true",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "ambiguous-write",
+            "file": "zr_language.inc",
+            "original": "!port.choose(v, slot)",
+            "replacement": "(!port.choose(v, slot) && !slot)",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "wrong-owner",
+            "file": "zr_language.inc",
+            "original": "s.owner && s.owner != &c",
+            "replacement": "false",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "busy",
+            "file": "zr_language.inc",
+            "original": "c.activity != ZR_READY && (c.activity != ZR_PLAYBACK || requested)",
+            "replacement": "false",
+            "translation_unit": "zr_text.cpp"
+          }
+        ]
+      }
     }
   },
   "external_dependencies_unverified": [
@@ -356,7 +456,9 @@
     "recovery_tested": false,
     "base_selector_verified": false,
     "hardware_base_lock_verified": false,
-    "simultaneous_gain_readout_verified": false
+    "simultaneous_gain_readout_verified": false,
+    "native_language_switch_verified": false,
+    "native_language_persistence_verified": false
   },
   "exports": [
     "zr_base_matches",
@@ -365,6 +467,7 @@
     "zr_gate_compare",
     "zr_iso_change",
     "zr_iso_locked",
+    "zr_language_follow",
     "zr_log_encode_quad",
     "zr_log_select",
     "zr_merge_readouts",
@@ -451,7 +554,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_control.h",
-      "sha256": "6f28322eeca7854b9d5b6f625f48f47e7c5e9dd84f51054f895c443ccdcc16b9"
+      "sha256": "49b1bd77063b73c8b9bc4c7bd1bee5d047dc296e10acac63bab3964c5fac0040"
     },
     {
       "path": "dev/c200/integrated/zr_gain.cpp",
@@ -478,6 +581,18 @@
       "sha256": "336e5cee30a11302f88a66968a72df89688394805c2e4243a23074bf5ba4dee0"
     },
     {
+      "path": "dev/c200/integrated/zr_language.h",
+      "sha256": "eb74e40e9909f17779860705e58e9e902d53aa8839639a7efc5bf37d73425957"
+    },
+    {
+      "path": "dev/c200/integrated/zr_language.inc",
+      "sha256": "aab9d97a279f0348f3e92fb09ed36c9fa9e33359c43f21750f5beda09e98d1a8"
+    },
+    {
+      "path": "dev/c200/integrated/zr_language_contract.inc",
+      "sha256": "0e168d9805b1154041d4c46c8901150e5a8bd3e82fa5d138593914eb32690b2b"
+    },
+    {
       "path": "dev/c200/integrated/zr_model10.inc",
       "sha256": "3dacd61014660247a1e5c71d8bd5cecf421a7405b2b5655f98cb8c7cf76b3130"
     },
@@ -499,7 +614,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_text.cpp",
-      "sha256": "6c7d21d322da0b000c7271a59aada4b8020091a253be52e98fadbe9e88d0bbcb"
+      "sha256": "1a7f393d90886e38d76c297cc3644afc2c904aead5b7e90af6bbc947e5321dc2"
     },
     {
       "path": "dev/c200/integrated/zr_text.h",

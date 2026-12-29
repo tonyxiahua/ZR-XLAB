@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-12-29",
+  "scope": "Public document history and static verification of the offline reviewer. No camera material.",
+  "research": "Nikon ZR C 2.00",
+  "flashable": false,
+  "firmware_included": false,
+  "body_data_included": false,
+  "main_name_history": {
+    "repository": "WonderLantern/Fenestra",
+    "branch": "release/v1.0",
+    "tip": "4e375cd96538760515b5cf560018fb4674b5008c",
+    "committed_utc": "2026-12-28T17:31:05Z",
+    "previous_reference": "cee55a8c34fc1e57830e65b38ad0fe4f0b975075",
+    "commits_ahead": 88,
+    "commits_behind": 0,
+    "changed_paths_in_comparison": 230,
+    "scope": "All reachable commits at this tip, Markdown files only. Committer time in UTC does not establish when a change became public.",
+    "reachable_commits": 338,
+    "first_parent_commits": 337,
+    "markdown_paths": 21,
+    "markdown_tree_entries": 6298,
+    "unique_markdown_blobs": 329,
+    "case_insensitive_literal_occurrences_per_unique_blob_summed": {
+      "zr-c200-main.bin": 35,
+      "eg2210_0200i0.b": 0,
+      "main-c200.bin": 0
+    },
+    "distinct_blobs_with_name": 15,
+    "commits_with_name_in_tree": 52,
+    "path_counts_by_commit": {
+      "README.md": 52,
+      "docs/anyzcam.md": 52,
+      "docs/card-payload.md": 27,
+      "docs/getting-started.md": 25,
+      "docs/validation.md": 27
+    },
+    "earliest_observation": {
+      "commit": "50c7150fdd1252d64e5e872a7103f8af2818dada",
+      "committed_utc": "2026-12-27T12:00:46Z",
+      "documents_with_name": 2,
+      "parent": "b9353b91a8ca5ec8f59355f7ce930e54803f6a10",
+      "parent_markdown_files": 19,
+      "parent_documents_with_name": 0
+    },
+    "comparison": {
+      "repository": "kaconAh/zr-airdrop",
+      "commit": "a8cefaffd859432387c9d1de49768a1a6f9bb577",
+      "committed_utc": "2026-12-28T09:46:37Z",
+      "difference_seconds": 78351,
+      "transfer_or_common_source_established": false
+    },
+    "version_evidence": {
+      "source_support_claimed": true,
+      "input_bytes": 89067221,
+      "input_sha256": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+      "upstream_report": "docs/validation.md#L46-L49",
+      "virtual_smp_targets_reported": 5,
+      "full_system_reported": [
+        {
+          "model": "ZR",
+          "version": "C 1.10",
+          "seconds": 81.93
+        },
+        {
+          "model": "Z9",
+          "version": "C 5.32",
+          "seconds": 122.49
+        }
+      ],
+      "ci_run": 52348189065,
+      "ci_jobs": [
+        161908665788,
+        161908666341
+      ],
+      "ci_artifacts_seen": 0,
+      "ci_synthetic": true,
+      "physical_qualified": false
+    },
+    "authorized_main_source_identified": false,
+    "origin_of_body_data_established": false
+  },
+  "viewer": {
+    "sources_sha256": {
+      "build.mk": "083aaf887e70d9d608f76f483471bc5749c3123ba3ef0de2948023e1bb8b8b58",
+      "capture.ts": "284d1f13fa096acd6d554bb764bf66689248f7d30d569c921aab60cc70cbc1b4",
+      "index.html": "e84a3fbe162563c6489a22e3d331b53975578849d5617008c800c833504ba578",
+      "review.css": "01a297affb88d32070bb978a6ea380d3fd37967fad05123d5a7fff822c81efbc",
+      "review.ts": "fa0fb46b6935ca8e05793e7e4f7b8c941f44a33445c9de99b4b4e8b6d83cabb3",
+      "screen.ts": "b0813464a62a713686fed12872d4ef15da18db7b65e5c9c2e9eccf0b2f88d143"
+    },
+    "build_file": "build.mk",
+    "typescript": "5.9.3",
+    "target": "ES2022",
+    "node_syntax_check": "26.15.1",
+    "html_validate": "9.7.2",
+    "lightningcss_cli": "1.33.0",
+    "dom_id_references_checked": 28,
+    "css_and_script_content_compared": true,
+    "inline_csp_digests_checked": true,
+    "review_html": {
+      "bytes": 39303,
+      "sha256": "256470d28154d4672d8e705e34f4fec42d5d1374e5dc0c8051e0c5899354f1b6"
+    },
+    "input_scope": "GUI29 native_menu_evidence schema 1, matching local host build, paired PNG and receipt only",
+    "gui29_revision": "f63317b9497fa8ce58cd740c4468cf858392ee02",
+    "host_sha256": "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d"
+  },
+  "observed": {
+    "reviewer_executed": false,
+    "guest_executed": false,
+    "authorized_main_acquired": false,
+    "native_menu_observed": false,
+    "frames_imported": 0,
+    "native_language_count": null,
+    "language_persistence_verified": false,
+    "wireless_transfer_verified": false,
+    "primary_movie_verified": false,
+    "update_or_recovery_verified": false
+  }
+}

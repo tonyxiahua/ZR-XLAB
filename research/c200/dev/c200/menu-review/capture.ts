@@ -1,0 +1,153 @@
+// Private, offline reader for GUI29 native_menu_evidence.capture receipts.
+// File input only. Never open a directory, identity.json, nor-log or a camera.
+namespace ZRMenu {
+  const stock = "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978";
+  const build = "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d";
+  const runName = /^zr-\d{8}-\d{6}(?:-\d+)?$/;
+  const sha = /^[a-f0-9]{64}$/;
+  const frameName = /^menu-(\d{12,16})-[0-9a-f]{8}\.png$/;
+  const width = 1280, height = 800;
+
+  export interface Frame {
+    id: string;
+    file: File;
+    run: string;
+    boot: string;
+    pid: number;
+    identity: string;
+    bundle: string;
+    binding: string;
+    settings: string | null;
+    savedFrom: string | null;
+    seq: number;
+    composed: number;
+    tick: bigint;
+    rgb: string;
+    caveats: number;
+    mark: Mark;
+  }
+
+  export function requireThat(condition: unknown, message: string): asserts condition {
+    if (!condition) throw new Error(message);
+  }
+  export function at<T>(values: readonly T[], index: number): T {
+    const value = values.at(index);
+    requireThat(value !== undefined, "记录缺少必需条目");
+    return value;
+  }
+  export function object(value: unknown): value is Record<string, unknown> {
+    return !!value && typeof value === "object" && !Array.isArray(value);
+  }
+  function matches(value: unknown, test: RegExp): value is string {
+    return typeof value === "string" && test.test(value);
+  }
+  function counter(value: unknown): value is number {
+    return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+  }
+  async function digest(bytes: ArrayBuffer): Promise<string> {
+    const result = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(result), n => n.toString(16).padStart(2, "0")).join("");
+  }
+
+  // Accept only the original 8-bit RGB PNG structure emitted by ai_control.png.
+  // Refuse resized files, extra chunks, colour profiles and oversized images.
+  async function validatePNG(file: File, expected: string, rgb: string): Promise<File> {
+    requireThat(file.size > 57 && file.size <= 4 * 1024 * 1024, "PNG 长度异常");
+    const bytes = await file.arrayBuffer();
+    requireThat(await digest(bytes) === expected, "PNG 文件摘要不符");
+    const p = new DataView(bytes);
+    requireThat(p.getUint32(0) === 0x89504e47 && p.getUint32(4) === 0x0d0a1a0a &&
+      p.getUint32(8) === 13 && p.getUint32(12) === 0x49484452 &&
+      p.getUint32(16) === width && p.getUint32(20) === height &&
+      p.getUint32(24) === 0x08020000 && p.getUint8(28) === 0 &&
+      p.getUint32(33) === bytes.byteLength - 57 && p.getUint32(37) === 0x49444154 &&
+      p.getUint32(bytes.byteLength - 12) === 0 &&
+      p.getUint32(bytes.byteLength - 8) === 0x49454e44, "需要原始 1280 × 800 RGB 截图");
+    const bitmap = await createImageBitmap(new Blob([bytes], {type: "image/png"}),
+                                           {colorSpaceConversion: "none"});
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      requireThat(ctx && bitmap.width === width && bitmap.height === height, "无法读取原始像素");
+      ctx.drawImage(bitmap, 0, 0);
+      const pixels = ctx.getImageData(0, 0, width, height).data;
+      const view = new DataView(pixels.buffer, pixels.byteOffset, pixels.byteLength);
+      const packed = new Uint8Array(width * height * 3);
+      for (let i = 0, j = 0; i < pixels.length; i += 4) {
+        packed[j++] = view.getUint8(i);
+        packed[j++] = view.getUint8(i + 1);
+        packed[j++] = view.getUint8(i + 2);
+      }
+      requireThat(await digest(packed.buffer) === rgb, "解码像素与 LCD 摘要不符");
+    } finally {
+      bitmap.close();
+    }
+    // Display exactly the bytes just checked, even if a source file is replaced.
+    return new File([bytes], file.name, {type: "image/png"});
+  }
+
+  export async function readFrame(receipt: File, file: File): Promise<Frame> {
+    requireThat(receipt.size > 0 && receipt.size <= 65536, "截图记录长度异常");
+    const bytes = await receipt.arrayBuffer();
+    const raw = new TextDecoder("utf-8", {fatal: true}).decode(bytes);
+    // Preserve nanoseconds exactly, even when the host has been up >104 days.
+    const ticks = [...raw.matchAll(/"monotonic_ns"\s*:\s*([1-9]\d{0,19})\s*[,}]/g)];
+    requireThat(ticks.length === 1, "缺少唯一时间读数");
+    const tick = BigInt(at(at(ticks, 0), 1));
+    const r: unknown = JSON.parse(raw);
+    const match = frameName.exec(file.name);
+    requireThat(object(r) && r.schema === 1 && r.image === file.name && match &&
+      receipt.name === file.name.slice(0, -4) + ".json" &&
+      r.seq === Number(match[1]) && counter(r.seq) && counter(r.composed) &&
+      r.width === width && r.height === height && r.monotonic_ns === Number(tick),
+      "截图名称、计数或尺寸不符");
+    requireThat(matches(r.boot_id, /^[a-f0-9]{24}$/) && matches(r.run_id, runName) &&
+      counter(r.pid) && r.english_override === false && r.preset === null &&
+      r.main_sha256 === stock && r.qemu_sha256 === build && matches(r.identity_sha256, sha) &&
+      matches(r.rgb_sha256, sha) && matches(r.png_sha256, sha) && Array.isArray(r.unproven),
+      "需要本版 GUI29 原生模式的完整回执");
+    const inputs = r.inputs;
+    requireThat(object(inputs) && inputs.main_sha256 === stock && inputs.roms === 10 &&
+      inputs.body_origin === "not-established" && matches(inputs.bundle_sha256, sha) &&
+      (inputs.binding === "legacy-unbound" || inputs.binding === "matches-local-receipt"),
+      "输入组身份不符");
+    const settings = r.settings_input_sha256;
+    requireThat(settings === null || matches(settings, sha), "启动设置摘要错误");
+    let savedFrom: string | null = null;
+    if (r.save_link !== null) {
+      requireThat(object(r.save_link) && matches(r.save_link.from_run_id, runName) &&
+        r.save_link.settings_match === true && r.save_link.from_run_id !== r.run_id && settings,
+        "保存与重启记录不完整");
+      savedFrom = r.save_link.from_run_id;
+    }
+    const image = await validatePNG(file, r.png_sha256, r.rgb_sha256);
+    return {id: await digest(bytes), file: image, run: r.run_id, boot: r.boot_id, pid: r.pid,
+      identity: r.identity_sha256, bundle: inputs.bundle_sha256, binding: inputs.binding,
+      settings, savedFrom, seq: r.seq, composed: r.composed, tick,
+      rgb: r.rgb_sha256, caveats: r.unproven.length, mark: emptyMark()};
+  }
+
+  export async function readPairs(files: File[], progress: (s: string) => void): Promise<Frame[]> {
+    requireThat(globalThis.crypto?.subtle && typeof createImageBitmap === "function",
+                "此浏览器无法在本地核对图片和摘要");
+    requireThat(files.length > 0 && files.length <= 512, "每批请选 1 至 256 对截图和回执");
+    const byName = new Map<string, File>();
+    for (const file of files) {
+      requireThat(/^menu-\d{12,16}-[0-9a-f]{8}\.(png|json)$/.test(file.name) &&
+        !byName.has(file.name), "只选同名 PNG 与 JSON 配对，勿选身份文件或目录");
+      byName.set(file.name, file);
+    }
+    const pairs: Frame[] = [];
+    for (const file of files) {
+      if (!frameName.test(file.name)) continue;
+      const record = byName.get(file.name.slice(0, -4) + ".json");
+      requireThat(record, "缺少 " + file.name + " 的 JSON 回执");
+      progress("正在核对第 " + (pairs.length + 1) + " 张，共 " + files.length / 2 + " 张");
+      pairs.push(await readFrame(record, file));
+    }
+    requireThat(pairs.length * 2 === files.length, "有回执缺少同名截图");
+    return pairs;
+  }
+}

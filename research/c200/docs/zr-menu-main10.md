@@ -14,7 +14,7 @@
 
 [分享等操作的译稿](../dev/c200/integrated/zr_words.inc)每套 13 条，本次增加[录像相关译稿](../dev/c200/integrated/zr_video_words.inc)每套 8 条。共 32 套、672 条草稿。三个固定名称单独显示为从左到右的文本，避免阿拉伯语界面将 3:2 或色彩名称倒置。仍须真人审校、多字形覆盖与实屏排版验证。
 
-1. 适配器从当前原生选择取得经确认的语言标识，在空闲或回放时调用 `zr_choose_words`。用 `zr_video_caption` 读取当前目录对应的文案和方向。切换或冷启动后必须重新读取。未识别的文字系统没有默认英文。单独的 `zh`、未收录的拉丁字母塞尔维亚语和未列出的中文脚本与地区组合均不作猜测。
+1. 用 [`zr_language_follow`](zr-language-review.md) 从适配器读取当前实选状态。`zr_choose_words` 只用于匹配草译。用 `zr_video_caption` 读取当前目录对应的文案和方向。切换或冷启动后必须重新读取。未识别的文字系统没有默认英文。单独的 `zh`、未收录的拉丁字母塞尔维亚语和未列出的中文脚本与地区组合均不作猜测。
 2. [原销售地影响语言选择](https://onlinemanual.nikonimglib.com/zr/zh-cn/09-06-04.html)。要核对各区实际列表、选中项、设置与拍摄页、报错、切回、正常关机和重启保持。草稿数量、模拟器的英语偏好和语言设置接口值都不能证明某一台 ZR 已有全部语种。
 3. [英文设置保存清单](https://onlinemanual.nikonimglib.com/zr/en/09-06-33.html)含语言、视频文件类型、尺寸、画幅和 ISO 等项，[日文清单](https://onlinemanual.nikonimglib.com/zr/ja/09-06-33.html)没有语言项。备份可能包含个人设置。保留原文件名和原件，仅在私有目录内比较。两次文件摘要不同，仍无法确定是哪一个字段变化。
 4. [NX MobileAir](https://nikonimglib.com/nxmoba/onlinehelp/en/10_menu_01.html)列出 ZR 支持导入已保存的设置。该文件是同型号用户菜单设置，不能当作程序、启动机身镜像或恢复包。无需为核对而导入、复位、换区或改写相机。
