@@ -4,12 +4,13 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**目前没有可刷写的 ZR 改版固件，机内 S-Log3 尚未录成。** 已在新版 zr-gui 的 H.265 10 位主片路径接入色彩计算，复编得到相同的模拟器。仍缺独立 MAIN 和匹配机身输入。未启动尼康原生菜单，未生成卡内 MOV。
+**目前没有可刷写的 ZR 改版固件，机内 S-Log3 尚未录成。** 12 月 28 日版 zr-gui 仍依赖独立 MAIN 和匹配机身资料。原版工具在 MAIN 检查时拒绝了本地两份相同的更新包。已为模拟器补充启动输入核对和 H.265 10 位主片测量。未运行改版程序，尚无尼康原生菜单或卡内 MOV 的实测结果。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| zr-gui 12 月 28 日更新 | [MAIN、机身输入与验证顺序](docs/zr-gui-c200-inputs.md) · [上游与文件身份](dev/c200/inputs28/provenance.json) · [第二份补丁](dev/c200/inputs28/zr-gui-inputs.patch) · [静态复核](dev/c200/inputs28/verification.json) |
 | ZR 主片录制 | [H.265 10 位接入与限制](docs/zr-h265-record.md) · [模拟器补丁](dev/c200/record/zr-gui-main10.patch) · [14 位场景](dev/c200/record/scene14.S) · [构建核对](dev/c200/record/build-evidence.json) |
 | Z8 功能向 ZR 移植 | [实现范围与编译](docs/zr-in-camera.md) · [S-Log3](dev/c200/color/zr_log.cpp) · [裁切与反挤压](dev/c200/capture/zr_frame.cpp) · [预拍](dev/c200/capture/zr_preroll.cpp) · [监看 LUT 对照](dev/c200/color/preview-check.tsv) |
 | 11 月 28 日登记表与 MAIN | [采表时间能确定什么](docs/zr-inventory-sources.md) · [14 行对照](evidence-c110/registry-dates.tsv) · [提交、时刻和核对范围](evidence-c110/registry-timeline.json) |

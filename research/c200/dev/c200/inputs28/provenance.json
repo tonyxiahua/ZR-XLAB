@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-12-29",
+  "repository": "kaconAh/zr-gui",
+  "head": "56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda",
+  "parent_of_first_zr_gui_revision": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+  "scope": "main and all ancestors reachable from its observed tip. No inference about private or deleted material.",
+  "revisions": [
+    {
+      "commit": "4fe4c789905744196f6d0845e966e6e23e1db326",
+      "committed_utc": "2026-12-15T12:41:16Z"
+    },
+    {
+      "commit": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+      "committed_utc": "2026-12-15T12:47:08Z"
+    },
+    {
+      "commit": "4d9670e4ef159a30d440fd141247d6d85c0040f8",
+      "committed_utc": "2026-12-28T11:23:17Z"
+    },
+    {
+      "commit": "56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda",
+      "committed_utc": "2026-12-28T11:24:39Z"
+    }
+  ],
+  "dec15_to_dec28": {
+    "added": 61,
+    "deleted": 1,
+    "modified": 54,
+    "insertions": 29293,
+    "deletions": 3129
+  },
+  "reachable": {
+    "commits": 16,
+    "trees": 86,
+    "blobs": 623,
+    "max_blob_bytes": 6500384,
+    "max_blob_path": "zrui/scenes/mountains.nz9raw",
+    "standalone_main_sized_blobs": 0,
+    "body_image_sized_blobs": 0,
+    "observed_releases": 0
+  },
+  "identical_files_across_four_revisions": [
+    {
+      "file": "tools/prepare_firmware.py",
+      "blob": "13eb6f00999a9440b6f8f28d6a37c711960f82bc",
+      "sha256": "ccdee65ea27241821de5e3bbb38f607d7d78e58c0d6457fd4e186d53c4fcb883"
+    },
+    {
+      "file": "docs/firmware-files.md",
+      "blob": "ee31f053dcacf9cb5ea656fa178feac5a6228413",
+      "sha256": "34c406e7c570d9bcdf9ef6082c895040f5972f45d691967b22bc7acb38025b85"
+    },
+    {
+      "file": "zrui/presets.json",
+      "blob": "e7098b82de4e898fdba51693b9409faac996027c",
+      "sha256": "be8b2d7c5939b13fe593635e210f65b655e1a22558062c2a35ed2125dc194dd2"
+    },
+    {
+      "file": "tests/live_rec_start.py",
+      "blob": "3dfac1a4a4a74d063ce0767f357e667d1d9d08cc",
+      "sha256": "26a9cb5ade041549337ca97c640983f0e0a12fd4af500f3982400467cf44bd45"
+    },
+    {
+      "file": "tests/live_short_rec.py",
+      "blob": "047a9a2cca391e2d9649cc1fd004444271c4aff4",
+      "sha256": "b6f19f7a5676abff6832907f3d4b99450d962af16807be6ea023ad70074d382d"
+    },
+    {
+      "file": "tests/launch-fixture.json",
+      "blob": "e1666354920d1769d7fe7d76182278c8c5d2e16a",
+      "sha256": "3111c76cfbbc780d3923ec52a22b1d7a9dbc7dfb186d4c58d39b5911cf5fbf9a"
+    }
+  ],
+  "reference_main": {
+    "bytes": 89067221,
+    "sha256": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+    "zr_xlab": {
+      "commit": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+      "source": "docs/zr-qemu-c200-inputs.md#L32-L35",
+      "name": "eg2210_0200i0.b"
+    },
+    "gui_example": "main-c200.bin",
+    "name_hits_for_eg2210_in_gui_history": 0,
+    "airdrop_metadata_only": {
+      "repository": "kaconAh/zr-airdrop",
+      "source": "BUILD.md#L5-L15",
+      "name": "zr-c200-main.bin",
+      "same_stock_sha256": true,
+      "observed_commits": [
+        {
+          "commit": "a8cefaffd859432387c9d1de49768a1a6f9bb577",
+          "created_utc": "2026-12-28T09:46:37Z"
+        },
+        {
+          "commit": "59548f2c22db7ca12cb0c7918e92a7ac5ad0c055",
+          "created_utc": "2026-12-28T11:19:39Z"
+        }
+      ]
+    },
+    "unverified_example_name": "main_en.bin",
+    "unverified_example_source": "tests/live_rec_start.py#L5-L6"
+  },
+  "fixture": {
+    "source": "tests/launch-fixture.json",
+    "kernel": "/main.bin",
+    "loader_count": 0,
+    "boot_evidence": false
+  },
+  "stock_package_check": {
+    "source": "tools/prepare_firmware.py#L141-L165",
+    "interpreter": "CPython 3.12.13",
+    "file": "ZR__0200.bin",
+    "bytes": 118069856,
+    "sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+    "copies": 2,
+    "unique_digests": 1,
+    "stock_upstream_utility_unmodified": true,
+    "exit_codes": [
+      2,
+      2
+    ],
+    "stage": "main_check",
+    "body_path_absent_and_not_read": true,
+    "output_created": false,
+    "inputs_unchanged": true,
+    "authenticity_not_assessed": true
+  },
+  "prepared_layout": {
+    "origin": "tools/prepare_firmware.py#L88-L138",
+    "source_body_bytes": 268435456,
+    "rom_bytes": 7995648,
+    "external_main": true,
+    "contains_original_body_image": false,
+    "roms": [
+      {
+        "line": 102,
+        "name": "device-parameters.bin",
+        "source": "camera",
+        "input_check": "length_and_marker",
+        "output_bytes": 1265664
+      },
+      {
+        "line": 103,
+        "name": "resource-13.bin",
+        "source": "camera",
+        "input_check": "length_and_marker",
+        "output_bytes": 131072
+      },
+      {
+        "line": 104,
+        "name": "resource-09.bin",
+        "source": "stock_MAIN",
+        "input_check": "length_and_marker",
+        "output_bytes": 131072
+      },
+      {
+        "line": 105,
+        "name": "resource-56.bin",
+        "source": "camera",
+        "input_check": "length_and_marker",
+        "output_bytes": 786432
+      },
+      {
+        "line": 106,
+        "name": "resource-64.bin",
+        "source": "model",
+        "input_check": "generated",
+        "output_bytes": 45056
+      },
+      {
+        "line": 107,
+        "name": "resource-62.bin",
+        "source": "model",
+        "input_check": "generated",
+        "output_bytes": 2097152
+      },
+      {
+        "line": 108,
+        "name": "resource-5a.bin",
+        "source": "camera",
+        "input_check": "length_only",
+        "output_bytes": 917504
+      },
+      {
+        "line": 109,
+        "name": "resource-50.bin",
+        "source": "model",
+        "input_check": "generated",
+        "output_bytes": 131072
+      },
+      {
+        "line": 110,
+        "name": "resource-0c.bin",
+        "source": "camera",
+        "input_check": "length_only",
+        "output_bytes": 2490368
+      },
+      {
+        "line": 111,
+        "name": "resource-43.bin",
+        "source": "camera",
+        "input_check": "length_and_marker",
+        "output_bytes": 256
+      }
+    ],
+    "scene": {
+      "name": "bars.raw",
+      "bytes": 48320544,
+      "source": "model"
+    },
+    "record": "launch.json",
+    "minimal_boot_set_established": false
+  },
+  "scoped_zip_inventory": {
+    "archives_counting_copies": 43,
+    "entries_including_directories": 5706,
+    "main_or_body_size_matches": 0,
+    "relevant_input_name_matches": 0,
+    "nested_archives_examined": false
+  },
+  "upstream_images": {
+    "first_commit": "4fe4c789905744196f6d0845e966e6e23e1db326",
+    "unchanged_at_head": true,
+    "menu": "docs/images/menu.png",
+    "recording": "docs/images/recording.png",
+    "visible_format": "R3D NE, 6K 59.94, Log3G10",
+    "version_page_visible": false,
+    "local_session": false
+  }
+}

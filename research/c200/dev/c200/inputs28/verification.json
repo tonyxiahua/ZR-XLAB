@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-12-29",
+  "scope": "host source checks only, no runtime or device approval",
+  "base": {
+    "repository": "kaconAh/zr-gui",
+    "commit": "56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda",
+    "first_patch_sha256": "2f3b736a329c59e4d72418cd7a5f8339e90e62a18beb34987af4d3f6cb6f3785",
+    "second_patch_sha256": "a75bb9c2e2db7253276d31185ad7dcada52e4b0dde494fe76548627e15058884"
+  },
+  "replay": {
+    "fresh_tree": true,
+    "patches_applied": 2,
+    "whitespace_errors": 0,
+    "files_identical_to_edited_sources": true,
+    "final_source_sha256": {
+      "tests/live_short_rec.py": "b32bb2ea59fa0c0c22a5fdd8adcef71b11d093932e84f8fb585a0ff6e12bd808",
+      "tools/prepare_firmware.py": "9b7b32009effc23da6326cdfe6929dba18dfbafe52eb38f49d7343f6eadaaee9",
+      "zrui/c200_inputs.py": "f4a11735f209e5d593a7a1448a8eaf498438d3f57bcf85b4fa668ec1b2baa9fa",
+      "zrui/main10_evidence.py": "d6c47ac8297756cd296bdaa1555b4f7cf29684bc7c1eac156b9b0473f19f3c81",
+      "zrui/server.py": "817fab56c22406eaf43b559a314e578aa156890ff435d418e0a61b254100453e"
+    },
+    "resource_names_destinations_and_lengths_compared": 10,
+    "previous_qemu_source_files_matched": 131,
+    "previous_host_executable_sha256": "04f2ba2071178343ec4c49fbfdd8aca44eb1d64aa7e6099ebd5d5dc9e571c93c",
+    "reference_scene_sha256": "667fca86f9939918a7356fd0baf649da9eb44a031e1a9644485b4d987a026fb3",
+    "relinked_host": false
+  },
+  "static": {
+    "cpython": "3.12.13",
+    "py_compile_files": 28,
+    "ruff_version": "0.17.8",
+    "ruff_rules": "F,E4,E9,B,PLE",
+    "ty_version": "1.5.0",
+    "files_without_diagnostics": [
+      "tests/live_short_rec.py",
+      "tools/prepare_firmware.py",
+      "zrui/c200_inputs.py",
+      "zrui/main10_evidence.py"
+    ],
+    "server_py": {
+      "baseline": "same GUI revision with first patch",
+      "unchanged_ruff_diagnostics": 2,
+      "unchanged_ty_diagnostics": 25,
+      "compared_ignoring_location": true
+    }
+  },
+  "observed": {
+    "original_preparer_rejected_stock_updater": true,
+    "standalone_main_available": false,
+    "matching_body_inputs_available": false
+  },
+  "not_run": [
+    "modified preparation tool and input checks",
+    "custom tests or guest",
+    "emulator",
+    "native menu, version and language round trip",
+    "HEVC Main 10 or S-Log3 capture",
+    "MOV sample analysis",
+    "in-camera playback",
+    "camera write or recovery"
+  ]
+}

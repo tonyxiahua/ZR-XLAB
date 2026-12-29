@@ -1,0 +1,641 @@
+diff --git a/tests/live_short_rec.py b/tests/live_short_rec.py
+index 047a9a2cca391e2d9649cc1fd004444271c4aff4..072bb46f0164e2d97821afaf27e4e21dc1ed06e6 100644
+--- a/tests/live_short_rec.py
++++ b/tests/live_short_rec.py
+@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
+ PRESETS = {
+     "r3d-6k": ("r3d-6k", 59.94), "nraw": ("nraw", 59.94), "h265": ("h265", 29.97),
+     "h265-5k4-25p": ("h265-5k4-25p", 25),
++    "h265-main10": ("h265-main10", None),  # file type only, no frame rate change
+ }
+ MASTERS = (".R3D", ".NEV", ".MOV")
+ RAW = (".R3D", ".NEV")
+@@ -218,6 +219,13 @@ def start(args, directory):
+     if args.direct:
+         env["ZRUI_DIRECT_VIDEO"] = "1"
+     env.update(x.split("=", 1) for x in args.env)
++    if args.main10_check:
++        import main10_evidence as evidence
++        env.update(ZR_XLAB_C200_CHECK="1", ZRUI_SNAPSHOT="0", ZRUI_SCENE=str(args.scene14))
++        if args.prepared_dir:
++            env["ZR_XLAB_C200_DIR"] = str(args.prepared_dir)
++        if args.main10_check == "slog3":
++            env["ZR_XLAB_MAIN10"] = evidence.MODE
+     command = [sys.executable, "-B", "-I", "zrui/server.py", "--port", "0", "--runs-dir", str(directory),
+                "--mode", "video"]
+     if args.preset:
+@@ -245,8 +253,9 @@ def stop(server, qemu_pid):
+
+ def run(args, directory):
+     fps = args.fps or (PRESETS[args.preset][1] if args.preset else None)
+-    report = dict(args={k: str(v) for k, v in vars(args).items()}, cycles=[], clips={}, errors=[],
+-                  qemu_sha256=hashlib.sha256(args.qemu.read_bytes()).hexdigest())
++    report: dict = {"args": {k: str(v) for k, v in vars(args).items()},
++                    "cycles": [], "clips": {}, "errors": [],
++                    "qemu_sha256": hashlib.sha256(args.qemu.read_bytes()).hexdigest()}
+     server, qemu_pid, camera, before = start(args, directory), None, None, None
+     try:
+         end = time.monotonic() + 60
+@@ -267,8 +276,20 @@ def run(args, directory):
+             return (s["state"] == "running" and s["mode_selector"] == "video" and s["seq"] > 15 and
+                     ((args.direct and not args.preset) or preset.get("state") == "done"))
+         camera.wait("VIDEO live view with the preset", live_view, args.boot_limit, .5)
+-        kernel = re.search(r"-kernel (\S+)", camera.status()["cmdline"])
+-        report["kernel"] = kernel and kernel.group(1)
++        if args.main10_check:
++            import main10_evidence as evidence
++            camera.wait("cold-boot identity", lambda: camera.status().get("identity", {}).get("main_sha256"),
++                        args.limit)
++            status = camera.status()
++            if type(qemu_pid) is not int or qemu_pid <= 1 or status.get("pid") != qemu_pid:
++                raise ValueError("No stable QEMU pid for the selected preset")
++            done = status["preset"]
++            if done.get("name") != "h265-main10" or (done.get("result") or {}).get("xlab_codec") != 3:
++                raise ValueError("Main10 was not read back after the native menu closed")
++            report["main10"] = evidence.session(directory, qemu_pid, args, report["qemu_sha256"])
++            report["kernel"] = report["main10"]["kernel"]
++        else:
++            report["kernel"] = (camera.status().get("identity") or {}).get("main_path")
+         print(f"  qemu {args.qemu} {report['qemu_sha256'][:12]}\n  kernel {report['kernel']}, start {'direct VIDEO' if args.direct else 'PHOTO -> VIDEO menu'}", flush=True)
+         if args.photo_first:
+             for mode in ("photo", "video"):
+@@ -277,6 +298,8 @@ def run(args, directory):
+                 camera.wait(f"{mode} live view", camera.rec("ready"), args.limit)
+         before = set(camera.clips())
+         for number in range(1, args.cycles + 1):
++            if args.main10_check and camera.status().get("pid") != qemu_pid:
++                raise ValueError("Guest restarted before REC")
+             report["cycles"].append(cycle(camera, number, args))
+
+         def written():
+@@ -306,6 +329,11 @@ def run(args, directory):
+             if len(good) != args.cycles:
+                 report["errors"].append(f"{len(good)} encoder sessions closed with opt=e3, EOS and DESTROY, "
+                                         f"expected {args.cycles}")
++        if args.main10_check and not report["errors"]:
++            try:
++                evidence.finish(directory, log, args, report)
++            except (KeyError, ValueError, OSError, RuntimeError, subprocess.SubprocessError) as error:
++                report["errors"].append(f"Main10 measurement: {type(error).__name__}: {error}")
+     return report
+
+
+@@ -327,7 +355,10 @@ def main():
+     p.add_argument("--qemu", type=Path, default=os.environ.get("ZR_QEMU_BINARY") or
+                    ROOT / ".local/build/build/qemu-system-aarch64")
+     p.add_argument("--run-record", type=Path, help="launch record (default: the one server.py finds)")
+-    p.add_argument("--preset", choices=[*PRESETS, ""], default="r3d-6k", help="'' = format of the firmware")
++    p.add_argument("--preset", choices=[*PRESETS, ""], help="default r3d-6k, or h265-main10 for measurements")
++    p.add_argument("--main10-check", choices=("reference", "slog3"), help="paired cold boots after native menu verification")
++    p.add_argument("--scene14", type=Path, help="unchanged scene14.nz9raw for both runs")
++    p.add_argument("--prepared-dir", type=Path, help="relocated private C2.00 files for --main10-check")
+     p.add_argument("--fps", type=float, help="expected frame rate (default: of the preset)")
+     p.add_argument("--cycles", type=int, default=3)
+     p.add_argument("--hold", type=float, default=0, help="guest seconds between rec=recording and STOP")
+@@ -341,9 +372,34 @@ def main():
+     p.add_argument("--limit", type=float, default=300, help="host seconds for one step")
+     p.add_argument("--boot-limit", type=float, default=1200, help="host seconds for boot and preset")
+     args = p.parse_args()
+-    for name in ("main", "card", "qemu", "run_record"):
++    if args.preset is None:
++        args.preset = "h265-main10" if args.main10_check else "r3d-6k"
++    if not args.main10_check and (args.scene14 or args.prepared_dir):
++        p.error("--scene14 and --prepared-dir require --main10-check")
++    for name in ("main", "card", "qemu", "run_record", "scene14", "prepared_dir"):
+         if getattr(args, name):
+             setattr(args, name, Path(getattr(args, name)).resolve(strict=True))
++    if args.main10_check:
++        import shutil
++        sys.path.insert(0, str(ROOT / "zrui"))
++        import c200_inputs
++        import main10_evidence as evidence
++        if not __debug__ or args.cycles < 1 or args.direct or args.env or args.preset != "h265-main10":
++            p.error("Measurements require ordinary Python, sequential boot, h265-main10, positive cycles and no --env")
++        if Path(f"{args.card}.unwritten").exists():
++            p.error("Use a closed, fully written virtual card")
++        if not args.scene14 or not args.card.is_file():
++            p.error("Supply a private virtual card image and --scene14")
++        if not all(shutil.which(tool) for tool in ("ffmpeg", "ffprobe")):
++            p.error("ffmpeg and ffprobe are needed for native sample measurements")
++        args.run_record = args.run_record or ROOT / "firmware/launch.json"
++        try:
++            evidence.chart_check(args.scene14)
++            _, inputs = c200_inputs.bundle(args.run_record, args.main, args.prepared_dir)
++        except (OSError, ValueError) as error:
++            p.error(str(error))
++        args.bundle_sha256 = inputs["bundle_sha256"]
++        args.keep_card = True
+     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))   # runs the cleanup
+     args.runs.mkdir(parents=True, exist_ok=True)
+     directory = Path(tempfile.mkdtemp(prefix="sr.", dir=args.runs)).resolve()
+@@ -359,7 +415,10 @@ def main():
+     show(report)
+     for error in report["errors"]:
+         print(f"  error: {error}")
+-    print("FAIL" if report["errors"] else "PASS", flush=True)
++    if args.main10_check and not report["errors"]:
++        print("Main10 measurements collected. S-Log3 and playback verdict pending review.", flush=True)
++    else:
++        print("FAIL" if report["errors"] else "PASS", flush=True)
+     return 1 if report["errors"] else 0
+
+
+diff --git a/tools/prepare_firmware.py b/tools/prepare_firmware.py
+index 13eb6f00999a9440b6f8f28d6a37c711960f82bc..a8d16a5bb9004978e81eb2c248f5349b9eab8667 100644
+--- a/tools/prepare_firmware.py
++++ b/tools/prepare_firmware.py
+@@ -161,8 +161,14 @@ def main() -> int:
+     out.mkdir(parents=True, exist_ok=True)
+     for name, _, data in roms:
+         (out / name).write_bytes(data)
+-    (out / "bars.raw").write_bytes(color_bars())
+-    (out / "launch.json").write_text(json.dumps({"command": command(out, main_path, roms)}, indent=1) + "\n")
++    bars = color_bars()
++    (out / "bars.raw").write_bytes(bars)
++    # Local consistency only. Never distribute this receipt or the device data.
++    hashes = {name: hashlib.sha256(data).hexdigest() for name, _, data in roms}
++    hashes["bars.raw"] = hashlib.sha256(bars).hexdigest()
++    record = {"command": command(out, main_path, roms),
++              "xlab_inputs": {"schema": 1, "main": MAIN_SHA256, "files": hashes}}
++    (out / "launch.json").write_text(json.dumps(record, indent=1) + "\n")
+     print(f"Ready: {out / 'launch.json'}")
+     return 0
+
+diff --git a/zrui/c200_inputs.py b/zrui/c200_inputs.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..51219a623b24fbcb81e398dd68d5e3619b094840
+--- /dev/null
++++ b/zrui/c200_inputs.py
+@@ -0,0 +1,141 @@
++# SPDX-License-Identifier: GPL-2.0-or-later
++"""Read-only stock C2.00 input checks for the December 28 zr-gui layout.
++
++Never execute a saved command. No card, dump, output file or guest is opened
++by the standalone check. Hashes in launch.json / identity.json stay private.
++"""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import sys
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "zrui"))
++import identity  # noqa: E402 - standalone -I removes the script directory
++import startup_inputs  # noqa: E402
++sys.path.insert(0, str(ROOT / "tools"))
++try:
++    import prepare_firmware as layout
++finally:
++    sys.path.pop(0)
++    sys.path.pop(0)
++
++# Names, virtual loader destinations and final lengths from resources().
++# Neither the source camera nor its data is reconstructed by this table.
++ROMS = (
++    ("device-parameters.bin", 0x47E80000, 1265664),
++    ("resource-13.bin", 0x46DE0000, 131072),
++    ("resource-09.bin", 0x46580000, 131072),
++    ("resource-56.bin", 0x47040000, 786432),
++    ("resource-64.bin", 0x47FB5000, 45056),
++    ("resource-62.bin", 0x47C80000, 2097152),
++    ("resource-5a.bin", 0x472A0000, 917504),
++    ("resource-50.bin", 0x46F20000, 131072),
++    ("resource-0c.bin", 0x465E0000, 2490368),
++    ("resource-43.bin", 0x46E00100, 256),
++)
++FILES = {name: size for name, _, size in ROMS}
++FILES["bars.raw"] = 32 + 6016 * 4016 * 2
++
++
++def stock(main: Path) -> None:
++    if not main.is_file() or main.stat().st_size != layout.MAIN_SIZE:
++        raise ValueError("Expected the standalone 89,067,221-byte C2.00 MAIN, not an update package")
++    row = identity.check_main(str(main))
++    if row["sha256"] != layout.MAIN_SHA256 or row["known_as"] != "stock C2.00":
++        raise ValueError("Stock C2.00 MAIN SHA-256 mismatch")
++    receipt = row["sidecars"].get(".rec.json")
++    if row["mismatch"] or (receipt is not None and receipt.get("main_sha256") != row["sha256"]):
++        raise ValueError("Check the selected MAIN and its optional .rec.json / .osd.json")
++
++
++def fingerprint(directory: Path) -> dict:
++    hashes = {}
++    for name, size in FILES.items():
++        path = directory / name
++        if not path.is_file() or path.stat().st_size != size:
++            raise ValueError(f"Missing or wrong length: {name} ({size} bytes expected)")
++        hashes[name] = startup_inputs.sha256(path)
++    return hashes
++
++
++def group_digest(hashes: dict) -> str:
++    return hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
++
++
++def bundle(record: Path, main: Path | None = None, directory: Path | None = None):
++    """Recognize the upstream vector first, then regenerate only the local paths."""
++    if not record.is_file():
++        raise ValueError("Missing prepared launch.json")
++    raw = json.loads(record.read_bytes())
++    args = raw.get("command") if isinstance(raw, dict) else None
++    if not isinstance(args, list) or not all(isinstance(x, str) for x in args):
++        raise ValueError("Need launch.json with command[], not a recording or identity report")
++    if args.count("-kernel") != 1 or args[-1] == "-kernel":
++        raise ValueError("One -kernel is required")
++    original = Path(args[args.index("-kernel") + 1])
++    bars = Path(identity.machine_flags(args).get("statistics-raw", ""))
++    if not original.is_absolute() or not bars.is_absolute() or args != layout.command(bars.parent, original, ROMS):
++        raise ValueError("Expected a complete unmodified December 28 C2.00 launch layout")
++    main = (main or original).resolve()
++    root = (directory or bars.parent).resolve()
++    if "," in str(main) or "," in str(root):
++        raise ValueError("QEMU input paths cannot contain commas")
++    stock(main)
++    hashes = fingerprint(root)
++    binding = "legacy-unbound"
++    if "xlab_inputs" in raw:
++        if raw["xlab_inputs"] != {"schema": 1, "main": layout.MAIN_SHA256, "files": hashes}:
++            raise ValueError("Prepared inputs do not match the local receipt")
++        binding = "matches-local-receipt"
++    # Group identical inputs across private A/B runs without serializing paths.
++    group = group_digest(hashes)
++    return layout.command(root, main, ROMS), {
++        "binding": binding, "roms": len(ROMS), "bundle_sha256": group,
++        "body_origin": "not-established", "main_sha256": layout.MAIN_SHA256,
++    }
++
++
++def recheck(argv: list[str], report: dict, expected: dict) -> None:
++    """Cross-check the actual options supplied by the server after rewriting."""
++    root = Path(identity.machine_flags(argv).get("statistics-raw", "")).parent
++    canonical = layout.command(root, Path(report["main"]["path"]), ROMS)
++    loaders = [arg for arg in argv if arg.startswith("loader,")]
++    if (report["main"]["sha256"] != expected["main_sha256"]
++            or loaders != [arg for arg in canonical if arg.startswith("loader,")]
++            or identity.machine_flags(argv).get("statistics-raw") != str(root / "bars.raw")):
++        report["mismatch"].append("C2.00 MAIN or loader selection changed before exec")
++    elif group_digest(fingerprint(root)) != expected["bundle_sha256"]:
++        report["mismatch"].append("Prepared C2.00 files changed before identity collection")
++    if expected["binding"] == "legacy-unbound":
++        report["unproven"].append("Legacy launch.json has no preparation receipt")
++    report["xlab_inputs"] = expected
++    identity.grade(report)
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--record", type=Path, help="original prepared launch.json")
++    parser.add_argument("--main", type=Path, help="standalone stock C2.00 MAIN")
++    parser.add_argument("--directory", type=Path, help="relocated private files, including bars.raw")
++    options = parser.parse_args()
++    if not options.record and (not options.main or options.directory):
++        parser.error("Supply --main alone or --record with optional --main and --directory")
++    try:
++        if options.record:
++            _, info = bundle(options.record, options.main, options.directory)
++            print("Stock MAIN, ten loaders and bars.raw:", info["binding"])
++            print("Camera provenance and boot remain unverified.")
++        else:
++            stock(options.main.resolve())
++            print("Stock C2.00 MAIN recognized. Camera inputs and boot not checked.")
++    except OSError as e:
++        parser.error(f"Local input unavailable (errno {e.errno})")
++    except ValueError as e:
++        parser.error(str(e))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/zrui/main10_evidence.py b/zrui/main10_evidence.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d72493706ee3084bb456fd27d6b97c56d6863a4b
+--- /dev/null
++++ b/zrui/main10_evidence.py
+@@ -0,0 +1,191 @@
++# SPDX-License-Identifier: GPL-2.0-or-later
++"""Read only new MOV masters on a closed zr-gui card clone.
++
++The decoder supplies native planar samples to memory. No LUT, transfer
++conversion, rescaling, retagging or derived movie is part of this check.
++"""
++import hashlib
++from itertools import pairwise
++import json
++import os
++from pathlib import Path
++import re
++import shutil
++from statistics import median
++import subprocess
++import sys
++import tempfile
++
++import clip_meta
++
++CHART_SHA256 = "667fca86f9939918a7356fd0baf649da9eb44a031e1a9644485b4d987a026fb3"
++MODE = "slog3-linear-srgb14"
++GREY_Y = [95, 171, 347, 420, 496, 573, 598, 610]
++COLOUR = [(384, 446, 624), (540, 430, 461), (406, 611, 479), (577, 527, 459),
++          (489, 569, 567), (580, 422, 524), (95, 512, 512), (610, 512, 512)]
++RAM = re.compile(r"XLAB_MAIN10 RAM seq=(\d+) pts=(\d+) visible=(\d+)x(\d+) crc=[\da-f]{8} "
++                 r"y_low2=(\d+),(\d+),(\d+),(\d+) bytes=(\d+) nal=\d+")
++
++
++def chart_check(path: Path) -> None:
++    if not path.is_file() or path.stat().st_size != 4718624:
++        raise ValueError("Select the 2048 x 1152 linear RGGB14 scene14.nz9raw")
++    with path.open("rb") as f:
++        if hashlib.file_digest(f, "sha256").hexdigest() != CHART_SHA256:
++            raise ValueError("Not the published scene14 reference")
++
++
++def measure(frame: bytes, width: int, height: int) -> dict:
++    if (sys.byteorder != "little" or len(frame) != width * height * 3 or
++            width * 9 != height * 16 or min(width, height) < 576 or (width | height) & 1):
++        raise ValueError("Need native planar 10-bit 4:2:0, full-frame 16:9 chart on little-endian host")
++    data = memoryview(frame).cast("H")
++    n = width * height
++    planes = ((0, width, height), (n, width // 2, height // 2), (5 * n // 4, width // 2, height // 2))
++
++    def centre(x, y, plane=0):
++        offset, w, h = planes[plane]
++        base = offset + (y * h // 1152) * w + x * w // 2048
++        return median(data[base + j * w + i] for j in range(-2, 3) for i in range(-2, 3))
++
++    ramp = [centre(32 + 64 * (i % 32), 24 + 48 * (i // 32)) for i in range(512)]
++    rows = [[[centre(128 + 256 * x, y, p) for p in range(3)] for x in range(8)] for y in (864, 1056)]
++    err = [abs(v - 96 - i) for i, v in enumerate(ramp)]
++    return {
++        "registration": "assumes unshifted, uncropped linear scene14, inspect LCD and frame",
++        "ramp_y": ramp, "distinct_y": len(set(ramp)),
++        "ramp_low2": [sum((v & 3) == k for v in ramp) for k in range(4)],
++        "ramp_mae": sum(err) / len(err), "ramp_max_error": max(err),
++        "grey_ycbcr": rows[0], "colour_ycbcr": rows[1],
++        "grey_delta_y": [a[0] - b for a, b in zip(rows[0], GREY_Y, strict=True)],
++        "colour_delta_ycbcr": [[a - b for a, b in zip(cell, ref, strict=True)]
++                              for cell, ref in zip(rows[1], COLOUR, strict=True)],
++    }
++
++
++def decode(movie: Path, clip: dict) -> dict:
++    """Read every video PTS and format, sample the middle presentation frame."""
++    columns = ("stream=codec_name,profile,pix_fmt,codec_tag_string,width,height,time_base,"
++               "color_range,color_space,color_transfer,color_primaries:frame=pts,pix_fmt,width,height")
++    probe = subprocess.run(["ffprobe", "-v", "error", "-protocol_whitelist", "file", "-select_streams",
++                            "v:0", "-show_frames", "-show_streams", "-show_entries", columns,
++                            "-of", "json", str(movie)], check=True, capture_output=True, timeout=600)
++    if probe.stderr:
++        raise ValueError("ffprobe reported errors while reading the original MOV")
++    meta = json.loads(probe.stdout)
++    stream, = meta["streams"]
++    frames = meta["frames"]
++    pix = "yuv420p10le"
++    if (stream["codec_name"], stream["profile"], stream["pix_fmt"]) != ("hevc", "Main 10", pix):
++        raise ValueError("Actual master is not the expected HEVC Main 10 / yuv420p10le")
++    w, h = stream["width"], stream["height"]
++    if (w, h) != (clip["width"], clip["height"]) or not (0 < w <= 8192 and 0 < h <= 4320):
++        raise ValueError("Unexpected or inconsistent visible frame geometry")
++    if not frames or len(frames) != clip["frames"] or any(
++            (f["pix_fmt"], f["width"], f["height"]) != (pix, w, h) for f in frames):
++        raise ValueError("Decoded frame count, dimensions or depth disagree with the card")
++    pts = [int(f["pts"]) for f in frames]
++    if any(b <= a for a, b in pairwise(pts)):
++        raise ValueError("Non-increasing presentation timestamps")
++    middle = len(pts) // 2
++    # A leading + forbids automatic pixel-format conversion even on fallback.
++    frame = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-noautorotate",
++                            "-protocol_whitelist", "file", "-i", str(movie), "-map", "0:v:0",
++                            "-vf", f"select=eq(n\\,{middle})", "-fps_mode", "passthrough", "-frames:v", "1",
++                            "-pix_fmt", "+" + pix, "-f", "rawvideo", "pipe:1"],
++                           check=True, capture_output=True, timeout=600)
++    if frame.stderr:
++        raise ValueError("Native sample read reported errors")
++    return {"stream": stream, "pts": pts, "sample_index": middle, "chart": measure(frame.stdout, w, h)}
++
++
++def read_masters(directory: Path, clips: dict, cycles: int) -> dict:
++    """Make a temporary byte copy for seekable demuxing. Keep the APFS clone."""
++    image = directory / "cfexpress-card.raw"
++    if Path(f"{image}.unwritten").exists():
++        raise ValueError("The virtual card still has unwritten data")
++    if not image.is_file() or image.is_symlink():
++        raise ValueError("Expected the run's own regular virtual card clone")
++    masters = {path: c for path, c in clips.items() if Path(path).suffix.upper() in (".R3D", ".NEV", ".MOV")}
++    if len(masters) != cycles or any(Path(path).suffix.upper() != ".MOV" for path in masters):
++        raise ValueError("Expected one new MOV master per REC cycle")
++    stamp = clip_meta.card_identity(image.stat())
++    result = {}
++    with clip_meta.Card(image) as card:
++        for name, clip in sorted(masters.items()):
++            entry, = [e for e in card.entries if not e["directory"] and e["path"] == name]
++            src = card.open(entry)
++            if not clip["complete"] or src.size != src.valid or src.size != clip["bytes"] or src.size <= 0:
++                raise ValueError("Incomplete or inconsistent MOV on the closed card")
++            if shutil.disk_usage(directory).free < src.size + (64 << 20):
++                raise ValueError("Insufficient space for a private byte copy of one MOV")
++            digest = hashlib.sha256()
++            with tempfile.NamedTemporaryFile(dir=directory, suffix=".mov") as tmp:
++                for pos in range(0, src.size, 1 << 20):
++                    chunk = src.read_at(pos, min(1 << 20, src.size - pos))
++                    digest.update(chunk)
++                    tmp.write(chunk)
++                tmp.flush()
++                if tmp.tell() != src.size:
++                    raise ValueError("Short MOV copy")
++                result[name] = {"sha256": digest.hexdigest(), **decode(Path(tmp.name), clip)}
++        if any(clip_meta.card_identity(s) != stamp for s in (os.fstat(card.f.fileno()), image.stat())):
++            raise ValueError("Card changed during measurement")
++    return result
++
++
++def session(directory: Path, pid: int, args, binary_sha256: str) -> dict:
++    # One fresh directory per invocation. Refuse to merge restarts or to infer
++    # the kernel path by splitting a whitespace-joined command line.
++    identity_file, = directory.glob("zr-*/identity.json")
++    report = json.loads(identity_file.read_bytes())
++    inputs = report["xlab_inputs"]
++    chart_check(args.scene14)
++    if (report["pid"] != pid or report["status"] == "mismatch" or report["mismatch"]
++            or report["qemu"]["sha256"] != binary_sha256
++            or report["main"]["known_as"] != "stock C2.00"
++            or inputs["bundle_sha256"] != args.bundle_sha256
++            or report["effective"]["boot"] != "sequential"
++            or report["effective"]["scene"] != f"file:{args.scene14}"
++            or report["environment"].get("ZR_XLAB_MAIN10") != (MODE if args.main10_check == "slog3" else None)):
++        raise ValueError("Wrong session, emulator, prepared inputs, chart or recording mode")
++    return {"pid": pid, "kernel": report["main"]["path"], "inputs": inputs,
++            "identity": report["status"], "unproven": report["unproven"],
++            "chart_sha256": CHART_SHA256, "mode": args.main10_check,
++            "scope": "Diagnostics only. Inspect registration, exposure, playback and native menu separately."}
++
++
++def finish(directory: Path, log: str, args, report: dict) -> None:
++    check = report["main10"]
++    try:
++        os.kill(check["pid"], 0)
++    except ProcessLookupError:
++        pass
++    else:
++        raise ValueError("Camera process still exists, refusing to inspect its card")
++    log_file, = directory.glob("zr-*/qemu.log")
++    if not (log_file.parent / "identity.json").is_file():
++        raise ValueError("Missing identity for the QEMU log")
++    final = session(directory, check["pid"], args, report["qemu_sha256"])
++    if any(check[key] != final[key] for key in ("pid", "kernel", "inputs", "chart_sha256", "mode")):
++        raise ValueError("Session identity changed during REC")
++    check.update(final)  # timing evidence can arrive after the first identity report
++    matches = RAM.findall(log)
++    check["ram_frames"] = len(matches)
++    if log.count("XLAB_MAIN10 RAM") != len(matches):
++        raise ValueError("Partial Main10 RAM diagnostics")
++    if bool(matches) != (args.main10_check == "slog3"):
++        raise ValueError("RAM results disagree with the selected experiment")
++    if matches and len(matches) < args.cycles:
++        raise ValueError("Fewer RAM results than recorded clips")
++    for fields in matches:
++        _, _, w, h, a, b, c, d, size = map(int, fields)
++        if not w or not h or a + b + c + d != w * h or not size:
++            raise ValueError("Invalid visible luma count or empty bitstream")
++    check["masters"] = read_masters(directory, report["clips"], args.cycles)
++    if matches:
++        sizes = {(int(m[2]), int(m[3])) for m in matches}
++        mov = {(m["stream"]["width"], m["stream"]["height"]) for m in check["masters"].values()}
++        if sizes != mov:
++            raise ValueError("Visible dimensions differ between RAM and the MOV masters")
++    check["ram_vs_mov"] = "aggregate consistency only, no per-picture correspondence established"
+diff --git a/zrui/server.py b/zrui/server.py
+index 73d6d1f1915e349940e82f443beabad421f243e3..d216950d801a6124f212d422d017c09cb0e79005 100755
+--- a/zrui/server.py
++++ b/zrui/server.py
+@@ -103,31 +103,25 @@ def check_firmware(path: Path) -> dict:
+     return {"path": str(path), "bytes": path.stat().st_size, "sha256": digest}
+
+
+-def check_xlab_main10(argv: list[str], caps: frozenset[bytes]) -> None:
+-    """Check the effective -kernel after selection, before creating a card or booting."""
+-    mode = os.environ.get("ZR_XLAB_MAIN10")
+-    if not mode:
+-        return
+-    if mode != "slog3-linear-srgb14" or b"ZR_XLAB_MAIN10" not in caps:
+-        raise ValueError("Select the XLAB Main10 QEMU build and declare slog3-linear-srgb14")
+-    if snapshot.enabled():
+-        raise ValueError("Use a cold boot for XLAB Main10")
+-    if argv.count("-kernel") != 1 or argv[-1] == "-kernel":
+-        raise ValueError("Expected one C2.00 MAIN selected by the launch record")
+-    main = Path(argv[argv.index("-kernel") + 1])
+-    if not main.is_file() or main.stat().st_size != C200_MAIN_SIZE:
+-        raise ValueError("Need the standalone C2.00 MAIN (89,067,221 bytes). The updater cannot boot.")
+-    if identity.STOCK.get(check_firmware(main)["sha256"]) != "stock C2.00":
+-        raise ValueError("The selected MAIN does not match the supported stock C2.00 SHA-256")
+-    # Scope this experiment to the current upstream preparation layout.
+-    # Existence is checked here. Provenance of the camera data is still external.
+-    expected = {"device-parameters.bin"} | {
+-        f"resource-{n}.bin" for n in ("09", "0c", "13", "43", "50", "56", "5a", "62", "64")
+-    }
+-    inputs = [Path(arg.split(",", 2)[1][5:]) for arg in argv if arg.startswith("loader,file=")]
+-    if len(inputs) != len(expected) or {p.name for p in inputs} != expected or any(
+-            not p.is_file() or not p.stat().st_size for p in inputs):
+-        raise ValueError("Expected the ten current zr-gui camera resources from the same authorized setup")
++def stock_check_enabled() -> bool:
++    return bool(os.environ.get("ZR_XLAB_MAIN10") or os.environ.get("ZR_XLAB_C200_DIR")
++                or os.environ.get("ZR_XLAB_C200_CHECK") == "1")
++
++
++def select_inputs(candidate: str | None = None) -> tuple[list[str], dict | None]:
++    """Ordinary launches keep upstream behavior. Stock experiments are cold."""
++    firmware = candidate or boot_firmware()
++    if stock_check_enabled():
++        folder = os.environ.get("ZR_XLAB_C200_DIR")
++        if snapshot.enabled() or os.environ.get("ZRUI_EXTRA_ARGS"):
++            raise ValueError("Use a cold C2.00 boot without extra QEMU arguments")
++        import c200_inputs
++        return c200_inputs.bundle(RUN_RECORD, Path(firmware) if firmware else None,
++                                  Path(folder) if folder else None)
++    argv = startup_inputs.command(RUN_RECORD)
++    if firmware:
++        argv[argv.index("-kernel") + 1] = firmware
++    return argv, None
+
+
+ def boot_firmware() -> str | None:
+@@ -678,13 +672,12 @@ class ZRNativeMachine:
+     def _build_argv(self, run_dir: Path, *, binary: str | None = None) -> tuple[list[str], Path, Path, Path]:
+         if not RUN_RECORD.is_file():
+             raise FileNotFoundError(f"Missing {RUN_RECORD}. See docs/firmware-files.md")
+-        argv = startup_inputs.command(RUN_RECORD)
++        argv, self._xlab_inputs = select_inputs()
+         argv[0] = binary or self.binary
+         caps = startup_inputs.capabilities(argv[0])
+-        firmware = boot_firmware()
+-        if firmware:
+-            argv[argv.index("-kernel") + 1] = firmware
+-        check_xlab_main10(argv, caps)
++        mode = os.environ.get("ZR_XLAB_MAIN10")
++        if mode and (mode != "slog3-linear-srgb14" or b"ZR_XLAB_MAIN10" not in caps):
++            raise ValueError("Select the XLAB Main10 QEMU build and declare slog3-linear-srgb14")
+         try:        # fixed guest addresses are only valid on this MAIN
+             self.c200 = Path(argv[argv.index("-kernel") + 1]).stat().st_size == C200_MAIN_SIZE
+         except (OSError, ValueError):
+@@ -1073,7 +1066,8 @@ class ZRNativeMachine:
+                 self._threads.append(threading.Thread(target=self._run_boot_preset,
+                                                       args=(self.proc,), daemon=True))
+             self._threads.append(threading.Thread(target=self._record_identity,
+-                                                  args=(self.proc, argv, env, self.run_dir), daemon=True))
++                                                  args=(self.proc, argv, env, self.run_dir, self._xlab_inputs),
++                                                  daemon=True))
+             for t in self._threads:
+                 t.start()
+
+@@ -1201,13 +1195,17 @@ class ZRNativeMachine:
+             if self.proc is proc:
+                 self.snapshot = result
+
+-    def _record_identity(self, proc, argv: list[str], env: dict, run_dir: Path) -> None:
++    def _record_identity(self, proc, argv: list[str], env: dict, run_dir: Path,
++                         xlab_inputs: dict | None = None) -> None:
+         """Store what this run really executes. A failure here is reported, never fatal."""
+         try:
+             time.sleep(0.5)       # let the child finish exec and map its libraries
+             report = identity.collect(pid=proc.pid, argv=argv, env=env, source_binary=self.binary,
+                                       card=self.card_path, card_inserted=self.card_inserted,
+                                       sd=self.sd_path, sd_inserted=self.sd_inserted)
++            if xlab_inputs is not None:
++                import c200_inputs
++                c200_inputs.recheck(argv, report, xlab_inputs)
+         except Exception as e:  # noqa: BLE001
+             report = {"schema": 1, "status": "unproven", "mismatch": [], "unproven": [f"identity check failed: {e!r}"]}
+         with self._identity_lock:
+@@ -1394,7 +1392,9 @@ class ZRNativeMachine:
+                 ):
+                     self.ai.run_recipe(presets["no-standby"]["steps"], "no-standby")
+                 res = self.ai.run_preset(name, presets[name]) if name else {}
+-                revived = self._revive_black_liveview(presets, proc)
++                # The generic RAW recovery ends in R3D. Never silently change the
++                # selected master after a successful Main10 preset.
++                revived = "" if name == "h265-main10" else self._revive_black_liveview(presets, proc)
+                 if self._apply_boot_scene(proc):
+                     # Allow queued fixture frames to clear before clients see
+                     # preset completion. Never block boot on a static scene.
+@@ -1402,6 +1402,10 @@ class ZRNativeMachine:
+                         start = self.composed_frames
+                         self.frame_cond.wait_for(lambda: self.proc is not proc or self.composed_frames-start >= 6,
+                                                  min(2., max(0., limit-time.monotonic())))
++                if name == "h265-main10":
++                    if self.ai.expect_codec([3]).get("value") != 3:
++                        raise RuntimeError("C2.00 Main10 codec readback not confirmed")
++                    res = {**res, "xlab_codec": 3}
+                 publish("done", result=res, **({"liveview_revived": revived} if revived else {}))
+         except Exception as e:  # noqa: BLE001 - reported in status
+             # The scene waits only for the selector change, not for the menu steps
+@@ -1587,6 +1591,9 @@ class ZRNativeMachine:
+         with self._transition_lock:
+             if expected is not None:
+                 self.check_generation(expected)
++            if stock_check_enabled():
++                # Reject an incompatible selection before stopping the current guest.
++                select_inputs(found["path"])
+             os.environ["ZRUI_FIRMWARE"] = found["path"]
+             self.restart()
+         return found
