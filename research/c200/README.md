@@ -50,7 +50,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 | 语言巡检 | [原厂保存表](evidence-nov28/guide-tables.json) · [混排识字实测](evidence-nov28/ordered.json) · [逐行核对](dev/c200/d25/language_cycle.py) |
 | 独立 MAIN 的来源 | [完整报告](docs/zr-main-source.md) · [三套公开修订](evidence-main/history.json) · [渠道检查](evidence-main/discovery.json) |
 | QEMU 和 zr-gui 装载 | [六项自写程序对照](evidence-main/span.json) · [十一项输入检查](evidence-main/retry.json) · [核对程序](dev/c200/main_source/verify.py) |
-| 原生菜单准备 | [历史时间线](docs/zr-before-nov29.md) · [八项资源](docs/zr-input-origins.md) · [五项机身参数实验](docs/zr-five-model.md) · [版本页记录复查](docs/zr-d25-boot.md) |
+| 原生菜单准备 | [当前可核对的早期记录](docs/zr-before-nov29.md) · [文件表和发行附件](dev/c200/before/public-lineage.json) · [八项资源](docs/zr-input-origins.md) · [五项机身参数实验](docs/zr-five-model.md) · [版本页记录复查](docs/zr-d25-boot.md) |
 | 语言与机内录像 | [研究范围和验收条件](docs/zr-release-direction.md) · [语言预检](checks/language-preflight.json) · [样片元数据](checks/iso.json) |
 
 多语言 P0 覆盖所有原厂支持语种。尼康[语言说明](https://onlinemanual.nikonimglib.com/zr/zh-cn/09-06-04.html)指出选项因原销售地而异。现有复验涵盖指南文本和图片的判读，机内可选列表、切换和重启保持仍待验证。3∶2 Open Gate、双基础 ISO 切换与锁定、同一次曝光双增益融合、机内 S-Log3 均为后续验证目标。

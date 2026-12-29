@@ -18,13 +18,13 @@
 
 时间上，两条记录也能分开。ZR-XLAB 的原始笔记日期为 11 月 29 日，归档笔记标明 12 月 5 日转换，三个 Git 提交日期均为 12 月 7 日。zr-gui 的固定历史有 14 个提交，10 月 23 日的公共基线之后，12 月 15 日的 [4fe4c78](https://github.com/kaconAh/zr-gui/commit/4fe4c789905744196f6d0845e966e6e23e1db326) 才首次加入 C 2.00 准备工具、说明和前端。其后的公开提交未改变这三份文件。提交日期不能确定作者私下使用什么工具。
 
-另有两条关于作者的公开自述。11 月 27 日，[zr-qemu 的 C 2.00 讨论](https://github.com/WonderLantern/zr-qemu/issues/1#issuecomment-7230221427)里的一名参与者说，当时只能分享更新件外层的核对结果，无法提供独立主程序。12 月 13 日，[同一账号在原项目副本上的请求](https://github.com/fordevelopment6386-star/zr-opengate/pull/1)自述为原作者，称 12 月 7 日的原项目已转为私有，请求下架副本。截至本次查询，请求仍开放。两处账号相同能串起一条时间线，无法证明 11 月 29 日的文件如何制备，或 zr-gui 使用了同一份本地资料。没有取得作者的私有环境。
+另有两条关于作者的公开自述。11 月 27 日，[zr-qemu 的 C 2.00 讨论](https://github.com/WonderLantern/zr-qemu/issues/1#issuecomment-7230221427)里的一名参与者说，当时只能分享更新件外层的核对结果，无法提供独立主程序。12 月 13 日，同一账号在原项目副本上的请求中自述为原作者，称 12 月 7 日的原项目已转为私有，请求下架副本。当时请求处于开放状态。[12 月 29 日复核](zr-before-nov29.md)已无法公开查看该副本，后续状态未知。两处账号相同能串起一条时间线，无法证明 11 月 29 日的文件如何制备，或 zr-gui 使用了同一份本地资料。没有取得作者的私有环境。
 
 鉴于历史仓库的可用性会变化，已把来源核对和模拟器运行拆开。`--public` 对旧档只请求三个提交的元数据和有明确用途的 14 个文件，结果与之前相同。独立重编和五项菜单试验都能从 zr-gui 的声明复算板级配置，不需要下载历史仓库。
 
 从空目录重新取得公开修订，核对了原版程序的读写顺序，并做了 16 组[前端设置对照](https://github.com/kaconAh/zr-gui/blob/fb2815b6c8a584e8e0d8a00fe18af24964ebd915/zrui/server.py#L357-L370)。有无启动清单、有无 `ZRUI_FIRMWARE`，各配合保留、清空、恢复和清空后恢复四种设置。缺清单的 8 组都拒绝组装命令。有清单的 8 组可以组装，哪怕路径下没有 MAIN。[指定新路径](https://github.com/kaconAh/zr-gui/blob/fb2815b6c8a584e8e0d8a00fe18af24964ebd915/zrui/server.py#L629-L638)只改变主程序引用，`ZRUI_FRESH` 和 `ZRUI_NOR_SEED` 只作用于设置记录。没有一组生成 MAIN 或机身项。这 16 组未启动进程。
 
-查到的[项目发行页](https://github.com/tonyxiahua/ZR-XLAB/releases)、[上游发行页](https://github.com/fordevelopment6386-star/zr-opengate/releases)、[zr-gui 发行页](https://github.com/kaconAh/zr-gui/releases)、[尼康开源组件](https://imaging.nikon.com/imaging/oss/en/download/ZR_v2.00.html)和[官方 SDK](https://sdk.nikonimaging.com/information/en/)均未提供可在此加载的授权 C 2.00 MAIN。能复现的是拿到独立 MAIN 之后的准备和加载逻辑。未找到从下载件公开、获授权地产出该独立文件的完整流程。本实验没有绕过固件保护、接入相机、采集机身内存、修改原件、写实体卡或刷写。
+历史核对中的[项目发行页](https://github.com/tonyxiahua/ZR-XLAB/releases)、当时的上游发行页、[zr-gui 发行页](https://github.com/kaconAh/zr-gui/releases)、[尼康开源组件](https://imaging.nikon.com/imaging/oss/en/download/ZR_v2.00.html)和[官方 SDK](https://sdk.nikonimaging.com/information/en/)均未提供可在此加载的授权 C 2.00 MAIN。能复现的是拿到独立 MAIN 之后的准备和加载逻辑。未找到从下载件公开、获授权地产出该独立文件的完整流程。本实验没有绕过固件保护、接入相机、采集机身内存、修改原件、写实体卡或刷写。
 
 ## 五项能模拟到哪里
 

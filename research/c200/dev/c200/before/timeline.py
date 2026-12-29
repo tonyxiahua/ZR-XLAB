@@ -31,6 +31,11 @@ TAG = "8ef50cbc30fce8a0633eed94e04a4a051d036e07"
 PARENT = "alperkaganavci/zr-opengate-takedown-request"
 NOTICE = "ebf826de2a50734ee6fc761a6a81a64f66d20635"
 COMMENT = "2026-11-27T23:32:38Z"
+XLAB = "tonyxiahua/ZR-XLAB"
+REPO_ID = 1507693000
+REPO_CREATED = "2026-12-22T20:18:50Z"
+TREE_ID = "aa57fe6ac3cce1e211b4c514d42765b29a03554b"
+SIZED_FILES = "3af65c5753c328bce6d1f8305ce95874d62afb0855bd57fa2e26f8c3f0454d43"
 
 
 def archive(*args, folder=None):
@@ -225,8 +230,20 @@ def checks():
             if isinstance(n, ast.AnnAssign) and getattr(n.target, "id", None) == key
         )
 
-    one = [ast.literal_eval(k) for k in declaration(lifecycle, "checks").keys]
-    two = list(ast.literal_eval(declaration(qemu, "EXPECTED_CHECK_KEYS")))
+    def literal_names(nodes):
+        names = []
+        for node in nodes:
+            if not isinstance(node, ast.Constant) or not isinstance(node.value, str):
+                raise s.Stop("检查项名称必须是字符串常量。")
+            names.append(node.value)
+        return names
+
+    checks = declaration(lifecycle, "checks")
+    expected = declaration(qemu, "EXPECTED_CHECK_KEYS")
+    if not isinstance(checks, ast.Dict) or not isinstance(expected, ast.Tuple):
+        raise s.Stop("原始检查清单结构已变化。")
+    one = literal_names(checks.keys)
+    two = literal_names(expected.elts)
     scripts = {
         n.value
         for n in ast.walk(qemu)
@@ -378,12 +395,94 @@ def api(path):
     return json.loads(data)
 
 
+def current_files(tree):
+    """Check each public file entry even if its former parent is unavailable."""
+    s.need(
+        tree["sha"] == TREE_ID and tree["truncated"] is False,
+        "公开目录不完整或提交所指目录已改变。",
+    )
+    paths = []
+    sized = []
+    sizes = []
+    for item in tree["tree"]:
+        if item["type"] == "tree" and item["mode"] == "040000":
+            continue
+        size = item.get("size")
+        s.need(
+            item["type"] == "blob"
+            and item["mode"] == "100644"
+            and type(size) is int
+            and size >= 0
+            and isinstance(item["sha"], str)
+            and re.fullmatch(r"[a-f0-9]{40}", item["sha"]) is not None
+            and isinstance(item["path"], str)
+            and not any(c in item["path"] for c in "\r\n\t"),
+            "公开清单中有非预期条目。",
+        )
+        prefix = f"{item['mode']} blob {item['sha']}"
+        paths.append(f"{prefix}\t{item['path']}\n")
+        sized.append(f"{prefix} {size}\t{item['path']}\n")
+        sizes.append(size)
+    s.need(
+        bool(sizes) and s.sha("".join(sized).encode()) == SIZED_FILES,
+        "公开目录中的路径、文件编号、次序或长度有变。",
+    )
+    notes = sessions("".join(paths).encode())
+    return {
+        "files": len(sizes),
+        "largest": max(sizes),
+        "total": sum(sizes),
+        "entries_with_sizes_sha256": SIZED_FILES,
+        "notes_tree_sha256": SESSION_TREE,
+        "early_notes": len(notes),
+    }
+
+
+def current_network():
+    """Use only the named repository's public commit and tree, never a mirror."""
+    meta = api(XLAB)
+    s.need(
+        meta["full_name"] == XLAB
+        and type(meta["id"]) is int
+        and meta["id"] == REPO_ID
+        and meta["created_at"] == REPO_CREATED
+        and type(meta["fork"]) is bool,
+        "研究仓库身份或公开元数据已改变。",
+    )
+    commit = api(f"{XLAB}/git/commits/{REV}")
+    s.need(
+        commit["sha"] == REV and commit["tree"]["sha"] == TREE_ID,
+        "待复核提交与目录不匹配。",
+    )
+    files = current_files(api(f"{XLAB}/git/trees/{TREE_ID}?recursive=1"))
+    return {
+        "schema": "zr-before-current/1",
+        "repository": XLAB,
+        "id": REPO_ID,
+        "created_utc": REPO_CREATED,
+        "commit": REV,
+        "tree": TREE_ID,
+        "fork": meta["fork"],
+        "parent_listed": isinstance(meta.get("parent"), dict),
+        "source_listed": isinstance(meta.get("source"), dict),
+        "files": files,
+        "owner_matches_comment": None,
+        "parent_notice_checked": False,
+        "main_obtained": False,
+        "native_menu_verified": False,
+    }
+
+
 def network():
     """No search for firmware. Fetch only public metadata and one issue statement."""
-    repo = "tonyxiahua/ZR-XLAB"
+    repo = XLAB
     fork = api(repo)
     s.need(
-        all(fork[k]["full_name"] == PARENT for k in ("source", "parent")),
+        fork.get("fork") is True
+        and all(
+            isinstance(fork.get(k), dict) and fork[k].get("full_name") == PARENT
+            for k in ("source", "parent")
+        ),
         "公开分支关系变化，需要重新核实。",
     )
     note = api("WonderLantern/zr-qemu/issues/comments/7230221427")
@@ -440,14 +539,23 @@ if __name__ == "__main__":
         description="只校对日期、公开声明和资料清单。默认使用本机 Git 记录。",
         allow_abbrev=False,
     )
-    p.add_argument(
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--current",
+        action="store_true",
+        help="只复核当前公开仓库的固定文件表和会话清单，不核对作者。",
+    )
+    mode.add_argument(
         "--online",
         action="store_true",
-        help="仅通过 GitHub 匿名复核公开元数据和原作者评论。",
+        help="严格复核原父仓库关系和评论。原关系不再公开时会失败。",
     )
     args = p.parse_args()
     try:
-        value = network() if args.online else local()
+        if args.current:
+            value = current_network()
+        else:
+            value = network() if args.online else local()
     except (
         OSError,
         subprocess.SubprocessError,
@@ -459,6 +567,6 @@ if __name__ == "__main__":
         s.Stop,
     ):
         raise SystemExit(
-            "公开记录已变、缓存不齐或网络不可用。此次未能完成复核。"
+            "公开记录已变、缓存不齐或网络不可用。严格归属核对失败时可用 --current 单独核对清单。"
         ) from None
     print(json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False))

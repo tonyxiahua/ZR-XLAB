@@ -4,6 +4,16 @@
 
 **本机没有进入尼康原生菜单。** 找到的最早一组明确线索已前移到 **11 月 28 日**。当天一份会话的结果段同时写了 `eg2210_0200i0.b` 和 89,067,221 字节。到 29 日才在所核对的输入表中看到完整文件指纹和本地存放状态。现有公开资料能复核文件身份和加载方式，未找到从公开发行物获得可独立加载、获授权 MAIN 的可复现流程。
 
+## 12 月 29 日的公开来源复核
+
+**11 月 28 日的记录仍能核对，MAIN 的取得过程仍缺证据。** 复核时 [ZR-XLAB 仓库元数据](https://api.github.com/repos/tonyxiahua/ZR-XLAB)显示 `fork=false`，没有 `parent`、`source` 两项。此前记载的上级仓库和另一份副本，在 GitHub 网页和匿名仓库接口均返回 404。[GitHub 对 404 的说明](https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api#404-not-found-for-an-existing-resource)也涵盖不可见的私有资源。不能据此断定删除、转私有或变动原因。
+
+- **仍可核对的文件**　[固定提交](https://github.com/tonyxiahua/ZR-XLAB/commit/f80ad885131dbbaabd9d6292f7b83b951af68157)指向[目录树](https://api.github.com/repos/tonyxiahua/ZR-XLAB/git/trees/aa57fe6ac3cce1e211b4c514d42765b29a03554b?recursive=1)。Git 与公开 API 所列 156 个文件的模式、对象编号、长度、路径和顺序全部一致。总计 2,948,439 字节，最大文件 98,391 字节。按日期选出的 7 条会话清单对应的摘要仍为 `24307fd0…`。它标识这份清单，与 89,067,221 字节的 MAIN 是两份独立记录。
+- **能复核的发言**　[11 月 27 日的评论](https://github.com/WonderLantern/zr-qemu/issues/1#issuecomment-7230221427)的创建时间、更新时间和当时不能提供材料的说明仍可核对。正文未出现该 MAIN 文件名。以前记录的作者关系保留在[当时的核对结果](https://github.com/tonyxiahua/ZR-XLAB/blob/d4b45fd913771ff9142601e4d504fbdeae3c1fd0/research/c200/evidence-before/public.json)。本轮无法独立重证该关系。
+- **发行附件**　[本次记录](../dev/c200/before/public-lineage.json)列出的 8 个可访问仓库共有 9 个公开发行版和 28 个附件。仅 Fenestra 和 Z8 项目有发行附件。[zr-gui](https://github.com/kaconAh/zr-gui/releases)、[zr-airdrop](https://github.com/kaconAh/zr-airdrop/releases) 和 [zr-qemu](https://github.com/WonderLantern/zr-qemu/releases)的发行列表均为空。8 个仓库当时通过 [Actions 归档接口](https://docs.github.com/en/rest/actions/artifacts#list-artifacts-for-a-repository)均未列出可见产物。只核对元数据，没有下载、打开附件或检查压缩包内部。公开记录中未核到获授权的 ZR C 2.00 启动套件。
+
+直接核对使用 Git、GitHub 公开接口、jq 和 shasum。新增源码通过语法、格式及类型检查，没有执行项目程序或测试。下表中关于作者身份的表述沿用当时核对的记录。
+
 ## 记录写了什么，何时才公开
 
 | 时间 | 可核对的事实 | 能得出的结论 |
@@ -16,7 +26,7 @@
 
 **时间证据有两层。** 临界日按会话标题日期判断。公开评论按 UTC，若换成 12 月提交使用的 +03:00 偏移，就是 11 月 28 日 02:32:38。会话没有可比的可靠时分，无法细排同一天的先后。7 篇笔记都标注 12 月 5 日转换。三次保留的 Git 提交都在 12 月 7 日，七篇的文件对象逐项相同。
 
-GitHub 的[分支元数据](https://api.github.com/repos/tonyxiahua/ZR-XLAB)当前把来源和父仓库都指向[作者的撤档说明](https://github.com/alperkaganavci/zr-opengate-takedown-request/blob/ebf826de2a50734ee6fc761a6a81a64f66d20635/README.md#L1-L7)。该仓库的所有者与评论者账号相同。12 月 13 日的说明提交仅保留 README，唯一父提交是 ZR-XLAB 所保留的 `f80ad885`。12 月 22 日是当前分支仓库的创建日。早先记录的旧地址现在匿名请求返回 404，不能据此断言材料已经删除。未恢复或分发被撤下的项目。
+12 月 24 日的核对表显示，当时 GitHub 将上级和源仓库都指向撤档说明。该说明的提交时间为 12 月 13 日，唯一父提交是 ZR-XLAB 保留的 `f80ad885`。12 月 22 日是 ZR-XLAB 仓库的创建日。此处只记录历史关系，最新状态见上文。
 
 ## 将三个作者的工作放到同一时间点
 
@@ -78,11 +88,11 @@ python3.12 -I -B dev/c200/before/verify.py evidence-before
 python3.12 -I -B dev/c200/five/verify.py evidence
 ```
 
-[时间线程序](../dev/c200/before/timeline.py)不加参数时读取本机原始工作区的四套 Git 缓存和固定检出目录，复验包不包含这些仓库。可在复验包中独立联网重查公开关系和会话目录，仅访问指定 GitHub 元数据和那条评论。若有官方 GPL 源码包，再运行最后两行。输入为尼康开源披露的 `.tar.xz`。
+[时间线程序](../dev/c200/before/timeline.py)不加参数时读取本机原始工作区的四套 Git 缓存和固定检出目录，复验包不包含这些仓库。新增 `--current` 仅核对研究仓库身份、固定提交和文件树。作者归属输出为空值。严格的 `--online` 仍需原作者关系和评论，旧关系不再公开时应失败。两种结果不能互换。原先的九项存档校验保持不变。若有官方 GPL 源码包，再运行最后两行。输入为尼康开源披露的 `.tar.xz`。
 
 ```sh
-python3.12 -I -B dev/c200/before/timeline.py --online > public-now.json
-cmp public-now.json evidence-before/public.json
+python3.12 -I -B dev/c200/before/timeline.py --current > public-now.json
+jq -e -s '.[0] == .[1].current' public-now.json dev/c200/before/public-lineage.json
 python3.12 -I -B dev/c200/compare_oss.py --zr-only ZR_v2.00-GPL_sources.tar.xz > oss-now.json
 cmp oss-now.json evidence-before/official.json
 ```

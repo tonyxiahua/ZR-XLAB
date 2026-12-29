@@ -13,7 +13,7 @@
 
 [旧启动器](https://github.com/tonyxiahua/ZR-XLAB/blob/f80ad885131dbbaabd9d6292f7b83b951af68157/tools/zr_qemu_session.py#L309-L346)把单独传入的 MAIN 交给 `-kernel`，再按清单挑选八项。[zr-gui 的准备程序](https://github.com/kaconAh/zr-gui/blob/fb2815b6c8a584e8e0d8a00fe18af24964ebd915/tools/prepare_firmware.py#L141-L166)也先校验用户提供的 MAIN，把原路径记入 `launch.json`。只复制它的输出目录，仍可能缺主程序。旧项目将 MAIN 的来源记为作者本地准备的原厂载荷。现有证据能分别确认两份文件的身份声明，不能独立复验这两份文件之间的生成过程。
 
-[ZR-XLAB](https://github.com/tonyxiahua/ZR-XLAB) 和[上游](https://github.com/fordevelopment6386-star/zr-opengate)本次查询都指向 `f80ad885`，只算一套历史。复查其三个公开提交，每个有 156 个文件，最大 Git 文件对象 98,391 字节。没有查到完整 MAIN、旧八项文件集、原始回执、原图或对应发行包。[尼康开源组件](https://imaging.nikon.com/imaging/oss/en/download/ZR_v2.00.html)、[官方 SDK](https://sdk.nikonimaging.com/information/en/)和公开的模拟器资料里也未找到从官方更新件直接启动这个菜单的授权发行方式。没有尝试绕过加密、导出机身内存或改动固件。
+[ZR-XLAB](https://github.com/tonyxiahua/ZR-XLAB) 和[当时的上游副本](zr-before-nov29.md)在初次查询时都指向 `f80ad885`，只算一套历史。复查其三个公开提交，每个有 156 个文件，最大 Git 文件对象 98,391 字节。没有查到完整 MAIN、旧八项文件集、原始回执、原图或对应发行包。[尼康开源组件](https://imaging.nikon.com/imaging/oss/en/download/ZR_v2.00.html)、[官方 SDK](https://sdk.nikonimaging.com/information/en/)和公开的模拟器资料里也未找到从官方更新件直接启动这个菜单的授权发行方式。没有尝试绕过加密、导出机身内存或改动固件。
 
 ## 2　当年八项是怎样凑齐的
 

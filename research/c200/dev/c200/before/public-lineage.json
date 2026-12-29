@@ -1,0 +1,106 @@
+{
+  "current": {
+    "commit": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+    "created_utc": "2026-12-22T20:18:50Z",
+    "files": {
+      "early_notes": 7,
+      "entries_with_sizes_sha256": "3af65c5753c328bce6d1f8305ce95874d62afb0855bd57fa2e26f8c3f0454d43",
+      "files": 156,
+      "largest": 98391,
+      "notes_tree_sha256": "24307fd0079015a8031f1c78ae56dadb4da4ac6b1895dd73cdae2a8f9238dc87",
+      "total": 2948439
+    },
+    "fork": false,
+    "id": 1507693000,
+    "main_obtained": false,
+    "native_menu_verified": false,
+    "owner_matches_comment": null,
+    "parent_listed": false,
+    "parent_notice_checked": false,
+    "repository": "tonyxiahua/ZR-XLAB",
+    "schema": "zr-before-current/1",
+    "source_listed": false,
+    "tree": "aa57fe6ac3cce1e211b4c514d42765b29a03554b"
+  },
+  "independent_public_comment": {
+    "created_utc": "2026-11-27T23:32:38Z",
+    "main_filename_in_text": false,
+    "number": 7230221427,
+    "previous_statement_present": true,
+    "repository": "WonderLantern/zr-qemu",
+    "updated_utc": "2026-11-27T23:32:38Z"
+  },
+  "method": "Independent public GitHub metadata, Git ls-tree, jq and shasum. The Python checker and its tests were not executed.",
+  "observed_utc": "2026-12-29T19:24Z/2026-12-29T19:29Z",
+  "prior_copy_repository_http": 404,
+  "prior_parent_repository_http": 404,
+  "release_assets_downloaded": 0,
+  "repositories": [
+    {
+      "largest_asset_bytes": null,
+      "last_asset_update_utc": null,
+      "release_assets": 0,
+      "releases": 0,
+      "repository": "kaconAh/zr-gui",
+      "visible_action_artifacts": 0
+    },
+    {
+      "largest_asset_bytes": null,
+      "last_asset_update_utc": null,
+      "release_assets": 0,
+      "releases": 0,
+      "repository": "kaconAh/zr-airdrop",
+      "visible_action_artifacts": 0
+    },
+    {
+      "largest_asset_bytes": null,
+      "last_asset_update_utc": null,
+      "release_assets": 0,
+      "releases": 0,
+      "repository": "WonderLantern/zr-qemu",
+      "visible_action_artifacts": 0
+    },
+    {
+      "largest_asset_bytes": 665746,
+      "last_asset_update_utc": "2026-10-29T08:07:45Z",
+      "release_assets": 5,
+      "releases": 1,
+      "repository": "WonderLantern/Fenestra",
+      "visible_action_artifacts": 0
+    },
+    {
+      "largest_asset_bytes": null,
+      "last_asset_update_utc": null,
+      "release_assets": 0,
+      "releases": 0,
+      "repository": "tonyxiahua/ZR-XLAB",
+      "visible_action_artifacts": 0
+    },
+    {
+      "largest_asset_bytes": 13659475,
+      "last_asset_update_utc": "2026-12-14T15:03:54Z",
+      "release_assets": 23,
+      "releases": 8,
+      "repository": "XinmiaoZhao/NikonFirmwarePatch",
+      "visible_action_artifacts": 0
+    },
+    {
+      "largest_asset_bytes": null,
+      "last_asset_update_utc": null,
+      "release_assets": 0,
+      "releases": 0,
+      "repository": "Anasshlaibi/nikon-zr-opengate-lab",
+      "visible_action_artifacts": 0
+    },
+    {
+      "largest_asset_bytes": null,
+      "last_asset_update_utc": null,
+      "release_assets": 0,
+      "releases": 0,
+      "repository": "erik-sutton95/ZRpatch",
+      "visible_action_artifacts": 0
+    }
+  ],
+  "schema": "zr-public-lineage-observation/1",
+  "scope": "Publicly visible metadata at the time of review. No assumption about withdrawn content, compressed members or private assets. A 404 does not establish deletion."
+}

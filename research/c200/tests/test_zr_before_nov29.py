@@ -74,6 +74,110 @@ def test_cutoff_does_not_depend_on_commit_order_or_file_body(monkeypatch):
         timeline.sessions(early.replace(b"abc", b"xyz"))
 
 
+@pytest.fixture
+def current_listing(monkeypatch):
+    old_path = "notes/sessions/2026-11-28-example.md"
+    entries = [
+        {"type": "tree", "mode": "040000"},
+        {
+            "type": "blob",
+            "mode": "100644",
+            "sha": "a" * 40,
+            "size": 11,
+            "path": old_path,
+        },
+        {"type": "blob", "mode": "100644", "sha": "b" * 40, "size": 12, "path": "x"},
+    ]
+    a, b = "a" * 40, "b" * 40
+    note = f"100644 blob {a}\t{old_path}\n"
+    sized = f"100644 blob {a} 11\t{old_path}\n100644 blob {b} 12\tx\n"
+    monkeypatch.setattr(timeline, "SESSION_TREE", s.sha(note.encode()))
+    monkeypatch.setattr(timeline, "SIZED_FILES", s.sha(sized.encode()))
+    repo = timeline.XLAB
+    pages = {
+        repo: {
+            "id": timeline.REPO_ID,
+            "full_name": repo,
+            "fork": False,
+            "created_at": timeline.REPO_CREATED,
+        },
+        f"{repo}/git/commits/{timeline.REV}": {
+            "sha": timeline.REV,
+            "tree": {"sha": timeline.TREE_ID},
+        },
+        f"{repo}/git/trees/{timeline.TREE_ID}?recursive=1": {
+            "sha": timeline.TREE_ID,
+            "truncated": False,
+            "tree": entries,
+        },
+    }
+    seen = []
+
+    def get(path):
+        assert path in pages, "No former parent, issue lookup or alternate URL"
+        seen.append(path)
+        return pages[path]
+
+    monkeypatch.setattr(timeline, "api", get)
+    return pages, entries, seen
+
+
+def test_current_listing_is_not_a_fresh_attribution(current_listing):
+    pages, _, seen = current_listing
+    got = timeline.current_network()
+    assert seen == list(pages)
+    assert got["schema"] == "zr-before-current/1"
+    assert not got["parent_listed"] and not got["source_listed"] and not got["fork"]
+    assert got["owner_matches_comment"] is None
+    assert got["parent_notice_checked"] is False
+    assert got["main_obtained"] is False
+    assert got["native_menu_verified"] is False
+    assert got["files"]["early_notes"] == 1 and got["files"]["total"] == 23
+    seen.clear()
+    with pytest.raises(s.Stop):
+        timeline.network()
+    assert seen == [timeline.XLAB]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "id",
+        "commit",
+        "tree",
+        "truncated",
+        "reorder",
+        "size-swap",
+        "mode",
+        "path",
+        "object",
+    ],
+)
+def test_current_listing_rejects_drift(current_listing, change):
+    pages, files, _ = current_listing
+    repo, commit, tree = pages.values()
+    if change == "id":
+        repo["id"] += 1
+    elif change == "commit":
+        commit["sha"] = "0" * 40
+    elif change == "tree":
+        commit["tree"]["sha"] = "0" * 40
+    elif change == "truncated":
+        tree["truncated"] = True
+    elif change == "reorder":
+        files.reverse()
+    elif change == "size-swap":
+        files[1]["size"], files[2]["size"] = files[2]["size"], files[1]["size"]
+    elif change == "mode":
+        files[2]["mode"] = "120000"
+    elif change == "path":
+        files[2]["path"] = "y"
+    elif change == "object":
+        files[2]["sha"] = "c" * 40
+    with pytest.raises(s.Stop):
+        timeline.current_network()
+
+
 @pytest.mark.parametrize(
     "case", ["owner", "body", "changed_after", "other_parent", "truncated"]
 )
@@ -83,7 +187,7 @@ def test_online_attribution_rejects_partial_or_different_evidence(monkeypatch, c
             return {
                 k: {"full_name": timeline.PARENT, "owner": {"id": 1}}
                 for k in ("parent", "source")
-            }
+            } | {"fork": True}
         if "issues/comments/" in path:
             return {
                 "created_at": timeline.COMMENT,
