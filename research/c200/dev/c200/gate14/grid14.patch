@@ -1,0 +1,268 @@
+diff --git a/qemu/nikon-expeed-main-output.h b/qemu/nikon-expeed-main-output.h
+index 4cc9565df202e74a48e681a5eb5cfe0f23324b54..3b27bbf71ca1d07dabc88defebb8b9ac7dbfe2bd 100644
+--- a/qemu/nikon-expeed-main-output.h
++++ b/qemu/nikon-expeed-main-output.h
+@@ -15,4 +15,5 @@
+ #include <zlib.h>
+ #include "nikon-host-rows.h"
++#include "nikon-xlab-grid14.h"
+
+ #define WL_MAIN_HEADER 64
+@@ -45,4 +46,6 @@ typedef struct WlMainSurface {
+     bool valid, leased, transported, xlab_slog3;
+     uint32_t xlab_crc; /* visible low-10 Y and interleaved CbCr, before packing */
++    struct zr_grid14_view xlab_view;
++    bool xlab_sites, xlab_reused;
+     unsigned width, height, storage_height, stride, table, table_row, source_format;
+     uint64_t alias[2], physical[2], bytes[2], epoch;
+@@ -68,4 +71,5 @@ typedef struct WlMainOutputState {
+     uint32_t cache_crc, packet_crc[2], cache_xlab_crc;
+     bool cache_secondary, packet_crc_valid, cache_xlab_slog3;
++    bool cache_xlab_sites;
+     unsigned cache_w, cache_h, cache_storage_h, cache_stride, cache_format;
+     unsigned cache_roi_x, cache_roi_y, cache_roi_w, cache_roi_h;
+@@ -219,4 +223,24 @@ static bool xlab_slog3_enabled;
+ static bool xlab_main10_active(NikonZ9State *s, unsigned width, unsigned height);
+
++static void xlab_grid14_rows(void *opaque, unsigned begin, unsigned end)
++{
++    NikonYuvRows *c = opaque;
++    const NikonRawPixels *p = c->p;
++    uint16_t *out = c->data, *uv = c->uv;
++    if (c->w != p->width || begin > end || end > p->height || ((begin | end) & 1U)) {
++        g_atomic_int_set(&c->failed, 1);
++        return;
++    }
++    for (unsigned row = begin; row < end; row += 2) {
++        if (!zr_xlab_grid14_pair(p->samples, (size_t)p->width * p->height,
++                                 p->width, p->height, row,
++                                 out + (size_t)row * c->w, 2U * c->w,
++                                 uv + (size_t)(row / 2) * c->w, c->w)) {
++            g_atomic_int_set(&c->failed, 1);
++            return;
++        }
++    }
++}
++
+ static void xlab_slog3_rows(void *opaque, unsigned begin, unsigned end)
+ {
+@@ -383,8 +407,33 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+     unsigned rx = 0, ry = 0, rw = pixels->width, rh = pixels->height;
+     nikon_raw_f_roi(g, pixels, s->raw_pixels, width, height, &rx, &ry, &rw, &rh);
++    NikonRowsFn *xlab_rows = xlab_slog3_rows;
++    if (f.xlab_slog3) {
++        bool same_scene = secondary && s->video_secondary_sensor_scene_epoch == s->zr_scene.epoch &&
++            (!s->raw_temporal_input_model ||
++             s->video_secondary_sensor_input_frame == s->raw_temporal_input_frames);
++        f.xlab_view = (struct zr_grid14_view){
++            .scene_w = s->raw_pixels ? s->raw_pixels->width : 0,
++            .scene_h = s->raw_pixels ? s->raw_pixels->height : 0,
++            .input_w = pixels->width, .input_h = pixels->height,
++            .left = rx, .top = ry, .width = rw, .height = rh,
++            .visible_w = width, .visible_h = height,
++            .feed = same_scene ? ZR_GRID14_SECONDARY :
++                    pixels == s->video_raw_pixels ? ZR_GRID14_DECODED : ZR_GRID14_UNKNOWN
++        };
++        /* Check before a possible cache hit. The conversion is a function
++         * of the existing cache key, including the selected ROI and size. */
++        enum zr_grid14_route route = zr_xlab_grid14_choose(&f.xlab_view);
++        if (route == ZR_GRID14_REJECT) {
++            return main_reject(m, "XLAB grid14 needs matching scene, input and visible geometry");
++        }
++        if (route == ZR_GRID14_SITES) {
++            xlab_rows = xlab_grid14_rows;
++        }
++    }
+     if (!video_raw_conversion_cache_enabled() || !m->cache || m->cache_input_frame!=input_frame || m->cache_scene_epoch!=scene_epoch ||
+         m->cache_secondary!=secondary || m->cache_source!=pixels || m->cache_crc!=s->video_raw_pixels_crc ||
+         m->cache_w!=width || m->cache_h!=height || m->cache_storage_h!=f.storage_height ||
+         m->cache_stride!=stride || m->cache_format!=format || m->cache_xlab_slog3!=f.xlab_slog3 ||
++        m->cache_xlab_sites != (xlab_rows == xlab_grid14_rows) ||
+         m->cache_roi_x!=rx || m->cache_roi_y!=ry || m->cache_roi_w!=rw || m->cache_roi_h!=rh ||
+         m->source_w!=pixels->width || m->source_h!=pixels->height ||
+@@ -394,9 +443,10 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+         if (f.xlab_slog3) {
+             nv12_10 = nikon_raw_pixels_yuv10_via(pixels, rx, ry, rw, rh, width, height,
+-                                                 xlab_slog3_rows);
++                                                 xlab_rows);
+         } else if (packed10) {
+             nv12_10 = nikon_raw_pixels_yuv10_roi(pixels,rx,ry,rw,rh,width,height);
+         }
+         if (packed10?!nv12_10:!nv12) { return main_reject(m,"main Bayer conversion failed"); }
++        m->cache_xlab_sites = xlab_rows == xlab_grid14_rows;
+         m->cache_xlab_crc = f.xlab_slog3 ?
+             crc32(0, (const uint8_t *)nv12_10, (size_t)width * height * 3) : 0;
+@@ -438,4 +488,5 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+     } else {
+         m->cache_hits++;
++        f.xlab_reused = true;
+     }
+     if (f.transported && !m->packed_packet[0]) {
+@@ -468,4 +519,5 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+     }
+     f.xlab_crc = m->cache_xlab_crc;
++    f.xlab_sites = m->cache_xlab_sites;
+     plan->active=true;plan->slot=slot;plan->bank=bank;plan->row=row;plan->surface=f;
+     m->rejection=NULL;return 1;
+diff --git a/qemu/nikon-wave5-codec.h b/qemu/nikon-wave5-codec.h
+index ae59695790cec70f203c6234c52ea2ab14562717..0cdc2665b70cf7f687944cd3c572c3a48690de2a 100644
+--- a/qemu/nikon-wave5-codec.h
++++ b/qemu/nikon-wave5-codec.h
+@@ -7,4 +7,5 @@
+ #include <x265.h>
+ #include "nikon-xlab-chart10.h"
++#include "nikon-xlab-gate-marks.h"
+ #include <x264.h>
+ #include <libavcodec/avcodec.h>
+@@ -34,4 +35,5 @@ typedef struct WlHevcCodec {
+     uint64_t frames;
+     bool xlab_slog3; /* set before the first headers are generated */
++    bool xlab_marks; /* full-height synthetic scene, separate from the grey ramp */
+     unsigned xlab_grid_w, xlab_grid_h; /* visible area, diagnostic only */
+ } WlHevcCodec;
+@@ -261,4 +263,9 @@ static WlHevcCodec *wl_hevc_open(unsigned width, unsigned height, unsigned depth
+          * Only the conversion to Y'CbCr uses BT.709 coefficients. */
+         codec->xlab_slog3 = true;
++        if (p->sourceWidth == 6048 && p->sourceHeight == 4032) {
++            codec->xlab_marks = true;
++            codec->xlab_grid_w = 6048;
++            codec->xlab_grid_h = 4032;
++        }
+         p->vui.bEnableVideoSignalTypePresentFlag = 1;
+         p->vui.bEnableVideoFullRangeFlag = 1;
+@@ -553,5 +560,5 @@ static bool wl_vt_picture(WlHevcCodec *codec, uint8_t *planes[3], const unsigned
+  * The output picture must be read before any subsequent encoder call. */
+ static bool xlab_chart_plane(const WlHevcCodec *codec, const x265_picture *picture,
+-                             ZrGridObservation *obs, GChecksum *pixels)
++                             ZrGridObservation *obs, ZrGateMarks *marks, GChecksum *pixels)
+ {
+     if (!picture || picture->bitDepth != 10 || picture->colorSpace != X265_CSP_I420) {
+@@ -564,5 +571,13 @@ static bool xlab_chart_plane(const WlHevcCodec *codec, const x265_picture *pictu
+         v.p[k] = picture->planes[k];
+     }
+-    if (!zr_grid10_sample(&v, obs)) { return false; }
++    if (codec->xlab_marks) {
++        for (unsigned k = 0; k < 3; ++k) {
++            if (!v.p[k] || v.step[k] > 65536 || (v.step[k] & 1u) ||
++                v.step[k] < (k ? v.w : 2u * v.w)) { return false; }
++        }
++        if (!zr_gate_sample(&v, marks)) { return false; }
++    } else if (!zr_grid10_sample(&v, obs)) {
++        return false;
++    }
+     if (pixels) {
+         /* Only visible pixels. Never include a codec's margins or padded height. */
+@@ -584,5 +599,5 @@ static void xlab_chart_finish(const WlHevcCodec *codec, const ZrGridObservation
+     g_autofree ZrGridObservation *after = g_new(ZrGridObservation, 1);
+     g_autoptr(GChecksum) pixels = g_checksum_new(G_CHECKSUM_SHA256);
+-    if (!pixels || !xlab_chart_plane(codec, output, after, pixels)) { return; }
++    if (!pixels || !xlab_chart_plane(codec, output, after, NULL, pixels)) { return; }
+     g_autofree char *a = g_compute_checksum_for_data(G_CHECKSUM_SHA256, before->le, sizeof(before->le));
+     g_autofree char *b = g_compute_checksum_for_data(G_CHECKSUM_SHA256, after->le, sizeof(after->le));
+@@ -597,4 +612,20 @@ static void xlab_chart_finish(const WlHevcCodec *codec, const ZrGridObservation
+ }
+
++static void xlab_marks_finish(const WlHevcCodec *codec, const ZrGateMarks *a,
++                              const x265_picture *output, uint64_t pts, char *line)
++{
++    if (!a || !output || output->pts < 0 || (uint64_t)output->pts != pts) { return; }
++    ZrGateMarks b = {0};
++    g_autoptr(GChecksum) pixels = g_checksum_new(G_CHECKSUM_SHA256);
++    if (!pixels || !xlab_chart_plane(codec, output, NULL, &b, pixels)) { return; }
++    int size = g_snprintf(line, ZR_GRID10_CAP,
++                          "source=%c,%u,%u,%u,%u,%u,%u,%u recon=%c,%u,%u,%u,%u,%u,%u,%u pixels=%s",
++                          zr_gate_pattern(a), a->upper_a, a->upper_b, a->centre,
++                          a->lower_a, a->lower_b, a->unclear, a->other,
++                          zr_gate_pattern(&b), b.upper_a, b.upper_b, b.centre,
++                          b.lower_a, b.lower_b, b.unclear, b.other, g_checksum_get_string(pixels));
++    if (size < 0 || size >= ZR_GRID10_CAP) { line[0] = 0; }
++}
++
+ static bool wl_hevc_picture(WlHevcCodec *codec, uint8_t *planes[3], const unsigned strides[3],
+                             uint64_t pts, GByteArray *output, unsigned *nal_type,
+@@ -663,8 +694,11 @@ static bool wl_hevc_picture(WlHevcCodec *codec, uint8_t *planes[3], const unsign
+     x265_nal *nals = NULL; uint32_t count = 0;
+     g_autofree ZrGridObservation *before = NULL;
++    ZrGateMarks marks = {0};
+     bool sampled = false;
+-    if (codec->xlab_grid_w) {
++    if (codec->xlab_marks) {
++        sampled = xlab_chart_plane(codec, input, NULL, &marks, NULL);
++    } else if (codec->xlab_grid_w) {
+         before = g_new(ZrGridObservation, 1);
+-        sampled = xlab_chart_plane(codec, input, before, NULL);
++        sampled = xlab_chart_plane(codec, input, before, NULL, NULL);
+     }
+     int produced = codec->api->encoder_encode(codec->encoder, &nals, &count, input, result);
+@@ -674,5 +708,9 @@ static bool wl_hevc_picture(WlHevcCodec *codec, uint8_t *planes[3], const unsign
+          * the AUD and headers and changes start codes to big-endian lengths.
+          * Preserve NAL boundaries, including multi-slice pictures. */
+-        if (sampled) { xlab_chart_finish(codec, before, result, pts, grid); }
++        if (sampled && codec->xlab_marks) {
++            xlab_marks_finish(codec, &marks, result, pts, grid);
++        } else if (sampled) {
++            xlab_chart_finish(codec, before, result, pts, grid);
++        }
+         g_autoptr(GChecksum) vcl = (codec->xlab_slog3 || codec->xlab_grid_w)
+             ? g_checksum_new(G_CHECKSUM_SHA256) : NULL;
+diff --git a/qemu/nikon-z9-wave5.h b/qemu/nikon-z9-wave5.h
+index 55de88c5b7db2176e108a15b001088df5ee271ea..b07308608da04aa073e5e8d67a0d04a9d11b0597 100644
+--- a/qemu/nikon-z9-wave5.h
++++ b/qemu/nikon-z9-wave5.h
+@@ -83,4 +83,6 @@ typedef struct WlWave5Job {
+     uint32_t xlab_hist[4], xlab_crc;
+     uint64_t xlab_seq;
++    struct zr_grid14_view xlab_view;
++    bool xlab_sites, xlab_reused;
+     GByteArray *encoded;
+     unsigned stored;      /* encoded bytes already in guest RAM */
+@@ -161,4 +163,7 @@ static bool xlab_main10_check(WlWave5Job *job, const WlMainSurface *f)
+     }
+     job->xlab_seq = f->seq;
++    job->xlab_view = f->xlab_view;
++    job->xlab_sites = f->xlab_sites;
++    job->xlab_reused = f->xlab_reused;
+     job->xlab_crc = crc;
+     return crc == f->xlab_crc;
+@@ -404,4 +409,14 @@ static void wave5_result(WlWave5State *w,WlWave5Instance *i,WlWave5Job *job)
+     if (job->picture && !job->flush && !job->coded.delayed && i->bytes &&
+         i->codec && i->codec->xlab_slog3 && job->coded.pts == job->pts) {
++        const struct zr_grid14_view *v = &job->xlab_view;
++        fprintf(stderr, "XLAB_GRID14 seq=%" PRIu64 " pts=%" PRIu64
++                " scene=%ux%u feed=%s input=%ux%u roi=%u,%u,%ux%u visible=%ux%u"
++                " sampling=%s reused=%u vcl=%s\n", job->xlab_seq, job->pts, v->scene_w, v->scene_h,
++                v->feed == ZR_GRID14_SECONDARY ? "secondary" :
++                v->feed == ZR_GRID14_DECODED ? "decoded" : "unknown",
++                v->input_w, v->input_h, v->left, v->top, v->width, v->height,
++                v->visible_w, v->visible_h,
++                job->xlab_sites ? "sites" : "cells", job->xlab_reused ? 1U : 0U,
++                job->coded.xlab_vcl_sha256);
+         fprintf(stderr, "XLAB_MAIN10 RAM seq=%" PRIu64 " pts=%" PRIu64
+                 " visible=%ux%u crc=%08x y_low2=%u,%u,%u,%u bytes=%u nal=%u vcl_sha256=%s\n",
+@@ -413,5 +428,6 @@ static void wave5_result(WlWave5State *w,WlWave5Instance *i,WlWave5Job *job)
+     if (job->picture && !job->flush && !job->coded.delayed && i->bytes && i->codec &&
+         i->codec->xlab_grid_w && job->coded.pts == job->pts) {
+-        fprintf(stderr, "XLAB_GRID10 pts=%" PRIu64 " visible=%ux%u vcl=%s %s\n",
++        fprintf(stderr, "%s pts=%" PRIu64 " visible=%ux%u vcl=%s %s\n",
++                i->codec->xlab_marks ? "XLAB_GATE14" : "XLAB_GRID10",
+                 job->pts, i->codec->xlab_grid_w, i->codec->xlab_grid_h,
+                 job->coded.xlab_vcl_sha256, job->coded.xlab_grid[0] ? job->coded.xlab_grid : "unavailable");
+diff --git a/qemu/zr_log.cpp b/qemu/zr_log.cpp
+index 80b4d6f576d8475840acd5464b1cc546fb747355..5873c121275373570e7ff1c2218c8f1a8578c021 100644
+--- a/qemu/zr_log.cpp
++++ b/qemu/zr_log.cpp
+@@ -304,3 +304,4 @@ extern "C" zr_log_route zr_log_encode_quad(zr_log_choice choice, zr_log_path pat
+ #ifdef ZR_XLAB_MAIN10
+ #include "zr_main10.inc"
++#include "zr_grid14.inc"
+ #endif
+diff --git a/tools/build_he_codec.py b/tools/build_he_codec.py
+index 01b288c1df3f9715e5eb5aa0df562fe5746269a1..61124aed623b42f9c4e600224352a593e27ed722 100644
+--- a/tools/build_he_codec.py
++++ b/tools/build_he_codec.py
+@@ -107,4 +107,5 @@ def build(work_root, jobs=1, *, stats=None):
+     paths=[source/'nikon-he-runtime.cpp',source/'nikon-he-runtime.h',source/'nikon-he-forward.inc',source/'nikon-he-parallel.h']
+     paths += [source/name for name in ('zr_log.cpp', 'zr_log.h', 'zr_main10.inc', 'nikon-xlab-main10.h')]
++    paths += [source/'zr_grid14.inc', source/'nikon-xlab-grid14.h']
+     paths+=sorted(p for p in public.iterdir() if p.is_file())
+     inventory={str(p.relative_to(source)):sha(p) for p in paths}

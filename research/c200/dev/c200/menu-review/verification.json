@@ -83,8 +83,8 @@
   "viewer": {
     "sources_sha256": {
       "build.mk": "083aaf887e70d9d608f76f483471bc5749c3123ba3ef0de2948023e1bb8b8b58",
-      "capture.ts": "614962ce86dcca261ee3e95d9f5e0c35488952e591c3f5dae0fc81ab5ba8cce9",
-      "index.html": "7adcc9da8eb9ec15349e6837dbc78a65ad2e2fbf19b98c1e9ea6361ad66b1618",
+      "capture.ts": "194037ef3c3658cf66e51b85d984b4dfb8a86868cff405e156e8bd4d00c8c95f",
+      "index.html": "eea124f573baef927c29faf9270766301429d9b96e849dc7c87ba23d1372e8c1",
       "review.css": "01a297affb88d32070bb978a6ea380d3fd37967fad05123d5a7fff822c81efbc",
       "review.ts": "64d7063468f4a9eb4869347c701ce0e8f56e02dac2947c650057f6e87ef99e8b",
       "screen.ts": "59106dac10003cf994c4330169a604885ec86cb19c3830702da8f457180f8e38"
@@ -99,14 +99,17 @@
     "css_and_script_content_compared": true,
     "inline_csp_digests_checked": true,
     "review_html": {
-      "bytes": 39640,
-      "sha256": "5649b69284d5e4487932b47038b1fd6f198fe2134638102dabfd04fce712d09e"
+      "bytes": 39933,
+      "sha256": "fe982e3b7d50422e0bb672baceecf94ec3486bf09e03657683b61a3953c34a85"
     },
     "input_scope": "GUI29 native_menu_evidence schema 1, paired PNG and receipt only. Require the same approved local host across each save and restart.",
     "gui29_revision": "f63317b9497fa8ce58cd740c4468cf858392ee02",
     "host_sha256": "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d",
     "additional_host_sha256": "e13de6b52aa4650504bb3f1d7fda512661f3deae3b5e111030ca720a94e4c756",
-    "additional_host_receipt": "../chart10/verification.json"
+    "additional_host_receipt": "../chart10/verification.json",
+    "grid14_host_sha256": "7d99a3eb4d54998dc00ea45c41356886a559ec00c189de82923e9db928c1d7e8",
+    "grid14_host_receipt": "../gate14/verification.json",
+    "lightningcss_cli_version_output": "1.0.0-alpha.72 (package 1.33.0)"
   },
   "observed": {
     "reviewer_executed": false,

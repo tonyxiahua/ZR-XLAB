@@ -38,7 +38,7 @@
 
 ## 离线核对原生菜单
 
-[上阶段的 GUI29](https://github.com/tonyxiahua/ZR-XLAB/blob/f63317b9497fa8ce58cd740c4468cf858392ee02/research/c200/docs/zr-gui-dec29.md)负责在原生菜单模式下采集画面。复核页只读取该版和[主片测量版](zr-main10-chart.md)的原生模式截图和回执，不连接相机、启动模拟器或生成菜单。用 TypeScript 5.9.3、Node.js 26.15.1、Make 和 OpenSSL 在含有 `dev/c200` 的研究根目录构建。
+[上阶段的 GUI29](https://github.com/tonyxiahua/ZR-XLAB/blob/f63317b9497fa8ce58cd740c4468cf858392ee02/research/c200/docs/zr-gui-dec29.md)负责在原生菜单模式下采集画面。复核页只读取该版、[主片测量版](zr-main10-chart.md)和[全高采样版](zr-gate14.md)的原生模式截图与回执。每次切换与重启复核都要求使用同一构建。复核页不连接相机、启动模拟器或生成菜单。用 TypeScript 5.9.3、Node.js 26.15.1、Make 和 OpenSSL 在含有 `dev/c200` 的研究根目录构建。
 
 ```sh
 out=$(mktemp -d)

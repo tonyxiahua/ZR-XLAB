@@ -4,12 +4,13 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**没有可刷写的 ZR 改版固件。** 仍缺获授权的独立 MAIN 和配套机身资料。独立库实现同次曝光双增益的小数精度选项，控制接口升级到版本 3。ZR 能否输出这两路信号仍未知。静态检查和既有合成素材的只读复核无法确认原生菜单、语言、机内 S-Log3、无线分享、安装或恢复。
+**没有可刷写的 ZR 改版固件。** 仍缺获授权的独立 MAIN 和配套机身资料。全高采样版已编译，用两张中心相同、上下不同的合成图核对了输入。尼康原生菜单、全部语言、机内 S-Log3、Open Gate、双增益、无线分享、安装及恢复都待实证。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 3∶2 全高取景 | [裁切与边缘对照](docs/zr-gate14.md) · [模拟器增量](dev/c200/gate14/grid14.patch) · [合成场景源码](dev/c200/gate14/gate14.S) · [静态核对](dev/c200/gate14/verification.json) |
 | 双增益和主片精度 | [算例、限制与接口变化](docs/zr-dual-gain.md) · [融合代码](dev/c200/integrated/zr_gain.cpp) · [10 位核对](dev/c200/integrated/zr_gain_colour_check.inc) · [版本核验](dev/c200/airdrop/verification.json) |
 | H.265 有效精度 | [两组灰阶与逐帧核对](docs/zr-main10-chart.md) · [增量补丁](dev/c200/chart10/chart10.patch) · [测量方法](dev/c200/chart10/chart10_evidence.py) · [构建与核对](dev/c200/chart10/verification.json) |
 | MAIN 与 P0 语言 | [同名输入时间线和完整系统证据](docs/zr-language-review.md) · [读取与切换](dev/c200/integrated/zr_language.h) · [离线复核](dev/c200/menu-review/) · [核验记录](dev/c200/menu-review/verification.json) |

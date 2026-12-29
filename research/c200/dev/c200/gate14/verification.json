@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-29",
+  "purpose": "Compile-only host experiment for 6048 x 4032 linear RGGB14, with two original data fixtures. Conditional on a matching native producer.",
+  "flashable": false,
+  "sources_sha256": {
+    "dev/c200/chart10/nikon-xlab-chart10.h": "01977d3e0f30b650e6b285b24cf138f571b4864b11037722f8fa1d8e63457e70",
+    "dev/c200/chart10/verification.json": "8bf90c5ac4c4c8e4fac46cf8c1640f8688f15676c0b5b345598b4fc1e43f0ef6",
+    "dev/c200/color/nikon-xlab-main10.h": "d2f875c838711aa016baec7d9fce7cd6afd3f7e50b94aedc29d8a7b055b4d6b3",
+    "dev/c200/color/zr_log.cpp": "3e17d7958d3cee190c8800ba18195094e120c4ad8d4e02e9cc9543a4edde0426",
+    "dev/c200/color/zr_log.h": "1d325e5aeb23a0a863f796809858270c161c17131cdaba0477000af2e8c18333",
+    "dev/c200/color/zr_main10.inc": "1d5c44a295f3411ccf46ddf698198df48fb461852201725e682e45fb4461dc07",
+    "dev/c200/gate14/gate14.S": "607d30773f0d1fe3e22b43537429e0744ddd1d0943c9c9deffbfd08785b1d847",
+    "dev/c200/gate14/grid14.patch": "d2fd45ace3edc0d8de2aa80f492955361e8cc4e1f135386cd6c09dd574f44ca7",
+    "dev/c200/gate14/grid14_contract.inc": "163dc30d22d33368afd4701f1bc84e04882729d39772a28b290334ddf2b76ab2",
+    "dev/c200/gate14/marks_contract.inc": "2bb6d49aaa1c0299ffbd354529b031457354efdfeacbe75a0f19891abd862dd9",
+    "dev/c200/gate14/nikon-xlab-gate-marks.h": "9f70264b11e23630c53d6cbc3f7a313a9812c81cc2dd609240d96b5d51a1dc79",
+    "dev/c200/gate14/nikon-xlab-grid14.h": "b2d1cf08cbd97400d9fcbcbfb1bafa8d3985864650b7e4d67d87d8b95fb60c7a",
+    "dev/c200/gate14/zr_grid14.inc": "98371885b16d65c2cdf689445184fc3600f72c63f62eb40ec598c83883c27c78",
+    "dev/c200/menu-review/verification.json": "0f730d7384c9f06e49c29f65507c9ff435c05861339bb201f7742f4d62249e1c",
+    "dev/c200/record/scene14-check.inc": "88bb3f318ac0ce354542fb9afea19a056b58461ec35d6db614b906fe287ac737",
+    "dev/c200/record/scene14-levels.inc": "8b9f68516e2a8973b6d2332a6c85f07beb53d03e65fe096c2afc1a1f7885df40"
+  },
+  "upstream": {
+    "repository": "kaconAh/zr-gui",
+    "revision": "5d6c120dba52b3dd1d20010b188c6033467cc36e",
+    "base_source_list_sha256": "f254e9a297aae03eeda59e3226d782d579e4ad4d9ea0e7fbe984e531f01255bc",
+    "order": [
+      "dev/c200/gui29/zr-gui-dec29.patch",
+      "dev/c200/chart10/chart10.patch",
+      "dev/c200/gate14/grid14.patch"
+    ],
+    "added_to_qemu": [
+      "nikon-xlab-grid14.h",
+      "zr_grid14.inc",
+      "nikon-xlab-gate-marks.h"
+    ],
+    "paths_after_all": {
+      "qemu/nikon-expeed-main-output.h": "ef53f4b4a3b69895c35c031cf8a170be10d741d8d4064a1775b36e37003923d9",
+      "qemu/nikon-wave5-codec.h": "3d595a370ed57e28e0964c96984413fe58ea8c0e53055ab63cf72075c65635dd",
+      "qemu/nikon-xlab-gate-marks.h": "9f70264b11e23630c53d6cbc3f7a313a9812c81cc2dd609240d96b5d51a1dc79",
+      "qemu/nikon-xlab-grid14.h": "b2d1cf08cbd97400d9fcbcbfb1bafa8d3985864650b7e4d67d87d8b95fb60c7a",
+      "qemu/nikon-z9-wave5.h": "b9bb68deb0aa875e9e245eac7f2fe2a6ba0519d772c728f1252f3e0dad7916e3",
+      "qemu/zr_grid14.inc": "98371885b16d65c2cdf689445184fc3600f72c63f62eb40ec598c83883c27c78",
+      "qemu/zr_log.cpp": "b892bb19526778ca9a37aecb9b33193c7e9e2267e09ae249401e5cd6f833dee8",
+      "tools/build_he_codec.py": "a4625b2f33d2afb88304657ebe8a466e51ce87845434850fb30903e56a616a1f"
+    },
+    "list_format": "Relative POSIX paths before local build artifacts, no leading ./, LC_ALL=C sorted, two spaces after each SHA-256 and LF.",
+    "files": 252,
+    "sources_list_sha256": "a249b69d755464a5f2c4e625d0558fd82b6dc52ee9081362563e226ef413ca4f",
+    "qemu_model_files": 141,
+    "model_list_sha256": "a474ba289ae43e8e4acfc4c6803083f216279f5f4bcb9d179d73932226ae9056"
+  },
+  "build": {
+    "host": "macOS arm64",
+    "qemu": "10.2.4",
+    "x265": "4.3",
+    "ffmpeg": "9.0.2",
+    "kind": "Two incremental builds. Separate compiler work directories for the board and colour objects. Common other QEMU objects, with 1059 original input files checked against the first baseline.",
+    "host_bytes": 16963360,
+    "host_sha256": "7d99a3eb4d54998dc00ea45c41356886a559ec00c189de82923e9db928c1d7e8",
+    "board_object_sha256": "a012b3e81598d082e536918e50fb14c283182ccbaa493d674245744d75333686",
+    "colour_object_sha256": "1fbe90ee60c4075b3d5b3da9ef3dcc4767f4f3e482d319725b24a03a6438658e",
+    "colour_runtime_archive_sha256": "ab0c75fa90f2fe3482e7e4cb8c7bc9d5ed7e8792931e3fa63bb9ecae92ce9b78",
+    "identical_changed_objects_and_linked_hosts": true,
+    "macos_adhoc_verification": "Strict local verification on both command-line builds without Finder icon data. No Nikon signing.",
+    "warning": "One previously unused nikon_raw_pixels_rgb helper in each board build.",
+    "menu_viewer_sha256": "fe982e3b7d50422e0bb672baceecf94ec3486bf09e03657683b61a3953c34a85"
+  },
+  "static_checks": {
+    "compilers": [
+      "LLVM Clang 23.1.8",
+      "Apple Clang 21.0.0"
+    ],
+    "target": "aarch64-none-elf",
+    "mode": "syntax and constexpr only",
+    "input": "Zero black, white 16383, linear sRGB RGGB, synthetic",
+    "methods": [
+      "Independent nearest equal-channel sites at minimum Manhattan distance with reflected boundaries",
+      "Comparison of the four interior luma codes with an analytical ramp",
+      "Non-target paths kept separate, candidate mismatch is rejected"
+    ],
+    "even_widths_and_heights": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "shapes": 36,
+    "sites": 1764,
+    "linear_components": 5292,
+    "neutral_levels": 512,
+    "colour_patches": 6,
+    "interior_rggb": [
+      64,
+      72,
+      88,
+      96
+    ],
+    "prior_distinct_luma": 1,
+    "sites_y": [
+      121,
+      125,
+      131,
+      135
+    ],
+    "sites_cb_cr": [
+      512,
+      512
+    ],
+    "single_mark_bit_flips_rejected": 2688,
+    "negative_cases": [
+      "upper band replaced by black",
+      "bottom rows repeated from inside",
+      "left-right reflection",
+      "A and B edge bands mixed",
+      "centre row displaced"
+    ],
+    "faults_rejected_per_compiler": 32,
+    "one_change_per_copy": [
+      "grid-accept-unknown",
+      "grid-allow-overrange",
+      "grid-allow-padded-height",
+      "grid-allow-padded-width",
+      "grid-diagonal-red",
+      "grid-dup-chroma",
+      "grid-dup-luma",
+      "grid-duplicate-green",
+      "grid-flip-bottom",
+      "grid-flip-left",
+      "grid-flip-right",
+      "grid-flip-top",
+      "grid-force-sites",
+      "grid-ignore-source-height",
+      "grid-ignore-source-width",
+      "grid-interchange-blue",
+      "grid-interchange-red",
+      "grid-repeat-first",
+      "grid-short-source",
+      "grid-short-uv",
+      "grid-short-y",
+      "marks-duplicate-column",
+      "marks-flip-row",
+      "marks-invert-label",
+      "marks-low-contrast",
+      "marks-mask-10",
+      "marks-miss-centre",
+      "marks-no-complement",
+      "marks-outer-row",
+      "marks-transposed",
+      "marks-uncertain",
+      "marks-use-adjacent"
+    ]
+  },
+  "synthetic_scenes": {
+    "format": "NZ9RAW1 RGGB14 little endian, 32-byte header, tightly packed in 16-bit words",
+    "size": [
+      6048,
+      4032
+    ],
+    "bytes_each": 48771104,
+    "sha256": {
+      "A": "64909204e679c62c54a80846d336897e630b7e49761108364748f1be18bfe5a9",
+      "B": "2cd37117a4ac2354cb5115642d90069eb21bbf4fa2c6ce0844724979e99a5426"
+    },
+    "both_assemblers_byte_identical": true,
+    "marker_columns": [
+      0,
+      1,
+      15,
+      31,
+      47,
+      61,
+      62
+    ],
+    "marker_rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      20,
+      21,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "markers_per_scene": 84,
+    "centre_samples_read_per_scene": 1344,
+    "source_mismatches": 0,
+    "unchanged_centre_bytes": 41803776,
+    "region_method": "FFmpeg rawvideo gray16le framehash with conversion disabled. Skip header, full width. Direct cmp for every equal region. Top row is zero.",
+    "regions": [
+      {
+        "y": 0,
+        "h": 4032,
+        "a": "93d4512ec223b3d30544fb6fac63d94986ddd086cbb7d365e5601aa89e4778f8",
+        "b": "b1328cb12c79247032e1276013e17a3ba3161ec7a98b47b758bacdd1661d2ee9",
+        "equal": false
+      },
+      {
+        "y": 0,
+        "h": 288,
+        "a": "752286436c1367fb8f1d4ed5631e71057855de940724c23195763fbb6db9f16e",
+        "b": "c917f4a01ac574e0ce95d4eea545e6b1c4662d880f99f605d5fa45de3c75edf9",
+        "equal": false
+      },
+      {
+        "y": 288,
+        "h": 3456,
+        "a": "b7261bd2e73c4ffa71ffe8db12f043e26df17c616b0f6f2c7274be0900b6ee58",
+        "b": "b7261bd2e73c4ffa71ffe8db12f043e26df17c616b0f6f2c7274be0900b6ee58",
+        "equal": true
+      },
+      {
+        "y": 3744,
+        "h": 288,
+        "a": "953ebe0356caca765a80e99fcd2641463169869812eb47fe564dd0e5ad681444",
+        "b": "9cfb84a7c7dcce186f91cae57c245242b566149020c4ac9a7d4aad59c96c42d2",
+        "equal": false
+      },
+      {
+        "y": 314,
+        "h": 3402,
+        "a": "859deb53ac894fe204d6c33f6631c98b2c4c4e1ef8787244e69cdb428a212b5a",
+        "b": "859deb53ac894fe204d6c33f6631c98b2c4c4e1ef8787244e69cdb428a212b5a",
+        "equal": true
+      },
+      {
+        "y": 315,
+        "h": 3402,
+        "a": "bb6dd74546067bdb395cad15689acf6b0c5ad6dc21c229fb8fc5f17d0351c13f",
+        "b": "bb6dd74546067bdb395cad15689acf6b0c5ad6dc21c229fb8fc5f17d0351c13f",
+        "equal": true
+      },
+      {
+        "y": 316,
+        "h": 3402,
+        "a": "f517b55c23f679690de783793b422e5c79221320b56447297e27bfd9c3c274d7",
+        "b": "f517b55c23f679690de783793b422e5c79221320b56447297e27bfd9c3c274d7",
+        "equal": true
+      }
+    ]
+  },
+  "admission": {
+    "candidate": [
+      6048,
+      4032
+    ],
+    "required": "Existing S-Log3 main-path experiment, matching scene, current plane, uncropped ROI and visible dimensions.",
+    "decoded_feed": "The active plane matches. Earlier sampling is unknown.",
+    "secondary_feed": "Scene generation and temporal input, when enabled, agree in the model. No physical readout evidence.",
+    "no_mode_creation": true
+  },
+  "observed": {
+    "host_launched": false,
+    "raw_scene_loaded_into_guest": false,
+    "authorized_main": false,
+    "matched_body_inputs": false,
+    "nikon_native_menu": false,
+    "physical_language_count": null,
+    "encoder_ran_on_gate_scenes": false,
+    "recorded_movie": false,
+    "optical_field_of_view_verified": false,
+    "device_connected": false,
+    "authenticated_camera_update_or_recovery": false
+  }
+}

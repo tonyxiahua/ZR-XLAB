@@ -4,6 +4,16 @@ namespace ZRMenu {
   const stock = "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978";
   const menuHost = "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d";
   const chartHost = "e13de6b52aa4650504bb3f1d7fda512661f3deae3b5e111030ca720a94e4c756";
+  const gridHost = "7d99a3eb4d54998dc00ea45c41356886a559ec00c189de82923e9db928c1d7e8";
+
+  function identifyHost(hash: unknown): Frame["host"] | null {
+    switch (hash) {
+      case menuHost: return "GUI29";
+      case chartHost: return "GUI29 · Main10";
+      case gridHost: return "GUI29 · Grid14";
+      default: return null;
+    }
+  }
   const runName = /^zr-\d{8}-\d{6}(?:-\d+)?$/;
   const sha = /^[a-f0-9]{64}$/;
   const frameName = /^menu-(\d{12,16})-[0-9a-f]{8}\.png$/;
@@ -16,7 +26,7 @@ namespace ZRMenu {
     boot: string;
     pid: number;
     identity: string;
-    host: "GUI29" | "GUI29 · Main10";
+    host: "GUI29" | "GUI29 · Main10" | "GUI29 · Grid14";
     bundle: string;
     binding: string;
     settings: string | null;
@@ -105,9 +115,10 @@ namespace ZRMenu {
       r.seq === Number(match[1]) && counter(r.seq) && counter(r.composed) &&
       r.width === width && r.height === height && r.monotonic_ns === Number(tick),
       "截图名称、计数或尺寸不符");
+    const host = identifyHost(r.qemu_sha256);
     requireThat(matches(r.boot_id, /^[a-f0-9]{24}$/) && matches(r.run_id, runName) &&
       counter(r.pid) && r.english_override === false && r.preset === null &&
-      r.main_sha256 === stock && (r.qemu_sha256 === menuHost || r.qemu_sha256 === chartHost) &&
+      r.main_sha256 === stock && host !== null &&
       matches(r.identity_sha256, sha) &&
       matches(r.rgb_sha256, sha) && matches(r.png_sha256, sha) && Array.isArray(r.unproven),
       "需要本版 GUI29 原生模式的完整回执");
@@ -127,7 +138,7 @@ namespace ZRMenu {
     }
     const image = await validatePNG(file, r.png_sha256, r.rgb_sha256);
     return {id: await digest(bytes), file: image, run: r.run_id, boot: r.boot_id, pid: r.pid,
-      identity: r.identity_sha256, host: r.qemu_sha256 === menuHost ? "GUI29" : "GUI29 · Main10",
+      identity: r.identity_sha256, host,
       bundle: inputs.bundle_sha256, binding: inputs.binding,
       settings, savedFrom, seq: r.seq, composed: r.composed, tick,
       rgb: r.rgb_sha256, caveats: r.unproven.length, mark: emptyMark()};
