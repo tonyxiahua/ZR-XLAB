@@ -65,7 +65,8 @@ constexpr void advance(zr_control &c, uint16_t width) {
     }
 }
 zr_log_route emit_tile(zr_control &c, const zr_rows &data, position t) {
-    if (c.route != ZR_LOG_APPLY_CINE || !next_tile(c, t) || !encode(c.initial, data, t.width))
+    if (c.progress.model10 || c.route != ZR_LOG_APPLY_CINE || !next_tile(c, t) ||
+        !encode(c.initial, data, t.width))
         return ZR_LOG_REJECT;
     advance(c, t.width);
     return ZR_LOG_APPLY_CINE;

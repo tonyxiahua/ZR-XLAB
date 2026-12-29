@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "checked_utc": "2026-12-29",
   "kind": "non-installable developer archive",
   "target_of_research": "Nikon ZR C 2.00",
@@ -13,22 +13,22 @@
   "compilers": [
     {
       "tool": "Homebrew Clang 23.1.8",
-      "bytes": 46332,
-      "archive_sha256": "0fd03ff9ed30c723a7ad37f0cae9767d52b59f13690974f98ed5459a3f1b71b4"
+      "bytes": 67218,
+      "archive_sha256": "01ccf445abeab4c3e507e7e21d4e0c8566ffed6f20b176ceec433ca199842971"
     },
     {
       "tool": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
-      "bytes": 46460,
-      "archive_sha256": "d4af0ddb4bd96ca8d525ac206d8fa0753ef4a51866f7e242f2c8fae22247189a"
+      "bytes": 67690,
+      "archive_sha256": "579ce799752de1b394c173be5dfde466696d9d8de2b7a6a9a7b71875d152a2f5"
     }
   ],
   "observations": {
     "objects": 7,
-    "global_exports": 42,
+    "global_exports": 46,
     "undefined_symbols_after_relocatable_link": 0,
     "header_dialect": "C11",
     "source_dialect": "C++17",
-    "compile_time_assertions": 81,
+    "compile_time_assertions": 98,
     "analyzer_diagnostics": 0,
     "clang_tidy_check_groups": [
       "clang-analyzer-*",
@@ -41,13 +41,7 @@
       "bytes": 3376,
       "sha256": "4cf3208cb99a59bc1a58281566e9539a079bd20e00eef3656bc01683cc40020f"
     },
-    "unchanged_objects_vs_before_cleanup": [
-      "zr_log.o",
-      "zr_preroll.o",
-      "zr_frame.o",
-      "separate -DZR_XLAB_MAIN10 build of zr_log.cpp"
-    ],
-    "draft_labels_per_locale": 13,
+    "draft_labels_per_locale": 21,
     "draft_locales": [
       "ar",
       "bg",
@@ -85,11 +79,12 @@
     "locale_sources": "Guide language tags, with zh-cn-prc and zh-cn sharing one simplified Chinese row. No inference of availability on any body.",
     "llvm_aarch64": {
       "sizeof_zr_control": 2160,
-      "maximum_single_function_stack_bytes": 160,
-      "stack_scope": "Clang -O2 -fstack-usage for seven library objects, excluding callees and external code."
+      "maximum_single_function_stack_bytes": 208,
+      "stack_scope": "Clang -O2 -fstack-usage for seven library objects, excluding callees and external code.",
+      "sizeof_zr_model10_writer": 72
     },
     "example_cost": {
-      "assumptions": "Illustration only. Equal 6048x4032 rasters, two 16-bit readouts, 16-bit merged output, scene-linear RGB in three 32-bit channels and planar 4:2:0 in 16-bit words. No alignment padding or encoder overhead.",
+      "assumptions": "Planar interface only. Equal 6048x4032 rasters, two 16-bit readouts, 16-bit merged output, scene-linear RGB in three 32-bit channels and planar 4:2:0 in 16-bit words. No alignment padding or encoder overhead.",
       "tap_bytes": 97542144,
       "merged_bytes": 48771072,
       "linear_bytes": 292626432,
@@ -102,6 +97,117 @@
       "two_by_64_colour_bytes": 1920,
       "last_column_block_width": 32,
       "scope": "Sizes at the library interface only. Neither sustained memory bus throughput nor compressed movie rate is known."
+    },
+    "shared_video_labels": [
+      "S-Log3 / S-Gamut3.Cine",
+      "Log3G10",
+      "3:2 Open Gate"
+    ],
+    "unchanged_objects_per_compiler": {
+      "baseline": "ac3a56dc1e6e9fba1d2c9799758e2d30c8029e78",
+      "objects": [
+        "zr_frame.o",
+        "zr_gain.o",
+        "zr_log.o",
+        "zr_preroll.o",
+        "zr_share.o"
+      ]
+    },
+    "model10": {
+      "scope": "Independent library with byte layout from the zr-gui model. Not linked into the December 29 QEMU bundle. No real ISP or camera ABI verified.",
+      "input": "D65 linear RWG, white balanced, signed Q20",
+      "layout": "Two Y rows per tile and interleaved CbCr. Three 10-bit samples per big-endian 32-bit word, high bits first. Zero padding.",
+      "planes": [
+        {
+          "width": 5376,
+          "height": 3024,
+          "pitch": 7168,
+          "rows": 3024,
+          "y_bytes": 21676032,
+          "uv_bytes": 10838016
+        },
+        {
+          "width": 6048,
+          "height": 4032,
+          "pitch": 8064,
+          "rows": 4032,
+          "y_bytes": 32514048,
+          "uv_bytes": 16257024
+        },
+        {
+          "width": 6048,
+          "height": 4032,
+          "pitch": 8192,
+          "rows": 4096,
+          "y_bytes": 33554432,
+          "uv_bytes": 16777216
+        }
+      ],
+      "compile_only": {
+        "upstream": "kaconAh/zr-gui",
+        "commit": "5d6c120dba52b3dd1d20010b188c6033467cc36e",
+        "header": "qemu/nikon-wave5-source.h",
+        "sha256": "0baa92d0f442cb2bff36a304a0cab648ae5972eb069bde03a0937990856ad672",
+        "reader": "Local check adds constexpr to wl_wave5_sample. Packing 2, swapped true, justified true. Fixed-width byte loads supplied locally. Distributed check uses independent field10().",
+        "tested_widths": [
+          2,
+          4,
+          130,
+          1280,
+          5376,
+          6048
+        ],
+        "colour_check": {
+          "width": 130,
+          "height": 4,
+          "blocks": [
+            64,
+            64,
+            2
+          ],
+          "pitch": 180,
+          "rows": 6,
+          "unit": "10-bit Y Cb Cr",
+          "black": [
+            95,
+            512,
+            512
+          ],
+          "grey_18": [
+            420,
+            512,
+            512
+          ],
+          "white_90": [
+            598,
+            512,
+            512
+          ],
+          "red": [
+            292,
+            354,
+            728
+          ],
+          "green": [
+            434,
+            278,
+            236
+          ],
+          "blue": [
+            159,
+            772,
+            550
+          ]
+        },
+        "rejected_changes": [
+          "packing position",
+          "Cb and Cr swapped",
+          "word emitted early",
+          "lost carry between tiles",
+          "row address forced to first row",
+          "traditional Chinese tagged as simplified"
+        ]
+      }
     }
   },
   "external_dependencies_unverified": [
@@ -130,11 +236,14 @@
     "zr_log_encode_quad",
     "zr_log_select",
     "zr_merge_readouts",
+    "zr_model10_size",
     "zr_monitor_fit",
     "zr_movie_begin",
     "zr_movie_estimate",
     "zr_movie_frame",
     "zr_movie_merge",
+    "zr_movie_model10_frame",
+    "zr_movie_model10_tile",
     "zr_movie_ready",
     "zr_movie_released",
     "zr_movie_rows",
@@ -164,7 +273,8 @@
     "zr_slog3_tables",
     "zr_text_at",
     "zr_text_count",
-    "zr_text_for"
+    "zr_text_for",
+    "zr_video_caption"
   ],
   "sources": [
     {
@@ -193,7 +303,11 @@
     },
     {
       "path": "dev/c200/integrated/build.mk",
-      "sha256": "fc6278cbfabec1c3a31f11ff80861382ee5f98019551c4a76b81d064e82e10cd"
+      "sha256": "41a3bf594dc24cc266d988d13fc53c4d1c568dc3d0641f755ccb969b4a497944"
+    },
+    {
+      "path": "dev/c200/integrated/zr_colour_check.inc",
+      "sha256": "79d57cd942592e0b8872f29d6dcea31c8144cb83632cfc59dfdf4dedd1481dc7"
     },
     {
       "path": "dev/c200/integrated/zr_contract.inc",
@@ -201,11 +315,11 @@
     },
     {
       "path": "dev/c200/integrated/zr_control.cpp",
-      "sha256": "dc4d515161aace47c706dc0532a526c90e306d3bc4fa4b9c2be1f51382061f97"
+      "sha256": "1c4e31f79a8cd8f898da28b35246fa6fdf9b1d604a70bff3d43763d7ac0441f7"
     },
     {
       "path": "dev/c200/integrated/zr_control.h",
-      "sha256": "e28e08842e15c6ee55c6f23ab825473f53f8ae45dab06ef2ce652ab633aa0dc0"
+      "sha256": "88e3cb3b4dab662ed006a06d74aa09db511afed23a3d8e16fb55bed649670b90"
     },
     {
       "path": "dev/c200/integrated/zr_gain.cpp",
@@ -214,6 +328,14 @@
     {
       "path": "dev/c200/integrated/zr_gain.h",
       "sha256": "206d5ca9429db9333b186274054e17aeeffcdaafd6819f7731aca55dfb5b8dac"
+    },
+    {
+      "path": "dev/c200/integrated/zr_model10.inc",
+      "sha256": "3dacd61014660247a1e5c71d8bd5cecf421a7405b2b5655f98cb8c7cf76b3130"
+    },
+    {
+      "path": "dev/c200/integrated/zr_model10_contract.inc",
+      "sha256": "b8da4387a341c8347f618dae486aa482ceb78c7237d23f9a08c4fff983651364"
     },
     {
       "path": "dev/c200/integrated/zr_share.cpp",
@@ -225,15 +347,19 @@
     },
     {
       "path": "dev/c200/integrated/zr_stream.inc",
-      "sha256": "ccdf41b3dd1642758d7ee17b9d85b616eda9bae5cfc9a61f379606ecb9a560f4"
+      "sha256": "c9e287593517dc557334d00dc7856a515d494d8e7ef6d0ac37570c1452669ae2"
     },
     {
       "path": "dev/c200/integrated/zr_text.cpp",
-      "sha256": "5a76952f1c1891154ae711d59428991d09753e432dd8d2ef50966a8c4a2ab029"
+      "sha256": "6c7d21d322da0b000c7271a59aada4b8020091a253be52e98fadbe9e88d0bbcb"
     },
     {
       "path": "dev/c200/integrated/zr_text.h",
-      "sha256": "ee693050624d8a09854f1d503d70b32dd194dff69faa8fced4123131523a85bd"
+      "sha256": "f4e144e3ff9dfdf79401271920cb730e3c8b945389983bf01b538b315e2728d7"
+    },
+    {
+      "path": "dev/c200/integrated/zr_video_words.inc",
+      "sha256": "e3566fca4809159ef266427d588e2678648d2639a783c2a91621829025c1485e"
     },
     {
       "path": "dev/c200/integrated/zr_words.inc",

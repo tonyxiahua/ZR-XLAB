@@ -4,12 +4,13 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**没有可刷写的 ZR 改版固件。** 12 月 29 日更新的 zr-gui 仍要求独立 MAIN 和配套机身输入。本次在两个目录中分别编出相同的 macOS ARM64 模拟器，加入无英语覆盖的原生菜单采集、设置重启核对和 H.265 主片逐帧比较。尚未启动尼康程序，未验证语言、S-Log3 主片、无线分享、真机安装或恢复。
+**没有可刷写的 ZR 改版固件。** 独立 ARM64 库已支持录像菜单译稿和 10 位图像分块写入。编译期可以校验颜色样本与模拟器的字节布局。12 月 29 日的 zr-gui 仍需独立 MAIN 和配套输入。尚未启动尼康程序，未验证实际语言、S-Log3 主片、无线分享、安装与恢复。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 录像菜单与 10 位图像写入 | [语言回读和画面布局](docs/zr-menu-main10.md) · [跨分块写入](dev/c200/integrated/zr_model10.inc) · [颜色核对](dev/c200/integrated/zr_colour_check.inc) |
 | zr-gui 12 月 29 日更新 | [MAIN、语言与主片核对](docs/zr-gui-dec29.md) · [合并后的宿主补丁](dev/c200/gui29/zr-gui-dec29.patch) · [两次构建与静态检查](dev/c200/gui29/verification.json) |
 | 分享与拍摄功能集成 | [MAIN 来源、真机边界与构建](docs/zr-airdrop-main.md) · [统一接口](dev/c200/integrated/zr_control.h) · [源码和编译核对](dev/c200/airdrop/verification.json) · [历史比对](dev/c200/airdrop/provenance.json) |
 | zr-gui 12 月 28 日更新 | [MAIN、机身输入与验证顺序](docs/zr-gui-c200-inputs.md) · [上游与文件身份](dev/c200/inputs28/provenance.json) · [第二份补丁](dev/c200/inputs28/zr-gui-inputs.patch) · [静态复核](dev/c200/inputs28/verification.json) |

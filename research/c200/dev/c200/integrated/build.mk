@@ -19,7 +19,7 @@ LIBRARY := $(OUT)/libzr_c200_features.a
 HEADERS := $(COLOUR)/zr_log.h $(wildcard $(CAPTURE)/*.h $(MOD)/*.h $(MOD)/*.inc)
 vpath %.cpp $(COLOUR) $(CAPTURE) $(MOD)
 
-.PHONY: all verify headers
+.PHONY: all verify headers colour-check
 all: verify
 
 $(OUT):
@@ -36,7 +36,13 @@ $(LIBRARY): $(OBJECTS)
 	$(ARCHIVER) rcsD "$@.tmp" $(OBJECTS)
 	mv -f "$@.tmp" "$@"
 
-verify: headers $(LIBRARY)
+# Make both internal constexpr implementations visible to the compiler only.
+# This translation unit is neither emitted nor linked into the library.
+colour-check: $(COLOUR)/zr_log.cpp $(MOD)/zr_control.cpp $(MOD)/zr_colour_check.inc | $(OUT)
+	cat $^ > "$(OUT)/colour-check.cpp"
+	$(CLANGXX) $(CPPFLAGS_ZR) -I$(COLOUR) -I$(MOD) -fsyntax-only "$(OUT)/colour-check.cpp"
+
+verify: headers colour-check $(LIBRARY)
 	$(LLD) -r --fatal-warnings --whole-archive "$(LIBRARY)" --no-whole-archive -o "$(OUT)/combined.o"
 	$(NM_TOOL) --undefined-only "$(OUT)/combined.o" > "$(OUT)/undefined.txt"
 	test ! -s "$(OUT)/undefined.txt"

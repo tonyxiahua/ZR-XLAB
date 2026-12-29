@@ -78,8 +78,8 @@ struct span {
 constexpr bool valid(const span &s) {
     return s.start && s.bytes && !(s.start % s.alignment) && s.bytes <= UINTPTR_MAX - s.start;
 }
-constexpr bool separate(const span (&buffers)[4]) {
-    for (unsigned i = 0; i < 4; ++i) {
+template <unsigned N> constexpr bool disjoint(const span (&buffers)[N]) {
+    for (unsigned i = 0; i < N; ++i) {
         const auto &a = buffers[i];
         if (!valid(a)) return false;
         for (unsigned j = 0; j < i; ++j) {
@@ -89,6 +89,7 @@ constexpr bool separate(const span (&buffers)[4]) {
     }
     return true;
 }
+constexpr bool separate(const span (&buffers)[4]) { return disjoint(buffers); }
 template <typename T> span region(const T *data, unsigned n) {
     return {reinterpret_cast<uintptr_t>(data), sizeof(T) * n, alignof(T)};
 }
@@ -126,6 +127,8 @@ constexpr bool review(zr_control &c, int enter) {
     return true;
 }
 #include "zr_stream.inc"
+#include "zr_model10.inc"
+#include "zr_model10_contract.inc"
 #include "zr_contract.inc"
 } // namespace
 
@@ -163,6 +166,7 @@ extern "C" int zr_movie_frame(zr_control *c, uint64_t id, uint64_t frame, const 
     c->progress.merged_planes = 0;
     c->progress.colour_rows = 0;
     c->progress.colour_column = 0;
+    c->progress.model10 = 0;
     c->progress.open = 1;
     return 1;
 }
@@ -194,6 +198,32 @@ extern "C" zr_log_route zr_movie_tile(zr_control *c, uint64_t id, uint64_t frame
     if (c->route == ZR_LOG_STOCK) return merged(*c) ? ZR_LOG_STOCK : ZR_LOG_REJECT;
     if (!tile) return ZR_LOG_REJECT;
     return emit_tile(*c, tile->data, {tile->data.first_row, tile->column, tile->width});
+}
+extern "C" int zr_model10_size(zr_size active, uint16_t pitch, uint16_t rows, zr_model10_sizes *out) {
+    return out && model10_size(active, pitch, rows, *out);
+}
+extern "C" int zr_movie_model10_frame(zr_control *c, uint64_t id, uint64_t frame,
+                                       const zr_observed *o, zr_model10_surface dst,
+                                       zr_model10_writer *writer) {
+    if (!owns(c, ZR_RECORDING, id) || !writer || c->route != ZR_LOG_APPLY_CINE) return 0;
+    zr_model10_sizes sizes{};
+    const auto size = c->initial.master;
+    if (!model10_storage(size, dst, sizes) ||
+        !separate({region(c, 1), region(writer, 1), region(dst.y, sizes.y_bytes),
+                   region(dst.uv, sizes.uv_bytes)}) || !zr_movie_frame(c, id, frame, o)) return 0;
+    c->progress.model10 = 1;
+    writer->owner = c;
+    writer->generation = id;
+    writer->frame = frame;
+    writer->dst = dst;
+    writer->next = 0;
+    writer->carry[0] = writer->carry[1] = writer->carry[2] = 0;
+    clear_padding(dst, size, sizes);
+    return 1;
+}
+extern "C" int zr_movie_model10_tile(zr_model10_writer *writer, uint64_t id, uint64_t frame,
+                                      zr_linear_tile tile) {
+    return writer && model10_order(*writer, id, frame, tile) && write_model10(*writer, tile);
 }
 extern "C" int zr_movie_ready(const zr_control *c, uint64_t id, uint64_t frame) {
     return ready(c, id, frame);

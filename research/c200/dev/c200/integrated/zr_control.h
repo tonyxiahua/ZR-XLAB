@@ -60,7 +60,7 @@ struct zr_frame_progress {
     uint64_t integration, exposure_ns;
     uint32_t merged_planes, colour_rows;
     enum zr_site first_site;
-    uint8_t open;
+    uint8_t open, model10;
     uint16_t colour_column;
 };
 struct zr_control {
@@ -108,6 +108,44 @@ enum zr_log_route zr_movie_rows(struct zr_control *c, uint64_t generation, uint6
    more rows before delivery. With scaling, finish all merges first. */
 enum zr_log_route zr_movie_tile(struct zr_control *c, uint64_t generation, uint64_t frame,
                                 const struct zr_tile *tile);
+/* Optional direct destination matching the zr-gui host model. This is not
+   a physical encoder ABI. Use only on ordinary, writable, CPU-owned memory.
+   One row holds triples of 10-bit samples in big-endian 32-bit words.
+   Y and interleaved CbCr have the same byte stride. Lengths are capacities
+   in bytes, storage_height counts allocated Y rows, including padding. */
+struct zr_model10_surface {
+    uint8_t *y, *uv;
+    uint32_t y_bytes, uv_bytes;
+    uint16_t stride, storage_height;
+};
+struct zr_model10_sizes {
+    uint32_t active_row_bytes, y_bytes, uv_bytes;
+};
+struct zr_model10_writer {
+    struct zr_control *owner;
+    uint64_t generation, frame;
+    struct zr_model10_surface dst;
+    uint32_t next, carry[3];
+};
+struct zr_linear_tile {
+    const struct zr_linear_rgb *input;
+    uint32_t count; /* elements, two rows packed at width */
+    uint16_t row, column, width;
+};
+int zr_model10_size(struct zr_size active, uint16_t stride, uint16_t storage_height,
+                    struct zr_model10_sizes *out);
+/* Use instead of zr_movie_frame for a standalone S-Log3 model frame.
+   Zero-initialize one writer per control. Never copy it, change fields or swap
+   destinations during a frame. Keep controller, writer, input and output
+   allocations disjoint and valid. Don't recycle planes until released. */
+int zr_movie_model10_frame(struct zr_control *c, uint64_t generation, uint64_t frame,
+                            const struct zr_observed *actual, struct zr_model10_surface dst,
+                            struct zr_model10_writer *writer);
+/* Supply already calibrated linear RWG. Never pass the GUI's RGGB14
+   directly. Invalid tiles do not advance. Discard all incomplete frames. */
+int zr_movie_model10_tile(struct zr_model10_writer *writer, uint64_t generation,
+                           uint64_t frame, struct zr_linear_tile tile);
+
 /* Only submit a complete frame. A failed writer must be reported with zero.
    A successful acknowledgement permits admission of the next frame. */
 int zr_movie_ready(const struct zr_control *c, uint64_t generation, uint64_t frame);
