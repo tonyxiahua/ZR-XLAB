@@ -113,6 +113,8 @@ def read_public(name):
 
 def load(path, name):
     spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise Stop("无法载入已核对的准备工具。")
     obj = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(obj)
     return obj
@@ -131,13 +133,18 @@ class Resource:
     template: bytes | None = field(default=None, repr=False)
 
 
-def inventory(raw):
+# Same resource declarations. GUI29 adds a private receipt only in main().
+GUI29_PREPARE = "9b7b32009effc23da6326cdfe6929dba18dfbafe52eb38f49d7343f6eadaaee9"
+
+
+def inventory(raw, *, gui29=False):
     """Inspect the pinned builder's declarations without reading a memory image.
 
     Only resource roles and sizes are reported. Load destinations are private
     to the stock command builder. Never infer missing per-camera content.
     """
-    need(sha(raw) == FILES["tools/prepare_firmware.py"], "准备工具版本不符。")
+    expected = GUI29_PREPARE if gui29 else FILES["tools/prepare_firmware.py"]
+    need(sha(raw) == expected, "准备工具版本不符。")
     tree = ast.parse(raw)
     fn = next(
         x for x in tree.body if isinstance(x, ast.FunctionDef) and x.name == "resources"
@@ -147,12 +154,19 @@ def inventory(raw):
         for x in tree.body
         if isinstance(x, ast.Assign) and getattr(x.targets[0], "id", "") == "END"
     )
-    main_span = next(
-        x.value.slice
+    main_value = next(
+        x.value
         for x in fn.body
         if isinstance(x, ast.Assign) and getattr(x.targets[0], "id", "") == "default9"
     )
-    main_size = ast.literal_eval(main_span.upper.right)
+    if not (
+        isinstance(main_value, ast.Subscript)
+        and isinstance(main_value.slice, ast.Slice)
+        and isinstance(main_value.slice.upper, ast.BinOp)
+        and isinstance(main_value.slice.upper.op, ast.Add)
+    ):
+        raise Stop("默认资源声明变更。")
+    main_size = ast.literal_eval(main_value.slice.upper.right)
 
     def layout(node):
         # The stock builder places each real section first, followed only
@@ -164,7 +178,7 @@ def inventory(raw):
             return length, suffix + more
         if isinstance(node, ast.Name):
             return {"END": (0, end), "default9": (main_size, b"")}[node.id]
-        if isinstance(node, ast.Call):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             name = node.func.id
             need(name in ("mem", "bytes", "ff"), "未知资源来源。")
             size = ast.literal_eval(node.args[int(name == "mem")])
@@ -174,7 +188,12 @@ def inventory(raw):
         raise Stop("无法识别上游资源声明。")
 
     result = []
-    for element in fn.body[-1].value.elts:
+    ret = fn.body[-1]
+    if not isinstance(ret, ast.Return) or not isinstance(ret.value, ast.List):
+        raise Stop("资源列表格式变更。")
+    for element in ret.value.elts:
+        if not isinstance(element, ast.Tuple) or len(element.elts) != 3:
+            raise Stop("资源条目格式变更。")
         filename, address, expr = element.elts
         mem = [
             x

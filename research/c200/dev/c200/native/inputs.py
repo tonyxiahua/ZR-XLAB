@@ -138,14 +138,16 @@ def decode(raw, prepare, specs):
     obj = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
     s.need(type(obj) is dict and set(obj) == {"command"}, "无效的启动结构。")
     argv = obj["command"]
+    if (
+        type(argv) is not list
+        or not 4 < len(argv) < 100
+        or not all(type(x) is str for x in argv)
+    ):
+        raise s.Stop("启动参数类型不匹配。")
     s.need(
-        type(argv) is list
-        and 4 < len(argv) < 100
-        and all(type(x) is str for x in argv),
-        "启动参数类型不匹配。",
-    )
-    s.need(
-        argv.count("-kernel") == 1 and argv.count("-M") == 1,
+        argv.count("-kernel") == 1
+        and argv.count("-M") == 1
+        and argv[-1] not in ("-kernel", "-M"),
         "主程序或机型参数重复或缺失。",
     )
     kernel = safe_path(argv[argv.index("-kernel") + 1])

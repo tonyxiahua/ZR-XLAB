@@ -10,6 +10,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 私有输入准备 | [缺启动记录时复用六项文件](docs/zr-six-inputs.md) · [独立入口](dev/c200/native/menu_set.py) · [资源校验](dev/c200/native/inputs.py) · 仍需经核对的原版 MAIN，未启动 |
 | P0 菜单启动 | [拍照模式、镜头与 LCD 刷新](docs/zr-menu-boot.md) · [尼康、RED 与 Z8 工具范围](docs/zr-gui-dec29.md#开发工具能否提供-main) · [宿主增量](dev/c200/menu-boot/menu-boot.patch) · [三种组合的静态核对](dev/c200/menu-boot/verification.json) |
 | 3∶2 全高取景 | [裁切与边缘对照](docs/zr-gate14.md) · [模拟器增量](dev/c200/gate14/grid14.patch) · [合成场景源码](dev/c200/gate14/gate14.S) · [静态核对](dev/c200/gate14/verification.json) |
 | 双增益和主片精度 | [算例、限制与接口变化](docs/zr-dual-gain.md) · [融合代码](dev/c200/integrated/zr_gain.cpp) · [10 位核对](dev/c200/integrated/zr_gain_colour_check.inc) · [版本核验](dev/c200/airdrop/verification.json) |
