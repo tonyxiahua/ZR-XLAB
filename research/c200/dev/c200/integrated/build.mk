@@ -13,7 +13,7 @@ COMMON := --target=aarch64-none-elf -mgeneral-regs-only -ffreestanding -Wall -We
           -Werror -Wconversion -Wshadow -pedantic-errors -fno-stack-protector \
           -fno-unwind-tables -fno-asynchronous-unwind-tables -O2
 CPPFLAGS_ZR := $(COMMON) -std=c++17 -fno-exceptions -fno-rtti
-PARTS := zr_log zr_frame zr_preroll zr_gain zr_share zr_text zr_control
+PARTS := zr_log zr_frame zr_preroll zr_gain zr_share zr_text zr_iso zr_control
 OBJECTS := $(addprefix $(OUT)/,$(addsuffix .o,$(PARTS)))
 LIBRARY := $(OUT)/libzr_c200_features.a
 HEADERS := $(COLOUR)/zr_log.h $(wildcard $(CAPTURE)/*.h $(MOD)/*.h $(MOD)/*.inc)

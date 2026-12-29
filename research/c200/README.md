@@ -4,12 +4,13 @@
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**没有可刷写的 ZR 改版固件。** 独立 ARM64 库已支持录像菜单译稿和 10 位图像分块写入。编译期可以校验颜色样本与模拟器的字节布局。12 月 29 日的 zr-gui 仍需独立 MAIN 和配套输入。尚未启动尼康程序，未验证实际语言、S-Log3 主片、无线分享、安装与恢复。
+**没有可刷写的 ZR 改版固件。** 独立 ARM64 库加入基础 ISO 切换、锁定与逐帧回读。保留录像菜单译稿和 10 位图像分块写入。编译期可以校验颜色样本与模拟器的字节布局。12 月 29 日的 zr-gui 仍需独立 MAIN 和配套输入。尚未启动尼康程序，未验证实际语言、S-Log3 主片、无线分享、安装与恢复。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 基础 ISO | [R3D NE、H.265 与基础档证据](docs/zr-base-iso.md) · [接口版本 2](dev/c200/integrated/zr_iso.h) · [回读检查](dev/c200/integrated/zr_iso_contract.inc) |
 | 录像菜单与 10 位图像写入 | [语言回读和画面布局](docs/zr-menu-main10.md) · [跨分块写入](dev/c200/integrated/zr_model10.inc) · [颜色核对](dev/c200/integrated/zr_colour_check.inc) |
 | zr-gui 12 月 29 日更新 | [MAIN、语言与主片核对](docs/zr-gui-dec29.md) · [合并后的宿主补丁](dev/c200/gui29/zr-gui-dec29.patch) · [两次构建与静态检查](dev/c200/gui29/verification.json) |
 | 分享与拍摄功能集成 | [MAIN 来源、真机边界与构建](docs/zr-airdrop-main.md) · [统一接口](dev/c200/integrated/zr_control.h) · [源码和编译核对](dev/c200/airdrop/verification.json) · [历史比对](dev/c200/airdrop/provenance.json) |

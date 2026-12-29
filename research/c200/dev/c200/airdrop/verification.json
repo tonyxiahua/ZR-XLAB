@@ -1,5 +1,5 @@
 {
-  "schema": 2,
+  "schema": 3,
   "checked_utc": "2026-12-29",
   "kind": "non-installable developer archive",
   "target_of_research": "Nikon ZR C 2.00",
@@ -13,22 +13,22 @@
   "compilers": [
     {
       "tool": "Homebrew Clang 23.1.8",
-      "bytes": 67218,
-      "archive_sha256": "01ccf445abeab4c3e507e7e21d4e0c8566ffed6f20b176ceec433ca199842971"
+      "bytes": 70754,
+      "archive_sha256": "39d1cd8d5e7ffe93384ecefdef0dec4f66fc94007f6b69a45af1da4c90662439"
     },
     {
       "tool": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
-      "bytes": 67690,
-      "archive_sha256": "579ce799752de1b394c173be5dfde466696d9d8de2b7a6a9a7b71875d152a2f5"
+      "bytes": 71146,
+      "archive_sha256": "30fc3b2786d2ffe001e5d7e68d5f18e17e9b6fc44e29a1488104412048fbedf2"
     }
   ],
   "observations": {
-    "objects": 7,
-    "global_exports": 46,
+    "objects": 8,
+    "global_exports": 48,
     "undefined_symbols_after_relocatable_link": 0,
     "header_dialect": "C11",
     "source_dialect": "C++17",
-    "compile_time_assertions": 98,
+    "compile_time_assertions": 109,
     "analyzer_diagnostics": 0,
     "clang_tidy_check_groups": [
       "clang-analyzer-*",
@@ -78,10 +78,13 @@
     ],
     "locale_sources": "Guide language tags, with zh-cn-prc and zh-cn sharing one simplified Chinese row. No inference of availability on any body.",
     "llvm_aarch64": {
-      "sizeof_zr_control": 2160,
+      "sizeof_zr_control": 2224,
       "maximum_single_function_stack_bytes": 208,
-      "stack_scope": "Clang -O2 -fstack-usage for seven library objects, excluding callees and external code.",
-      "sizeof_zr_model10_writer": 72
+      "stack_scope": "Clang -O2 -fstack-usage for eight library objects, excluding callees and external code.",
+      "sizeof_zr_model10_writer": 72,
+      "sizeof_zr_iso_reading": 56,
+      "sizeof_zr_video_request": 24,
+      "sizeof_zr_observed": 96
     },
     "example_cost": {
       "assumptions": "Planar interface only. Equal 6048x4032 rasters, two 16-bit readouts, 16-bit merged output, scene-linear RGB in three 32-bit channels and planar 4:2:0 in 16-bit words. No alignment padding or encoder overhead.",
@@ -104,13 +107,14 @@
       "3:2 Open Gate"
     ],
     "unchanged_objects_per_compiler": {
-      "baseline": "ac3a56dc1e6e9fba1d2c9799758e2d30c8029e78",
+      "baseline": "71a27722586e8b6fb9ae3e72798e99a60c90ec1a",
       "objects": [
         "zr_frame.o",
         "zr_gain.o",
         "zr_log.o",
         "zr_preroll.o",
-        "zr_share.o"
+        "zr_share.o",
+        "zr_text.o"
       ]
     },
     "model10": {
@@ -208,6 +212,129 @@
           "traditional Chinese tagged as simplified"
         ]
       }
+    },
+    "base_iso": {
+      "control_api_version": 2,
+      "compatibility": "Recompile consumers with matching headers. Old control and observation layouts are incompatible.",
+      "r3d_ne": [
+        {
+          "base": 800,
+          "min_iso": 200,
+          "max_iso": 3200
+        },
+        {
+          "base": 6400,
+          "min_iso": 1600,
+          "max_iso": 25600
+        }
+      ],
+      "hevc10_default_bases": null,
+      "hevc10_requires": "Fresh independent base and lock observations for the same mode, not an ISO value or picker mark.",
+      "scope": "No device adapter. Constant evaluation only. No observation of sensor or encoder behavior.",
+      "negative_checks": {
+        "method": "Temporary single-condition changes, each rejected by a compile-time assertion with both compilers.",
+        "count_per_compiler": 14,
+        "changes": [
+          {
+            "id": "marker",
+            "file": "zr_iso_policy.inc",
+            "original": "r.origin != ZR_ISO_BASE_READBACK",
+            "replacement": "false",
+            "translation_unit": "zr_iso.cpp"
+          },
+          {
+            "id": "stale-command",
+            "file": "zr_iso.cpp",
+            "original": "r.serial <= serial",
+            "replacement": "r.serial < serial",
+            "translation_unit": "zr_iso.cpp"
+          },
+          {
+            "id": "ignored-lock",
+            "file": "zr_iso_policy.inc",
+            "original": "r.lock == ZR_ISO_HELD &&",
+            "replacement": "true &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "wrong-codec",
+            "file": "zr_control.cpp",
+            "original": "m.codec == ZR_ISO_R3D_NE",
+            "replacement": "true",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "mode-epoch",
+            "file": "zr_control.cpp",
+            "original": "r.iso_epoch == m.epoch",
+            "replacement": "true",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "stale-frame",
+            "file": "zr_control.cpp",
+            "original": "o.iso.serial > c.last_iso_serial",
+            "replacement": "o.iso.serial >= c.last_iso_serial",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "wrong-phase",
+            "file": "zr_iso_policy.inc",
+            "original": "r.phase == phase",
+            "replacement": "(phase != ZR_ISO_NO_PHASE)",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "omit-base",
+            "file": "zr_iso.cpp",
+            "original": "after.observed_base != target",
+            "replacement": "!target",
+            "translation_unit": "zr_iso.cpp"
+          },
+          {
+            "id": "partial",
+            "file": "zr_iso.cpp",
+            "original": "if (!r.can_lock || !issue",
+            "replacement": "if (!r.can_lock && !issue",
+            "translation_unit": "zr_iso.cpp"
+          },
+          {
+            "id": "locked-change",
+            "file": "zr_iso.cpp",
+            "original": "if (r.lock == ZR_ISO_HELD)",
+            "replacement": "if (false)",
+            "translation_unit": "zr_iso.cpp"
+          },
+          {
+            "id": "no-mode-check",
+            "file": "zr_iso.cpp",
+            "original": "a.epoch == b.epoch",
+            "replacement": "true",
+            "translation_unit": "zr_iso.cpp"
+          },
+          {
+            "id": "allow-recording",
+            "file": "zr_iso.cpp",
+            "original": "c.activity != ZR_READY",
+            "replacement": "(c.activity != ZR_READY && c.activity != ZR_RECORDING)",
+            "translation_unit": "zr_iso.cpp"
+          },
+          {
+            "id": "overlap",
+            "file": "zr_iso_policy.inc",
+            "original": "r.working_iso >= 1600",
+            "replacement": "r.working_iso > 3200",
+            "translation_unit": "zr_iso.cpp"
+          },
+          {
+            "id": "no-precheck",
+            "file": "zr_iso.cpp",
+            "original": "(hold && !r.can_lock)",
+            "replacement": "false",
+            "translation_unit": "zr_iso.cpp"
+          }
+        ]
+      }
     }
   },
   "external_dependencies_unverified": [
@@ -226,13 +353,18 @@
     "airdrop_transfer_verified": false,
     "firmware_created": false,
     "upgrade_tested": false,
-    "recovery_tested": false
+    "recovery_tested": false,
+    "base_selector_verified": false,
+    "hardware_base_lock_verified": false,
+    "simultaneous_gain_readout_verified": false
   },
   "exports": [
     "zr_base_matches",
     "zr_base_request",
     "zr_choose_words",
     "zr_gate_compare",
+    "zr_iso_change",
+    "zr_iso_locked",
     "zr_log_encode_quad",
     "zr_log_select",
     "zr_merge_readouts",
@@ -303,7 +435,7 @@
     },
     {
       "path": "dev/c200/integrated/build.mk",
-      "sha256": "41a3bf594dc24cc266d988d13fc53c4d1c568dc3d0641f755ccb969b4a497944"
+      "sha256": "3b302fcaf3bbd171b9ee804449a19af9236af4ffc32c70186a307febcf2c426f"
     },
     {
       "path": "dev/c200/integrated/zr_colour_check.inc",
@@ -311,15 +443,15 @@
     },
     {
       "path": "dev/c200/integrated/zr_contract.inc",
-      "sha256": "c9f4523ad97c7a4ab49652a3fd545db53688907df97c04d404d48d0bb61cf871"
+      "sha256": "e7343f18abe08e63d326a84e7cfff967f1426e8d03bdfa4cd7e6ce9a629ba6ac"
     },
     {
       "path": "dev/c200/integrated/zr_control.cpp",
-      "sha256": "1c4e31f79a8cd8f898da28b35246fa6fdf9b1d604a70bff3d43763d7ac0441f7"
+      "sha256": "8b89ee22681bdb730ceae574105a2667bd510705b09c6710d3f38098837655ec"
     },
     {
       "path": "dev/c200/integrated/zr_control.h",
-      "sha256": "88e3cb3b4dab662ed006a06d74aa09db511afed23a3d8e16fb55bed649670b90"
+      "sha256": "6f28322eeca7854b9d5b6f625f48f47e7c5e9dd84f51054f895c443ccdcc16b9"
     },
     {
       "path": "dev/c200/integrated/zr_gain.cpp",
@@ -328,6 +460,22 @@
     {
       "path": "dev/c200/integrated/zr_gain.h",
       "sha256": "206d5ca9429db9333b186274054e17aeeffcdaafd6819f7731aca55dfb5b8dac"
+    },
+    {
+      "path": "dev/c200/integrated/zr_iso.cpp",
+      "sha256": "f96acd685bb4f4be72be1d5b60ffdf6884640cdcf1987f65a56c636410745d3e"
+    },
+    {
+      "path": "dev/c200/integrated/zr_iso.h",
+      "sha256": "3218db73be507335233323cff22c910c0ddfc546f1df281cbce7ccdaec232dff"
+    },
+    {
+      "path": "dev/c200/integrated/zr_iso_contract.inc",
+      "sha256": "a87d7290914fe82ae04d2ae48b603a14a23e6e4a9707c114b2307f4b5502806a"
+    },
+    {
+      "path": "dev/c200/integrated/zr_iso_policy.inc",
+      "sha256": "336e5cee30a11302f88a66968a72df89688394805c2e4243a23074bf5ba4dee0"
     },
     {
       "path": "dev/c200/integrated/zr_model10.inc",

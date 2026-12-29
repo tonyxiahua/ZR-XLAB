@@ -3,10 +3,11 @@
    its counter across mode changes. Fields are diagnostic, not write controls. */
 #ifndef ZR_XLAB_CONTROL_H
 #define ZR_XLAB_CONTROL_H
+#define ZR_CONTROL_API_VERSION 2 /* Rebuild all callers when the layout changes. */
 #include "../capture/zr_frame.h"
 #include "../capture/zr_preroll.h"
 #include "../color/zr_log.h"
-#include "zr_gain.h"
+#include "zr_iso.h"
 #include "zr_text.h"
 
 #ifdef __cplusplus
@@ -14,13 +15,15 @@ extern "C" {
 #endif
 
 enum zr_activity {
-    ZR_READY = 0, ZR_RECORDING, ZR_FLUSHING, ZR_PREROLL, ZR_PLAYBACK, ZR_SHARING
+    ZR_READY = 0, ZR_RECORDING, ZR_FLUSHING, ZR_PREROLL, ZR_PLAYBACK, ZR_SHARING,
+    ZR_ADJUSTING_BASE
 };
 struct zr_video_request {
     enum zr_log_choice colour;
     enum zr_base base;
     uint8_t full_height, dual_readout;
     uint32_t format_id;
+    uint64_t iso_epoch; /* For a locked base, use the active mode epoch. */
 };
 struct zr_observed {
     /* Physical camera adapter observations, never derived from menu intent. */
@@ -28,7 +31,7 @@ struct zr_observed {
     enum zr_log_path path;
     enum zr_log_signal source, sink;
     struct zr_size full_active, sampled, master;
-    struct zr_iso_status iso;
+    struct zr_iso_reading iso;
     uint8_t simultaneous_taps;
 };
 /* An ordered pair of contiguous linear input rows with separate Y, Cb, Cr
@@ -65,7 +68,7 @@ struct zr_frame_progress {
 };
 struct zr_control {
     enum zr_activity activity;
-    uint64_t generation, frame;
+    uint64_t generation, frame, last_iso_serial;
     struct zr_video_request request;
     struct zr_observed initial;
     enum zr_log_route route;
@@ -85,7 +88,10 @@ int zr_review(struct zr_control *c, int enter);
    untouched. Frame rate is a positive rational in frames per second. */
 int zr_movie_estimate(const struct zr_video_request *request, const struct zr_observed *actual,
                       struct zr_frame_rate rate, uint16_t tile_width, struct zr_movie_footprint *out);
-/* The caller presents the exact observed configuration before each frame.
+/* For a LOW/HIGH request obtain a new direct, locked base observation in
+   standby at begin, then a new rolling observation for every frame. KEEP
+   does not request ISO control or assume a base. Never pass cached samples.
+   The caller presents the exact observed configuration before each frame.
    Zero = no session. A new generation supersedes all previous callbacks. */
 uint64_t zr_movie_begin(struct zr_control *c, const struct zr_video_request *request,
                         const struct zr_observed *actual);

@@ -1,9 +1,11 @@
 // Compile-time contracts only. Numbers here are examples, not camera capabilities.
 constexpr bool mode_cases() {
-    zr_video_request r{ZR_SLOG3_CINE, ZR_BASE_LOW, 1, 1, 7};
+    zr_video_request r{ZR_SLOG3_CINE, ZR_BASE_LOW, 1, 1, 7, 11};
     zr_observed a{7, ZR_PATH_H265_10_RECORD, ZR_LINEAR_RWG_Q20,
                   ZR_SLOG3_CINE_420_FULL_CENTER_BT709,
-                  {6048, 4032}, {6048, 4032}, {6048, 4032}, {{1, 2}, 1, 1}, 1};
+                  {6048, 4032}, {6048, 4032}, {6048, 4032},
+                  {{11, 7, ZR_ISO_HEVC10}, 42, ZR_ISO_BASE_READBACK, ZR_ISO_STANDBY,
+                   {1, 2}, 1, 0, ZR_ISO_HELD, 0, 0}, 1};
     if (!compatible(r, a) || !stable(r, a, a)) return false;
     auto b = a;
     b.sampled.h = 3402;
@@ -19,7 +21,7 @@ constexpr bool mode_cases() {
     b.simultaneous_taps = 0;
     if (compatible(r, b) || stable(r, a, b)) return false;
     b = a;
-    b.iso.lock_confirmed = 0;
+    b.iso.lock = ZR_ISO_FREE;
     if (stable(r, a, b)) return false;
     b = a;
     b.format_id = 9;
@@ -34,7 +36,19 @@ constexpr bool mode_cases() {
     b.path = ZR_PATH_RAW;
     if (compatible(r, b)) return false;
     r.colour = ZR_KEEP_STOCK;
-    if (!compatible(r, b)) return false;
+    if (observed_mode(r, b, ZR_ISO_STANDBY)) return false; // stale HEVC caps, now RAW
+    b.iso.mode.codec = ZR_ISO_R3D_NE;
+    b.iso.supported = {800, 6400};
+    b.iso.observed_base = 800;
+    if (!observed_mode(r, b, ZR_ISO_STANDBY)) return false;
+    b.iso.mode.format_id = 8;
+    if (observed_mode(r, b, ZR_ISO_STANDBY)) return false;
+    b.iso.mode.format_id = 7;
+    ++b.iso.mode.epoch;
+    if (observed_mode(r, b, ZR_ISO_STANDBY)) return false;
+    r.base = ZR_BASE_KEEP;
+    b.iso = {};
+    if (!observed_mode(r, b, ZR_ISO_STANDBY)) return false;
     b.path = ZR_PATH_HDMI;
     if (compatible(r, b)) return false;
     b.path = ZR_PATH_VIEWFINDER;
@@ -96,6 +110,46 @@ constexpr bool plane_cases() {
     a.site = ZR_SITE_GB;
     return !in_order(p, {6, 4}, a);
 }
+constexpr bool serial_cases() {
+    zr_control c{};
+    c.last_iso_serial = 2;
+    zr_video_request r{};
+    r.base = ZR_BASE_HIGH;
+    zr_observed o{};
+    for (uint64_t i = 0; i < 4; ++i) {
+        o.iso.serial = i;
+        if (newer(c, r, o) != (i > 2)) return false;
+    }
+    r.base = ZR_BASE_KEEP;
+    o.iso.serial = 0;
+    return newer(c, r, o);
+}
+constexpr bool movie_base_cases() {
+    constexpr zr_video_request r{ZR_SLOG3_CINE, ZR_BASE_HIGH, 0, 0, 9, 5};
+    constexpr zr_observed a{9, ZR_PATH_H265_10_RECORD, ZR_LINEAR_RWG_Q20,
+                            ZR_SLOG3_CINE_420_FULL_CENTER_BT709,
+                            {12, 8}, {12, 6}, {12, 6},
+                            {{5, 9, ZR_ISO_HEVC10}, 6, ZR_ISO_BASE_READBACK, ZR_ISO_STANDBY,
+                             {1, 2}, 2, 0, ZR_ISO_HELD, 0, 0}, 0};
+    auto b = a;
+    if (!observed_mode(r, a, ZR_ISO_STANDBY) || observed_mode(r, a, ZR_ISO_ROLLING)) return false;
+    ++b.iso.serial;
+    b.iso.phase = ZR_ISO_ROLLING;
+    if (!stable(r, a, b) || !observed_mode(r, b, ZR_ISO_ROLLING)) return false;
+    b.iso.origin = ZR_ISO_VALUE_OR_MARK;
+    if (observed_mode(r, b, ZR_ISO_ROLLING)) return false;
+    b.iso.origin = ZR_ISO_BASE_READBACK;
+    b.iso.lock = ZR_ISO_FREE;
+    if (observed_mode(r, b, ZR_ISO_ROLLING)) return false;
+    b.iso.lock = ZR_ISO_HELD;
+    ++b.iso.mode.epoch;
+    if (observed_mode(r, b, ZR_ISO_ROLLING) || stable(r, a, b)) return false;
+    --b.iso.mode.epoch;
+    b.iso.observed_base = b.iso.supported.low;
+    return !observed_mode(r, b, ZR_ISO_ROLLING) && !stable(r, a, b);
+}
+static_assert(movie_base_cases());
+static_assert(serial_cases());
 static_assert(mode_cases());
 static_assert(frame_cases());
 static_assert(plane_cases());
@@ -145,7 +199,7 @@ constexpr bool tile_cases() {
     return next_tile(c, {0, 0, 64});
 }
 constexpr bool cost_cases() {
-    zr_video_request r{ZR_SLOG3_CINE, ZR_BASE_KEEP, 1, 1, 7};
+    zr_video_request r{ZR_SLOG3_CINE, ZR_BASE_KEEP, 1, 1, 7, 0};
     const zr_observed o{7, ZR_PATH_H265_10_RECORD, ZR_LINEAR_RWG_Q20,
                         ZR_SLOG3_CINE_420_FULL_CENTER_BT709, {6048, 4032},
                         {6048, 4032}, {6048, 4032}, {}, 1};

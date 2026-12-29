@@ -19,8 +19,21 @@ constexpr bool even(zr_size a) {
 constexpr bool inside(zr_size inner, zr_size outer) {
     return inner.w && inner.h && inner.w <= outer.w && inner.h <= outer.h;
 }
+#include "zr_iso_policy.inc"
+constexpr bool iso_format(const zr_video_request &r, const zr_observed &o) {
+    if (r.base == ZR_BASE_KEEP) return true;
+    const auto &m = o.iso.mode;
+    return (r.base == ZR_BASE_LOW || r.base == ZR_BASE_HIGH) &&
+           r.iso_epoch && r.iso_epoch == m.epoch && r.format_id == m.format_id &&
+           ((o.path == ZR_PATH_RAW && m.codec == ZR_ISO_R3D_NE) ||
+            (o.path == ZR_PATH_H265_10_RECORD && m.codec == ZR_ISO_HEVC10));
+}
+constexpr bool newer(const zr_control &c, const zr_video_request &r, const zr_observed &o) {
+    return r.base == ZR_BASE_KEEP || o.iso.serial > c.last_iso_serial;
+}
 constexpr bool compatible(const zr_video_request &r, const zr_observed &o) {
-    if (!r.format_id || r.format_id != o.format_id || r.full_height > 1 || r.dual_readout > 1 ||
+    if (!r.format_id || r.format_id != o.format_id ||
+        r.full_height > 1 || r.dual_readout > 1 ||
         !inside(o.sampled, o.full_active) || !inside(o.master, o.sampled) ||
         (o.path != ZR_PATH_RAW && o.path != ZR_PATH_H265_10_RECORD && o.path != ZR_PATH_OTHER))
         return false;
@@ -40,10 +53,15 @@ constexpr bool stable(const zr_video_request &r, const zr_observed &a, const zr_
            (!r.dual_readout || a.simultaneous_taps == b.simultaneous_taps) &&
            (r.base == ZR_BASE_KEEP ||
             (a.iso.supported.low == b.iso.supported.low && a.iso.supported.high == b.iso.supported.high &&
-             a.iso.observed_base == b.iso.observed_base && a.iso.lock_confirmed == b.iso.lock_confirmed));
+             a.iso.observed_base == b.iso.observed_base && a.iso.lock == b.iso.lock &&
+             a.iso.mode.epoch == b.iso.mode.epoch && a.iso.mode.codec == b.iso.mode.codec));
 }
-zr_log_route admit(const zr_video_request &r, const zr_observed &o) {
-    if (!compatible(r, o) || !zr_base_matches(r.base, o.iso)) return ZR_LOG_REJECT;
+constexpr bool observed_mode(const zr_video_request &r, const zr_observed &o, zr_iso_phase phase) {
+    return compatible(r, o) && iso_format(r, o) &&
+           (r.base == ZR_BASE_KEEP || iso_policy::locked(r.base, o.iso, phase));
+}
+zr_log_route admit(const zr_video_request &r, const zr_observed &o, zr_iso_phase phase) {
+    if (!observed_mode(r, o, phase)) return ZR_LOG_REJECT;
     if (r.full_height && (zr_gate_compare(o.sampled, o.full_active) != ZR_GATE_EXACT_RASTER ||
                           zr_gate_compare(o.master, o.full_active) != ZR_GATE_EXACT_RASTER))
         return ZR_LOG_REJECT;
@@ -142,11 +160,13 @@ extern "C" int zr_review(zr_control *c, int enter) {
 }
 extern "C" int zr_movie_estimate(const zr_video_request *r, const zr_observed *o,
                                   zr_frame_rate rate, uint16_t width, zr_movie_footprint *out) {
-    return r && o && out && admit(*r, *o) != ZR_LOG_REJECT && footprint(*r, *o, rate, width, *out);
+    return r && o && out && admit(*r, *o, ZR_ISO_STANDBY) != ZR_LOG_REJECT &&
+           footprint(*r, *o, rate, width, *out);
 }
 extern "C" uint64_t zr_movie_begin(zr_control *c, const zr_video_request *r, const zr_observed *o) {
-    if (!available(c, ZR_READY) || !r || !o) return 0;
-    const auto route = admit(*r, *o);
+    if (!available(c, ZR_READY) || !r || !o || !newer(*c, *r, *o)) return 0;
+    const auto route = admit(*r, *o, ZR_ISO_STANDBY);
+    if (r->base != ZR_BASE_KEEP) c->last_iso_serial = o->iso.serial;
     if (route == ZR_LOG_REJECT) return 0;
     c->request = *r;
     c->initial = *o;
@@ -158,7 +178,10 @@ extern "C" uint64_t zr_movie_begin(zr_control *c, const zr_video_request *r, con
 }
 extern "C" int zr_movie_frame(zr_control *c, uint64_t id, uint64_t frame, const zr_observed *o) {
     if (!owns(c, ZR_RECORDING, id) || frame <= c->frame || c->progress.open) return 0;
-    if (!o || !stable(c->request, c->initial, *o) || admit(c->request, *o) != c->route) {
+    const bool fresh = o && newer(*c, c->request, *o);
+    if (fresh && c->request.base != ZR_BASE_KEEP) c->last_iso_serial = o->iso.serial;
+    if (!fresh || !stable(c->request, c->initial, *o) ||
+        admit(c->request, *o, ZR_ISO_ROLLING) != c->route) {
         flush(*c);
         return 0;
     }
