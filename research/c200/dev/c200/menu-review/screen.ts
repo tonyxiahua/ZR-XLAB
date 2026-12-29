@@ -126,6 +126,7 @@ namespace ZRMenu {
       const start = at(r.run, 0);
       append(a, "h3", "启动 " + (i + 1) + " · " + r.run.length + " 帧");
       append(a, "p", start.host);
+      append(a, "p", profiles[start.profile]);
       append(a, "p", r.version);
       append(a, "p", start.binding === "legacy-unbound" ? "旧输入，无本地绑定" : "输入与本地清单匹配");
       append(a, "p", "未证实项 " + start.caveats + " · 机身来源待核");

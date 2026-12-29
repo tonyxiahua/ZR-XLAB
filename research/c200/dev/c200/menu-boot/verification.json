@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-29",
+  "purpose": "Optional host-side cold PHOTO launch constraints and model observations for the ZR C 2.00 menu. No camera payload.",
+  "flashable": false,
+  "firmware_included": false,
+  "body_data_included": false,
+  "upstream": {
+    "repository": "kaconAh/zr-gui",
+    "revision": "5d6c120dba52b3dd1d20010b188c6033467cc36e",
+    "selector_comment": "zrui/server.py#L791-L805",
+    "scene_test": "tests/test_zrui_boot_scene.py#L50-L57",
+    "test_commit": "4fe4c789905744196f6d0845e966e6e23e1db326",
+    "scope": "Server arguments only. The late mountains path excludes PHOTO. No independent observation of a stuck selector."
+  },
+  "sources_sha256": {
+    "dev/c200/menu-boot/menu-boot.patch": "b5cc5df4a42bc9d97a0863ab3da3dd0010e45944928deb59d37f5cfe34005154",
+    "dev/c200/gui29/zr-gui-dec29.patch": "31e9e65f1592cc2a9ce12d74498e088e6e422393736d81a0211a9927a71f461c",
+    "dev/c200/chart10/chart10.patch": "83e83643b019791179a34c4c997d964ecafb9ba794606dd45338a21597c4f0c3",
+    "dev/c200/gate14/grid14.patch": "d2fd45ace3edc0d8de2aa80f492955361e8cc4e1f135386cd6c09dd574f44ca7",
+    "dev/c200/menu-review/verification.json": "283f8112422c9226e76ae30b037058f3b38d02d9696a359c5bd7973eb06de91e",
+    "dev/c200/chart10/verification.json": "a6f7911dbe9d7be6be477e41f5ab1da9a10eff3886239566bbf10ab7d0490aa1",
+    "dev/c200/gate14/verification.json": "7059fa1a7cec3240b4161bd164075e642f31f184614e6910ccd3dbaaa5d50002",
+    "dev/c200/chart10/chart10_evidence.py": "57cff74761f3acd2bbf1f8b9d052009ad908043720c7b0dd2aa8bb1dde288d0a",
+    "dev/c200/chart10/nikon-xlab-chart10.h": "01977d3e0f30b650e6b285b24cf138f571b4864b11037722f8fa1d8e63457e70",
+    "dev/c200/color/zr_log.cpp": "3e17d7958d3cee190c8800ba18195094e120c4ad8d4e02e9cc9543a4edde0426",
+    "dev/c200/color/zr_log.h": "1d325e5aeb23a0a863f796809858270c161c17131cdaba0477000af2e8c18333",
+    "dev/c200/color/nikon-xlab-main10.h": "d2f875c838711aa016baec7d9fce7cd6afd3f7e50b94aedc29d8a7b055b4d6b3",
+    "dev/c200/color/zr_main10.inc": "1d5c44a295f3411ccf46ddf698198df48fb461852201725e682e45fb4461dc07",
+    "dev/c200/gate14/nikon-xlab-grid14.h": "b2d1cf08cbd97400d9fcbcbfb1bafa8d3985864650b7e4d67d87d8b95fb60c7a",
+    "dev/c200/gate14/nikon-xlab-gate-marks.h": "9f70264b11e23630c53d6cbc3f7a313a9812c81cc2dd609240d96b5d51a1dc79",
+    "dev/c200/gate14/zr_grid14.inc": "98371885b16d65c2cdf689445184fc3600f72c63f62eb40ec598c83883c27c78"
+  },
+  "application": {
+    "sequence": [
+      "gui29",
+      "chart10",
+      "gate14"
+    ],
+    "apply_once_after_any_prefix": "dev/c200/menu-boot/menu-boot.patch",
+    "modified_files_sha256": {
+      "zrui/native_menu_evidence.py": "b463013a5d0e01f1ec5b67163814e977482835c01e1c4176fe55c5768966e618",
+      "zrui/server.py": "79410afcc2b69b5ef3ef60dc7da8d7d363df4eea4435e5e13b1b2cd080cfdc7f"
+    },
+    "tree_format": "SHA-256 of shasum -a256 output on relative regular file paths without ./ sorted by LC_ALL=C. Clean git archive plus patches and indicated source copies. No .git or build directories.",
+    "stacks": [
+      {
+        "through": "gui29",
+        "source_count": 247,
+        "tree_sha256": "d40eaff4d254b75ba4f706dbf58a497937101d6f475f49571f38e3f55fdd4291",
+        "qemu_count": 137,
+        "qemu_tree_sha256": "527e6a18977c41c8c1497850b0ebb00cb44127fbd4b12fa97fe5e818ca7a4908",
+        "checked_local_host_sha256": "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d"
+      },
+      {
+        "through": "chart10",
+        "source_count": 249,
+        "tree_sha256": "db0636da5a44e1edc1b5ddcc0d85b532c449ab7f0c1cf2919778e0203cc5faf7",
+        "qemu_count": 138,
+        "qemu_tree_sha256": "2fdc85718f5920683978235dddf9dfb5c32040cb8af60b976da360d6a2697248",
+        "checked_local_host_sha256": "e13de6b52aa4650504bb3f1d7fda512661f3deae3b5e111030ca720a94e4c756"
+      },
+      {
+        "through": "gate14",
+        "source_count": 252,
+        "tree_sha256": "f6c160525c53d4152821b5c89e8529652e7fe1b4af6bb3d537efdb753c40921c",
+        "qemu_count": 141,
+        "qemu_tree_sha256": "a474ba289ae43e8e4acfc4c6803083f216279f5f4bcb9d179d73932226ae9056",
+        "checked_local_host_sha256": "7d99a3eb4d54998dc00ea45c41356886a559ec00c189de82923e9db928c1d7e8"
+      }
+    ]
+  },
+  "capture": {
+    "schema": 2,
+    "defaults": {
+      "scene": "fixture",
+      "lens": "manual",
+      "english_override": false,
+      "card_inserted": false,
+      "mode": "photo",
+      "autofocus": false,
+      "pdaf": false
+    },
+    "optional_profiles": {
+      "af": "--xlab-menu-autofocus",
+      "none": "--no-lens"
+    },
+    "pin": [
+      "main_sha256",
+      "bundle_sha256",
+      "binding",
+      "host_sha256",
+      "lens"
+    ],
+    "observations": [
+      "before",
+      "after"
+    ],
+    "qom_types": {
+      "wave5-sync-completion": "bool",
+      "zr-boot-video": "bool",
+      "zr-lens-af": "bool",
+      "zr-lens-attached": "bool",
+      "zr-no-standby-model": "bool",
+      "zr-pdaf-model": "bool",
+      "zr-scene": "str",
+      "zr-sd-card": "bool",
+      "zr-ui-english-model": "bool"
+    },
+    "source": "QMP qom-get on /machine",
+    "time_constraint": "before_done_ns <= monotonic_ns <= after_start_ns. This brackets host sampling, not the rendering time of a newly composed frame.",
+    "limitations": "Discrete observations only. Receipts require human review and do not establish origin, continuous state or camera results. No cross-run comparison for schema 1."
+  },
+  "static_checks": {
+    "patch_apply_reverse_and_duplicate_rejected": true,
+    "unchanged_qemu_source_manifests": 3,
+    "local_macos_codesign_strict": 3,
+    "all_property_names_present_in_all_three_local_hosts": true,
+    "host_build_scope": "Existing macOS QEMU builds only. No Nikon signature or attestation.",
+    "python": "3.12.13 py_compile",
+    "ruff": {
+      "version": "0.17.8",
+      "evidence_module_findings": 0,
+      "server_existing_findings": 43,
+      "server_diagnostics_unchanged_ignoring_line_and_column": true
+    },
+    "pyright": {
+      "version": "1.1.414",
+      "evidence_module_errors": 0,
+      "server_existing_errors": 29,
+      "server_diagnostics_unchanged_ignoring_line_and_column": true
+    },
+    "reviewer": "../menu-review/verification.json"
+  },
+  "observed": {
+    "authorized_main_acquired": false,
+    "private_input_set_verified": false,
+    "gui_started": false,
+    "guest_started": false,
+    "live_qom_reads": 0,
+    "menu_frames": 0,
+    "native_language_count": null,
+    "language_persistence_verified": false,
+    "primary_movie_verified": false,
+    "device_updated": false,
+    "recovery_verified": false
+  }
+}

@@ -43,6 +43,8 @@
 
 ## 离线核对原生菜单
 
+[拍照启动增量](zr-menu-boot.md)把菜单模式固定为色条，默认使用手动镜头。第 2 版回执要求取样前后的 9 个模型属性一致，同一次切换和重启也须沿用同一镜头配置。旧回执保留单次判读，不能据此确认重启保持。
+
 [上阶段的 GUI29](https://github.com/tonyxiahua/ZR-XLAB/blob/f63317b9497fa8ce58cd740c4468cf858392ee02/research/c200/docs/zr-gui-dec29.md)负责在原生菜单模式下采集画面。复核页只读取该版、[主片测量版](zr-main10-chart.md)和[全高采样版](zr-gate14.md)的原生模式截图与回执。每次切换与重启复核都要求使用同一构建。复核页不连接相机、启动模拟器或生成菜单。用 TypeScript 5.9.3、Node.js 26.15.1、Make 和 OpenSSL 在含有 `dev/c200` 的研究根目录构建。
 
 ```sh

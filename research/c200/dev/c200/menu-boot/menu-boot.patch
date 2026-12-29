@@ -1,0 +1,222 @@
+diff --git a/zrui/native_menu_evidence.py b/zrui/native_menu_evidence.py
+index d33e2d29d386f5ed92640ede14c3ac1bb11e41d4..baa700a01bd4df9751c3d8c45d27912e0b8803ab 100644
+--- a/zrui/native_menu_evidence.py
++++ b/zrui/native_menu_evidence.py
+@@ -8,10 +8,11 @@ import hashlib
+ import json
+ import os
+-from pathlib import Path
+ import secrets
+ import time
++from pathlib import Path
++from typing import NamedTuple
+
+-from ai_control import png
+ import identity
++from ai_control import png
+
+
+@@ -31,12 +32,72 @@ def configure(args) -> None:
+     args.japanese = args.no_card = True  # keep the stock choice, never infer Japanese from this flag
+     os.umask(0o077)
+-    os.environ.update(ZR_XLAB_C200_CHECK="1", ZRUI_SNAPSHOT="0", ZRUI_NO_CLEANUP="1",
++    # The upstream late-mountains workaround is limited to sequential
++    # VIDEO. For PHOTO use the prepared statistics-raw fixture throughout.
++    autofocus = "1" if args.xlab_menu_autofocus else "0"
++    os.environ.update(ZRUI_SCENE="fixture", ZRUI_LENS_AF=autofocus, ZRUI_PDAF=autofocus,
++                      ZR_XLAB_C200_CHECK="1", ZRUI_SNAPSHOT="0", ZRUI_NO_CLEANUP="1",
+                       ZRUI_DIRECT_VIDEO="0", ZRUI_PHOTO_NO_STANDBY="0", ZRUI_KEEP_STANDBY="1",
+                       ZRUI_WAVE5_SYNC="1", ZRUI_TIMING_PROFILE="fast")
+
+
++class MenuPin(NamedTuple):
++    main: str
++    group: str
++    binding: str
++    host: str
++    lens: str
++
++
++def pin_inputs(args, inputs: dict | None) -> MenuPin:
++    """Keep a value snapshot across guest restarts, never a source path or settings log."""
++    if not inputs or inputs.get("roms") != 10:
++        raise ValueError("Need all prepared stock C2.00 inputs")
++    binary = Path(args.binary).resolve()
++    digest = identity.sha256(binary)
++    build = identity.check_build(binary, digest)
++    if not build["manifest"] or build["mismatch"]:
++        raise ValueError("Need the matching host build manifest and source tree")
++    lens = "none" if args.no_lens else "af" if args.xlab_menu_autofocus else "manual"
++    return MenuPin(inputs["main_sha256"], inputs["bundle_sha256"], inputs["binding"], digest, lens)
++
++
++def check_inputs(pin: MenuPin | None, inputs: dict | None, binary: str) -> None:
++    """Never replay a previous settings log against a different prepared set."""
++    if (not pin or not inputs or inputs.get("roms") != 10 or inputs.get("main_sha256") != pin.main
++            or inputs.get("bundle_sha256") != pin.group or inputs.get("binding") != pin.binding
++            or identity.sha256(Path(binary)) != pin.host):
++        raise ValueError("C2.00 input set or host changed. Start a new, empty menu session")
++
++
++def expected_model(pin: MenuPin) -> dict[str, bool | str]:
++    return {"zr-scene": "fixture", "zr-lens-attached": pin.lens != "none",
++            "zr-lens-af": pin.lens == "af", "zr-pdaf-model": pin.lens == "af",
++            "zr-ui-english-model": False, "zr-boot-video": False, "zr-no-standby-model": False,
++            "zr-sd-card": False, "wave5-sync-completion": True}
++
++
++def observe_model(qmp, pin: MenuPin, end: float) -> dict:
++    """Read only public emulator properties. No guest registers, RAM or writes."""
++    expected = expected_model(pin)
++    obs = qmp.read(props=list(expected), deadline=end)
++    wrong = [key for key, value in expected.items()
++             if type(obs.qom.get(key)) is not type(value) or obs.qom[key] != value]
++    if obs.errors or wrong or set(obs.qom) != set(expected):
++        detail = ", ".join(wrong) or "incomplete response"
++        raise RuntimeError("Unconfirmed menu model properties: " + detail)
++    return dict(obs.qom)
++
++
+ def before_start(machine, argv, env, plan) -> dict:
+     """Capture the local settings input before QEMU can append to it."""
+     flags = identity.machine_flags(argv)
++    pin = machine.xlab_menu_pin
++    if (not pin or machine.scene != "fixture" or machine.lens_attached != (pin.lens != "none")
++            or "zr-scene" in flags or machine._active_scene or machine._pending_mountains
++            or "-drive" in argv or "-snapshot" in argv or "-loadvm" in argv):
++        raise ValueError("Need the unmodified PHOTO menu fixture without drives or snapshots")
++    for key, value in expected_model(pin).items():
++        if isinstance(value, bool) and flags.get(key, "off") != ("on" if value else "off"):
++            raise ValueError(f"Unexpected menu model flag {key}")
+     if (plan is not None or machine._boot_recipe() or machine.english or machine.boot_mode != "photo"
+             or machine.card_inserted or machine.sd_inserted or machine.recovery_lens
+@@ -67,5 +128,11 @@ def save_link(machine, launch: dict) -> dict | None:
+
+ def capture(machine, boot_id: str) -> dict:
+-    """Archive the actual RGB buffer and its frame counters under the same scanout lock."""
++    """Bracket the scanout sample with two read-only model observations outside its lock."""
++    pin, qmp, start_proc = machine.xlab_menu_pin, machine.qmp, machine.proc
++    if not pin or not qmp or start_proc is None or machine.state != "running":
++        raise RuntimeError("Wait for a live menu session")
++    end = time.monotonic() + 5.0
++    before = observe_model(qmp, pin, end)
++    ready = time.monotonic_ns()
+     with machine.frame_cond:
+         proc, folder, run = machine.proc, machine.run_dir, machine.run_id
+@@ -73,9 +140,12 @@ def capture(machine, boot_id: str) -> dict:
+         width, height, pixels = machine.frame_w, machine.frame_h, machine.frame_rgb
+         sampled = time.monotonic_ns()
+-    if (proc is None or not folder or proc.poll() is not None or machine.state != "running"
++    next_read = time.monotonic_ns()
++    if (proc is not start_proc or qmp is not machine.qmp or not folder or proc.poll() is not None
++            or machine.state != "running"
+             or machine.save_status.get("state") not in (None, "done")
+             or not run or run != folder.name or seq <= 0 or composed <= 0
+             or not pixels or (width, height) != (1280, 800) or len(pixels) != width * height * 3):
+         raise RuntimeError("No complete live C2.00 LCD frame")
++    after = observe_model(qmp, pin, end)
+     launch = dict(machine.xlab_menu_start)
+     raw = (folder / "identity.json").read_bytes()
+@@ -84,5 +154,10 @@ def capture(machine, boot_id: str) -> dict:
+     source = report.get("qemu") or {}
+     if (launch["run_id"] != run or report.get("pid") != proc.pid or report.get("mismatch") != []
+-            or not source.get("running") or not source.get("sha256") or not source.get("build", {}).get("manifest")
++            or not source.get("running") or source.get("sha256") != pin.host
++            or not source.get("build", {}).get("manifest")
++            or report.get("main", {}).get("sha256") != pin.main
++            or report.get("xlab_inputs", {}).get("bundle_sha256") != pin.group
++            or report.get("xlab_inputs", {}).get("binding") != pin.binding
++            or report.get("effective", {}).get("scene") != "fixture"
+             or report.get("main", {}).get("known_as") != "stock C2.00"
+             or report.get("xlab_inputs") != machine._xlab_inputs
+@@ -93,5 +168,7 @@ def capture(machine, boot_id: str) -> dict:
+         raise RuntimeError("Native menu identity, timing, media or fault check failed")
+     image = png(bytes(pixels), width, height, scale=1)
+-    record = {"schema": 1, "boot_id": boot_id, "pid": proc.pid, **launch,
++    record = {"schema": 2, "boot_id": boot_id, "pid": proc.pid, **launch,
++              "menu_model": {"lens": pin.lens, "before": before, "after": after,
++                             "before_done_ns": str(ready), "after_start_ns": str(next_read)},
+               "identity_sha256": hashlib.sha256(raw).hexdigest(), "qemu_sha256": source["sha256"],
+               "main_sha256": report["main"]["sha256"], "unproven": report["unproven"],
+@@ -101,4 +178,7 @@ def capture(machine, boot_id: str) -> dict:
+               "scope": "Private emulator frame. Read visible menu, version, focus and language separately."}
+     if (machine.proc is not proc or proc.poll() is not None or machine.run_id != run
++            or machine.qmp is not qmp or machine.xlab_menu_pin != pin
++            or machine.save_status.get("state") not in (None, "done")
++            or machine.firmware_fault or machine.graphics_fault or machine.encoder_fault
+             or machine.state != "running" or machine.media_generation or machine.preset_status
+             or (folder / "identity.json").read_bytes() != raw):
+diff --git a/zrui/server.py b/zrui/server.py
+index 74b3ee6de6fda6f2a1445f30762982c527332a5d..ac4011fc3a79d79dd665c6e2985ff38c2bd3098a 100755
+--- a/zrui/server.py
++++ b/zrui/server.py
+@@ -31,4 +31,5 @@ from http import HTTPStatus
+ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+ from pathlib import Path
++from typing import TYPE_CHECKING
+ from urllib.parse import parse_qs, urlparse
+ if str(Path(__file__).resolve().parent) not in sys.path:
+@@ -39,4 +40,7 @@ import scan_watch
+ import timing_profile
+
++if TYPE_CHECKING:
++    from native_menu_evidence import MenuPin
++
+ # Shortest time of one key state in guest ms (measured: MENU from 50 ms, REC missed at 122 ms
+ # while recording) and the longest wait for it in host seconds.
+@@ -555,4 +559,5 @@ class ZRNativeMachine:
+         self.xlab_menu = False
+         self.xlab_menu_start = {}
++        self.xlab_menu_pin: MenuPin | None = None
+         self.lens_attached = lens_attached
+         self._lens_lock = threading.Lock()
+@@ -690,6 +695,10 @@ class ZRNativeMachine:
+         if not RUN_RECORD.is_file():
+             raise FileNotFoundError(f"Missing {RUN_RECORD}. See docs/firmware-files.md")
+-        argv, self._xlab_inputs = select_inputs()
++        argv, inputs = select_inputs()
+         argv[0] = binary or self.binary
++        if getattr(self, "xlab_menu", False):
++            import native_menu_evidence
++            native_menu_evidence.check_inputs(self.xlab_menu_pin, inputs, argv[0])
++        self._xlab_inputs = inputs
+         caps = startup_inputs.capabilities(argv[0])
+         mode = os.environ.get("ZR_XLAB_MAIN10")
+@@ -2313,4 +2322,6 @@ class ZRNativeMachine:
+     def set_lens(self, attached: bool, *, expected: dict | None = None) -> dict:
+         """Publish a hot-plug only after the MCU has accepted its notification."""
++        if getattr(self, "xlab_menu", False):
++            raise ValueError("Use a fresh native menu run to change the lens profile")
+         value = bool(attached)
+         qmp, run = self.qmp, self.run_id
+@@ -2551,4 +2562,6 @@ class ZRNativeMachine:
+     def set_scene(self, spec: str, mode: str = "native", max_frames: int = 16) -> dict:
+         """Select a synthetic test scene or real media source (PNG/DNG/MOV/R3D/NEV/NZ9RAW1)."""
++        if getattr(self, "xlab_menu", False):
++            raise ValueError("Native menu capture keeps the prepared fixture")
+         from scene_loader import resolve_scene_spec
+         with self._scene_lock:
+@@ -4582,10 +4595,16 @@ def main() -> None:
+     ap.add_argument("--xlab-native-menu", action="store_true",
+                     help="Private cold PHOTO menu capture without card, presets or English override")
++    ap.add_argument("--xlab-menu-autofocus", action="store_true",
++                    help="Use the synthetic AF lens and PDAF in a separate native PHOTO menu session")
+     args = ap.parse_args()
++    if args.xlab_menu_autofocus and (not args.xlab_native_menu or args.no_lens):
++        ap.error("--xlab-menu-autofocus requires --xlab-native-menu and an attached lens")
++    pin = None
+     if args.xlab_native_menu:
+         import native_menu_evidence
+         try:
+             native_menu_evidence.configure(args)
+-            select_inputs()  # reject missing stock inputs before opening any control socket
++            _, inputs = select_inputs()  # reject missing stock inputs before opening any control socket
++            pin = native_menu_evidence.pin_inputs(args, inputs)
+         except (OSError, ValueError, KeyError, TypeError) as exc:
+             ap.error(str(exc))
+@@ -4606,4 +4625,5 @@ def main() -> None:
+     )
+     machine.xlab_menu = args.xlab_native_menu
++    machine.xlab_menu_pin = pin
+     machine.boot_mode = args.mode
+     machine.boot_preset = args.preset or None

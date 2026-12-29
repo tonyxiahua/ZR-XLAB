@@ -38,7 +38,7 @@ namespace ZRMenu {
       const prev = run.at(-1);
       if (prev) {
         requireThat(f.pid === prev.pid && f.identity === prev.identity && f.host === prev.host &&
-          f.bundle === prev.bundle && f.binding === prev.binding &&
+          f.bundle === prev.bundle && f.binding === prev.binding && f.profile === prev.profile &&
           f.savedFrom === prev.savedFrom && f.settings === prev.settings &&
           f.caveats === prev.caveats, "同次启动的身份、输入或设置记录发生变化");
         requireThat(f.tick > prev.tick && f.seq >= prev.seq && f.composed >= prev.composed &&
@@ -227,7 +227,9 @@ namespace ZRMenu {
         continue;
       }
       const prev = at(a.run, -1);
-      if (prev.tick >= f.tick || prev.pid === f.pid || prev.identity === f.identity ||
+      if (prev.profile !== f.profile || f.profile === "legacy") {
+        b.restart = "场景或镜头未核实，保留单次记录";
+      } else if (prev.tick >= f.tick || prev.pid === f.pid || prev.identity === f.identity ||
           prev.bundle !== f.bundle || prev.host !== f.host || prev.binding !== f.binding || !f.settings) {
         b.restart = "两次启动的时间、进程、模拟器版本或输入组不符";
       } else if (!a.coherent || !b.coherent) {

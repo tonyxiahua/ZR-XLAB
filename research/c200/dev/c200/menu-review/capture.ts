@@ -19,6 +19,14 @@ namespace ZRMenu {
   const frameName = /^menu-(\d{12,16})-[0-9a-f]{8}\.png$/;
   const width = 1280, height = 800;
 
+  export const profiles = {
+    legacy: "旧回执，未核对场景和镜头模型",
+    manual: "色条 · 手动镜头",
+    af: "色条 · 自动对焦与相位检测",
+    none: "色条 · 未挂镜头"
+  };
+  export type Profile = keyof typeof profiles;
+
   export interface Frame {
     id: string;
     file: File;
@@ -29,6 +37,7 @@ namespace ZRMenu {
     host: "GUI29" | "GUI29 · Main10" | "GUI29 · Grid14";
     bundle: string;
     binding: string;
+    profile: Profile;
     settings: string | null;
     savedFrom: string | null;
     seq: number;
@@ -100,6 +109,31 @@ namespace ZRMenu {
     return new File([bytes], file.name, {type: "image/png"});
   }
 
+  function menuProfile(r: Record<string, unknown>, tick: bigint): Profile {
+    if (r.schema === 1) {
+      requireThat(!Object.hasOwn(r, "menu_model"), "旧版回执混入了新版场景记录");
+      return "legacy";
+    }
+    const model = r.menu_model;
+    requireThat(r.schema === 2 && object(model) && matches(model.before_done_ns, /^[1-9]\d{0,19}$/) &&
+      matches(model.after_start_ns, /^[1-9]\d{0,19}$/) &&
+      BigInt(model.before_done_ns) <= tick && tick <= BigInt(model.after_start_ns),
+      "两次模型回读未包含截图采样时刻");
+    const lens = model.lens;
+    requireThat(lens === "manual" || lens === "af" || lens === "none", "需要明确的镜头配置");
+    const wanted = {
+      "zr-scene": "fixture", "zr-lens-attached": lens !== "none",
+      "zr-lens-af": lens === "af", "zr-pdaf-model": lens === "af",
+      "zr-ui-english-model": false, "zr-boot-video": false, "zr-no-standby-model": false,
+      "zr-sd-card": false, "wave5-sync-completion": true
+    };
+    for (const observed of [model.before, model.after]) {
+      requireThat(object(observed) && Object.keys(observed).length === Object.keys(wanted).length &&
+        Object.entries(wanted).every(([k, v]) => observed[k] === v), "场景、镜头或启动参数与回读不一致");
+    }
+    return lens;
+  }
+
   export async function readFrame(receipt: File, file: File): Promise<Frame> {
     requireThat(receipt.size > 0 && receipt.size <= 65536, "截图记录长度异常");
     const bytes = await receipt.arrayBuffer();
@@ -110,11 +144,12 @@ namespace ZRMenu {
     const tick = BigInt(at(at(ticks, 0), 1));
     const r: unknown = JSON.parse(raw);
     const match = frameName.exec(file.name);
-    requireThat(object(r) && r.schema === 1 && r.image === file.name && match &&
+    requireThat(object(r) && r.image === file.name && match &&
       receipt.name === file.name.slice(0, -4) + ".json" &&
       r.seq === Number(match[1]) && counter(r.seq) && counter(r.composed) &&
       r.width === width && r.height === height && r.monotonic_ns === Number(tick),
       "截图名称、计数或尺寸不符");
+    const profile = menuProfile(r, tick);
     const host = identifyHost(r.qemu_sha256);
     requireThat(matches(r.boot_id, /^[a-f0-9]{24}$/) && matches(r.run_id, runName) &&
       counter(r.pid) && r.english_override === false && r.preset === null &&
@@ -138,7 +173,7 @@ namespace ZRMenu {
     }
     const image = await validatePNG(file, r.png_sha256, r.rgb_sha256);
     return {id: await digest(bytes), file: image, run: r.run_id, boot: r.boot_id, pid: r.pid,
-      identity: r.identity_sha256, host,
+      identity: r.identity_sha256, host, profile,
       bundle: inputs.bundle_sha256, binding: inputs.binding,
       settings, savedFrom, seq: r.seq, composed: r.composed, tick,
       rgb: r.rgb_sha256, caveats: r.unproven.length, mark: emptyMark()};
