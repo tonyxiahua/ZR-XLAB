@@ -1,0 +1,38 @@
+/* Link check only. Compile against one selected include directory.
+   Keep this table out of the library. Never call through these pointers. */
+#include <zr_iso.h>
+#include <zr_language.h>
+#include <zr_control.h>
+#if ZR_CONTROL_API_VERSION != 2 && ZR_CONTROL_API_VERSION != 3
+#error "Review the public layout and symbol list"
+#endif
+typedef void (*zr_link_ref)(void);
+const zr_link_ref zr_controller_refs[] = {
+    (zr_link_ref)zr_choose_words,
+    (zr_link_ref)zr_iso_change,
+    (zr_link_ref)zr_language_follow,
+    (zr_link_ref)zr_movie_begin,
+    (zr_link_ref)zr_movie_estimate,
+    (zr_link_ref)zr_movie_frame,
+    (zr_link_ref)zr_movie_merge,
+#if ZR_CONTROL_API_VERSION == 3
+    (zr_link_ref)zr_movie_merge_q16,
+#endif
+    (zr_link_ref)zr_movie_model10_frame,
+    (zr_link_ref)zr_movie_model10_tile,
+    (zr_link_ref)zr_movie_ready,
+    (zr_link_ref)zr_movie_released,
+    (zr_link_ref)zr_movie_rows,
+    (zr_link_ref)zr_movie_stop,
+    (zr_link_ref)zr_movie_tile,
+    (zr_link_ref)zr_movie_written,
+    (zr_link_ref)zr_pre_arm,
+    (zr_link_ref)zr_pre_end,
+    (zr_link_ref)zr_pre_hold,
+    (zr_link_ref)zr_pre_next,
+    (zr_link_ref)zr_pre_released,
+    (zr_link_ref)zr_review,
+    (zr_link_ref)zr_send_event,
+    (zr_link_ref)zr_send_open,
+    (zr_link_ref)zr_send_pump,
+};

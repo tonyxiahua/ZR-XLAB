@@ -1,5 +1,5 @@
 {
-  "schema": 3,
+  "schema": 4,
   "checked_utc": "2026-12-29",
   "kind": "non-installable developer archive",
   "target_of_research": "Nikon ZR C 2.00",
@@ -13,22 +13,22 @@
   "compilers": [
     {
       "tool": "Homebrew Clang 23.1.8",
-      "bytes": 72888,
-      "archive_sha256": "4a26af9b10b667fd6fb581a20e44a42d071674347598f06f5374fd28956ecbcd"
+      "bytes": 74772,
+      "archive_sha256": "3b0b5b07723cd7bf87ade473b8316fdfed12d2c68a1c93c4b56773ca485c4bf9"
     },
     {
       "tool": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
-      "bytes": 73320,
-      "archive_sha256": "5eb4942e66e094779188b19aef0ed00500b9313de5d6e96007931e237cbe7c30"
+      "bytes": 75252,
+      "archive_sha256": "6275b61bf7eba4e91f503f8b6fd5a38ac06fead60c089fe9e8eddae5939a48aa"
     }
   ],
   "observations": {
     "objects": 8,
-    "global_exports": 49,
+    "global_exports": 51,
     "undefined_symbols_after_relocatable_link": 0,
     "header_dialect": "C11",
     "source_dialect": "C++17",
-    "compile_time_assertions": 118,
+    "compile_time_assertions": 134,
     "analyzer_diagnostics": 0,
     "clang_tidy_check_groups": [
       "clang-analyzer-*",
@@ -78,12 +78,12 @@
     ],
     "locale_sources": "Guide language tags, with zh-cn-prc and zh-cn sharing one simplified Chinese row. No inference of availability on any body.",
     "llvm_aarch64": {
-      "sizeof_zr_control": 2224,
+      "sizeof_zr_control": 2232,
       "maximum_single_function_stack_bytes": 208,
       "stack_scope": "Clang -O2 -fstack-usage for eight library objects, excluding callees and external code.",
       "sizeof_zr_model10_writer": 72,
       "sizeof_zr_iso_reading": 56,
-      "sizeof_zr_video_request": 24,
+      "sizeof_zr_video_request": 32,
       "sizeof_zr_observed": 96,
       "sizeof_zr_language_view": 56,
       "sizeof_zr_language_session": 48
@@ -109,12 +109,9 @@
       "3:2 Open Gate"
     ],
     "unchanged_objects_per_compiler": {
-      "baseline": "585c0cc58f4953c46c381ac6344bfbe5c062aae9",
+      "baseline": "ced5dd6a8581a9c16276fb9d6354a30d21921f5a",
       "objects": [
-        "zr_control.o",
         "zr_frame.o",
-        "zr_gain.o",
-        "zr_iso.o",
         "zr_log.o",
         "zr_preroll.o",
         "zr_share.o"
@@ -217,7 +214,7 @@
       }
     },
     "base_iso": {
-      "control_api_version": 2,
+      "control_api_version": 3,
       "compatibility": "Recompile consumers with matching headers. Old control and observation layouts are incompatible.",
       "r3d_ne": [
         {
@@ -435,6 +432,225 @@
           }
         ]
       }
+    },
+    "controller_abi": {
+      "version": 3,
+      "affects": "Controller-dependent entry points use zr_v3_ names. Recompile all clients against the matching headers.",
+      "probe": "zr_abi_refs.c",
+      "prior_version": 2,
+      "prior_build": "ced5dd6a8581a9c16276fb9d6354a30d21921f5a",
+      "unresolved_after_relocatable_link_per_toolchain": {
+        "headers_2_archive_2": 0,
+        "headers_2_archive_3": 24,
+        "headers_3_archive_2": 25,
+        "headers_3_archive_3": 0
+      }
+    },
+    "paired_gain": {
+      "scope": "Compile-time arithmetic, controller and 10-bit packed byte checks only. No hardware, ISP, actual readout, calibration, encoding, noise or dynamic-range measurement.",
+      "entry_points": [
+        "zr_merge_readouts_q16",
+        "zr_v3_movie_merge_q16"
+      ],
+      "unit": "Unsigned 16.16 low-tap codes above black. The integer interface rounds directly from the unrounded blend.",
+      "requirements": "Same exposure, two independent taps, external calibration for the mode and site, explicit downstream acceptance of Q16. New integration ID and stable Bayer phase on consecutive frames.",
+      "example": {
+        "high_to_low_q16": 8192,
+        "steps": 512,
+        "black_low": 64,
+        "black_high": 96,
+        "above_black_high": [
+          0,
+          511
+        ],
+        "above_black_low": "floor((high + 4) / 8)",
+        "output_levels_codes": 65,
+        "output_levels_q16": 512,
+        "neutral_ramp": "Each 2x2 patch has equal signal at all four sites. Unit white balance, assumed linear neutral in RWG, S-Log3 and S-Gamut3.Cine, full range. Compare packed 10-bit Y to the nearest ideal code before gain rounding.",
+        "packed": [
+          {
+            "low_codes_per_unit": 4000,
+            "results": [
+              {
+                "input": "integer",
+                "levels": 65,
+                "first_y": 95,
+                "last_y": 194,
+                "nonideal_points": 198,
+                "maximum_absolute_error": 1,
+                "sum_y": 75740
+              },
+              {
+                "input": "q16",
+                "levels": 100,
+                "first_y": 95,
+                "last_y": 194,
+                "nonideal_points": 1,
+                "maximum_absolute_error": 1,
+                "sum_y": 75693
+              }
+            ],
+            "changed_points": 197
+          },
+          {
+            "low_codes_per_unit": 16000,
+            "results": [
+              {
+                "input": "integer",
+                "levels": 28,
+                "first_y": 95,
+                "last_y": 122,
+                "nonideal_points": 55,
+                "maximum_absolute_error": 1,
+                "sum_y": 55580
+              },
+              {
+                "input": "q16",
+                "levels": 28,
+                "first_y": 95,
+                "last_y": 122,
+                "nonideal_points": 0,
+                "maximum_absolute_error": 0,
+                "sum_y": 55563
+              }
+            ],
+            "changed_points": 55
+          }
+        ]
+      },
+      "q16_example_cost": {
+        "assumptions": "Same inputs as example_cost with one 32-bit merged word per sample.",
+        "merged_bytes": 97542144,
+        "bytes_per_frame": 560867328,
+        "bytes_per_second_24": 13460815872,
+        "bytes_per_second_24000_over_1001_ceil": 13447368504,
+        "gain_split_plane_bytes": 24192
+      },
+      "negative_checks": {
+        "method": "Temporary single edits. Each must fail a static assertion with both compilers. The colour check is compiled together with the three implementation files as in build.mk.",
+        "count_per_compiler": 17,
+        "changes": [
+          {
+            "id": "collapse fractional scale",
+            "file": "zr_gain.cpp",
+            "original": "fine ? 1U : 65536U",
+            "replacement": "fine ? 65536U : 65536U",
+            "translation_unit": "zr_gain.cpp"
+          },
+          {
+            "id": "wrong clipped scale",
+            "file": "zr_gain.cpp",
+            "original": "unsigned(c.clip_low - c.black_low) * unit",
+            "replacement": "unsigned(c.clip_low - c.black_low)",
+            "translation_unit": "zr_gain.cpp"
+          },
+          {
+            "id": "wrong low scale",
+            "file": "zr_gain.cpp",
+            "original": "return l * unit;",
+            "replacement": "return l;",
+            "translation_unit": "zr_gain.cpp"
+          },
+          {
+            "id": "truncate mixed branch",
+            "file": "zr_gain.cpp",
+            "original": "(value + denom / 2) / denom",
+            "replacement": "value / denom",
+            "translation_unit": "zr_gain.cpp"
+          },
+          {
+            "id": "wrong end branch",
+            "file": "zr_gain.cpp",
+            "original": "if (h >= c.end)",
+            "replacement": "if (h > c.end)",
+            "translation_unit": "zr_gain.cpp"
+          },
+          {
+            "id": "wrong start branch",
+            "file": "zr_gain.cpp",
+            "original": "if (h <= c.start)",
+            "replacement": "if (h < c.start)",
+            "translation_unit": "zr_gain.cpp"
+          },
+          {
+            "id": "accept different exposure IDs",
+            "file": "zr_gain.cpp",
+            "original": "a.integration == b.integration",
+            "replacement": "a.integration != b.integration",
+            "translation_unit": "zr_gain.cpp"
+          },
+          {
+            "id": "under-count wide output",
+            "file": "zr_gain.cpp",
+            "original": "b.address - a.address >= a.bytes",
+            "replacement": "b.address - a.address >= b.bytes",
+            "translation_unit": "zr_gain.cpp"
+          },
+          {
+            "id": "ignore alignment",
+            "file": "zr_gain.cpp",
+            "original": "!(s.address % s.alignment)",
+            "replacement": "s.address > 0",
+            "translation_unit": "zr_gain.cpp"
+          },
+          {
+            "id": "reuse previous exposure",
+            "file": "zr_control.cpp",
+            "original": "a.integration != p.integration &&",
+            "replacement": "true &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "accept Bayer phase change",
+            "file": "zr_control.cpp",
+            "original": "(!p.integration || a.site == p.first_site)",
+            "replacement": "true",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "accept Q16 on integer route",
+            "file": "zr_control.cpp",
+            "original": "c->request.gain_output == expected",
+            "replacement": "c->request.gain_output <= expected",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "accept unknown ISP response",
+            "file": "zr_control.cpp",
+            "original": "o.isp_accepts_gain_q16 != 1",
+            "replacement": "o.isp_accepts_gain_q16 == 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "allow Q16 without a pair",
+            "file": "zr_control.cpp",
+            "original": "!r.dual_readout || o.isp_accepts_gain_q16",
+            "replacement": "false || o.isp_accepts_gain_q16",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "ignore downstream change",
+            "file": "zr_control.cpp",
+            "original": "a.isp_accepts_gain_q16 == b.isp_accepts_gain_q16",
+            "replacement": "true",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "under-count Q16 storage",
+            "file": "zr_stream.inc",
+            "original": "ZR_GAIN_Q16 ? 4U : 2U",
+            "replacement": "ZR_GAIN_Q16 ? 2U : 2U",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "discard sub-codes before 10-bit packing",
+            "file": "zr_gain_colour_check.inc",
+            "original": "uint64_t{v} * ZR_LINEAR_ONE",
+            "replacement": "uint64_t{v / unit} * unit * ZR_LINEAR_ONE",
+            "translation_unit": "colour-check.cpp"
+          }
+        ]
+      }
     }
   },
   "external_dependencies_unverified": [
@@ -463,43 +679,20 @@
   "exports": [
     "zr_base_matches",
     "zr_base_request",
-    "zr_choose_words",
     "zr_gate_compare",
-    "zr_iso_change",
     "zr_iso_locked",
-    "zr_language_follow",
     "zr_log_encode_quad",
     "zr_log_select",
     "zr_merge_readouts",
+    "zr_merge_readouts_q16",
     "zr_model10_size",
     "zr_monitor_fit",
-    "zr_movie_begin",
-    "zr_movie_estimate",
-    "zr_movie_frame",
-    "zr_movie_merge",
-    "zr_movie_model10_frame",
-    "zr_movie_model10_tile",
-    "zr_movie_ready",
-    "zr_movie_released",
-    "zr_movie_rows",
-    "zr_movie_stop",
-    "zr_movie_tile",
-    "zr_movie_written",
     "zr_photo_crop",
-    "zr_pre_arm",
-    "zr_pre_end",
-    "zr_pre_hold",
-    "zr_pre_next",
-    "zr_pre_released",
     "zr_preroll_arm",
     "zr_preroll_cancel",
     "zr_preroll_hold",
     "zr_preroll_take",
     "zr_preroll_trigger",
-    "zr_review",
-    "zr_send_event",
-    "zr_send_open",
-    "zr_send_pump",
     "zr_share_message",
     "zr_share_open",
     "zr_share_pump",
@@ -509,6 +702,31 @@
     "zr_text_at",
     "zr_text_count",
     "zr_text_for",
+    "zr_v3_choose_words",
+    "zr_v3_iso_change",
+    "zr_v3_language_follow",
+    "zr_v3_movie_begin",
+    "zr_v3_movie_estimate",
+    "zr_v3_movie_frame",
+    "zr_v3_movie_merge",
+    "zr_v3_movie_merge_q16",
+    "zr_v3_movie_model10_frame",
+    "zr_v3_movie_model10_tile",
+    "zr_v3_movie_ready",
+    "zr_v3_movie_released",
+    "zr_v3_movie_rows",
+    "zr_v3_movie_stop",
+    "zr_v3_movie_tile",
+    "zr_v3_movie_written",
+    "zr_v3_pre_arm",
+    "zr_v3_pre_end",
+    "zr_v3_pre_hold",
+    "zr_v3_pre_next",
+    "zr_v3_pre_released",
+    "zr_v3_review",
+    "zr_v3_send_event",
+    "zr_v3_send_open",
+    "zr_v3_send_pump",
     "zr_video_caption"
   ],
   "sources": [
@@ -538,7 +756,11 @@
     },
     {
       "path": "dev/c200/integrated/build.mk",
-      "sha256": "3b302fcaf3bbd171b9ee804449a19af9236af4ffc32c70186a307febcf2c426f"
+      "sha256": "3abbccd29dc9f95bdadfc1b5e29dd1d5d91fdecd3bb1e48c50f491998f6c3c9c"
+    },
+    {
+      "path": "dev/c200/integrated/zr_abi_refs.c",
+      "sha256": "8a61d82b904469dbfba11b69fbb5ecbbc4c99283eaf2e651560be266a5779053"
     },
     {
       "path": "dev/c200/integrated/zr_colour_check.inc",
@@ -546,23 +768,35 @@
     },
     {
       "path": "dev/c200/integrated/zr_contract.inc",
-      "sha256": "e7343f18abe08e63d326a84e7cfff967f1426e8d03bdfa4cd7e6ce9a629ba6ac"
+      "sha256": "34c14236e86ef7f475dfac713bf9909b0efb3fdbe414b544804f5941d3c3f693"
     },
     {
       "path": "dev/c200/integrated/zr_control.cpp",
-      "sha256": "8b89ee22681bdb730ceae574105a2667bd510705b09c6710d3f38098837655ec"
+      "sha256": "f409125a6fde520c07f363edba4b845521260a95c971eb02d6e39abfe0a1e36d"
     },
     {
       "path": "dev/c200/integrated/zr_control.h",
-      "sha256": "49b1bd77063b73c8b9bc4c7bd1bee5d047dc296e10acac63bab3964c5fac0040"
+      "sha256": "9b244351b33cd23ba842b06b7b039186459ec30115ccf9aa84cf20b3bc106335"
+    },
+    {
+      "path": "dev/c200/integrated/zr_control_abi.h",
+      "sha256": "879be9a9949b0c1a29a038f48517def21f8e122099aa0fe17a06196628b88855"
     },
     {
       "path": "dev/c200/integrated/zr_gain.cpp",
-      "sha256": "f48e74d431751cb8ba0e96313d3b584880146d1d9b5d0bf14bed15ce8ef55610"
+      "sha256": "5bc4263a06996986424d035590f18847a8499b984bfda481c87dd5589b48011d"
     },
     {
       "path": "dev/c200/integrated/zr_gain.h",
-      "sha256": "206d5ca9429db9333b186274054e17aeeffcdaafd6819f7731aca55dfb5b8dac"
+      "sha256": "4bb683b6f11b4f278e9c6b79f3049e344d96110fb7be0838aa161f513e5756a4"
+    },
+    {
+      "path": "dev/c200/integrated/zr_gain_colour_check.inc",
+      "sha256": "9672f09467ba511c10b6f7fea3d394345070481d967120aa0d732e9e364d4e70"
+    },
+    {
+      "path": "dev/c200/integrated/zr_gain_contract.inc",
+      "sha256": "0ab3adf0b439d7da3e2528412d639140a68203610c1e77d82e09c4a62f730999"
     },
     {
       "path": "dev/c200/integrated/zr_iso.cpp",
@@ -570,7 +804,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_iso.h",
-      "sha256": "3218db73be507335233323cff22c910c0ddfc546f1df281cbce7ccdaec232dff"
+      "sha256": "4c464008c68908bc609b7976cff30e3b0afa8c6a75b578ff4d20cd2379099c8d"
     },
     {
       "path": "dev/c200/integrated/zr_iso_contract.inc",
@@ -582,7 +816,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_language.h",
-      "sha256": "eb74e40e9909f17779860705e58e9e902d53aa8839639a7efc5bf37d73425957"
+      "sha256": "fa933436352458c57ad52bd411fe3eb2997e1951ce99e59e4c771204ec48f35a"
     },
     {
       "path": "dev/c200/integrated/zr_language.inc",
@@ -610,7 +844,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_stream.inc",
-      "sha256": "c9e287593517dc557334d00dc7856a515d494d8e7ef6d0ac37570c1452669ae2"
+      "sha256": "b625aec093b4c6e68d9c574c530d6a61d52bf766fd84ffbff539923251620b0f"
     },
     {
       "path": "dev/c200/integrated/zr_text.cpp",

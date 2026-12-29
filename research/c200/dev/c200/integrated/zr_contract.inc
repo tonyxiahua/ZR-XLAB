@@ -1,11 +1,11 @@
 // Compile-time contracts only. Numbers here are examples, not camera capabilities.
 constexpr bool mode_cases() {
-    zr_video_request r{ZR_SLOG3_CINE, ZR_BASE_LOW, 1, 1, 7, 11};
+    zr_video_request r{ZR_SLOG3_CINE, ZR_BASE_LOW, 1, 1, 7, 11, ZR_GAIN_CODES};
     zr_observed a{7, ZR_PATH_H265_10_RECORD, ZR_LINEAR_RWG_Q20,
                   ZR_SLOG3_CINE_420_FULL_CENTER_BT709,
                   {6048, 4032}, {6048, 4032}, {6048, 4032},
                   {{11, 7, ZR_ISO_HEVC10}, 42, ZR_ISO_BASE_READBACK, ZR_ISO_STANDBY,
-                   {1, 2}, 1, 0, ZR_ISO_HELD, 0, 0}, 1};
+                   {1, 2}, 1, 0, ZR_ISO_HELD, 0, 0}, 1, 0};
     if (!compatible(r, a) || !stable(r, a, a)) return false;
     auto b = a;
     b.sampled.h = 3402;
@@ -17,6 +17,14 @@ constexpr bool mode_cases() {
     b = a;
     b.master.w = 6047;
     if (compatible(r, b)) return false;
+    b = a;
+    r.gain_output = ZR_GAIN_Q16;
+    if (compatible(r, b)) return false;
+    b.isp_accepts_gain_q16 = 2;
+    if (compatible(r, b)) return false;
+    b.isp_accepts_gain_q16 = 1;
+    if (!compatible(r, b) || stable(r, b, a)) return false;
+    r.gain_output = ZR_GAIN_CODES;
     b = a;
     b.simultaneous_taps = 0;
     if (compatible(r, b) || stable(r, a, b)) return false;
@@ -92,15 +100,13 @@ constexpr bool frame_cases() {
 constexpr bool plane_cases() {
     zr_frame_progress p{};
     zr_readout a{9, 100, 1000, 0, 0, 3, ZR_TAP_LOW, ZR_SITE_R, nullptr};
-    p.integration = a.integration;
-    p.exposure_ns = a.exposure_ns;
-    p.first_site = ZR_SITE_R;
+    // The first accepted plane establishes the exposure and Bayer order.
     for (unsigned j = 0; j < 8; ++j) {
         a.row = j / 2;
         a.column = j % 2;
         a.site = static_cast<zr_site>((j % 4) + 1);
         if (!in_order(p, {6, 4}, a)) return false;
-        ++p.merged_planes;
+        accept_plane(p, a);
         if (in_order(p, {6, 4}, a)) return false;
     }
     p.merged_planes = 7;
@@ -125,12 +131,12 @@ constexpr bool serial_cases() {
     return newer(c, r, o);
 }
 constexpr bool movie_base_cases() {
-    constexpr zr_video_request r{ZR_SLOG3_CINE, ZR_BASE_HIGH, 0, 0, 9, 5};
+    constexpr zr_video_request r{ZR_SLOG3_CINE, ZR_BASE_HIGH, 0, 0, 9, 5, ZR_GAIN_CODES};
     constexpr zr_observed a{9, ZR_PATH_H265_10_RECORD, ZR_LINEAR_RWG_Q20,
                             ZR_SLOG3_CINE_420_FULL_CENTER_BT709,
                             {12, 8}, {12, 6}, {12, 6},
                             {{5, 9, ZR_ISO_HEVC10}, 6, ZR_ISO_BASE_READBACK, ZR_ISO_STANDBY,
-                             {1, 2}, 2, 0, ZR_ISO_HELD, 0, 0}, 0};
+                             {1, 2}, 2, 0, ZR_ISO_HELD, 0, 0}, 0, 0};
     auto b = a;
     if (!observed_mode(r, a, ZR_ISO_STANDBY) || observed_mode(r, a, ZR_ISO_ROLLING)) return false;
     ++b.iso.serial;
@@ -153,6 +159,50 @@ static_assert(serial_cases());
 static_assert(mode_cases());
 static_assert(frame_cases());
 static_assert(plane_cases());
+constexpr bool gain_route_cases() {
+    zr_control c{};
+    c.activity = ZR_RECORDING;
+    c.generation = 4;
+    c.frame = 7;
+    c.progress.open = 1;
+    c.initial.sampled = {6, 2};
+    c.route = ZR_LOG_STOCK;
+    c.request.dual_readout = 1;
+    c.request.gain_output = ZR_GAIN_Q16;
+    zr_readout a{7, 30, 10000, 0, 0, 3, ZR_TAP_LOW, ZR_SITE_B, nullptr};
+    if (admit_plane(&c, 3, a, ZR_GAIN_Q16) || admit_plane(&c, 4, a, ZR_GAIN_CODES) ||
+        admit_plane(nullptr, 4, a, ZR_GAIN_Q16)) return false;
+    for (unsigned i = 0; i < 4; ++i) {
+        a.row = i / 2;
+        a.column = i % 2;
+        a.site = static_cast<zr_site>(4U - i);
+        if (!admit_plane(&c, 4, a, ZR_GAIN_Q16) || admit_plane(&c, 4, a, ZR_GAIN_CODES) ||
+            ready(&c, 4, 7)) return false;
+        accept_plane(c.progress, a);
+        if (admit_plane(&c, 4, a, ZR_GAIN_Q16)) return false;
+    }
+    if (!ready(&c, 4, 7) || c.progress.integration != 30 || c.progress.first_site != ZR_SITE_B)
+        return false;
+    c.progress.merged_planes = 0;
+    ++c.frame;
+    a.row = a.column = 0;
+    a.site = ZR_SITE_B;
+    ++a.frame;
+    if (admit_plane(&c, 4, a, ZR_GAIN_Q16)) return false; // same exposure as last frame
+    a.integration = 0;
+    if (admit_plane(&c, 4, a, ZR_GAIN_Q16)) return false;
+    a.integration = 31;
+    a.site = ZR_SITE_R;
+    if (admit_plane(&c, 4, a, ZR_GAIN_Q16)) return false; // changed phase
+    a.site = ZR_SITE_B;
+    if (!admit_plane(&c, 4, a, ZR_GAIN_Q16)) return false;
+    c.request.gain_output = ZR_GAIN_CODES;
+    if (admit_plane(&c, 4, a, ZR_GAIN_Q16) || !admit_plane(&c, 4, a, ZR_GAIN_CODES))
+        return false;
+    c.request.dual_readout = 0;
+    return !admit_plane(&c, 4, a, ZR_GAIN_CODES);
+}
+static_assert(gain_route_cases());
 static_assert(room({nullptr, nullptr, nullptr, nullptr, 12, 12, 3, 3, 0}, 6));
 static_assert(!room({nullptr, nullptr, nullptr, nullptr, 12, 12, 3, 2, 0}, 6));
 static_assert(separate({{4, 4, 4}, {8, 8, 2}, {16, 2, 2}, {18, 2, 2}}));
@@ -199,10 +249,10 @@ constexpr bool tile_cases() {
     return next_tile(c, {0, 0, 64});
 }
 constexpr bool cost_cases() {
-    zr_video_request r{ZR_SLOG3_CINE, ZR_BASE_KEEP, 1, 1, 7, 0};
+    zr_video_request r{ZR_SLOG3_CINE, ZR_BASE_KEEP, 1, 1, 7, 0, ZR_GAIN_CODES};
     const zr_observed o{7, ZR_PATH_H265_10_RECORD, ZR_LINEAR_RWG_Q20,
                         ZR_SLOG3_CINE_420_FULL_CENTER_BT709, {6048, 4032},
-                        {6048, 4032}, {6048, 4032}, {}, 1};
+                        {6048, 4032}, {6048, 4032}, {}, 1, 1};
     zr_movie_footprint v{};
     if (!footprint(r, o, {24, 1}, 64, v) ||
         v.tap_bytes != 97542144 || v.merged_bytes != 48771072 ||
@@ -216,7 +266,19 @@ constexpr bool cost_cases() {
         return false;
     if (!footprint(r, o, {24000, 1001}, 6048, v) || v.colour_tile_bytes != 181440 ||
         v.bytes_per_second != 12278032112ULL) return false;
+    r.gain_output = ZR_GAIN_Q16;
+    if (!footprint(r, o, {24, 1}, 64, v) || v.gain_plane_bytes != 24192 ||
+        v.tap_bytes != 97542144 || v.merged_bytes != 97542144 ||
+        v.bytes_per_frame != 560867328 || v.bytes_per_second != 13460815872ULL ||
+        !footprint(r, o, {24000, 1001}, 64, v) || v.bytes_per_second != 13447368504ULL)
+        return false;
+    r.gain_output = 2;
+    if (footprint(r, o, {24, 1}, 2, v)) return false;
+    r.gain_output = ZR_GAIN_Q16;
     r.dual_readout = 0;
+    if (footprint(r, o, {24, 1}, 2, v) || v.bytes_per_second != 13447368504ULL)
+        return false;
+    r.gain_output = ZR_GAIN_CODES;
     if (!footprint(r, o, {24, 1}, 2, v) || v.gain_plane_bytes || v.tap_bytes ||
         v.merged_bytes || v.colour_tile_bytes != 60) return false;
     r.colour = ZR_KEEP_STOCK;

@@ -34,6 +34,8 @@ constexpr bool newer(const zr_control &c, const zr_video_request &r, const zr_ob
 constexpr bool compatible(const zr_video_request &r, const zr_observed &o) {
     if (!r.format_id || r.format_id != o.format_id ||
         r.full_height > 1 || r.dual_readout > 1 ||
+        (r.gain_output != ZR_GAIN_CODES &&
+         (r.gain_output != ZR_GAIN_Q16 || !r.dual_readout || o.isp_accepts_gain_q16 != 1)) ||
         !inside(o.sampled, o.full_active) || !inside(o.master, o.sampled) ||
         (o.path != ZR_PATH_RAW && o.path != ZR_PATH_H265_10_RECORD && o.path != ZR_PATH_OTHER))
         return false;
@@ -51,6 +53,7 @@ constexpr bool stable(const zr_video_request &r, const zr_observed &a, const zr_
            a.sink == b.sink && equal(a.full_active, b.full_active) &&
            equal(a.sampled, b.sampled) && equal(a.master, b.master) &&
            (!r.dual_readout || a.simultaneous_taps == b.simultaneous_taps) &&
+           (r.gain_output != ZR_GAIN_Q16 || a.isp_accepts_gain_q16 == b.isp_accepts_gain_q16) &&
            (r.base == ZR_BASE_KEEP ||
             (a.iso.supported.low == b.iso.supported.low && a.iso.supported.high == b.iso.supported.high &&
              a.iso.observed_base == b.iso.observed_base && a.iso.lock == b.iso.lock &&
@@ -80,7 +83,10 @@ constexpr bool in_order(const zr_frame_progress &p, zr_size raster, const zr_rea
     if (a.row >= raster.h || a.row != i / 2 || a.column != i % 2 ||
         a.samples != raster.w / 2U || a.site < ZR_SITE_R || a.site > ZR_SITE_B)
         return false;
-    if (!i) return true;
+    // Keep the first integration ID and Bayer phase until the next frame.
+    // A recycled ID from the previous frame cannot start a new exposure.
+    if (!i) return a.integration && a.integration != p.integration &&
+                   (!p.integration || a.site == p.first_site);
     // The four ordinary Bayer orders are horizontal/vertical flips of RGGB.
     const unsigned expected = (static_cast<unsigned>(p.first_site) - 1U) ^ (i & 3U);
     return p.integration == a.integration && p.exposure_ns == a.exposure_ns &&
@@ -144,6 +150,34 @@ constexpr bool review(zr_control &c, int enter) {
     else return false;
     return true;
 }
+constexpr bool admit_plane(const zr_control *c, uint64_t id, const zr_readout &lo,
+                           zr_gain_output expected) {
+    return current(c, id, lo.frame) && c->request.dual_readout == 1 &&
+           c->request.gain_output == expected &&
+           in_order(c->progress, c->initial.sampled, lo);
+}
+constexpr void accept_plane(zr_frame_progress &p, const zr_readout &lo) {
+    if (!p.merged_planes) {
+        p.integration = lo.integration;
+        p.exposure_ns = lo.exposure_ns;
+        p.first_site = lo.site;
+    }
+    ++p.merged_planes;
+}
+template <typename Word, typename Merge>
+int merge_next(zr_control *c, uint64_t id, const zr_gain_calibration *cal, const zr_readout *lo,
+               const zr_readout *hi, Word *out, uint32_t capacity, zr_gain_counts *counts,
+               Merge merge) {
+    constexpr auto expected = sizeof(Word) == 4 ? ZR_GAIN_Q16 : ZR_GAIN_CODES;
+    if (!lo || !hi || !admit_plane(c, id, *lo, expected)) return 0;
+    const auto size = lo->samples;
+    // Output and counts must not overwrite the current session. All data
+    // and descriptor ranges are checked by the merger before it writes.
+    if (!disjoint({region(c, 1), region(out, size), region(counts, 1)}) ||
+        !merge(cal, lo, hi, out, capacity, counts)) return 0;
+    accept_plane(c->progress, *lo);
+    return 1;
+}
 #include "zr_stream.inc"
 #include "zr_model10.inc"
 #include "zr_model10_contract.inc"
@@ -173,6 +207,7 @@ extern "C" uint64_t zr_movie_begin(zr_control *c, const zr_video_request *r, con
     c->route = route;
     c->activity = ZR_RECORDING;
     c->frame = 0;
+    c->progress.integration = 0;
     c->progress.open = 0;
     return ++c->generation;
 }
@@ -196,17 +231,12 @@ extern "C" int zr_movie_frame(zr_control *c, uint64_t id, uint64_t frame, const 
 extern "C" int zr_movie_merge(zr_control *c, uint64_t id, const zr_gain_calibration *cal,
                                const zr_readout *lo, const zr_readout *hi, uint16_t *out,
                                uint32_t capacity, zr_gain_counts *counts) {
-    if (!lo || !current(c, id, lo->frame) || !c->request.dual_readout ||
-        !in_order(c->progress, c->initial.sampled, *lo) ||
-        !zr_merge_readouts(cal, lo, hi, out, capacity, counts)) return 0;
-    auto &p = c->progress;
-    if (!p.merged_planes) {
-        p.integration = lo->integration;
-        p.exposure_ns = lo->exposure_ns;
-        p.first_site = lo->site;
-    }
-    ++p.merged_planes;
-    return 1;
+    return merge_next(c, id, cal, lo, hi, out, capacity, counts, zr_merge_readouts);
+}
+extern "C" int zr_movie_merge_q16(zr_control *c, uint64_t id, const zr_gain_calibration *cal,
+                                   const zr_readout *lo, const zr_readout *hi, uint32_t *out,
+                                   uint32_t capacity, zr_gain_counts *counts) {
+    return merge_next(c, id, cal, lo, hi, out, capacity, counts, zr_merge_readouts_q16);
 }
 extern "C" zr_log_route zr_movie_rows(zr_control *c, uint64_t id, uint64_t frame,
                                       const zr_rows *data) {

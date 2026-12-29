@@ -2,6 +2,7 @@
    verified tags. No region, preference cache, font or firmware writes here. */
 #ifndef ZR_XLAB_LANGUAGE_H
 #define ZR_XLAB_LANGUAGE_H
+#include "zr_control_abi.h"
 #include <stdint.h>
 #ifdef __cplusplus
 extern "C" {

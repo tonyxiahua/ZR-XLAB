@@ -35,41 +35,88 @@ constexpr bool paired(const zr_readout &a, const zr_readout &b, zr_site site) {
            a.site == site && b.site == site && a.tap == ZR_TAP_LOW && b.tap == ZR_TAP_HIGH;
 }
 
-bool separate(const uint16_t *a, const uint16_t *b, uint32_t samples) {
-    const uintptr_t first = reinterpret_cast<uintptr_t>(a);
-    const uintptr_t second = reinterpret_cast<uintptr_t>(b);
-    const uint64_t bytes = uint64_t{samples} * sizeof(uint16_t);
-    return a && b && (first % alignof(uint16_t)) == 0 && (second % alignof(uint16_t)) == 0 &&
-           bytes <= UINTPTR_MAX - first && bytes <= UINTPTR_MAX - second &&
-           (first > second ? first - second : second - first) >= bytes;
+struct gain_extent {
+    uintptr_t address;
+    uint64_t bytes;
+    unsigned alignment;
+};
+constexpr bool gain_valid(gain_extent s) {
+    return s.address && s.bytes && s.alignment && !(s.address % s.alignment) &&
+           s.bytes <= UINTPTR_MAX - s.address;
+}
+constexpr bool gain_apart(gain_extent a, gain_extent b) {
+    if (!gain_valid(a) || !gain_valid(b)) return false;
+    return a.address < b.address ? b.address - a.address >= a.bytes
+                                 : a.address - b.address >= b.bytes;
+}
+template <typename T> gain_extent gain_region(const T *ptr, uint32_t count = 1) {
+    return {reinterpret_cast<uintptr_t>(ptr), uint64_t{count} * sizeof(T), alignof(T)};
+}
+template <unsigned N> constexpr bool gain_disjoint(const gain_extent (&regions)[N]) {
+    for (unsigned i = 0; i < N; ++i)
+        for (unsigned j = 0; j < i; ++j)
+            if (!gain_apart(regions[i], regions[j])) return false;
+    return true;
 }
 
 struct tap_values {
     uint16_t low, high;
 };
-constexpr uint16_t fuse(const zr_gain_calibration &c, tap_values values, zr_gain_counts &stats) {
+// Evaluate directly in the requested scale, with one rounding per result.
+// In the mixed region both unweighted terms are < 2^32 and the weights
+// sum to at most 65535. The numerator including rounding fits in 49 bits.
+template <bool fine = false>
+constexpr uint32_t fuse(const zr_gain_calibration &c, tap_values values, zr_gain_counts &stats) {
+    constexpr uint32_t unit = fine ? 65536U : 1U;
+    constexpr uint32_t divisor = fine ? 1U : 65536U;
     const uint16_t lo = values.low, hi = values.high;
     if (lo >= c.clip_low) {
         ++stats.clipped;
-        return static_cast<uint16_t>(c.clip_low - c.black_low);
+        return unsigned(c.clip_low - c.black_low) * unit;
     }
     const unsigned l = lo > c.black_low ? unsigned(lo) - c.black_low : 0u;
     const unsigned h = hi > c.black_high ? unsigned(hi) - c.black_high : 0u;
     if (h >= c.end) {
         ++stats.low;
-        return static_cast<uint16_t>(l);
+        return l * unit;
     }
     const uint64_t scaled = uint64_t{h} * c.high_to_low_q16;
     if (h <= c.start) {
         ++stats.high;
-        return static_cast<uint16_t>((scaled + 32768) / 65536);
+        return static_cast<uint32_t>((scaled + divisor / 2) / divisor);
     }
     ++stats.mixed;
-    // Crossfade in a single linear scale. Keep the fractional bits until the end.
-    const uint64_t denom = uint64_t{unsigned(c.end) - c.start} * 65536;
+    const uint64_t denom = uint64_t{unsigned(c.end) - c.start} * divisor;
     const uint64_t value = scaled * (c.end - h) + uint64_t{l} * (h - c.start) * 65536;
-    return static_cast<uint16_t>((value + denom / 2) / denom);
+    return static_cast<uint32_t>((value + denom / 2) / denom);
 }
+
+template <typename Word>
+constexpr void gain_plane(const zr_gain_calibration &cal, const uint16_t *lo, const uint16_t *hi,
+                          Word *out, uint32_t samples, zr_gain_counts &counts) {
+    static_assert(sizeof(Word) == 2 || sizeof(Word) == 4);
+    zr_gain_counts n{};
+    for (uint32_t i = 0; i < samples; ++i)
+        out[i] = static_cast<Word>(fuse<sizeof(Word) == 4>(cal, {lo[i], hi[i]}, n));
+    counts = n;
+}
+
+template <typename Word>
+int merge_plane(const zr_gain_calibration *cal, const zr_readout *lo, const zr_readout *hi,
+                Word *out, uint32_t capacity, zr_gain_counts *counts) {
+    if (!cal || !lo || !hi || !out || !counts || !calibrated(*cal) ||
+        !paired(*lo, *hi, cal->site) || lo->samples > capacity)
+        return 0;
+    const auto size = lo->samples;
+    if (!gain_disjoint({gain_region(lo->pixels, size), gain_region(hi->pixels, size),
+                        gain_region(out, size), gain_region(cal), gain_region(lo),
+                        gain_region(hi), gain_region(counts)}))
+        return 0;
+    gain_plane(*cal, lo->pixels, hi->pixels, out, size, *counts);
+    return 1;
+}
+
+#include "zr_gain_contract.inc"
 
 static_assert(target(ZR_BASE_HIGH, {800, 6400}) == 6400);
 static_assert(!matched(ZR_BASE_LOW, {{800, 6400}, 6400, 1}));
@@ -126,13 +173,11 @@ extern "C" int zr_base_matches(zr_base choice, zr_iso_status status) {
 extern "C" int zr_merge_readouts(const zr_gain_calibration *cal, const zr_readout *lo,
                                   const zr_readout *hi, uint16_t *out, uint32_t capacity,
                                   zr_gain_counts *counts) {
-    if (!cal || !lo || !hi || !counts || !calibrated(*cal) || !paired(*lo, *hi, cal->site) ||
-        lo->samples > capacity || !separate(lo->pixels, hi->pixels, lo->samples) ||
-        !separate(out, lo->pixels, lo->samples) || !separate(out, hi->pixels, lo->samples))
-        return 0;
-    zr_gain_counts n{};
-    for (uint32_t i = 0; i < lo->samples; ++i)
-        out[i] = fuse(*cal, {lo->pixels[i], hi->pixels[i]}, n);
-    *counts = n;
-    return 1;
+    return merge_plane(cal, lo, hi, out, capacity, counts);
+}
+
+extern "C" int zr_merge_readouts_q16(const zr_gain_calibration *cal, const zr_readout *lo,
+                                      const zr_readout *hi, uint32_t *out, uint32_t capacity,
+                                      zr_gain_counts *counts) {
+    return merge_plane(cal, lo, hi, out, capacity, counts);
 }

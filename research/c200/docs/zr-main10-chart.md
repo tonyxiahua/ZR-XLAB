@@ -4,6 +4,8 @@
 
 **还没有 ZR 机内直录的 S-Log3 主片，也没有可刷写的固件。** 宿主程序已编译。缺获授权的独立 MAIN 和配套机身资料，尚未启动尼康程序或在模拟器里实际录制。先验证[冷启动原生菜单和原厂语言](zr-language-review.md)，再进入以下实验。
 
+[尼康的自定义优化校准](https://onlinemanual.nikonimglib.com/zr/zh-cn/18-07.html)可导入相机并在[视频菜单](https://onlinemanual.nikonimglib.com/zr/zh-cn/09-04-10.html)选择。但[原厂 SDR 使用 BT.709 色域](https://onlinemanual.nikonimglib.com/zr/en/19-01.html)，[HLG 另有控制](https://onlinemanual.nikonimglib.com/zr/zh-cn/19-05.html)，在 [C 2.00 的 H.265 Log3G10 模式](https://onlinemanual.nikonimglib.com/zr/zh-cn/80-04.html)下优化校准不可用。现有说明没有给出通过导入曲线实现 S-Log3 与 S-Gamut3.Cine 主片的途径。[双增益中性灰块核对](zr-dual-gain.md)也只检查编码之前的量化。
+
 ## 低两位有变化，仍可能只剩 128 级
 
 [上游说明](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/docs/known-issues.md#L25-L35)提醒 H.265 主片可能只有 8 位精度。[普通图片入口](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/scene_loader.py#L37-L99)以 RGB24 开始。即使之后写入 10 位字，早先合并的细节也无法凭扩展位数恢复。

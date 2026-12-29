@@ -1,6 +1,7 @@
 /* Independent base sensitivity controls. No camera transport or register I/O. */
 #ifndef ZR_XLAB_ISO_H
 #define ZR_XLAB_ISO_H
+#include "zr_control_abi.h"
 #include "zr_gain.h"
 #ifdef __cplusplus
 extern "C" {

@@ -21,9 +21,10 @@ constexpr bool footprint(const zr_video_request &r, const zr_observed &o,
     if (r.dual_readout) {
         const uint64_t raw = uint64_t{o.sampled.w} * o.sampled.h;
         v.tap_bytes = raw * 4;
-        v.merged_bytes = raw * 2;
-        // One split plane is half a row. Two inputs, one output, all uint16_t.
-        v.gain_plane_bytes = 3U * o.sampled.w;
+        const unsigned word = r.gain_output == ZR_GAIN_Q16 ? 4U : 2U;
+        v.merged_bytes = raw * word;
+        // A split plane is half a row. Two uint16_t inputs and one output.
+        v.gain_plane_bytes = (4U + word) * (o.sampled.w / 2U);
     }
     if (cine) {
         const uint64_t master = uint64_t{o.master.w} * o.master.h;

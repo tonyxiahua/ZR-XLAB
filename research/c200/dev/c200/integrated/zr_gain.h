@@ -25,6 +25,7 @@ int zr_base_matches(enum zr_base choice, struct zr_iso_status status);
 enum zr_tap { ZR_TAP_LOW = 1, ZR_TAP_HIGH };
 enum zr_site { ZR_SITE_UNKNOWN = 0, ZR_SITE_R, ZR_SITE_GR, ZR_SITE_GB, ZR_SITE_B };
 struct zr_readout {
+    /* integration identifies one exposure event, not its duration. */
     uint64_t frame, integration, exposure_ns;
     uint32_t row, column, samples;
     enum zr_tap tap;
@@ -39,6 +40,7 @@ struct zr_gain_calibration {
     /* Low-gain signal / high-gain signal in Q16, from this sensor and mode. */
     uint32_t high_to_low_q16;
 };
+enum zr_gain_output { ZR_GAIN_CODES = 0, ZR_GAIN_Q16 = 1 };
 struct zr_gain_counts {
     uint32_t high, mixed, low, clipped;
 };
@@ -48,6 +50,12 @@ struct zr_gain_counts {
 int zr_merge_readouts(const struct zr_gain_calibration *cal,
                       const struct zr_readout *lo, const struct zr_readout *hi,
                       uint16_t *out, uint32_t capacity, struct zr_gain_counts *counts);
+/* Same units with 16 fractional bits. Capacity is in uint32_t samples.
+   Preserve all bits through the calibrated ISP. Not normalized RGB or a
+   camera RAW format. Descriptors, counts and sample buffers must not alias. */
+int zr_merge_readouts_q16(const struct zr_gain_calibration *cal,
+                          const struct zr_readout *lo, const struct zr_readout *hi,
+                          uint32_t *out, uint32_t capacity, struct zr_gain_counts *counts);
 #ifdef __cplusplus
 }
 #endif

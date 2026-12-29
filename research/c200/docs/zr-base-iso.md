@@ -28,7 +28,7 @@
 
 ## 验证边界
 
-控制接口版本为 2。`zr_video_request`、`zr_observed` 和 `zr_control` 布局已变化，所有使用方必须配套重编。两套编译器对这三个结构的 AArch64 布局一致，依次为 24、96 和 2,224 字节。一条基础档读数占 56 字节。
+[双增益分数精度改动](zr-dual-gain.md)将控制接口升级至版本 3。`zr_video_request`、`zr_observed` 和 `zr_control` 布局已变化，所有使用方必须配套重编。两套编译器对这三个结构的 AArch64 布局一致，依次为 32、96 和 2,232 字节。一条基础档读数占 56 字节。
 
 [静态检查](../dev/c200/integrated/zr_iso_contract.inc)覆盖范围边界、锁冲突、首次及二次回读中断、缺失能力和录制互斥。[录像检查](../dev/c200/integrated/zr_contract.inc)覆盖跨格式、过期和丢锁。另在临时副本各改一个条件，[清单](../dev/c200/airdrop/verification.json)记录原文与替换文本。两套编译器对 14 种改动共 28 次均由静态断言拒绝。未运行客体、相机程序或设备适配器。
 

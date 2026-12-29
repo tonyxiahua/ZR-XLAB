@@ -3,7 +3,7 @@
    its counter across mode changes. Fields are diagnostic, not write controls. */
 #ifndef ZR_XLAB_CONTROL_H
 #define ZR_XLAB_CONTROL_H
-#define ZR_CONTROL_API_VERSION 2 /* Rebuild all callers when the layout changes. */
+#include "zr_control_abi.h" /* Rebuild all callers when the layout changes. */
 #include "../capture/zr_frame.h"
 #include "../capture/zr_preroll.h"
 #include "../color/zr_log.h"
@@ -25,6 +25,8 @@ struct zr_video_request {
     uint8_t full_height, dual_readout;
     uint32_t format_id;
     uint64_t iso_epoch; /* For a locked base, use the active mode epoch. */
+    /* Select once per recording. Q16 requires simultaneous dual readout. */
+    uint8_t gain_output; /* enum zr_gain_output, defaults to ZR_GAIN_CODES */
 };
 struct zr_observed {
     /* Physical camera adapter observations, never derived from menu intent. */
@@ -34,6 +36,9 @@ struct zr_observed {
     struct zr_size full_active, sampled, master;
     struct zr_iso_reading iso;
     uint8_t simultaneous_taps;
+    /* Direct confirmation for this mode's demosaic / input interface.
+       Set to 1 only for a consumer that accepts unsigned Q16 in 32-bit words. */
+    uint8_t isp_accepts_gain_q16;
 };
 /* An ordered pair of contiguous linear input rows with separate Y, Cb, Cr
    outputs. Capacities are element counts. The two Y rows are contiguous,
@@ -106,6 +111,13 @@ int zr_movie_merge(struct zr_control *c, uint64_t generation,
                    const struct zr_gain_calibration *cal, const struct zr_readout *lo,
                    const struct zr_readout *hi, uint16_t *out, uint32_t capacity,
                    struct zr_gain_counts *counts);
+/* Use only when gain_output == ZR_GAIN_Q16. Capacity is in output words.
+   The per-frame integration ID must differ from the previous frame's.
+   Both entry points reject the wrong output type without advancing. */
+int zr_movie_merge_q16(struct zr_control *c, uint64_t generation,
+                       const struct zr_gain_calibration *cal, const struct zr_readout *lo,
+                       const struct zr_readout *hi, uint32_t *out, uint32_t capacity,
+                       struct zr_gain_counts *counts);
 /* Feed 2 rows per call after demosaic, white balance, calibration and any
    supported scaling to master size. No output for the stock path. */
 enum zr_log_route zr_movie_rows(struct zr_control *c, uint64_t generation, uint64_t frame,

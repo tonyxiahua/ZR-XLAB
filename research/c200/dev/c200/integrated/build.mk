@@ -36,9 +36,10 @@ $(LIBRARY): $(OBJECTS)
 	$(ARCHIVER) rcsD "$@.tmp" $(OBJECTS)
 	mv -f "$@.tmp" "$@"
 
-# Make both internal constexpr implementations visible to the compiler only.
+# Make internal constexpr implementations visible to the compiler only.
 # This translation unit is neither emitted nor linked into the library.
-colour-check: $(COLOUR)/zr_log.cpp $(MOD)/zr_control.cpp $(MOD)/zr_colour_check.inc | $(OUT)
+colour-check: $(COLOUR)/zr_log.cpp $(MOD)/zr_gain.cpp $(MOD)/zr_control.cpp \
+              $(MOD)/zr_colour_check.inc $(MOD)/zr_gain_colour_check.inc | $(OUT)
 	cat $^ > "$(OUT)/colour-check.cpp"
 	$(CLANGXX) $(CPPFLAGS_ZR) -I$(COLOUR) -I$(MOD) -fsyntax-only "$(OUT)/colour-check.cpp"
 
@@ -46,3 +47,7 @@ verify: headers colour-check $(LIBRARY)
 	$(LLD) -r --fatal-warnings --whole-archive "$(LIBRARY)" --no-whole-archive -o "$(OUT)/combined.o"
 	$(NM_TOOL) --undefined-only "$(OUT)/combined.o" > "$(OUT)/undefined.txt"
 	test ! -s "$(OUT)/undefined.txt"
+	$(CLANGCC) $(COMMON) -std=c11 -I$(MOD) -c "$(MOD)/zr_abi_refs.c" -o "$(OUT)/abi-refs.o"
+	$(LLD) -r --fatal-warnings "$(OUT)/abi-refs.o" "$(LIBRARY)" -o "$(OUT)/abi-checked.o"
+	$(NM_TOOL) --undefined-only "$(OUT)/abi-checked.o" > "$(OUT)/abi-unknown.txt"
+	test ! -s "$(OUT)/abi-unknown.txt"
