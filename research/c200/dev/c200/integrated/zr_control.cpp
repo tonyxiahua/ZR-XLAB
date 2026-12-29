@@ -53,7 +53,7 @@ constexpr bool merged(const zr_control &c) {
     return !c.request.dual_readout || c.progress.merged_planes == 2U * c.initial.sampled.h;
 }
 constexpr bool ready(const zr_control *c, uint64_t id, uint64_t frame) {
-    return current(c, id, frame) && merged(*c) &&
+    return current(c, id, frame) && merged(*c) && !c->progress.colour_column &&
            (c->route == ZR_LOG_STOCK || (c->route == ZR_LOG_APPLY_CINE &&
                                          c->progress.colour_rows == c->initial.master.h));
 }
@@ -92,8 +92,7 @@ constexpr bool separate(const span (&buffers)[4]) {
 template <typename T> span region(const T *data, unsigned n) {
     return {reinterpret_cast<uintptr_t>(data), sizeof(T) * n, alignof(T)};
 }
-bool encode(const zr_observed &o, const zr_rows &d) {
-    const unsigned w = o.master.w;
+bool encode(const zr_observed &o, const zr_rows &d, unsigned w) {
     if (!room(d, w) || !separate({region(d.input, w * 2), region(d.y, w * 2),
                                   region(d.cb, w / 2), region(d.cr, w / 2)}))
         return false;
@@ -126,6 +125,7 @@ constexpr bool review(zr_control &c, int enter) {
     else return false;
     return true;
 }
+#include "zr_stream.inc"
 #include "zr_contract.inc"
 } // namespace
 
@@ -136,6 +136,10 @@ extern "C" int zr_choose_words(zr_control *c, const char *tag) {
 }
 extern "C" int zr_review(zr_control *c, int enter) {
     return c && review(*c, enter);
+}
+extern "C" int zr_movie_estimate(const zr_video_request *r, const zr_observed *o,
+                                  zr_frame_rate rate, uint16_t width, zr_movie_footprint *out) {
+    return r && o && out && admit(*r, *o) != ZR_LOG_REJECT && footprint(*r, *o, rate, width, *out);
 }
 extern "C" uint64_t zr_movie_begin(zr_control *c, const zr_video_request *r, const zr_observed *o) {
     if (!available(c, ZR_READY) || !r || !o) return 0;
@@ -158,6 +162,7 @@ extern "C" int zr_movie_frame(zr_control *c, uint64_t id, uint64_t frame, const 
     c->frame = frame;
     c->progress.merged_planes = 0;
     c->progress.colour_rows = 0;
+    c->progress.colour_column = 0;
     c->progress.open = 1;
     return 1;
 }
@@ -180,10 +185,15 @@ extern "C" zr_log_route zr_movie_rows(zr_control *c, uint64_t id, uint64_t frame
                                       const zr_rows *data) {
     if (!current(c, id, frame) || !merged(*c)) return ZR_LOG_REJECT;
     if (c->route == ZR_LOG_STOCK) return ZR_LOG_STOCK;
-    if (c->route != ZR_LOG_APPLY_CINE || !data || data->first_row != c->progress.colour_rows ||
-        data->first_row >= c->initial.master.h || !encode(c->initial, *data)) return ZR_LOG_REJECT;
-    c->progress.colour_rows += 2;
-    return ZR_LOG_APPLY_CINE;
+    if (!data) return ZR_LOG_REJECT;
+    return emit_tile(*c, *data, {data->first_row, 0, c->initial.master.w});
+}
+extern "C" zr_log_route zr_movie_tile(zr_control *c, uint64_t id, uint64_t frame,
+                                       const zr_tile *tile) {
+    if (!current(c, id, frame)) return ZR_LOG_REJECT;
+    if (c->route == ZR_LOG_STOCK) return merged(*c) ? ZR_LOG_STOCK : ZR_LOG_REJECT;
+    if (!tile) return ZR_LOG_REJECT;
+    return emit_tile(*c, tile->data, {tile->data.first_row, tile->column, tile->width});
 }
 extern "C" int zr_movie_ready(const zr_control *c, uint64_t id, uint64_t frame) {
     return ready(c, id, frame);

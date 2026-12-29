@@ -39,11 +39,29 @@ struct zr_rows {
     uint16_t *y, *cb, *cr;
     uint32_t input_count, y_count, cb_count, cr_count, first_row;
 };
+/* A contiguous two-row tile in the master. The two rows in 'data' are
+   packed at exactly width, with pairs aligned to even pixel boundaries.
+   Supply calibrated demosaiced samples and any filter overlap externally. */
+struct zr_tile {
+    struct zr_rows data;
+    uint16_t column, width;
+};
+struct zr_frame_rate {
+    uint32_t numerator, denominator;
+};
+/* Scalar byte counts for this library's public buffer representations.
+   These are neither camera bus measurements nor compressed movie sizes. */
+struct zr_movie_footprint {
+    uint64_t tap_bytes, merged_bytes, linear_bytes, planar_bytes;
+    uint64_t bytes_per_frame, bytes_per_second;
+    uint32_t gain_plane_bytes, colour_tile_bytes;
+};
 struct zr_frame_progress {
     uint64_t integration, exposure_ns;
     uint32_t merged_planes, colour_rows;
     enum zr_site first_site;
     uint8_t open;
+    uint16_t colour_column;
 };
 struct zr_control {
     enum zr_activity activity;
@@ -62,6 +80,11 @@ struct zr_control {
 int zr_choose_words(struct zr_control *c, const char *tag);
 int zr_review(struct zr_control *c, int enter);
 
+/* Omit unrequested processing stages from the estimate. Pass an even
+   maximum tile width for S-Log3 or zero for stock. Failure leaves out
+   untouched. Frame rate is a positive rational in frames per second. */
+int zr_movie_estimate(const struct zr_video_request *request, const struct zr_observed *actual,
+                      struct zr_frame_rate rate, uint16_t tile_width, struct zr_movie_footprint *out);
 /* The caller presents the exact observed configuration before each frame.
    Zero = no session. A new generation supersedes all previous callbacks. */
 uint64_t zr_movie_begin(struct zr_control *c, const struct zr_video_request *request,
@@ -79,6 +102,12 @@ int zr_movie_merge(struct zr_control *c, uint64_t generation,
    supported scaling to master size. No output for the stock path. */
 enum zr_log_route zr_movie_rows(struct zr_control *c, uint64_t generation, uint64_t frame,
                                 const struct zr_rows *data);
+/* Optional bounded alternative to zr_movie_rows. Always use increasing
+   columns from zero, then advance by two rows. On dual readout without
+   scaling, both underlying rows must have been merged. The ISP may require
+   more rows before delivery. With scaling, finish all merges first. */
+enum zr_log_route zr_movie_tile(struct zr_control *c, uint64_t generation, uint64_t frame,
+                                const struct zr_tile *tile);
 /* Only submit a complete frame. A failed writer must be reported with zero.
    A successful acknowledgement permits admission of the next frame. */
 int zr_movie_ready(const struct zr_control *c, uint64_t generation, uint64_t frame);

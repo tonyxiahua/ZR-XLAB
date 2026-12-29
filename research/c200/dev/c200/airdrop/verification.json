@@ -13,22 +13,22 @@
   "compilers": [
     {
       "tool": "Homebrew Clang 23.1.8",
-      "bytes": 45364,
-      "archive_sha256": "ec0c2093ede033a7a6bb2b5580ee5ebbb46d84b0ddf7a0b991157ccd5a461215"
+      "bytes": 46332,
+      "archive_sha256": "0fd03ff9ed30c723a7ad37f0cae9767d52b59f13690974f98ed5459a3f1b71b4"
     },
     {
       "tool": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
-      "bytes": 45500,
-      "archive_sha256": "dc34c10fdb1fdff5e132320e967317f845b43822da7109f31b65c0f00d5029a2"
+      "bytes": 46460,
+      "archive_sha256": "d4af0ddb4bd96ca8d525ac206d8fa0753ef4a51866f7e242f2c8fae22247189a"
     }
   ],
   "observations": {
     "objects": 7,
-    "global_exports": 40,
+    "global_exports": 42,
     "undefined_symbols_after_relocatable_link": 0,
     "header_dialect": "C11",
     "source_dialect": "C++17",
-    "compile_time_assertions": 78,
+    "compile_time_assertions": 81,
     "analyzer_diagnostics": 0,
     "clang_tidy_check_groups": [
       "clang-analyzer-*",
@@ -82,7 +82,27 @@
       "zh-cn",
       "zh-tw"
     ],
-    "locale_sources": "Guide language tags, with zh-cn-prc and zh-cn sharing one simplified Chinese row. No inference of availability on any body."
+    "locale_sources": "Guide language tags, with zh-cn-prc and zh-cn sharing one simplified Chinese row. No inference of availability on any body.",
+    "llvm_aarch64": {
+      "sizeof_zr_control": 2160,
+      "maximum_single_function_stack_bytes": 160,
+      "stack_scope": "Clang -O2 -fstack-usage for seven library objects, excluding callees and external code."
+    },
+    "example_cost": {
+      "assumptions": "Illustration only. Equal 6048x4032 rasters, two 16-bit readouts, 16-bit merged output, scene-linear RGB in three 32-bit channels and planar 4:2:0 in 16-bit words. No alignment padding or encoder overhead.",
+      "tap_bytes": 97542144,
+      "merged_bytes": 48771072,
+      "linear_bytes": 292626432,
+      "planar_bytes": 73156608,
+      "bytes_per_frame": 512096256,
+      "bytes_per_second_24": 12290310144,
+      "bytes_per_second_24000_over_1001_ceil": 12278032112,
+      "gain_split_plane_bytes": 18144,
+      "two_full_colour_rows_bytes": 181440,
+      "two_by_64_colour_bytes": 1920,
+      "last_column_block_width": 32,
+      "scope": "Sizes at the library interface only. Neither sustained memory bus throughput nor compressed movie rate is known."
+    }
   },
   "external_dependencies_unverified": [
     "Authorized MAIN, matching machine resources and same-session native menu navigation",
@@ -112,12 +132,14 @@
     "zr_merge_readouts",
     "zr_monitor_fit",
     "zr_movie_begin",
+    "zr_movie_estimate",
     "zr_movie_frame",
     "zr_movie_merge",
     "zr_movie_ready",
     "zr_movie_released",
     "zr_movie_rows",
     "zr_movie_stop",
+    "zr_movie_tile",
     "zr_movie_written",
     "zr_photo_crop",
     "zr_pre_arm",
@@ -175,15 +197,15 @@
     },
     {
       "path": "dev/c200/integrated/zr_contract.inc",
-      "sha256": "5f60ed435dbafe8ed5c065906d157e2f4ce83bc3485578c31144690a0c4698db"
+      "sha256": "c9f4523ad97c7a4ab49652a3fd545db53688907df97c04d404d48d0bb61cf871"
     },
     {
       "path": "dev/c200/integrated/zr_control.cpp",
-      "sha256": "62b3520ead49ef3ed303867c68291320903c20eedb487cddc3503facfc0913ae"
+      "sha256": "dc4d515161aace47c706dc0532a526c90e306d3bc4fa4b9c2be1f51382061f97"
     },
     {
       "path": "dev/c200/integrated/zr_control.h",
-      "sha256": "18357ecce2d5075398eb0ac2c183ee4160645c0e2a5d652efe1787f3392bdacc"
+      "sha256": "e28e08842e15c6ee55c6f23ab825473f53f8ae45dab06ef2ce652ab633aa0dc0"
     },
     {
       "path": "dev/c200/integrated/zr_gain.cpp",
@@ -200,6 +222,10 @@
     {
       "path": "dev/c200/integrated/zr_share.h",
       "sha256": "2431658cba6749aabc9ea9e13b0cd1192ceacba05f500401d6bf1a1b0e531f8f"
+    },
+    {
+      "path": "dev/c200/integrated/zr_stream.inc",
+      "sha256": "ccdf41b3dd1642758d7ee17b9d85b616eda9bae5cfc9a61f379606ecb9a560f4"
     },
     {
       "path": "dev/c200/integrated/zr_text.cpp",
