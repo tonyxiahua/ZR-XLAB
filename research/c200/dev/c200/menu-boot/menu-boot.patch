@@ -1,5 +1,5 @@
 diff --git a/zrui/native_menu_evidence.py b/zrui/native_menu_evidence.py
-index d33e2d29d386f5ed92640ede14c3ac1bb11e41d4..baa700a01bd4df9751c3d8c45d27912e0b8803ab 100644
+index d33e2d29d386f5ed92640ede14c3ac1bb11e41d4..635f2a2f4bb17d631597827dd9db2774426cd0ad 100644
 --- a/zrui/native_menu_evidence.py
 +++ b/zrui/native_menu_evidence.py
 @@ -8,10 +8,11 @@ import hashlib
@@ -16,7 +16,7 @@ index d33e2d29d386f5ed92640ede14c3ac1bb11e41d4..baa700a01bd4df9751c3d8c45d27912e
 +from ai_control import png
 
 
-@@ -31,12 +32,72 @@ def configure(args) -> None:
+@@ -31,12 +32,123 @@ def configure(args) -> None:
      args.japanese = args.no_card = True  # keep the stock choice, never infer Japanese from this flag
      os.umask(0o077)
 -    os.environ.update(ZR_XLAB_C200_CHECK="1", ZRUI_SNAPSHOT="0", ZRUI_NO_CLEANUP="1",
@@ -65,16 +65,67 @@ index d33e2d29d386f5ed92640ede14c3ac1bb11e41d4..baa700a01bd4df9751c3d8c45d27912e
 +            "zr-sd-card": False, "wave5-sync-completion": True}
 +
 +
-+def observe_model(qmp, pin: MenuPin, end: float) -> dict:
++_CLOCK = "runtime-clock-state"
++_SCAN = "engine1548-scanout-state"
++_CACHE = "zr-pixel-cache-state"
++
++
++class Display(NamedTuple):
++    model: dict
++    virtual_ns: int
++    frames: int
++    shm_composed: int
++    shm_changed: int
++
++    def counters(self) -> dict:
++        # Never serialize the raw QOM payload (CPU details and display addresses).
++        return {"virtual_ns": str(self.virtual_ns), "frames": self.frames,
++                "shm_composed": self.shm_composed, "shm_changed": self.shm_changed}
++
++
++def count(value: object) -> int:
++    if type(value) is not int or value < 0:
++        raise RuntimeError("Missing or invalid display counter")
++    return value
++
++
++def observe_model(qmp, pin: MenuPin, end: float) -> Display:
 +    """Read only public emulator properties. No guest registers, RAM or writes."""
 +    expected = expected_model(pin)
-+    obs = qmp.read(props=list(expected), deadline=end)
++    props = [*expected, _CLOCK, _SCAN, _CACHE]
++    obs = qmp.read(props=props, deadline=end)
 +    wrong = [key for key, value in expected.items()
 +             if type(obs.qom.get(key)) is not type(value) or obs.qom[key] != value]
-+    if obs.errors or wrong or set(obs.qom) != set(expected):
++    if obs.errors or wrong or set(obs.qom) != set(props):
 +        detail = ", ".join(wrong) or "incomplete response"
 +        raise RuntimeError("Unconfirmed menu model properties: " + detail)
-+    return dict(obs.qom)
++    clock, scan, cache = (obs.qom[k] for k in (_CLOCK, _SCAN, _CACHE))
++    if (not isinstance(clock, dict) or not isinstance(scan, dict) or not isinstance(cache, dict)
++            or clock.get("running") is not True or clock.get("qtest_accelerator") is not False
++            or scan.get("enabled") is not True or scan.get("active") is not True
++            or (scan.get("width"), scan.get("height")) != (1280, 800)):
++        raise RuntimeError("Wait for a running virtual clock and active 1280x800 LCD")
++    ns, frames = count(clock.get("virtual_ns")), count(scan.get("frames"))
++    total, changed = count(cache.get("shm_composed")), count(cache.get("shm_changed"))
++    if not ns or not frames or not changed <= total <= frames or bool(total) != bool(changed):
++        raise RuntimeError("Incomplete display counters")
++    return Display({k: obs.qom[k] for k in expected}, ns, frames, total, changed)
++
++
++def progress(before: Display, after: Display, floor: int, composed: int, changed: int) -> dict:
++    """Require a new composition, not a changed picture. Static menus also refresh."""
++    if (after.virtual_ns <= before.virtual_ns or after.frames <= before.frames
++            or not 0 < floor < composed <= after.frames
++            or bool(before.shm_composed) != bool(after.shm_composed)):
++        raise RuntimeError("No consistent clock and display progress")
++    if before.shm_composed:
++        if (not before.shm_composed < composed <= after.shm_composed
++                or not before.shm_changed <= changed <= min(composed, after.shm_changed)):
++            raise RuntimeError("LCD sample outside shared-memory publication counters")
++    elif changed:
++        raise RuntimeError("LCD delivery path changed")
++    return {"path": "shm" if before.shm_composed else "ppm", "before": before.counters(),
++            "after": after.counters(), "host_before": floor, "host_changed": changed}
 +
 +
  def before_start(machine, argv, env, plan) -> dict:
@@ -90,7 +141,7 @@ index d33e2d29d386f5ed92640ede14c3ac1bb11e41d4..baa700a01bd4df9751c3d8c45d27912e
 +            raise ValueError(f"Unexpected menu model flag {key}")
      if (plan is not None or machine._boot_recipe() or machine.english or machine.boot_mode != "photo"
              or machine.card_inserted or machine.sd_inserted or machine.recovery_lens
-@@ -67,5 +128,11 @@ def save_link(machine, launch: dict) -> dict | None:
+@@ -67,15 +179,34 @@ def save_link(machine, launch: dict) -> dict | None:
 
  def capture(machine, boot_id: str) -> dict:
 -    """Archive the actual RGB buffer and its frame counters under the same scanout lock."""
@@ -102,8 +153,18 @@ index d33e2d29d386f5ed92640ede14c3ac1bb11e41d4..baa700a01bd4df9751c3d8c45d27912e
 +    before = observe_model(qmp, pin, end)
 +    ready = time.monotonic_ns()
      with machine.frame_cond:
++        floor = machine.composed_frames
++        boundary = max(floor, before.shm_composed)
++        # Release frame_cond while waiting. The shared-memory watcher notifies
++        # even if no pixels changed. A cached pre-pause frame is insufficient.
++        if (not floor or not machine.frame_cond.wait_for(
++                lambda: machine.composed_frames > boundary or machine.proc is not start_proc
++                or machine.state != "running" or machine.qmp is not qmp,
++                timeout=max(0.0, end - time.monotonic()))):
++            raise RuntimeError("No new LCD composition. Check Pause or standby before retrying")
          proc, folder, run = machine.proc, machine.run_dir, machine.run_id
-@@ -73,9 +140,12 @@ def capture(machine, boot_id: str) -> dict:
+-        seq, composed = machine.frame_seq, machine.composed_frames
++        seq, composed, changed = machine.frame_seq, machine.composed_frames, machine.shm_changed
          width, height, pixels = machine.frame_w, machine.frame_h, machine.frame_rgb
          sampled = time.monotonic_ns()
 -    if (proc is None or not folder or proc.poll() is not None or machine.state != "running"
@@ -115,9 +176,10 @@ index d33e2d29d386f5ed92640ede14c3ac1bb11e41d4..baa700a01bd4df9751c3d8c45d27912e
              or not pixels or (width, height) != (1280, 800) or len(pixels) != width * height * 3):
          raise RuntimeError("No complete live C2.00 LCD frame")
 +    after = observe_model(qmp, pin, end)
++    display = progress(before, after, floor, composed, changed)
      launch = dict(machine.xlab_menu_start)
      raw = (folder / "identity.json").read_bytes()
-@@ -84,5 +154,10 @@ def capture(machine, boot_id: str) -> dict:
+@@ -84,5 +215,10 @@ def capture(machine, boot_id: str) -> dict:
      source = report.get("qemu") or {}
      if (launch["run_id"] != run or report.get("pid") != proc.pid or report.get("mismatch") != []
 -            or not source.get("running") or not source.get("sha256") or not source.get("build", {}).get("manifest")
@@ -129,16 +191,17 @@ index d33e2d29d386f5ed92640ede14c3ac1bb11e41d4..baa700a01bd4df9751c3d8c45d27912e
 +            or report.get("effective", {}).get("scene") != "fixture"
              or report.get("main", {}).get("known_as") != "stock C2.00"
              or report.get("xlab_inputs") != machine._xlab_inputs
-@@ -93,5 +168,7 @@ def capture(machine, boot_id: str) -> dict:
+@@ -93,5 +229,8 @@ def capture(machine, boot_id: str) -> dict:
          raise RuntimeError("Native menu identity, timing, media or fault check failed")
      image = png(bytes(pixels), width, height, scale=1)
 -    record = {"schema": 1, "boot_id": boot_id, "pid": proc.pid, **launch,
-+    record = {"schema": 2, "boot_id": boot_id, "pid": proc.pid, **launch,
-+              "menu_model": {"lens": pin.lens, "before": before, "after": after,
++    record = {"schema": 3, "boot_id": boot_id, "pid": proc.pid, **launch,
++              "display": display,
++              "menu_model": {"lens": pin.lens, "before": before.model, "after": after.model,
 +                             "before_done_ns": str(ready), "after_start_ns": str(next_read)},
                "identity_sha256": hashlib.sha256(raw).hexdigest(), "qemu_sha256": source["sha256"],
                "main_sha256": report["main"]["sha256"], "unproven": report["unproven"],
-@@ -101,4 +178,7 @@ def capture(machine, boot_id: str) -> dict:
+@@ -101,4 +240,7 @@ def capture(machine, boot_id: str) -> dict:
                "scope": "Private emulator frame. Read visible menu, version, focus and language separately."}
      if (machine.proc is not proc or proc.poll() is not None or machine.run_id != run
 +            or machine.qmp is not qmp or machine.xlab_menu_pin != pin

@@ -27,6 +27,47 @@ namespace ZRMenu {
   };
   export type Profile = keyof typeof profiles;
 
+  interface LCD {
+    path: "shm" | "ppm";
+    virtual: bigint;
+    frames: number;
+    changed: number;
+  }
+
+  function displayCounters(value: unknown) {
+    requireThat(object(value) && matches(value.virtual_ns, /^[1-9]\d{0,18}$/) &&
+      counter(value.frames) && (value.shm_composed === 0 || counter(value.shm_composed)) &&
+      (value.shm_changed === 0 || counter(value.shm_changed)) &&
+      value.shm_changed <= value.shm_composed && value.shm_composed <= value.frames &&
+      (value.shm_composed === 0) === (value.shm_changed === 0),
+      "LCD 时钟或合成计数不完整");
+    return {virtual: BigInt(value.virtual_ns), frames: value.frames,
+      total: value.shm_composed, changed: value.shm_changed};
+  }
+
+  function displayProgress(r: Record<string, unknown>, composed: number): LCD | null {
+    if (r.schema === 1 || r.schema === 2) {
+      requireThat(!Object.hasOwn(r, "display"), "旧版回执混入了新版刷新记录");
+      return null;
+    }
+    const d = r.display;
+    requireThat(r.schema === 3 && object(d) && (d.path === "shm" || d.path === "ppm") &&
+      counter(d.host_before) && d.host_before < composed, "没有新的 LCD 合成记录");
+    const a = displayCounters(d.before), b = displayCounters(d.after);
+    requireThat(b.virtual > a.virtual && b.frames > a.frames && composed <= b.frames,
+      "虚拟时钟或面板合成计数未前进");
+    if (d.path === "shm") {
+      requireThat(a.total > 0 && a.total < composed && composed <= b.total &&
+        counter(d.host_changed) && a.changed <= d.host_changed &&
+        d.host_changed <= composed && d.host_changed <= b.changed,
+        "截图不在两次共享内存发布记录之间");
+    } else {
+      requireThat(a.total === 0 && b.total === 0 && d.host_changed === 0,
+        "文件模式混入了共享内存计数");
+    }
+    return {path: d.path, virtual: b.virtual, frames: b.frames, changed: d.host_changed};
+  }
+
   export interface Frame {
     id: string;
     file: File;
@@ -38,6 +79,7 @@ namespace ZRMenu {
     bundle: string;
     binding: string;
     profile: Profile;
+    display: LCD | null;
     settings: string | null;
     savedFrom: string | null;
     seq: number;
@@ -115,7 +157,8 @@ namespace ZRMenu {
       return "legacy";
     }
     const model = r.menu_model;
-    requireThat(r.schema === 2 && object(model) && matches(model.before_done_ns, /^[1-9]\d{0,19}$/) &&
+    requireThat((r.schema === 2 || r.schema === 3) && object(model) &&
+      matches(model.before_done_ns, /^[1-9]\d{0,19}$/) &&
       matches(model.after_start_ns, /^[1-9]\d{0,19}$/) &&
       BigInt(model.before_done_ns) <= tick && tick <= BigInt(model.after_start_ns),
       "两次模型回读未包含截图采样时刻");
@@ -149,7 +192,7 @@ namespace ZRMenu {
       r.seq === Number(match[1]) && counter(r.seq) && counter(r.composed) &&
       r.width === width && r.height === height && r.monotonic_ns === Number(tick),
       "截图名称、计数或尺寸不符");
-    const profile = menuProfile(r, tick);
+    const profile = menuProfile(r, tick), display = displayProgress(r, r.composed);
     const host = identifyHost(r.qemu_sha256);
     requireThat(matches(r.boot_id, /^[a-f0-9]{24}$/) && matches(r.run_id, runName) &&
       counter(r.pid) && r.english_override === false && r.preset === null &&
@@ -173,7 +216,7 @@ namespace ZRMenu {
     }
     const image = await validatePNG(file, r.png_sha256, r.rgb_sha256);
     return {id: await digest(bytes), file: image, run: r.run_id, boot: r.boot_id, pid: r.pid,
-      identity: r.identity_sha256, host, profile,
+      identity: r.identity_sha256, host, profile, display,
       bundle: inputs.bundle_sha256, binding: inputs.binding,
       settings, savedFrom, seq: r.seq, composed: r.composed, tick,
       rgb: r.rgb_sha256, caveats: r.unproven.length, mark: emptyMark()};

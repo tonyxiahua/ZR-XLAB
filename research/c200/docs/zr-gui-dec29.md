@@ -16,6 +16,20 @@
 
 公开的应用开发资料中，已核对[尼康 SDK 清单](https://sdk.nikonimaging.com/apply/)。本次没有发现公开可复现且获授权的独立 MAIN 来源或支持机内改版签名、安装、失败恢复的开发通道。缺少这两类条件时，模拟器程序和 [ARM64 功能库](https://github.com/tonyxiahua/ZR-XLAB/blob/ac3a56dc1e6e9fba1d2c9799758e2d30c8029e78/research/c200/dev/c200/integrated/zr_control.h)均不能交给相机升级。
 
+## 开发工具能否提供 MAIN
+
+以下为 2026 年 12 月 29 日核对的公开说明。只核对文档和项目版本，未取得这些 SDK 的私有内容或厂商授权环境。
+
+| 入口 | 公开说明覆盖的内容 | 与本次启动的关系 |
+| --- | --- | --- |
+| [尼康 SDK](https://sdk.nikonimaging.com/information/en/) | Remote Module SDK 2.0.0 的支持名单有 ZR，NEF/NRW Image SDK 增加了 ZR 支持。 | 遥控和读图工具，清单未给出独立 MAIN。 |
+| [尼康 ZR 2.00 开源代码](https://imaging.nikon.com/imaging/oss/en/download/ZR_v2.00.html) | 随该版本提供的开源组件及许可。 | [启动要求](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/docs/firmware-files.md#L30-L38)另需相机程序、菜单、字体和每台机身的数据。 |
+| [RED R3D SDK](https://www.red.com/download/r3d-sdk) | 支持 R3D NE 素材和自定义文件 I/O。 | 素材处理记录不能证明支持写入 ZR 机内录像链路。 |
+| [RED RCP2](https://www.red.com/download/rcp2-documentation) 和[硬件开发包](https://www.red.com/download/hardware-development-kit) | 本次查看的 RCP2 清单列 KOMODO、KOMODO-X 和 V-RAPTOR 系列。硬件包 1.0.1 为 DSMC2 机身外形图。 | 没有列出 ZR 原生菜单模拟环境。 |
+| [Z8 UI SDK](https://github.com/YCX81/z8-ui/blob/e5ceb320fe5e26cdeb4d4ea31fc321900d31b3ac/README.md#L25-L54) | 样例依赖已安装的 ZUIP 宿主，原厂资源和程序不在项目内。 | Z8 离线预览不能提供 ZR C 2.00 的原生版本页或机内安装支持。 |
+
+以上资料未给出针对已装 C 2.00 的改版签名、升级或失败恢复办法。
+
 ## P0 先关掉英语偏好
 
 上一次记录中的启动示例没有明确关闭英语偏好。本节取代那条示例。[启动参数](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/server.py#L4527-L4555)默认启用英语模型。[状态字段](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/server.py#L3149)由该开关决定，原界面把它[显示成当前语言](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/web/app.js#L596)。关闭开关也不能据此判定语言是日语。另一个干扰来自[英语菜单预设](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/docs/known-issues.md#L46-L51)，它们不能直接验收其他语言。

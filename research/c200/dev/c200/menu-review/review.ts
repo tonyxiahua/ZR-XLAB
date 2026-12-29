@@ -41,6 +41,10 @@ namespace ZRMenu {
           f.bundle === prev.bundle && f.binding === prev.binding && f.profile === prev.profile &&
           f.savedFrom === prev.savedFrom && f.settings === prev.settings &&
           f.caveats === prev.caveats, "同次启动的身份、输入或设置记录发生变化");
+        requireThat(f.display?.path === prev.display?.path &&
+          (!f.display || !prev.display || (f.display.virtual >= prev.display.virtual &&
+            f.display.frames >= prev.display.frames && f.display.changed >= prev.display.changed)),
+          "同次启动的刷新路径或时间顺序不一致");
         requireThat(f.tick > prev.tick && f.seq >= prev.seq && f.composed >= prev.composed &&
           (f.seq !== prev.seq || f.rgb === prev.rgb), "同次启动的帧序号、合成计数或像素冲突");
       }
@@ -227,7 +231,9 @@ namespace ZRMenu {
         continue;
       }
       const prev = at(a.run, -1);
-      if (prev.profile !== f.profile || f.profile === "legacy") {
+      if (prev.display?.path !== f.display?.path) {
+        b.restart = "LCD 刷新记录不属于同一采集方式，保留单次记录";
+      } else if (prev.profile !== f.profile || f.profile === "legacy") {
         b.restart = "场景或镜头未核实，保留单次记录";
       } else if (prev.tick >= f.tick || prev.pid === f.pid || prev.identity === f.identity ||
           prev.bundle !== f.bundle || prev.host !== f.host || prev.binding !== f.binding || !f.settings) {
