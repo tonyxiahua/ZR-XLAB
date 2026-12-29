@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProcessList compCLFversion="3" xmlns="http://www.smpte-ra.org/ns/2136-1/2024" id="urn:zr-xlab:preview-unit-range:1">
+    <Range inBitDepth="32f" outBitDepth="32f">
+        <minInValue>0</minInValue>
+        <maxInValue>1</maxInValue>
+        <minOutValue>0</minOutValue>
+        <maxOutValue>1</maxOutValue>
+    </Range>
+</ProcessList>

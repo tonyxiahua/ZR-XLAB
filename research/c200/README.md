@@ -1,15 +1,16 @@
 # Nikon ZR C 2.00 testing and research
 
-**Status · 2026-12-27 UTC**
+**Status · 2026-12-29 UTC**
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, camera-specific calibration data or installable update.
 
-**11 月 28 日的两份笔记能对应到同一轮工作。** 5,120 字节的登记表记录无法确定 MAIN 取得时间。29 日输入表才明确列出本地已有的主程序。仍缺授权 MAIN 和匹配输入，本轮未运行自写程序或模拟器，未进入尼康原生菜单，未验证刷写。
+**ZR 真机暂时没有可刷写的改版固件，机内 S-Log3 录制尚未跑通。** 新增色彩、取景和预拍管理源码，交叉编译通过。单独的预览 LUT 只用于显示。没有在本机启动尼康主程序或实测机身。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| Z8 功能向 ZR 移植 | [实现范围与编译](docs/zr-in-camera.md) · [S-Log3](dev/c200/color/zr_log.cpp) · [裁切与反挤压](dev/c200/capture/zr_frame.cpp) · [预拍](dev/c200/capture/zr_preroll.cpp) · [监看 LUT 对照](dev/c200/color/preview-check.tsv) |
 | 11 月 28 日登记表与 MAIN | [采表时间能确定什么](docs/zr-inventory-sources.md) · [14 行对照](evidence-c110/registry-dates.tsv) · [提交、时刻和核对范围](evidence-c110/registry-timeline.json) |
 | 输入表第 117–120 行 | [另外三项的来历](docs/zr-inventory-sources.md#11-月-29-日输入表逐项追查) · [21 行文件名对照](evidence-c110/inventory-locations.tsv) · [核对范围和数据](evidence-c110/inventory-sources.json) |
 | 交给 Antigravity 之前的准备情况 | [前七项与文件清单](docs/zr-handoff-records.md) · [27 份笔记](evidence-c110/pre-handoff.tsv) · [公开快照和渠道](evidence-c110/pre-handoff-scope.json) |
