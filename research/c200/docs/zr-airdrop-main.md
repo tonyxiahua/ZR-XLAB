@@ -1,0 +1,70 @@
+# ZR C 2.00 机内功能集成与 zr-airdrop 输入溯源
+
+2026-12-29 UTC · [原始引用和历史比对](../dev/c200/airdrop/provenance.json) · [编译记录与完整源码清单](../dev/c200/airdrop/verification.json) · [统一接口](../dev/c200/integrated/zr_control.h)
+
+**当前不能刷写。** 此处的编译产物为 ARM64 静态库。它没有相机启动入口、原厂程序、驱动、固件容器或签名。没有运行自写客体，没有启动尼康原生菜单，没有传输照片或录制主片。请勿把库、压缩包或研究镜像作为相机更新件。
+
+## zr-c200-main.bin 来自哪里
+
+能追到的第一份 [zr-airdrop 构建说明](https://github.com/kaconAh/zr-airdrop/blob/a8cefaffd859432387c9d1de49768a1a6f9bb577/BUILD.md#L5-L15)已经要求使用者自行提供原版 MAIN。第 9 行注明内容摘要，第 15 行出现在一个路径示例中。两处都没有记录作者如何取得这份输入。[当前版说明](https://github.com/kaconAh/zr-airdrop/blob/59548f2c22db7ca12cb0c7918e92a7ac5ad0c055/BUILD.md#L5-L15)仍然相同。
+
+| 对象 | 长度和摘要的证据 | 能用于什么 |
+| --- | --- | --- |
+| `eg2210_0200i0.b`、`main-c200.bin`、`zr-c200-main.bin` | [ZR-XLAB 输入表](https://github.com/tonyxiahua/ZR-XLAB/blob/f80ad885131dbbaabd9d6292f7b83b951af68157/docs/zr-qemu-c200-inputs.md#L32-L35)和 [zr-gui 文件要求](https://github.com/kaconAh/zr-gui/blob/56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda/docs/firmware-files.md#L3-L26)给出 89,067,221 字节。三方声明的 SHA-256 均为 `3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978` | 核对一份已有且获授权的主程序。本次没有取得该文件。 |
+| `ZR__0200.bin` | 再次核对两份本地原厂更新，均为 118,069,856 字节，SHA-256 为 `3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50` | [尼康说明](https://downloadcenter.nikonimglib.com/zh-cn/download/fw/611.html)的适用起始版本为 C 1.01–1.11。已装 C 2.00 无需重复更新。更改文件名不会使其符合 MAIN 的要求。 |
+
+### 12 月 28 日的两条公开推送记录
+
+为防止分支变化漏掉线索，本次将公开事件里的提交与当前分支分别核对。以下时间为 UTC。事件接口有保留时限，当前可见历史无法代表作者所有工作目录或其他未公开资料。
+
+1. `zr-airdrop` 的[无父提交](https://github.com/kaconAh/zr-airdrop/commit/a8cefaffd859432387c9d1de49768a1a6f9bb577)记录于 09:46:37，仓库元数据创建时间为 09:46:49。首棵树有 128 个文件，合计 604,027 字节，最大 64,274 字节。可见主分支只有两个提交，[后一次](https://github.com/kaconAh/zr-airdrop/commit/59548f2c22db7ca12cb0c7918e92a7ac5ad0c055)只改了 README 署名。未见发布附件。
+2. [仓库事件](https://api.github.com/repos/kaconAh/zr-airdrop/events)在 11:19:41 指向 `d50de08`。它与当前分支的 `59548f2` 有相同父提交和相同 Git 树 `d8a2ebb`。按路径和文件对象逐项比对，128/128 相同，合计 604,103 字节。三个提交里的 `BUILD.md` 对象均为 `a518545`。这条线索没有带来更早的准备步骤。
+3. `zr-gui` 的公开事件在 16:08:26 从 `278cb64` 变为 [`56e7c5a`](https://github.com/kaconAh/zr-gui/commit/56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda)。再往前一层，分别为 `e8b7def` 和 [`4d9670e`](https://github.com/kaconAh/zr-gui/commit/4d9670e4ef159a30d440fd141247d6d85c0040f8)，共同祖先为 `fb2815b`。两组平行比对都各有 220/221 个文件相同。唯一差异在 `zrui/server.py` 第 693 行注释。四棵树的[输入准备工具](https://github.com/kaconAh/zr-gui/blob/56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda/tools/prepare_firmware.py#L129-L168)对象均为 `13eb6f0`。它先检查已有 MAIN，再处理机身资料。这里的比对不涵盖 12 月 15 日至 28 日其他功能改动。
+4. 文件内容搜索连已知存在的路径示例也未稳定命中。上面的结论取自完整文件树和固定版本原文。没有用搜索零命中证明文件从未存在。
+
+### 两套输入不能混用
+
+- **原生菜单实验**需要授权 MAIN 和匹配机身资料，或者同来源、可核验的已准备目录。原版工具使用 256 MiB 机身输入生成配置，12 月 28 日版启动清单引用十项机身资源。详见[机身输入复核](https://github.com/tonyxiahua/ZR-XLAB/blob/c1dddbeadd39707730baa0c829ef914b2bfc744c/research/c200/docs/zr-gui-c200-inputs.md)。缺 MAIN 时没有理由启动空白客体或用模拟画面替代菜单。
+- **无线分享原型**另外要求匹配的 Linux 根文件系统、库、无线驱动和兼容的无线固件。这些资料不随代码提供。[外部输入说明](https://github.com/kaconAh/zr-airdrop/blob/59548f2c22db7ca12cb0c7918e92a7ac5ad0c055/THIRD_PARTY.md#L5)和[许可范围](https://github.com/kaconAh/zr-airdrop/blob/59548f2c22db7ca12cb0c7918e92a7ac5ad0c055/NOTICE.md#L15-L19)单独列出了限制。拿到原生菜单也不能直接推出具备无线传输能力。
+
+[作者的硬件记录](https://github.com/kaconAh/zr-airdrop/blob/59548f2c22db7ca12cb0c7918e92a7ac5ad0c055/README.md#L10-L38)仅报告 pt181 在真机一次开机后的首张 JPEG 传输成功。同一会话无法再次打开分享，关机后可靠重启尚未确认。示例画面中接收端和进度为模拟数据。公开构建与 pt181 有差异，发送端未验证接收端证书。作者在[第 38 行](https://github.com/kaconAh/zr-airdrop/blob/59548f2c22db7ca12cb0c7918e92a7ac5ad0c055/README.md#L38)明确要求不要刷写该输出。本库没有合入该发送端、固件构建器或无线驱动。
+
+## 一个库里的功能和边界
+
+| 需求 | 已编译的独立逻辑 | 仍需在 ZR 证明 |
+| --- | --- | --- |
+| 回放分享 | [照片传输控制](../dev/c200/integrated/zr_share.cpp)只允许已关闭、已核实的 JPEG，NEF + JPEG 只取 JPEG。传输绑定存储介质、文件和已认证接收端。支持短写、超时、取消和重进。 | 文件租约、无线驱动、受信任的传输提供方、Mac 实收、同次开机多次分享与重启。没有实现 AirDrop 协议或接收端身份验证。 |
+| P0 全部原厂语言 | [32 套独立草译](../dev/c200/integrated/zr_words.inc)，每套 13 条新增文案。简中两版指南共用一套，繁中独立，阿拉伯语标记从右向左。 | [原厂语言](https://onlinemanual.nikonimglib.com/zr/en/09-06-04.html)取决于销售地区。需核对可选全集、切换、字体、排版和重启保持。未修改地区或启用任何原生语言。 |
+| H.265 10 位主片 | [色彩模块](../dev/c200/color/zr_log.cpp)与[逐帧控制](../dev/c200/integrated/zr_control.cpp)相连。接收已校准的场景线性 RWG Q20，每次输出两行 S-Log3 / S-Gamut3.Cine 的 10 位 4:2:0 数据。原厂模式透传。 | [原厂 C 2.00](https://onlinemanual.nikonimglib.com/zr/zh-cn-prc/80-04.html)增加的是 Log3G10。仍缺真实 ISP 输入、主片编码、MOV 封装、卡内原片、标记和回放。仿真输入与相机输入的色域不同。 |
+| 3:2 Open Gate | [画幅比较](../dev/c200/capture/zr_frame.cpp)要求实读区和主片尺寸均匹配申报的全高有效区，拒绝缺行、奇数边长或尺寸漂移。 | 证明传感器实际送出全高。固定焦距与机位对照，左右视场不变且上下出现新景物。即使尺寸相同也无法仅凭宽高识别填充或拉伸。 |
+| 双基础 ISO 和同曝光双增益 | [基础档位回读和融合](../dev/c200/integrated/zr_gain.cpp)分开处理。需要实际档位锁定反馈。双增益按同一帧、曝光、积分事件、位置、Bayer 相位和标定检查，线性融合后交给外部去马赛克流程。 | [R3D RAW 的 800 / 6400](https://onlinemanual.nikonimglib.com/zr/en/09-04-08.html)不能替代 H.265 档位证据。两路同次读出、逐模式标定和动态范围收益未证实。 |
+| 其他 Z8 拍摄工具 | 反挤压取景、三种照片裁切、保留 RAW 区域、[预拍缓存](../dev/c200/capture/zr_preroll.cpp)与缓冲释放逻辑。 | [ZR 高速连拍](https://onlinemanual.nikonimglib.com/zr/en/18-04.html)原厂为 JPEG。未实测 RAW 采集、NEF 写卡、[Z8 功能表](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf/docs/feature-groups.md)中的画质和码率档位、像素位移合成或 SDR HEIF。后四类未移植。 |
+
+## 集成约定
+
+每台设备使用一个零初始化的 `zr_control`，所有事件串行处理。开始录制、预拍或分享会分配新的会话号。过期回调不能关闭新会话。调用方负责真实设备读取、缓冲区生命周期和错误上报。
+
+- **分享**　选择当前可用语言并进入回放，`zr_send_open` 返回会话号后选择已认证设备，再等用户确认。`zr_send_pump` 每次最多读取 64 KiB，按实际写入字节推进。通道适配器必须自行验证[接收端身份和连接](https://support.apple.com/guide/security/airdrop-security-sec2261183f4/web)，且在读写时再核对已绑定的文件和通道。只设置界面标志不能作为身份认证。尚未全部提交、接收字节数不符、换卡或更换接收端都会阻止成功。关闭后等待真实资源释放通知，才能回到回放。代码中的四轮编译期断言不能证明实机第二轮分享已修复。
+- **录像**　`zr_movie_begin` 对照请求和实际状态。每帧先调用 `zr_movie_frame`。需要双增益时，按行提供分开的奇偶列低、高增益样本，`zr_movie_merge` 处理完所有行后再由适配器去马赛克、校准和白平衡。选择 S-Log3 时，`zr_movie_rows` 只处理顺序一致的两行输入，输出平面 Y、Cb、Cr，10 位数值低位对齐，按全范围和居中色度计算。只有 `zr_movie_ready` 通过才能提交编码器。写入反馈经 `zr_movie_written` 返回，配置漂移或失败时进入收尾状态。收到真实关闭回执才可再次使用资源。没有编码器时不能把内存中的颜色数据当作主片。
+- **预拍**　缓存容量不足则不启动。帧编号须在一次预拍中严格递增，淘汰或取出后逐个归还，最后一个写入缓冲区释放前不能进入回放。帧时间与触发时间使用同一单调时钟。
+- **语言**　`zr_choose_words` 只为新增操作提供文案。无匹配时返回失败，由调用方决定是否提供经过确认的替代语言。设置页、字体和原生菜单均由机身适配器负责。
+
+## 只编译和核对
+
+从包含 `dev` 的目录执行。需要 Clang、LLVM 的归档和符号工具以及 LLD。使用新的输出目录，可通过 `OUT` 指定路径。此[构建文件](../dev/c200/integrated/build.mk)没有安装或执行目标。
+
+```sh
+make -f dev/c200/integrated/build.mk OUT=build/zr-integrated
+llvm-ar t build/zr-integrated/libzr_c200_features.a
+llvm-readelf -h build/zr-integrated/combined.o
+llvm-nm --undefined-only build/zr-integrated/combined.o
+```
+
+LLVM Clang 23.1.8 和 Apple Clang 21 均通过 C11 接口检查与 C++17 交叉编译。七个目标文件包含 40 个公开接口，合并后的 ELF 类型为 REL，无未解析符号。78 条编译期断言参与检查。Clang 静态分析和所选 clang-tidy 规则未报告问题。两套编译器的只读色彩表完全相同。与改动前相比，各自编出的色彩、画幅、预拍及单独启用模拟器适配器的目标文件均逐字节一致。没有运行这些目标文件。
+
+## 真机验证顺序
+
+1. 确认授权的主程序和同来源机身输入。先在一次冷启动中进入原生设定菜单，往返相邻条目，两次读到 C 2.00 并返回。之后逐项核对可用语言和录制模式。
+2. 在同一次录制中取得卡内主片、相机设置回读和机内回放。验证 Main 10、实际位深、动态帧和黑灰白、彩色样本，区分 S-Log3、Log3G10 和仅更改标签。详见[主片测量边界](https://github.com/tonyxiahua/ZR-XLAB/blob/c1dddbeadd39707730baa0c829ef914b2bfc744c/research/c200/docs/zr-h265-record.md)。
+3. 使用获授权的实机集成环境，在同次开机中确认两次独立传输和接收文件一致。覆盖拒收、断连、换卡、写入失败、重新进入回放、关机和冷启动。验证录制、预拍和分享不能同时占用介质。
+4. [公开 SDK](https://sdk.nikonimaging.com/apply/)和[厂商版本说明](https://sdk.nikonimaging.com/information/en/)覆盖遥控与 NEF 开发。本次没有找到适用于本机起始版本的第三方机内构建、签名或恢复流程。需由获授权的渠道验证目标机型、版本适用性、完整性、升级和故障恢复。普通更新依赖原生菜单，无法据此推断无法启动时可恢复。原厂文件的使用范围见[尼康协议](https://downloadcenter.nikonimglib.com/zh-cn/fw/ex_agreement.html)。

@@ -1,0 +1,260 @@
+#include "zr_control.h"
+
+namespace {
+constexpr bool available(const zr_control *c, zr_activity mode) {
+    return c && c->activity == mode && c->generation != UINT64_MAX;
+}
+constexpr bool owns(const zr_control *c, zr_activity mode, uint64_t id) {
+    return c && id && c->activity == mode && c->generation == id;
+}
+constexpr bool current(const zr_control *c, uint64_t id, uint64_t frame) {
+    return owns(c, ZR_RECORDING, id) && c->progress.open && frame && c->frame == frame;
+}
+constexpr bool equal(zr_size a, zr_size b) {
+    return a.w == b.w && a.h == b.h;
+}
+constexpr bool even(zr_size a) {
+    return a.w && a.h && !(a.w & 1U) && !(a.h & 1U);
+}
+constexpr bool inside(zr_size inner, zr_size outer) {
+    return inner.w && inner.h && inner.w <= outer.w && inner.h <= outer.h;
+}
+constexpr bool compatible(const zr_video_request &r, const zr_observed &o) {
+    if (!r.format_id || r.format_id != o.format_id || r.full_height > 1 || r.dual_readout > 1 ||
+        !inside(o.sampled, o.full_active) || !inside(o.master, o.sampled) ||
+        (o.path != ZR_PATH_RAW && o.path != ZR_PATH_H265_10_RECORD && o.path != ZR_PATH_OTHER))
+        return false;
+    if (r.full_height && (!equal(o.full_active, o.sampled) || !equal(o.full_active, o.master)))
+        return false;
+    if (r.dual_readout && (o.simultaneous_taps != 1 || !even(o.sampled)))
+        return false;
+    if (r.colour == ZR_KEEP_STOCK) return true;
+    return r.colour == ZR_SLOG3_CINE && o.path == ZR_PATH_H265_10_RECORD &&
+           o.source == ZR_LINEAR_RWG_Q20 && o.sink == ZR_SLOG3_CINE_420_FULL_CENTER_BT709 &&
+           even(o.master);
+}
+constexpr bool stable(const zr_video_request &r, const zr_observed &a, const zr_observed &b) {
+    return a.format_id == b.format_id && a.path == b.path && a.source == b.source &&
+           a.sink == b.sink && equal(a.full_active, b.full_active) &&
+           equal(a.sampled, b.sampled) && equal(a.master, b.master) &&
+           (!r.dual_readout || a.simultaneous_taps == b.simultaneous_taps) &&
+           (r.base == ZR_BASE_KEEP ||
+            (a.iso.supported.low == b.iso.supported.low && a.iso.supported.high == b.iso.supported.high &&
+             a.iso.observed_base == b.iso.observed_base && a.iso.lock_confirmed == b.iso.lock_confirmed));
+}
+zr_log_route admit(const zr_video_request &r, const zr_observed &o) {
+    if (!compatible(r, o) || !zr_base_matches(r.base, o.iso)) return ZR_LOG_REJECT;
+    if (r.full_height && (zr_gate_compare(o.sampled, o.full_active) != ZR_GATE_EXACT_RASTER ||
+                          zr_gate_compare(o.master, o.full_active) != ZR_GATE_EXACT_RASTER))
+        return ZR_LOG_REJECT;
+    return zr_log_select(r.colour, o.path, o.source, o.sink);
+}
+constexpr bool merged(const zr_control &c) {
+    return !c.request.dual_readout || c.progress.merged_planes == 2U * c.initial.sampled.h;
+}
+constexpr bool ready(const zr_control *c, uint64_t id, uint64_t frame) {
+    return current(c, id, frame) && merged(*c) &&
+           (c->route == ZR_LOG_STOCK || (c->route == ZR_LOG_APPLY_CINE &&
+                                         c->progress.colour_rows == c->initial.master.h));
+}
+constexpr bool in_order(const zr_frame_progress &p, zr_size raster, const zr_readout &a) {
+    const unsigned i = p.merged_planes;
+    if (a.row >= raster.h || a.row != i / 2 || a.column != i % 2 ||
+        a.samples != raster.w / 2U || a.site < ZR_SITE_R || a.site > ZR_SITE_B)
+        return false;
+    if (!i) return true;
+    // The four ordinary Bayer orders are horizontal/vertical flips of RGGB.
+    const unsigned expected = (static_cast<unsigned>(p.first_site) - 1U) ^ (i & 3U);
+    return p.integration == a.integration && p.exposure_ns == a.exposure_ns &&
+           static_cast<unsigned>(a.site) == expected + 1U;
+}
+constexpr bool room(const zr_rows &d, unsigned width) {
+    return width && !(width & 1U) && d.input_count >= width * 2 &&
+           d.y_count >= width * 2 && d.cb_count >= width / 2 && d.cr_count >= width / 2;
+}
+struct span {
+    uintptr_t start, bytes, alignment;
+};
+constexpr bool valid(const span &s) {
+    return s.start && s.bytes && !(s.start % s.alignment) && s.bytes <= UINTPTR_MAX - s.start;
+}
+constexpr bool separate(const span (&buffers)[4]) {
+    for (unsigned i = 0; i < 4; ++i) {
+        const auto &a = buffers[i];
+        if (!valid(a)) return false;
+        for (unsigned j = 0; j < i; ++j) {
+            const auto &b = buffers[j];
+            if (a.start < b.start + b.bytes && b.start < a.start + a.bytes) return false;
+        }
+    }
+    return true;
+}
+template <typename T> span region(const T *data, unsigned n) {
+    return {reinterpret_cast<uintptr_t>(data), sizeof(T) * n, alignof(T)};
+}
+bool encode(const zr_observed &o, const zr_rows &d) {
+    const unsigned w = o.master.w;
+    if (!room(d, w) || !separate({region(d.input, w * 2), region(d.y, w * 2),
+                                  region(d.cb, w / 2), region(d.cr, w / 2)}))
+        return false;
+    for (unsigned x = 0; x < w; x += 2) {
+        const zr_linear_quad q{{d.input[x], d.input[x + 1], d.input[w + x], d.input[w + x + 1]}};
+        zr_log_420 result{};
+        if (zr_log_encode_quad(ZR_SLOG3_CINE, o.path, o.source, o.sink, &q, &result) !=
+            ZR_LOG_APPLY_CINE)
+            return false;
+        d.y[x] = result.y[0];
+        d.y[x + 1] = result.y[1];
+        d.y[w + x] = result.y[2];
+        d.y[w + x + 1] = result.y[3];
+        d.cb[x / 2] = result.cb;
+        d.cr[x / 2] = result.cr;
+    }
+    return true;
+}
+constexpr void flush(zr_control &c) {
+    c.progress.open = 0;
+    c.activity = ZR_FLUSHING;
+}
+constexpr void drained(zr_control &c) {
+    if (!c.outstanding_lease && c.raw.state == ZR_BURST_IDLE && !c.raw.count)
+        c.activity = ZR_READY;
+}
+constexpr bool review(zr_control &c, int enter) {
+    if (enter == 1 && c.activity == ZR_READY) c.activity = ZR_PLAYBACK;
+    else if (!enter && c.activity == ZR_PLAYBACK) c.activity = ZR_READY;
+    else return false;
+    return true;
+}
+#include "zr_contract.inc"
+} // namespace
+
+extern "C" int zr_choose_words(zr_control *c, const char *tag) {
+    if (!c || (c->activity != ZR_READY && c->activity != ZR_PLAYBACK)) return 0;
+    c->words = zr_text_for(tag);
+    return c->words != nullptr;
+}
+extern "C" int zr_review(zr_control *c, int enter) {
+    return c && review(*c, enter);
+}
+extern "C" uint64_t zr_movie_begin(zr_control *c, const zr_video_request *r, const zr_observed *o) {
+    if (!available(c, ZR_READY) || !r || !o) return 0;
+    const auto route = admit(*r, *o);
+    if (route == ZR_LOG_REJECT) return 0;
+    c->request = *r;
+    c->initial = *o;
+    c->route = route;
+    c->activity = ZR_RECORDING;
+    c->frame = 0;
+    c->progress.open = 0;
+    return ++c->generation;
+}
+extern "C" int zr_movie_frame(zr_control *c, uint64_t id, uint64_t frame, const zr_observed *o) {
+    if (!owns(c, ZR_RECORDING, id) || frame <= c->frame || c->progress.open) return 0;
+    if (!o || !stable(c->request, c->initial, *o) || admit(c->request, *o) != c->route) {
+        flush(*c);
+        return 0;
+    }
+    c->frame = frame;
+    c->progress.merged_planes = 0;
+    c->progress.colour_rows = 0;
+    c->progress.open = 1;
+    return 1;
+}
+extern "C" int zr_movie_merge(zr_control *c, uint64_t id, const zr_gain_calibration *cal,
+                               const zr_readout *lo, const zr_readout *hi, uint16_t *out,
+                               uint32_t capacity, zr_gain_counts *counts) {
+    if (!lo || !current(c, id, lo->frame) || !c->request.dual_readout ||
+        !in_order(c->progress, c->initial.sampled, *lo) ||
+        !zr_merge_readouts(cal, lo, hi, out, capacity, counts)) return 0;
+    auto &p = c->progress;
+    if (!p.merged_planes) {
+        p.integration = lo->integration;
+        p.exposure_ns = lo->exposure_ns;
+        p.first_site = lo->site;
+    }
+    ++p.merged_planes;
+    return 1;
+}
+extern "C" zr_log_route zr_movie_rows(zr_control *c, uint64_t id, uint64_t frame,
+                                      const zr_rows *data) {
+    if (!current(c, id, frame) || !merged(*c)) return ZR_LOG_REJECT;
+    if (c->route == ZR_LOG_STOCK) return ZR_LOG_STOCK;
+    if (c->route != ZR_LOG_APPLY_CINE || !data || data->first_row != c->progress.colour_rows ||
+        data->first_row >= c->initial.master.h || !encode(c->initial, *data)) return ZR_LOG_REJECT;
+    c->progress.colour_rows += 2;
+    return ZR_LOG_APPLY_CINE;
+}
+extern "C" int zr_movie_ready(const zr_control *c, uint64_t id, uint64_t frame) {
+    return ready(c, id, frame);
+}
+extern "C" int zr_movie_written(zr_control *c, uint64_t id, uint64_t frame, int accepted) {
+    if (!current(c, id, frame)) return 0;
+    if (accepted != 1 || !ready(c, id, frame)) {
+        flush(*c);
+        return 0;
+    }
+    c->progress.open = 0;
+    return 1;
+}
+extern "C" int zr_movie_stop(zr_control *c, uint64_t id) {
+    if (!owns(c, ZR_RECORDING, id)) return 0;
+    flush(*c);
+    return 1;
+}
+extern "C" int zr_movie_released(zr_control *c, uint64_t id) {
+    if (!owns(c, ZR_FLUSHING, id)) return 0;
+    c->route = ZR_LOG_REJECT;
+    c->activity = ZR_READY;
+    return 1;
+}
+extern "C" uint64_t zr_pre_arm(zr_control *c, unsigned fps, unsigned ms, unsigned slots) {
+    if (!available(c, ZR_READY) || !zr_preroll_arm(&c->raw, fps, ms, slots)) return 0;
+    c->last_lease = 0;
+    c->activity = ZR_PREROLL;
+    return ++c->generation;
+}
+extern "C" zr_hold_status zr_pre_hold(zr_control *c, uint64_t id, zr_lease f, uint32_t *evicted) {
+    if (!owns(c, ZR_PREROLL, id) || c->outstanding_lease || f.id <= c->last_lease) return ZR_HOLD_REJECT;
+    const auto result = zr_preroll_hold(&c->raw, f, evicted);
+    if (result != ZR_HOLD_REJECT) c->last_lease = f.id;
+    if (result == ZR_HOLD_REPLACED) c->outstanding_lease = *evicted;
+    return result;
+}
+extern "C" int zr_pre_end(zr_control *c, uint64_t id, zr_pre_action action, uint64_t trigger) {
+    if (!owns(c, ZR_PREROLL, id)) return 0;
+    if (action == ZR_PRE_DISCARD) zr_preroll_cancel(&c->raw);
+    else if (action != ZR_PRE_SAVE || !zr_preroll_trigger(&c->raw, trigger)) return 0;
+    drained(*c);
+    return 1;
+}
+extern "C" zr_take_status zr_pre_next(zr_control *c, uint64_t id, zr_lease *out) {
+    if (!owns(c, ZR_PREROLL, id) || c->outstanding_lease) return ZR_TAKE_NONE;
+    const auto result = zr_preroll_take(&c->raw, out);
+    if (result != ZR_TAKE_NONE) c->outstanding_lease = out->id;
+    return result;
+}
+extern "C" int zr_pre_released(zr_control *c, uint64_t id, uint32_t lease) {
+    if (!owns(c, ZR_PREROLL, id) || !lease || c->outstanding_lease != lease) return 0;
+    c->outstanding_lease = 0;
+    drained(*c);
+    return 1;
+}
+extern "C" uint64_t zr_send_open(zr_control *c, const zr_photo *p, uint64_t now, uint64_t deadline) {
+    if (!available(c, ZR_PLAYBACK) || !c->words ||
+        zr_share_open(&c->share, p, c->generation + 1, now, deadline) != ZR_SELECT_RECEIVER)
+        return 0;
+    c->activity = ZR_SHARING;
+    return ++c->generation;
+}
+extern "C" zr_share_action zr_send_event(zr_control *c, const zr_share_event *e) {
+    if (!e || !owns(c, ZR_SHARING, e->attempt)) return ZR_NO_CHANGE;
+    const auto result = zr_share_step(&c->share, e);
+    if (result == ZR_RETURN_TO_PLAYBACK) c->activity = ZR_PLAYBACK;
+    return result;
+}
+extern "C" zr_share_action zr_send_pump(zr_control *c, const zr_share_binding *binding,
+                                         const zr_share_io *io, uint8_t *scratch, uint32_t capacity) {
+    if (!binding || !owns(c, ZR_SHARING, binding->attempt)) return ZR_NO_CHANGE;
+    return zr_share_pump(&c->share, binding, io, scratch, capacity);
+}

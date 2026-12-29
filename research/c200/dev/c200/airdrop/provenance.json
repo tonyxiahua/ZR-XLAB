@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-12-29",
+  "scope": "Public Git refs, repository and public push metadata, complete file lists of the cited trees, published requirements and file identities. Event feeds are not complete histories. No access to private history or firmware.",
+  "main": {
+    "bytes_according_to_gui_and_xlab": 89067221,
+    "sha256": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+    "names": [
+      {
+        "name": "eg2210_0200i0.b",
+        "repo": "tonyxiahua/ZR-XLAB",
+        "rev": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+        "source": "docs/zr-qemu-c200-inputs.md#L32-L35"
+      },
+      {
+        "name": "main-c200.bin",
+        "repo": "kaconAh/zr-gui",
+        "rev": "56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda",
+        "source": "docs/firmware-files.md"
+      },
+      {
+        "name": "zr-c200-main.bin",
+        "repo": "kaconAh/zr-airdrop",
+        "rev": "59548f2c22db7ca12cb0c7918e92a7ac5ad0c055",
+        "source": "BUILD.md#L5-L15"
+      }
+    ],
+    "reference_only": true,
+    "public_authorized_source_established": false
+  },
+  "stock_update": {
+    "name": "ZR__0200.bin",
+    "bytes": 118069856,
+    "sha256": "3a0fc6a5d1de5db10075e12e9754a83717fb63457897d5c6d1f9a74db4612c50",
+    "main_identity_match": false,
+    "listed_start_versions": "C 1.01–1.11",
+    "download_page": "https://downloadcenter.nikonimglib.com/zh-cn/download/fw/611.html"
+  },
+  "sharing_repository": {
+    "repo": "kaconAh/zr-airdrop",
+    "head": "59548f2c22db7ca12cb0c7918e92a7ac5ad0c055",
+    "branch": "main",
+    "shallow": false,
+    "commits_reachable": 2,
+    "root_commit": "a8cefaffd859432387c9d1de49768a1a6f9bb577",
+    "root_commit_utc": "2026-12-28T09:46:37Z",
+    "repository_created_utc": "2026-12-28T09:46:49Z",
+    "root_tree": "1947c2e571e0f6aa66df83152fd7365bf89c010f",
+    "root_files": 128,
+    "root_file_bytes": 604027,
+    "root_largest_blob_bytes": 64274,
+    "root_to_head_paths": [
+      "README.md"
+    ],
+    "visible_push": {
+      "utc": "2026-12-28T11:19:41Z",
+      "before": "a8cefaffd859432387c9d1de49768a1a6f9bb577",
+      "head": "d50de08dd0516fbf6ac90530d24056bbcd12179b"
+    },
+    "comparison": {
+      "pair": [
+        "d50de08dd0516fbf6ac90530d24056bbcd12179b",
+        "59548f2c22db7ca12cb0c7918e92a7ac5ad0c055"
+      ],
+      "same_parent": "a8cefaffd859432387c9d1de49768a1a6f9bb577",
+      "same_tree": "d8a2ebba8c0d1abf1e1eb3b509b542028cb5cd51",
+      "identical_path_blob_pairs": 128,
+      "file_bytes": 604103
+    },
+    "build_md_blob_at_all_three": "a518545347467c0673aa49fbf8ebb61ad41d43c3",
+    "public_release_assets_observed": 0,
+    "required_external_inputs": [
+      "unmodified MAIN",
+      "matching Linux filesystem including the original brcmfmac.ko and shared libraries",
+      "compatible radio firmware"
+    ],
+    "source_build_equivalent_to_pt181": false,
+    "upstream_warns_do_not_flash": true
+  },
+  "gui_repository": {
+    "repo": "kaconAh/zr-gui",
+    "head": "56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda",
+    "visible_push": {
+      "utc": "2026-12-28T16:08:26Z",
+      "before": "278cb641ba36b3c5c6d2c5cd68e4482bf6539f19",
+      "head": "56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda"
+    },
+    "shared_ancestor": "fb2815b6c8a584e8e0d8a00fe18af24964ebd915",
+    "pairs": [
+      [
+        "e8b7defd5d5cfb8c36d2cdaf5501650a1c005b1c",
+        "4d9670e4ef159a30d440fd141247d6d85c0040f8"
+      ],
+      [
+        "278cb641ba36b3c5c6d2c5cd68e4482bf6539f19",
+        "56e7c5a0b096b564a0b7d879b56b4cd3edfa1dda"
+      ]
+    ],
+    "files_per_tree": 221,
+    "identical_path_blob_pairs_per_comparison": 220,
+    "changed_path": "zrui/server.py",
+    "difference": "One comment at line 693, no logic changes in these pairs. No removed text republished.",
+    "prepare_firmware_blob_all_four": "13eb6f00999a9440b6f8f28d6a37c711960f82bc",
+    "input_was_already_main": true
+  },
+  "limitations": [
+    "No inference about how the author's private MAIN was obtained.",
+    "Matching published requirements do not constitute a copy of the file.",
+    "The emulator's machine resources and the wireless prototype's Linux resources are separate requirements.",
+    "A release build and a safe recovery route have not been demonstrated."
+  ]
+}

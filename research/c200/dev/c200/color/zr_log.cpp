@@ -65,8 +65,8 @@ constexpr zr_log_tables make_tables() {
     make_matrix(out.rwg_to_cine, rwg_to_ap0);
     out.toe_end_q20 = static_cast<int32_t>(toe * ZR_LINEAR_ONE);
     out.toe_slope_q16 = nearest(slope * 65536.0);
-    for (int i = 0; i <= ZR_OCTAVES * ZR_STEPS; ++i) {
-        const double start = static_cast<double>(1 << (i / ZR_STEPS)) / 128.0;
+    for (unsigned i = 0; i <= ZR_OCTAVES * ZR_STEPS; ++i) {
+        const double start = static_cast<double>(1U << (i / ZR_STEPS)) / 128.0;
         const double x = start * (1.0 + static_cast<double>(i % ZR_STEPS) / ZR_STEPS);
         out.curve_q16[i] = static_cast<uint32_t>(nearest(code(x) * 65536.0));
     }
@@ -74,7 +74,7 @@ constexpr zr_log_tables make_tables() {
 }
 
 constexpr auto tables = make_tables();
-static_assert(ZR_STEPS == 64 && ZR_OCTAVES == 13 && ZR_LINEAR_ONE == (1 << 20));
+static_assert(ZR_STEPS == 64 && ZR_OCTAVES == 13 && ZR_LINEAR_ONE == (1U << 20U));
 
 constexpr uint16_t encode(int64_t x) {
     if (x <= -ZR_LINEAR_ONE)
@@ -93,14 +93,15 @@ constexpr uint16_t encode(int64_t x) {
         const unsigned i = (bit - 13U) * ZR_STEPS + ((u >> shift) - ZR_STEPS);
         const uint32_t rem = u & ((1U << shift) - 1U);
         const uint32_t low = tables.curve_q16[i];
-        const int64_t diff = tables.curve_q16[i + 1] - low;
-        q16 = low + ((diff * rem + (1LL << (shift - 1U))) >> shift);
+        const uint64_t diff = tables.curve_q16[i + 1] - low;
+        const uint64_t rounded = diff * rem + (uint64_t{1} << (shift - 1U));
+        q16 = static_cast<int64_t>(low + (rounded >> shift));
     }
     if (q16 <= 0)
         return 0;
     if (q16 >= 1023LL * 65536)
         return 1023;
-    return static_cast<uint16_t>((q16 + 32768) >> 16);
+    return static_cast<uint16_t>((static_cast<uint64_t>(q16) + 32768U) >> 16U);
 }
 
 constexpr uint16_t channel(const int32_t (&m)[3], zr_linear_rgb v) {
@@ -234,7 +235,7 @@ static_assert(tables_ok());
 constexpr bool curve_ok() {
     uint16_t previous = 0;
     for (unsigned k = 0; k < ZR_OCTAVES; ++k) {
-        const int32_t step = 1 << (7U + k);
+        const int32_t step = static_cast<int32_t>(1U << (7U + k));
         for (int i = ZR_STEPS; i < 2 * ZR_STEPS; ++i) {
             for (int j = 0; j < 3; ++j) {
                 const auto x = i * step + j * step / 2;
