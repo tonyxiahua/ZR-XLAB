@@ -168,6 +168,24 @@ constexpr bool view_epoch_cases() {
 static_assert(view_epoch_cases());
 static_assert(movie_base_cases());
 static_assert(serial_cases());
+constexpr bool settings_change_cases() {
+    zr_words draft{};
+    for (unsigned i = 0; i <= ZR_RECORDING_D65; ++i) {
+        zr_control c{};
+        c.activity = static_cast<zr_activity>(i);
+        c.generation = 71;
+        c.words = &draft;
+        const bool idle = c.activity == ZR_READY || c.activity == ZR_PLAYBACK;
+        if (discard_language(c) != idle || c.activity != static_cast<zr_activity>(i) ||
+            c.words != (idle ? nullptr : &draft) || c.generation != (idle ? 72 : 71))
+            return false;
+    }
+    zr_control c{};
+    c.generation = UINT64_MAX;
+    c.words = &draft;
+    return discard_language(c) && !c.words && c.generation == UINT64_MAX;
+}
+static_assert(settings_change_cases());
 static_assert(mode_cases());
 static_assert(frame_cases());
 static_assert(plane_cases());

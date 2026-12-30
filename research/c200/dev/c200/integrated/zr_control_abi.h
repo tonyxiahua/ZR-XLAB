@@ -15,6 +15,8 @@
 #define zr_choose_words zr_v3_choose_words
 #define zr_iso_change zr_v3_iso_change
 #define zr_language_follow zr_v3_language_follow
+#define zr_language_read_native zr_v3_language_read_native
+#define zr_language_forget zr_v3_language_forget
 #define zr_language_select_native zr_v3_language_select_native
 #define zr_movie_begin zr_v3_movie_begin
 #define zr_movie_begin_d65 zr_v3_movie_begin_d65

@@ -18,11 +18,18 @@
 #ifdef zr_movie_begin_d65
 #include <zr_cine.h>
 #endif
+#ifdef zr_language_read_native
+#include <zr_native_menu.h>
+#endif
 #if ZR_CONTROL_API_VERSION != 2 && ZR_CONTROL_API_VERSION != 3
 #error "Review the public layout and symbol list"
 #endif
 typedef void (*zr_link_ref)(void);
 const zr_link_ref zr_controller_refs[] = {
+#ifdef zr_language_read_native
+    (zr_link_ref)zr_language_read_native,
+    (zr_link_ref)zr_language_forget,
+#endif
 #ifdef zr_movie_begin_d65
     (zr_link_ref)zr_movie_begin_d65,
 #endif

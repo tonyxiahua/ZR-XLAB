@@ -97,6 +97,7 @@ constexpr zr_language_result follow_active(zr_control &c, zr_language_session &s
     c.words = nullptr;
     zr_language_view after{};
     if (!port.choose(v, slot) || !acquire_language(port, s, after) || !same_list(v, after) ||
+        (displayed && !same_list(*displayed, after)) ||
         after.slot != slot || !native_equal(after.selected, requested)) return ZR_LANGUAGE_UNCONFIRMED;
     remember(c, s, after);
     return c.words ? ZR_LANGUAGE_CHANGED : ZR_LANGUAGE_NATIVE_CHANGED;

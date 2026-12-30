@@ -1,0 +1,344 @@
+{
+  "checked_utc": "2026-12-30",
+  "scope": "Public guide editions. No camera settings, firmware bytes or native language enumeration.",
+  "url_template": "https://onlinemanual.nikonimglib.com/zr/{edition}/{page}.html",
+  "page": {
+    "save": "09-06-33",
+    "reset": "09-06-34"
+  },
+  "method": {
+    "format": "SHA-256 of each complete retrieved HTML body. Inspect main content only. All responses HTTP 200.",
+    "attribute": "data-nikon-pdf-diff-id",
+    "save": "Read the setup group rowspan at ID013328 and look for ID090044 containing ID013329 between the rows with ID042811 and ID013331. Verify NCSET in the same main section.",
+    "reset": "Compare the first strong label in paragraph ID013383 with the complete save language label after removing surrounding brackets, trimming whitespace and dropping U+200E, U+200F and U+061C marks. Do not count substring matches. Null means no save language row.",
+    "limits": "A label mismatch may be inflection or localization. The Japanese reset paragraph excludes time zone and date only. Row identifiers here are editorial metadata, not native menu identifiers."
+  },
+  "records": [
+    {
+      "edition": "ar",
+      "save_sha256": "6e0780e2e1788ff2126635b715ff7e0d21c46ea68ceef0b2929c5312d5301c9d",
+      "reset_sha256": "56856f337c4e5edd5371224f9e4a5bad763988167b815c34cf1e01666825e641",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "bg",
+      "save_sha256": "91d9e21edb81ed2248dccece96a15e34ee6c22be3e02da10a55d53a18a12c4bd",
+      "reset_sha256": "1f724a04a747793ba0e95b999a8219cdfcd80d0370ae47d52d18c794f17f6cd0",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "cs",
+      "save_sha256": "0a790c07af3beb666695298052c756e1bec07589c1234627cdc0941cb8b0e992",
+      "reset_sha256": "ab5eb36b97e60e61f769c6f7dc6462ef9a6442d7bf00c8d3343ada3371e7cc66",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "da",
+      "save_sha256": "d2aeee0d0872e2e9a9f8a7357f0c1a41877b3d1352be3909f7bf831fdf99da91",
+      "reset_sha256": "3037d9ddb3ced161e0d63ee29204270896e24856114a779466218bdc8e4b32d0",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "de",
+      "save_sha256": "dc1105fab21d4afc3a1fd057d809dff8e31e794602f6bca906bf509c0e66acf1",
+      "reset_sha256": "d510a7f286f377a2d6c7d9e65c807f9144babf306923936bef43693334a8b5c7",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "el",
+      "save_sha256": "5553e4480ad0fb64c3e668b1847b0037e0cf2d33579974a83832632239ef78fc",
+      "reset_sha256": "84649bfea593fd2c338fa9d7be880e6abc8ee747eaf8953fe6fb7dc06d994010",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "en",
+      "save_sha256": "f6e162e24840e94aae527eea45d73f2866ca1dbb5cf3d97fa37cb893774d8362",
+      "reset_sha256": "b061d36871d0c078b323797f6fb7d51003883bbc668474cfdb8e2256eb9a03ef",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "es",
+      "save_sha256": "35a1ff3d7d23fabe363e00096dbb34e23a420edc5c034913902173167d8e64e5",
+      "reset_sha256": "246ee3e2cc7f267f2e7473ed2907455b35e7a29a9d3385aa4084822093fcf53e",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "et",
+      "save_sha256": "83cdf8064dd2b7ef8e59fd73db265ceedaf93a8c3918df2f8f1c26d9cd9552cb",
+      "reset_sha256": "97cf5f915b2c5707ed484c2c647e6d5bf80388877f6b15aecd3cd2d541263b56",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "fi",
+      "save_sha256": "328468e75dc96b62c909f044891bcb651d6a4300ecd24253920207294b091e1b",
+      "reset_sha256": "5a468da76f3467f95d8ef13bd84bb904ba49b17f0852d9e27617f352ff989669",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "fr",
+      "save_sha256": "7215ae6cc9631eb46ceeb84c290b558468b78a9e2ae20c321096567981d664b6",
+      "reset_sha256": "738470ecd6c6ebf22aeb0627da00b84a91051768a2f9f6665c3e6bc7489220ac",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "hu",
+      "save_sha256": "b27862bcf050570df429371c20b069d48c2edd681f31530696ba73dcd4a30c70",
+      "reset_sha256": "651ab44de472d9baa1275743f568946ecaccf58eebc9fb4978f8df272a618ea4",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "id",
+      "save_sha256": "7b37cf74151c391038fbb427f08ca45689b40060c83e6643ab74a00362a25fbd",
+      "reset_sha256": "c80b7bf2f3531faced828a56453123e5b2bf29f86d2fe300bf589af75c956abd",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "it",
+      "save_sha256": "776c165d82f8c34b00bb24a51f7a71978b272ddb90b01ea2441b5c97ab3f3d95",
+      "reset_sha256": "ef3ecfd4826bdacaf324968f5355d4e64a1d0d252850162b0783e8187df1e9f6",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "ja",
+      "save_sha256": "ba2ed9159a193b12f134789469fa5584103b6e4554d0f6afb9a3c6b845f59424",
+      "reset_sha256": "3cce7c249b7972ec12c6935afc52af783a5efeb1d698e19c0a6fe704277ac5b5",
+      "setup_rows": 25,
+      "language_row": false,
+      "reset_first_label_matches_language": null
+    },
+    {
+      "edition": "kk",
+      "save_sha256": "0f3facbec98bb153bee80c167a087b155c81c9350a6660eec39b309ddc4e1d96",
+      "reset_sha256": "c5809fb06783d0968bdd106bb438cd49b58376a2129c0268dd6cbd1b59a9a96a",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": false
+    },
+    {
+      "edition": "ko",
+      "save_sha256": "d048cd971c596495cfb791c4c864fd4a00100d1545a11850810fe26d76d8ea3a",
+      "reset_sha256": "bf4bf1e9cca53ba8b5d2d70374d51ee03eb72a2b68113d1a49d076c63528caa1",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "lt",
+      "save_sha256": "5ebe449d831b75bf30bc7ba82458724939674f65440afd2e477598dbf10b2654",
+      "reset_sha256": "02b62b411185489e597fccb6c6e15170e7b7b94a35ace7cf26cbda0a54e77564",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "lv",
+      "save_sha256": "fb2f4ca7329222ca11d9499e2cde1d86da840108b56f3ff5aad5603a28b9b9ef",
+      "reset_sha256": "430a1e6573be4c511715e7093acbf78f216c29ac3294ff825651ece56ea570e2",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "nl",
+      "save_sha256": "28e7efbd51e5c3aab05c0ad4d00ca2febf7acb19a4b2323178a84f6f54664231",
+      "reset_sha256": "f86c3a6903021af019866b6e7393970b70e94c14cb97a793756e0eaa56ab32a6",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "no",
+      "save_sha256": "c2989f4828e21c41a9699a9b17d12b1b68fdd8e8f1af3e10606f53a587617b2c",
+      "reset_sha256": "7ac57e83527fbe4b0c68dc81b856f6632a4678d84f09fe215ef111841a13c326",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "pl",
+      "save_sha256": "24e67582cb198029544e71b876f0acf44dfdca823bd1df8ebe60662be8972412",
+      "reset_sha256": "31f2cd182bc46e17c02cc5fcf8edbd26328ad061f9dfa5fef526b71d2d9b8a8f",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": false
+    },
+    {
+      "edition": "pt",
+      "save_sha256": "d92d235a038e44cb7fef59f673fa611850dc675e806464034a92fe980c5ef77e",
+      "reset_sha256": "2c8526afb028eece6f0dfbd2fad292892ac262473282ae98c6fd1536eb612428",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": false
+    },
+    {
+      "edition": "ro",
+      "save_sha256": "27cdbb3d8ce75b7e222ecb6c2f96f1c70981092587ec0efc8c788afc195e890e",
+      "reset_sha256": "680619b0dfcefaff732141eec6caf5d338e502b580b4d0f56f5618d502ad5f01",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "ru",
+      "save_sha256": "6e3dfaa175f3b482ed684d91cf340832a5e4fed2c6e28d9f28648501ef8b6cb6",
+      "reset_sha256": "e194e6eb9b5e8f44f6459e2ca18cdebf056fcf1ab61742a5af07df88a4977158",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "sk",
+      "save_sha256": "bfed3e5c94ce682d1fe04cc3b55411648c01c4471f442121e0198a67c38c7fcf",
+      "reset_sha256": "b47883cc94ff7a6c3ad9e78caa34025b02c85085bb3a523357b9bd280cf7feba",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "sl",
+      "save_sha256": "20f560affa51ffeca402ddf808321701978975dd08014b84e1549cc9c7430461",
+      "reset_sha256": "cdcdb68ebecd29772cf1dc6431eda035bf9308e7f1e914f0592741ad04bd5aed",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "sr",
+      "save_sha256": "2c40c6e8ebe2bb67d2c7fd7ec203ddd5cbc781e362efea20845559b482deac39",
+      "reset_sha256": "e380dc2a272c356cec62d1d008b06a7a1aead472b9d7a117e2dd8bce4ccaaa70",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "sv",
+      "save_sha256": "8867005dc3e46b49c9af9e07710ef3f620116a0cdec80df26b0a28a44f233777",
+      "reset_sha256": "27ffb3d1423035a3da20349cc4954f43d313d43624c28dd2e25fd68f8af1b589",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "tr",
+      "save_sha256": "c0ce49960149647cf0e0758d8d5c36493d83cc8e84649feb221c6c3433bd7c0e",
+      "reset_sha256": "912598155e784ae61cf828cd6d921832f30dc12585edb281ebcf245f4dd2c0aa",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "zh-cn-prc",
+      "save_sha256": "a9a1aa3f95baef8df4769111de77abccabcdeef83666e0f4028b0fe28ca53156",
+      "reset_sha256": "06a9778cdc0e3356a46a054c4c7a1eedb97c9bc3fc476db168532d1df1fa748f",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "zh-cn",
+      "save_sha256": "9799327024ad477c9b7d63cb5fe41a8f4faba6839f5417823023cfa7d1e2a013",
+      "reset_sha256": "8d833ba23308c6e302cd361654773f94b88acc8e7d0ab60e3df72e861b2f230d",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    },
+    {
+      "edition": "zh-tw",
+      "save_sha256": "929575f4e31cf0e42cd70ef6bc15d6f740df447b48e0c69230a5ae1c9cf16051",
+      "reset_sha256": "43b5938ff3d0b61ade5b98951066fd0d0df7319a4e1f95fe248db73a075e55c9",
+      "setup_rows": 26,
+      "language_row": true,
+      "reset_first_label_matches_language": true
+    }
+  ],
+  "related": [
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/",
+      "sha256": "75a5fc0d4b6d1ae125d4bc3b1f2bb39676cb30fc21644845ec12fb10af5fd903"
+    },
+    {
+      "url": "https://nikonimglib.com/nxmoba/onlinehelp/en/10_menu_01.html",
+      "sha256": "0dfcd9c8667cfe40b3e4e00bc5a926b0ca20bc4aada4e08717842f1c10a0e471"
+    },
+    {
+      "url": "https://nikonimglib.com/nxmoba/onlinehelp/en/10_menu_02.html",
+      "sha256": "f9eca66ebd3aca2d66b966e29b1d51d8d87701d5a994771c9e94030445ed895a"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/en/18-03.html",
+      "sha256": "5f713ae225b5903d207c8d86dcb28b07fa64f1146a3e8477449a186825f2cb58"
+    },
+    {
+      "url": "https://nikonimglib.com/snbr/onlinehelp/en/downloading_new_firmware_to_the_camera_33.html",
+      "sha256": "6da4b608ca161c3d6f914a4d719fcf4fcd04747670ac7ca6282c6d866e9017f3"
+    },
+    {
+      "url": "https://nikonimglib.com/snbr/onlinehelp/en/compatible_cameras_44.html",
+      "sha256": "32bc024e8b4eb5e91e6c347c89c34219a062bc753b1c542d98bf71ae6d2243be"
+    },
+    {
+      "url": "https://nikonimglib.com/snbr/onlinehelp/en/easily_create_settings_and_apply_35.html",
+      "sha256": "d7c114836cb61bb5b479dfee086b61315b8083d31cf500cc817b5a9b270ab96f"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn-prc/09-06-04.html",
+      "sha256": "96b37a794575bbe09a05796883eff978afa9f32b2bb79b6a5026c5de47c899a1"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn-prc/09-06-35.html",
+      "sha256": "6f9cc41cc24343b132eede2c6d7becb82bff2a7371b6bf3586c99170a02a5c92"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/ja/09-06-35.html",
+      "sha256": "678d579e60795fc8bd20aaf24da557d24cb6c9492dde5dadb34e6984f200b88d"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/en/14-01.html",
+      "sha256": "6a408448e3c9008f1435a5b609e2f4043df577c68dd9351f6246b235c31369fb"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn-prc/18-03.html",
+      "sha256": "b1b556d79853a3ffc7a5543ee8a66536c587ff3b8cb0b254921f436a8ade3186"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/en/09-06-04.html",
+      "sha256": "d2225beee941926cf6a2867ca00a4397da113cc012f138c7bbb1ab9fe9d7f010"
+    },
+    {
+      "url": "https://nij.nikon.com/support/faq/products/article?articleNo=000060296",
+      "sha256": "9374c3abedffc46a424d5b714ed9d0f15d29c27104413b225d4dbc694038b244"
+    },
+    {
+      "url": "https://downloadcenter.nikonimglib.com/en/download/fw/611.html",
+      "sha256": "f5bf18e887872256b1b5cc040e35063c46db03cc0c22abd07ed18f61dad65fc4"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 #include "zr_control.h"
+#include "zr_native_menu.h"
 namespace {
 constexpr zr_words words[] = {
 #include "zr_words.inc"
@@ -144,7 +145,9 @@ constexpr bool receipt_labels() {
 }
 static_assert(receipt_labels());
 #include "zr_language.inc"
+#include "zr_native_menu.inc"
 #include "zr_language_contract.inc"
+#include "zr_native_menu_contract.inc"
 } // namespace
 
 extern "C" zr_language_result zr_language_follow(zr_control *control, zr_language_session *session,
@@ -152,6 +155,16 @@ extern "C" zr_language_result zr_language_follow(zr_control *control, zr_languag
     if (!control || !session || !io || !io->read) return ZR_LANGUAGE_INVALID;
     const language_io port{*io};
     return language_follow(*control, *session, port, target);
+}
+
+extern "C" zr_language_result zr_language_read_native(zr_control *c, zr_language_session *s,
+    const zr_language_io *io, zr_language_storage memory, zr_language_copy *out) {
+    using native_menu::region;
+    const native_menu::destination dst{region(out, 1), region(memory.options, memory.rows),
+                                       region(memory.text, memory.bytes)};
+    if (!dst.separate(region(c, 1), region(s, 1), region(io, 1)) || !io->read)
+        return ZR_LANGUAGE_INVALID;
+    return native_menu::read(*c, *s, language_io{*io}, memory, *out, dst);
 }
 
 extern "C" zr_language_result zr_language_select_native(zr_control *control,

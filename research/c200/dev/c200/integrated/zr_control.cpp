@@ -1,6 +1,7 @@
 #include "zr_control.h"
 #include "zr_scale10.h"
 #include "zr_cine.h"
+#include "zr_native_menu.h"
 
 namespace {
 #include "zr_control_storage.inc"
@@ -153,6 +154,11 @@ constexpr bool admit_plane(const zr_control *c, uint64_t id, const zr_readout &l
            c->request.gain_output == expected &&
            in_order(c->progress, c->initial.sampled, lo);
 }
+constexpr bool discard_language(zr_control &c) {
+    if (!preview_allowed(c)) return false;
+    c.words = nullptr;
+    return true;
+}
 constexpr void accept_plane(zr_frame_progress &p, const zr_readout &lo) {
     if (!p.merged_planes) {
         p.integration = lo.integration;
@@ -192,6 +198,9 @@ extern "C" int zr_choose_words(zr_control *c, const char *tag) {
     if (!c || !preview_allowed(*c)) return 0;
     c->words = zr_text_for(tag);
     return c->words != nullptr;
+}
+extern "C" int zr_language_forget(zr_control *c) {
+    return c && discard_language(*c);
 }
 extern "C" int zr_review(zr_control *c, int enter) {
     return c && review(*c, enter);
