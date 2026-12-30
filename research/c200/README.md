@@ -1,15 +1,16 @@
 # Nikon ZR C 2.00 testing and research
 
-**Status · 2026-12-29 UTC**
+**Status · 2026-12-30 UTC**
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, private camera data or installable update.
 
-**没有可刷写的 ZR 改版固件。** 仍缺获授权的独立 MAIN 和配套机身资料。全高采样版已编译，用两张中心相同、上下不同的合成图核对了输入。尼康原生菜单、全部语言、机内 S-Log3、Open Gate、双增益、无线分享、安装及恢复都待实证。
+**没有可刷写的 ZR 改版固件。** 仍缺获授权的独立 MAIN 和同源机身输入。模拟器已编译，H.265 实验使用合成图独立完成。尼康原生菜单、全部语言、机内 S-Log3、Open Gate、双增益、无线分享、安装和恢复均未在 ZR 上验证。
 
 ## 研究记录
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| H.265 和全高内容 | [等级、时钟与 346 帧合成对照](docs/zr-hevc-levels.md) · [独立检查源码](dev/c200/hevc/) · [Fenestra 的验证范围](docs/zr-language-review.md) |
 | 主片的线性输入 | [有效区与 S-Log3 像素](docs/zr-bayer-main10.md) · [单路与双路接口](dev/c200/integrated/zr_bayer.h) · [色块对照](dev/c200/integrated/zr_bayer_colour_check.inc) · 仅核对到编码前，未录制主片 |
 | 私有输入准备 | [缺启动记录时复用六项文件](docs/zr-six-inputs.md) · [独立入口](dev/c200/native/menu_set.py) · [资源校验](dev/c200/native/inputs.py) · 仍需经核对的原版 MAIN，未启动 |
 | P0 菜单启动 | [拍照模式、镜头与 LCD 刷新](docs/zr-menu-boot.md) · [尼康、RED 与 Z8 工具范围](docs/zr-gui-dec29.md#开发工具能否提供-main) · [宿主增量](dev/c200/menu-boot/menu-boot.patch) · [三种组合的静态核对](dev/c200/menu-boot/verification.json) |

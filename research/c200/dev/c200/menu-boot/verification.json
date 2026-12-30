@@ -20,7 +20,7 @@
     "dev/c200/chart10/chart10.patch": "83e83643b019791179a34c4c997d964ecafb9ba794606dd45338a21597c4f0c3",
     "dev/c200/chart10/chart10_evidence.py": "57cff74761f3acd2bbf1f8b9d052009ad908043720c7b0dd2aa8bb1dde288d0a",
     "dev/c200/chart10/nikon-xlab-chart10.h": "01977d3e0f30b650e6b285b24cf138f571b4864b11037722f8fa1d8e63457e70",
-    "dev/c200/chart10/verification.json": "b21170a7bd289f09349fca706ea9b2e2a167af12ee5115978b8860cfcb31432b",
+    "dev/c200/chart10/verification.json": "e334e4fac388f67da9be921a58a171a6209e611a919d3bee0adae941eb0fdc86",
     "dev/c200/color/nikon-xlab-main10.h": "d2f875c838711aa016baec7d9fce7cd6afd3f7e50b94aedc29d8a7b055b4d6b3",
     "dev/c200/color/zr_log.cpp": "3e17d7958d3cee190c8800ba18195094e120c4ad8d4e02e9cc9543a4edde0426",
     "dev/c200/color/zr_log.h": "1d325e5aeb23a0a863f796809858270c161c17131cdaba0477000af2e8c18333",
@@ -28,11 +28,11 @@
     "dev/c200/gate14/grid14.patch": "d2fd45ace3edc0d8de2aa80f492955361e8cc4e1f135386cd6c09dd574f44ca7",
     "dev/c200/gate14/nikon-xlab-gate-marks.h": "9f70264b11e23630c53d6cbc3f7a313a9812c81cc2dd609240d96b5d51a1dc79",
     "dev/c200/gate14/nikon-xlab-grid14.h": "b2d1cf08cbd97400d9fcbcbfb1bafa8d3985864650b7e4d67d87d8b95fb60c7a",
-    "dev/c200/gate14/verification.json": "1414a4b3fcf502a6c7c21250b7cfea6405f4dadd74049e985732ba4f5cd2c957",
+    "dev/c200/gate14/verification.json": "ce7f480eb4fa78d916ff47aaafcbb8232ad4aabdcc4aa1016e3944f7475bb2b1",
     "dev/c200/gate14/zr_grid14.inc": "98371885b16d65c2cdf689445184fc3600f72c63f62eb40ec598c83883c27c78",
     "dev/c200/gui29/zr-gui-dec29.patch": "31e9e65f1592cc2a9ce12d74498e088e6e422393736d81a0211a9927a71f461c",
     "dev/c200/menu-boot/menu-boot.patch": "9ee122c07915ce156ad675cc5e4c3a336b27691c9439a34e39bec53f77d29e9b",
-    "dev/c200/menu-review/verification.json": "3a40af5de64a9cd0b45bbf3acbfc850e7c2bcbb83d9334634886d7ca740033c7"
+    "dev/c200/menu-review/verification.json": "f919a9343237f4b1c8b21b3a146386f1fa71149bc025e92900f09c8b02ae7b71"
   },
   "application": {
     "sequence": [
@@ -71,7 +71,17 @@
         "qemu_tree_sha256": "a474ba289ae43e8e4acfc4c6803083f216279f5f4bcb9d179d73932226ae9056",
         "checked_local_host_sha256": "7d99a3eb4d54998dc00ea45c41356886a559ec00c189de82923e9db928c1d7e8"
       }
-    ]
+    ],
+    "additional_combination": {
+      "through": "gate14",
+      "plus": "../hevc/verification.json",
+      "same_menu_modules": true,
+      "properties_present": 12,
+      "source_count": 255,
+      "qemu_count": 142,
+      "checked_local_host_sha256": "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831",
+      "date_utc": "2026-12-30"
+    }
   },
   "capture": {
     "schema": 3,

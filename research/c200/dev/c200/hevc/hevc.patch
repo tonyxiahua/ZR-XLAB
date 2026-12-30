@@ -1,0 +1,192 @@
+diff --git a/qemu/nikon-wave5-codec.h b/qemu/nikon-wave5-codec.h
+index 0cdc2665b70cf7f687944cd3c572c3a48690de2a..3ef3249b9cb443ffba2f9ccf87d1b68f8e077aeb 100644
+--- a/qemu/nikon-wave5-codec.h
++++ b/qemu/nikon-wave5-codec.h
+@@ -8,4 +8,5 @@
+ #include "nikon-xlab-chart10.h"
+ #include "nikon-xlab-gate-marks.h"
++#include "nikon-xlab-hevc.h"
+ #include <x264.h>
+ #include <libavcodec/avcodec.h>
+@@ -36,4 +37,7 @@ typedef struct WlHevcCodec {
+     bool xlab_slog3; /* set before the first headers are generated */
+     bool xlab_marks; /* full-height synthetic scene, separate from the grey ramp */
++    ZrH265Picture xlab_picture;
++    unsigned xlab_level_floor;
++    char xlab_headers[65];
+     unsigned xlab_grid_w, xlab_grid_h; /* visible area, diagnostic only */
+ } WlHevcCodec;
+@@ -265,4 +269,7 @@ static WlHevcCodec *wl_hevc_open(unsigned width, unsigned height, unsigned depth
+         if (p->sourceWidth == 6048 && p->sourceHeight == 4032) {
+             codec->xlab_marks = true;
++            /* For the marked, full-height model only. The short-cut lost
++             * edge bits on repeated synthetic holds and transitions. */
++            p->bEnableEarlySkip = 0;
+             codec->xlab_grid_w = 6048;
+             codec->xlab_grid_h = 4032;
+@@ -307,4 +314,18 @@ static WlHevcCodec *wl_hevc_open(unsigned width, unsigned height, unsigned depth
+         }
+     }
++    /* Preserve the model's minimum level. Increase it only for the opt-in
++     * high-tier path when padded samples or exact frame timing require it.
++     * Leave automatic selection and stock encoding untouched. */
++    if (xlab_slog3) {
++        const ZrH265Picture coded = {
++            zr_h265_extent(width, crop[2], p->minCUSize),
++            zr_h265_extent(height, crop[3], p->minCUSize), fps_n, fps_d
++        };
++        const unsigned level = zr_h265_level(coded, (unsigned)p->levelIdc);
++        if (!level) { wl_hevc_close(codec); return NULL; }
++        codec->xlab_picture = coded;
++        codec->xlab_level_floor = level;
++        if (high_tier && !lossless) { p->levelIdc = (int)level; }
++    }
+     p->rc.rfConstant = 18;
+     char pool_str[16];
+@@ -327,4 +348,5 @@ static WlHevcCodec *wl_hevc_open(unsigned width, unsigned height, unsigned depth
+         bool ok = active->internalBitDepth == 10 && active->internalCsp == X265_CSP_I420 &&
+             active->bframes == 0 && active->lookaheadDepth == 0 && active->frameNumThreads == 1 &&
++            (!codec->xlab_marks || !active->bEnableEarlySkip) &&
+             active->vui.bEnableVideoSignalTypePresentFlag && active->vui.bEnableVideoFullRangeFlag &&
+             active->vui.bEnableColorDescriptionPresentFlag && active->vui.colorPrimaries == 2 &&
+@@ -333,4 +355,8 @@ static WlHevcCodec *wl_hevc_open(unsigned width, unsigned height, unsigned depth
+             active->vui.chromaSampleLocTypeTopField == 1 &&
+             active->vui.chromaSampleLocTypeBottomField == 1;
++        ZrH265Picture received = {(unsigned)active->sourceWidth, (unsigned)active->sourceHeight,
++                                  active->fpsNum, active->fpsDenom};
++        ok = ok && zr_h265_equal(codec->xlab_picture, received) &&
++             (!p->levelIdc || active->levelIdc == p->levelIdc);
+         api->param_free(active);
+         if (!ok) { wl_hevc_close(codec); return NULL; }
+@@ -457,8 +483,25 @@ static bool wl_hevc_headers(WlHevcCodec *codec, GByteArray *output,
+             unsigned type = nals[i].type;
+             if (type >= 32 && type <= 34) {
++                if (codec->xlab_slog3 && data[type - 31]) { return false; }
+                 data[type - 31] = nals[i].payload; bytes[type - 31] = nals[i].sizeBytes;
+             }
+         }
+     }
++    if (codec->xlab_slog3) {
++        /* Hash the exact escaped parameter sets, not prefixes, SEI, or AUD.
++         * Use VPS/SPS/PPS order with 32-bit big-endian length for each NAL.
++         * Header retries must describe the very same encoder instance. */
++        g_autoptr(GChecksum) config = g_checksum_new(G_CHECKSUM_SHA256);
++        for (unsigned k = 1; k <= 3; ++k) {
++            const unsigned prefix = zr_h265_prefix(data[k], bytes[k], k + 31U);
++            if (!prefix) { return false; }
++            const uint32_t be = GUINT32_TO_BE(bytes[k] - prefix);
++            g_checksum_update(config, (const guchar *)&be, sizeof(be));
++            g_checksum_update(config, data[k] + prefix, bytes[k] - prefix);
++        }
++        const char *hex = g_checksum_get_string(config);
++        if (codec->xlab_headers[0] && strcmp(codec->xlab_headers, hex)) { return false; }
++        g_strlcpy(codec->xlab_headers, hex, sizeof(codec->xlab_headers));
++    }
+     const unsigned masks[] = {0x20, 4, 8, 0x10};
+     for (unsigned slot = 0; slot < 4; slot++) {
+diff --git a/qemu/nikon-z9-wave5.h b/qemu/nikon-z9-wave5.h
+index b07308608da04aa073e5e8d67a0d04a9d11b0597..b6a0c2b33bb5fac932fd6d6d135bfeee40062a8d 100644
+--- a/qemu/nikon-z9-wave5.h
++++ b/qemu/nikon-z9-wave5.h
+@@ -419,4 +419,14 @@ static void wave5_result(WlWave5State *w,WlWave5Instance *i,WlWave5Job *job)
+                 job->xlab_sites ? "sites" : "cells", job->xlab_reused ? 1U : 0U,
+                 job->coded.xlab_vcl_sha256);
++        const ZrH265Picture *coded = &i->codec->xlab_picture;
++        fprintf(stderr, "XLAB_HEVC10 seq=%" PRIu64 " pts=%" PRIu64
++                " coded=%ux%u visible=%ux%u rate=%u/%u floor=%u requested=%d high=%u"
++                " early_skip=%u headers=%s vcl=%s\n", job->xlab_seq, job->pts, coded->width, coded->height,
++                i->width - i->crop[2], i->height - i->crop[3],
++                coded->numerator, coded->denominator, i->codec->xlab_level_floor,
++                i->codec->param->levelIdc, i->high_tier ? 1U : 0U,
++                i->codec->param->bEnableEarlySkip ? 1U : 0U,
++                i->codec->xlab_headers[0] ? i->codec->xlab_headers : "unavailable",
++                job->coded.xlab_vcl_sha256);
+         fprintf(stderr, "XLAB_MAIN10 RAM seq=%" PRIu64 " pts=%" PRIu64
+                 " visible=%ux%u crc=%08x y_low2=%u,%u,%u,%u bytes=%u nal=%u vcl_sha256=%s\n",
+diff --git a/zrui/main10_evidence.py b/zrui/main10_evidence.py
+index 18453945c7b6e2a1a0334adddac07c0bf7d2cb04..5616d297d21c9576bb1dc0b7e66b2dd21891582d 100644
+--- a/zrui/main10_evidence.py
++++ b/zrui/main10_evidence.py
+@@ -19,4 +19,5 @@ from pathlib import Path
+ import chart10_evidence as chart10
+ import clip_meta
++import hevc_headers as hevc
+
+ CHART_SHA256 = "667fca86f9939918a7356fd0baf649da9eb44a031e1a9644485b4d987a026fb3"
+@@ -68,5 +69,6 @@ def measure(frame: bytes, width: int, height: int) -> dict:
+
+
+-def vcl_digest(file, frame: dict, lower_bound: int, eof: int) -> tuple[str, int]:
++def vcl_digest(file, frame: dict, lower_bound: int, eof: int,
++               units: dict[int, bytes] | None = None) -> tuple[str, int]:
+     """Read the MOV sample at the decoder's packet position, no remux or conversion.
+
+@@ -92,4 +94,7 @@ def vcl_digest(file, frame: dict, lower_bound: int, eof: int) -> tuple[str, int]
+             raise ValueError("Invalid HEVC NAL header")
+         # The type is in bits [6:1] of the first byte.
++        if units is not None and ((header[0] >> 1) & 63) in units:
++            hevc.in_band(file, header, length, units)
++            continue
+         if ((header[0] >> 1) & 63) >= 32:
+             file.seek(length - 2, os.SEEK_CUR)
+@@ -140,9 +145,10 @@ def compare_vcl(rows: list, masters: dict, cycles: int) -> dict:
+
+
+-def decode(movie: Path, clip: dict) -> dict:
++def decode(movie: Path, clip: dict, *, headers: bool = False, chart_reader=measure) -> dict:
+     """Read every video PTS and format, sample the middle presentation frame."""
+     columns = ("stream=codec_name,profile,pix_fmt,codec_tag_string,width,height,time_base,has_b_frames,"
++               "coded_width,coded_height,level,avg_frame_rate,"
+                "color_range,color_space,color_transfer,color_primaries,chroma_location:"
+-               "frame=pts,pix_fmt,width,height,pkt_pos,pkt_size")
++               "frame=pts,duration,pix_fmt,width,height,pkt_pos,pkt_size")
+     probe = subprocess.run(["ffprobe", "-v", "error", "-protocol_whitelist", "file", "-select_streams",
+                             "v:0", "-show_frames", "-show_streams", "-show_entries", columns,
+@@ -165,4 +171,9 @@ def decode(movie: Path, clip: dict) -> dict:
+     if any(b <= a for a, b in pairwise(pts)):
+         raise ValueError("Non-increasing presentation timestamps")
++    units = None
++    header_report = {}
++    if headers:
++        header_report, units = hevc.read(movie, stream)
++        header_report.update(hevc.timing(stream, frames, pts))
+     # Packet byte order need not be presentation order. Check storage spans
+     # in file order, then compare pictures in the original decoder PTS order.
+@@ -173,5 +184,5 @@ def decode(movie: Path, clip: dict) -> dict:
+         end, eof = 0, os.fstat(file.fileno()).st_size
+         for ordinal in sorted(range(len(frames)), key=offsets.__getitem__):
+-            vcl[ordinal], end = vcl_digest(file, frames[ordinal], end, eof)
++            vcl[ordinal], end = vcl_digest(file, frames[ordinal], end, eof, units)
+     middle = len(pts) // 2
+     # A leading + forbids automatic pixel-format conversion even on fallback.
+@@ -187,9 +198,10 @@ def decode(movie: Path, clip: dict) -> dict:
+         raise ValueError("Selected and sequential decodes disagree on the middle frame")
+     return {"stream": stream, "pts": pts, "vcl_sha256": vcl, "visible_sha256": pixels,
++            "hevc": header_report, "sample_luma": hevc.luma(frame.stdout, w, h),
+             "backward_packet_steps": backward,
+-            "sample_index": middle, "chart": measure(frame.stdout, w, h)}
++            "sample_index": middle, "chart": chart_reader(frame.stdout, w, h)}
+
+
+-def read_masters(directory: Path, clips: dict, cycles: int) -> dict:
++def read_masters(directory: Path, clips: dict, cycles: int, *, headers: bool = False) -> dict:
+     """Make a temporary byte copy for seekable demuxing. Keep the APFS clone."""
+     image = directory / "cfexpress-card.raw"
+@@ -220,5 +232,5 @@ def read_masters(directory: Path, clips: dict, cycles: int) -> dict:
+                 if tmp.tell() != src.size:
+                     raise ValueError("Short MOV copy")
+-                result[name] = {"sha256": digest.hexdigest(), **decode(Path(tmp.name), clip)}
++                result[name] = {"sha256": digest.hexdigest(), **decode(Path(tmp.name), clip, headers=headers)}
+         if any(clip_meta.card_identity(s) != stamp for s in (os.fstat(card.f.fileno()), image.stat())):
+             raise ValueError("Card changed during measurement")
+@@ -325,8 +337,9 @@ def finish(directory: Path, log: str, args, report: dict) -> None:
+     check["grid10"] = {"target": target, "pictures": takes,
+                        "by_take": [chart10.describe(t, target) for t in takes]}
+-    check["masters"] = read_masters(directory, report["clips"], args.cycles)
++    check["masters"] = read_masters(directory, report["clips"], args.cycles, headers=bool(matches))
+     check["grid10"]["decoded"] = chart10.match(takes, check["masters"])
+     if matches:
+         check["ram_vs_mov"] = compare_vcl(matches, check["masters"], args.cycles)
++        check["hevc"] = hevc.match(log, matches, check["masters"])
+     else:
+         check["ram_vs_mov"] = "Reference. x265 observations enabled, no S-Log3 input adapter."

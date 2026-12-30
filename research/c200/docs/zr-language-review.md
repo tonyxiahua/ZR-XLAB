@@ -19,9 +19,24 @@
 
 [验证记录](https://github.com/WonderLantern/Fenestra/blob/4e375cd96538760515b5cf560018fb4674b5008c/docs/validation.md#L46-L49)在通用虚拟平台报告 5 个目标通过。完整系统只列 ZR C 1.10（81.93 秒）和 Z9 C 5.32（122.49 秒）。[同次 CI](https://github.com/WonderLantern/Fenestra/actions/runs/52348189065)的 Linux 与 Windows 两项为合成检查，查询时没有归档件。[原作者保留实机未验证标记](https://github.com/WonderLantern/Fenestra/blob/4e375cd96538760515b5cf560018fb4674b5008c/docs/validation.md#L5)。现有记录无法复核 ZR C 2.00 本次冷启动的屏幕、操作与输入身份。
 
+## 12 月 30 日核对的 C 2.00 支持范围
+
+从 `4e375cd` 到 [`8317805`](https://github.com/WonderLantern/Fenestra/compare/4e375cd96538760515b5cf560018fb4674b5008c...8317805cdf4547b197c20a0be3e7b9275f984319)，逐次比较九次提交，合计 57 个不同路径发生变化。十棵树的 [ZR C 2.00 目标文件](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/targets/zr-c200.json)均为同一个 Git 对象 `c894391ce474b8c14f01adcdaa150c79c03e64d5`。[构建输入](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/README.md#L35-L42)仍要自备 `zr-c200-main.bin`。[发布范围](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/publication.md#L17)把原厂镜像留在本地。
+
+| 哪一层 | 能确认的范围 |
+| --- | --- |
+| [公开构建](https://github.com/WonderLantern/Fenestra/actions/runs/52641662981) | Windows 和 Linux 的 synthetic 作业通过。12 月 30 日 00:28 UTC 查询到的归档数为 0。[任务定义](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/.github/workflows/source-tests.yml)没有交付 ZR 主程序。 |
+| [上游模拟验证](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/validation.md#L46-L49) | 作者报告通用 `virt` 机器 5 项通过，包含 ZR C 2.00。完整相机模拟列出的组合是 ZR C 1.10 和 Z9 C 5.32。该表未展示 ZR C 2.00 冷启动到原生菜单。 |
+| [拍摄和菜单接口](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/api-reference.md#L15-L21) | 7 个编解码类别和[最多 64 个模式](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/include/fenestra_video_configuration.h#L13)是通用接口容量。32 个控件选项、128 字节文本空间也无法给出机身语言总数。 |
+| [可安装性](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/validation.md#L31-L34) | 产物标注 `flashable = false`。[实机验证](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/validation.md#L80)仍为 `physical_qualified: false`。 |
+
+上面的模拟结果来自作者文档。本地没有从本次公开资料中取得获授权的独立 MAIN 或同源机身文件，无法复跑原生菜单。
+
 ## 全部原厂语言如何计数
 
 [尼康说明](https://onlinemanual.nikonimglib.com/zr/zh-cn/09-06-04.html)指出原销售地影响可选语言。[通用简中指南](https://onlinemanual.nikonimglib.com/zr/zh-cn/03-06.html)首次设定包含语言选择，[中国大陆版](https://onlinemanual.nikonimglib.com/zr/zh-cn-prc/03-06.html)直接核对时区和日期，但仍有[语言章节](https://onlinemanual.nikonimglib.com/zr/zh-cn-prc/09-06-04.html)。[尼康日本 FAQ](https://nij.nikon.com/support/faq/products/article?articleNo=000060296)将当地销售的 ZR 列入日文单语机型，并说明付费多语言服务及海外机型限制。不能从界面或手册用语推定一台机器的销售地。
+
+另查九份区域规格页，包括[日本](https://onlinemanual.nikonimglib.com/zr/ja/15-08.html)、[通用简中](https://onlinemanual.nikonimglib.com/zr/zh-cn/15-08.html)和[大陆简中](https://onlinemanual.nikonimglib.com/zr/zh-cn-prc/15-08.html)。这些页面没有提供可逐项核验的 ZR 原生语言全集。尼康日本对海外购机的原文是部分情况可能无法受理，具体取决于地区规格。机身销售地未知时不套用日本版规则。
 
 上游 [zr-gui 早期注释](https://github.com/kaconAh/zr-gui/blob/4fe4c789905744196f6d0845e966e6e23e1db326/qemu/nikon-z9-lab.c#L13562)和[12 月 29 日版本](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/qemu/nikon-z9-lab.c#L14877)提到 30 项，未逐项列明语言。[zr-qemu 旧记录](https://github.com/WonderLantern/zr-qemu/blob/a188b3726b91eab6ae7ea217d0550f62887d10cf/tools/zr/zr_ui_language_input.py#L22-L27)只涉及 C 1.10 和 C 1.11。本项目的 [32 套草译](zr-menu-main10.md)覆盖新增文案。以上三处资料都无法给出 C 2.00 各销售版本原生语言的全集。
 

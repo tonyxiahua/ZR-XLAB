@@ -5,12 +5,14 @@ namespace ZRMenu {
   const menuHost = "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d";
   const chartHost = "e13de6b52aa4650504bb3f1d7fda512661f3deae3b5e111030ca720a94e4c756";
   const gridHost = "7d99a3eb4d54998dc00ea45c41356886a559ec00c189de82923e9db928c1d7e8";
+  const hevcHost = "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831";
 
   function identifyHost(hash: unknown): Frame["host"] | null {
     switch (hash) {
       case menuHost: return "GUI29";
       case chartHost: return "GUI29 · Main10";
       case gridHost: return "GUI29 · Grid14";
+      case hevcHost: return "GUI29 · HEVC";
       default: return null;
     }
   }
@@ -75,7 +77,7 @@ namespace ZRMenu {
     boot: string;
     pid: number;
     identity: string;
-    host: "GUI29" | "GUI29 · Main10" | "GUI29 · Grid14";
+    host: "GUI29" | "GUI29 · Main10" | "GUI29 · Grid14" | "GUI29 · HEVC";
     bundle: string;
     binding: string;
     profile: Profile;

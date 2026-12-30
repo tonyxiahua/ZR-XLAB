@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_utc": "2026-12-29",
+  "checked_utc": "2026-12-30",
   "scope": "Public document history and static verification of the offline reviewer. No camera material.",
   "research": "Nikon ZR C 2.00",
   "flashable": false,
@@ -83,7 +83,7 @@
   "viewer": {
     "sources_sha256": {
       "build.mk": "083aaf887e70d9d608f76f483471bc5749c3123ba3ef0de2948023e1bb8b8b58",
-      "capture.ts": "463f93f4e144b9373c517384ba5f5dc3ebbcf0ac714164b3ddc7ec751f6beedb",
+      "capture.ts": "6f27ad25a89d4c473b3b7eb3ceb0b7863b86515bab9777eb8c6849f948398015",
       "index.html": "02fe72aecdb7ad4cd7b83d9467ae0b962a2d7799a582be013e32e541cc20ea97",
       "review.css": "801767b44e403d3c224c9653175a9766a6adeceb1640b0015c61b6c8869c31b5",
       "review.ts": "0d11a2f2830b2b78190b82e714263c8d22f43e8ab963654fd1fb8af3c2ff613c",
@@ -99,8 +99,8 @@
     "css_and_script_content_compared": true,
     "inline_csp_digests_checked": true,
     "review_html": {
-      "bytes": 54423,
-      "sha256": "3c9c65eb0718343575c53d2d272503e370fee5f439852e3071d8be905bd73eac"
+      "bytes": 54563,
+      "sha256": "daa29bcb7d9c9ac564491af71cc8be9825926070bee34e15622280f5b3358f48"
     },
     "input_scope": "GUI29 family, native_menu_evidence paired PNG and receipt. Schema 1 for single-run review only. Schema 2 checks two model observations. Schema 3 also requires virtual time and LCD composition progress across sampling.",
     "gui29_revision": "f63317b9497fa8ce58cd740c4468cf858392ee02",
@@ -116,7 +116,9 @@
       "single_attempt": "Switch to this language, four clear displays within the selection, matching first active name on linked restart, then return directly to the source language.",
       "limits": "No factory count, region, unobserved option, physical reboot, rendering or firmware acceptance can be inferred."
     },
-    "profile_receipt": "../menu-boot/verification.json"
+    "profile_receipt": "../menu-boot/verification.json",
+    "hevc_host_sha256": "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831",
+    "hevc_host_receipt": "../hevc/verification.json"
   },
   "observed": {
     "reviewer_executed": false,
