@@ -10,6 +10,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 同次曝光双增益 | [两路输入到 S-Log3 打包](docs/zr-paired-rows.md) · [两档重叠的 7 个工作 ISO](docs/zr-base-iso.md) | 两套编译器逐字节核对 9 组算例。仍缺机身同步读出、标定与卡内主片。 |
 | 原生语言复核 | [33 份指南的插图复用](docs/zr-language-review.md) · [逐帧对照源码](dev/c200/menu-review/) | 记录同次切入、保存重启、前后各四类画面和切回。尚未取得原生会话，机内语言全集未知。 |
 | H.265 和全高内容 | [等级、时钟与 346 帧合成对照](docs/zr-hevc-levels.md) · [独立检查源码](dev/c200/hevc/) · [Fenestra 的验证范围](docs/zr-language-review.md) |
 | 主片的线性输入 | [有效区与 S-Log3 像素](docs/zr-bayer-main10.md) · [单路与双路接口](dev/c200/integrated/zr_bayer.h) · [色块对照](dev/c200/integrated/zr_bayer_colour_check.inc) · 仅核对到编码前，未录制主片 |

@@ -18,6 +18,14 @@
 
 [OpenZCine 的 ZR 页面](https://github.com/erik-sutton95/OpenZCine/blob/a5be7f8eff83430d82ad880b2c4fe8ba0481948f/handbook/src/content/docs/devices/zr/index.md#L6-L15)没有记录所用的固件版本。[设置表](https://github.com/erik-sutton95/OpenZCine/blob/a5be7f8eff83430d82ad880b2c4fe8ba0481948f/handbook/src/content/docs/devices/zr/settings.md#L11-L35)里的旧链接可沿[包依赖](https://github.com/erik-sutton95/OpenZCine/blob/a5be7f8eff83430d82ad880b2c4fe8ba0481948f/Package.swift#L28)追到 [OpenCine 的选项逻辑](https://github.com/erik-sutton95/OpenCine/blob/eb302d290a2f49c6a878e988350ad5c50cf1c9a8/Sources/OpenCineNikon/ISOPickerPolicy.swift#L106-L153)。该应用在 R3D NE 中区分两档，其他编码可显示两个标记。[格式选择](https://github.com/erik-sutton95/OpenZCine/blob/a5be7f8eff83430d82ad880b2c4fe8ba0481948f/handbook/src/content/docs/devices/zr/modes.md#L29-L36)也区分编码名称和位深。应用的刻度、按钮禁用或写入回执都不能证明传感器锁定。这里只借鉴判断方法，没有导入第三方实现或下发设备指令。
 
+## 同一个工作 ISO 下怎样区分两档
+
+[尼康 ZR 下载中心](https://downloadcenter.nikonimglib.com/en/products/659/ZR.html)分别列出了 R3D NE 和 Log3G10 色调模式的曝光参考。[R3D NE 参考表](https://download.nikonimglib.com/archive8/IHtAa00lfHqq07NSpG148DuUnD12/R3D_NE_datasheet_for_Zebra_pattern_En(Dk)02.pdf)第 1、2 页各有 25 行。两页都有 1600、1800、2000、2200、2500、2800、3200 这七个工作 ISO。在这七处，同一工作 ISO 的高光建议阈值随基础档不同而变。表中灰卡基准为 18%，开启监看变换时采用原厂 REC.709。第 3 页还说明 R3D 的亮度信息表现。阈值是显示建议，不能从中读取硬件锁状态或推导 H.265 主片像素值。
+
+[控制检查](../dev/c200/integrated/zr_iso_contract.inc)对七点逐一核对两个方向。每次保持工作 ISO 一致，允许独立确认切档后再锁定。再用基础档不变的读数作反例，要求操作在锁定前停止。十四组双向对照都是编译期算例。能否保持工作 ISO、是否支持锁定仍须直接观察。
+
+**注意菜单版本。** [尼康说明](https://onlinemanual.nikonimglib.com/zr/en/80-01.html)注明指南正文基于 C 1.10。[旧版 g16](https://onlinemanual.nikonimglib.com/zr/en/09-05-91.html)为斑马纹。[C 2.00 更新说明](https://downloadcenter.nikonimglib.com/en/download/fw/611.html)明确部分项已重新编号，新增 [g12 简易曝光补偿](https://onlinemanual.nikonimglib.com/zr/en/80-09.html)。[C 2.00 的 g16](https://onlinemanual.nikonimglib.com/zr/en/80-05.html)为 3D LUT 设置。切勿按旧编号或假定所有条目顺延一位来操作。应按屏幕实际名称与版本逐项核实。[b4 简易 ISO](https://onlinemanual.nikonimglib.com/zr/en/80-07.html)针对照片模式，不提供视频基础档锁定。
+
 ## 控制和录像的衔接
 
 1. 适配层从一个一致的模式状态获取编码、格式、代次、序号、当前档、两档范围、锁状态和能力标志。换机、重启或更改模式、编码、色调、格式时更换代次。读数序号在同一控制器生命期中递增。禁止为缓存数据补发新号。

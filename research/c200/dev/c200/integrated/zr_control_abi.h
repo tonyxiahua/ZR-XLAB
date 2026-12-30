@@ -17,6 +17,8 @@
 #define zr_movie_merge_q16 zr_v3_movie_merge_q16
 #define zr_movie_model10_frame zr_v3_movie_model10_frame
 #define zr_movie_model10_tile zr_v3_movie_model10_tile
+#define zr_movie_pair10_frame zr_v3_movie_pair10_frame
+#define zr_movie_pair10_row zr_v3_movie_pair10_row
 #define zr_movie_ready zr_v3_movie_ready
 #define zr_movie_released zr_v3_movie_released
 #define zr_movie_rows zr_v3_movie_rows

@@ -37,7 +37,7 @@
 | P0 全部原厂语言 | [32 套独立草译](../dev/c200/integrated/zr_words.inc)，每套 13 条操作文案和 [8 条录像文案](../dev/c200/integrated/zr_video_words.inc)。[按原厂列表读取、切换与再次确认](zr-language-review.md)，缺少草译时可明确选择并切回。 | [原厂语言](https://onlinemanual.nikonimglib.com/zr/en/09-06-04.html)取决于销售地区。需核对可选全集、切换、字体、排版和重启保持。未修改地区或启用任何原生语言。 |
 | H.265 10 位主片 | [色彩模块](../dev/c200/color/zr_log.cpp)与[逐帧控制](../dev/c200/integrated/zr_control.cpp)相连。接收[实测有效区的 Bayer Q16](zr-bayer-main10.md)或已校准的场景线性 RWG Q20，每次按两行或两行内的连续块输出 S-Log3 / S-Gamut3.Cine 的 10 位 4:2:0 数据。支持平面输出或[模型的 10 位打包格式](zr-menu-main10.md)。原厂模式不作色彩转换。 | [原厂 C 2.00](https://onlinemanual.nikonimglib.com/zr/zh-cn-prc/80-04.html)增加的是 Log3G10。仍缺真实 ISP 输入、主片编码、MOV 封装、卡内原片、标记和回放。仿真输入与相机输入的色域不同。 |
 | 3:2 Open Gate | [画幅比较](../dev/c200/capture/zr_frame.cpp)要求实读区和主片尺寸均匹配申报的全高有效区，拒绝缺行、奇数边长或尺寸漂移。 | 证明传感器实际送出全高。固定焦距与机位对照，左右视场不变且上下出现新景物。即使尺寸相同也无法仅凭宽高识别填充或拉伸。 |
-| 双基础 ISO 和同曝光双增益 | [切档与锁定](zr-base-iso.md)需要逐步回读。选择锁定录像时逐帧检查。[融合](zr-dual-gain.md)可选整数或 Q16 小数输出。双增益按同一帧、曝光、积分事件、位置、Bayer 相位和标定检查，可在 Q16 融合后接入独立库的去马赛克和标定步骤。 | [R3D RAW 的 800 / 6400](https://onlinemanual.nikonimglib.com/zr/en/09-04-08.html)不能替代 H.265 档位证据。两路同次读出、逐模式标定和动态范围收益未证实。 |
+| 双基础 ISO 和同曝光双增益 | [切档与锁定](zr-base-iso.md)需要逐步回读。[同次曝光逐行处理](zr-paired-rows.md)把两路融合接到 S-Log3 平面。选择锁定录像时逐帧检查。[融合](zr-dual-gain.md)可选整数或 Q16 小数输出。双增益按同一帧、曝光、积分事件、位置、Bayer 相位和标定检查，可在 Q16 融合后接入独立库的去马赛克和标定步骤。 | [R3D RAW 的 800 / 6400](https://onlinemanual.nikonimglib.com/zr/en/09-04-08.html)不能替代 H.265 档位证据。两路同次读出、逐模式标定和动态范围收益未证实。 |
 | 其他 Z8 拍摄工具 | 反挤压取景、三种照片裁切、保留 RAW 区域、[预拍缓存](../dev/c200/capture/zr_preroll.cpp)与缓冲释放逻辑。 | [ZR 高速连拍](https://onlinemanual.nikonimglib.com/zr/en/18-04.html)原厂为 JPEG。未实测 RAW 采集、NEF 写卡、[Z8 功能表](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf/docs/feature-groups.md)中的画质和码率档位、像素位移合成或 SDR HEIF。后四类未移植。 |
 
 ## 集成约定
@@ -80,7 +80,7 @@ llvm-readelf -h build/zr-integrated/combined.o
 llvm-nm --undefined-only build/zr-integrated/combined.o
 ```
 
-LLVM Clang 23.1.8 和 Apple Clang 21 均通过 C11 接口检查与 C++17 交叉编译。八个目标文件包含 57 个公开接口，合并后的 ELF 类型为 REL，无未解析符号。源码中有 168 处编译期断言，含四种 Bayer 相位、有效区边缘、暗部精度、分享回执、释放、语言切换、锁定回读、分块边界、乱序、读出未完成和帧率运算溢出。Clang 静态分析和所选 clang-tidy 规则未报告问题。两套编译器的只读色彩表完全相同。两套工具链分别与 `0d953a3` 对比，除 `zr_control.o` 外的七个目标文件逐字节一致。接口保留版本 3，两个新增的 Bayer 函数需要当前库。没有运行这些目标文件。
+LLVM Clang 23.1.8 和 Apple Clang 21 均通过 C11 接口检查与 C++17 交叉编译。八个目标文件包含 59 个公开接口，合并后的 ELF 类型为 REL，无未解析符号。源码中有 181 处编译期断言，含四种 Bayer 相位、有效区边缘、暗部精度、分享回执、释放、语言切换、锁定回读、分块边界、乱序、读出未完成和帧率运算溢出。Clang 静态分析和所选 clang-tidy 规则未报告问题。两套编译器的只读色彩表完全相同。两套工具链分别与 `a9f9e2f` 对比，除 `zr_control.o` 外的七个目标文件逐字节一致。接口保留版本 3，新增的两个逐行双增益函数需要当前库。没有运行这些目标文件。
 
 ## 真机验证顺序
 

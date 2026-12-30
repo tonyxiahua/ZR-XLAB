@@ -6,6 +6,9 @@
 #ifdef zr_movie_bayer10_frame
 #include <zr_bayer.h>
 #endif
+#ifdef zr_movie_pair10_frame
+#include <zr_pair10.h>
+#endif
 #if ZR_CONTROL_API_VERSION != 2 && ZR_CONTROL_API_VERSION != 3
 #error "Review the public layout and symbol list"
 #endif
@@ -30,6 +33,10 @@ const zr_link_ref zr_controller_refs[] = {
 #endif
     (zr_link_ref)zr_movie_model10_frame,
     (zr_link_ref)zr_movie_model10_tile,
+#ifdef zr_movie_pair10_frame
+    (zr_link_ref)zr_movie_pair10_frame,
+    (zr_link_ref)zr_movie_pair10_row,
+#endif
     (zr_link_ref)zr_movie_ready,
     (zr_link_ref)zr_movie_released,
     (zr_link_ref)zr_movie_rows,

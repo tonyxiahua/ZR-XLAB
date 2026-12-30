@@ -47,8 +47,8 @@ struct observations {
     }
     constexpr bool apply(const zr_iso_reading &before, zr_iso_operation op, uint32_t target) {
         ++applies;
-        return target == 6400 && applies == reads && applies != fail_at &&
-               ((op == ZR_ISO_SET_BASE && before.observed_base == 800) ||
+        return (target == 800 || target == 6400) && applies == reads && applies != fail_at &&
+               ((op == ZR_ISO_SET_BASE && before.observed_base != target) ||
                 (op == ZR_ISO_HOLD && before.observed_base == target && before.lock == ZR_ISO_FREE) ||
                 (op == ZR_ISO_RELEASE && before.lock == ZR_ISO_HELD));
     }
@@ -131,6 +131,45 @@ constexpr bool select_only() {
     return r.outcome == ZR_ISO_SELECTED && r.attempted == 1 && r.confirmed == 1 &&
            a.applies == 1 && !locked(ZR_BASE_HIGH, a.samples[1], ZR_ISO_STANDBY);
 }
+// Both R3D base settings appear at these working ISO values in Nikon's
+// published zebra reference. This is a useful discriminating sequence,
+// not a list of allowed values, a device response or an HEVC preset.
+constexpr bool overlapping_samples() {
+    constexpr uint32_t values[] = {1600, 1800, 2000, 2200, 2500, 2800, 3200};
+    for (auto ei : values) {
+        for (unsigned direction = 0; direction < 2; ++direction) {
+            auto a = direction ? high_sample : low_sample;
+            auto b = direction ? low_sample : high_sample;
+            const auto target = direction ? ZR_BASE_LOW : ZR_BASE_HIGH;
+            const auto other = direction ? ZR_BASE_HIGH : ZR_BASE_LOW;
+            a.serial = 1;
+            b.serial = 2;
+            a.working_iso = b.working_iso = ei;
+            auto held = b;
+            held.serial = 3;
+            held.lock = ZR_ISO_HELD;
+            observations trial{{a, b, held}};
+            zr_control c{};
+            const auto r = change_base(c, {raw_mode, ZR_ISO_SELECT_LOCK, target}, trial);
+            if (r.outcome != ZR_ISO_LOCKED || r.confirmed != (ZR_ISO_SET_BASE | ZR_ISO_HOLD) ||
+                trial.reads != 3 || trial.applies != 2 || !locked(target, held, ZR_ISO_STANDBY) ||
+                locked(other, held, ZR_ISO_STANDBY)) return false;
+            held.phase = ZR_ISO_ROLLING;
+            if (!locked(target, held, ZR_ISO_ROLLING)) return false;
+            held.origin = ZR_ISO_VALUE_OR_MARK;
+            if (direct(held) || locked(target, held, ZR_ISO_ROLLING)) return false;
+            // Keep the same EI, acknowledge no real switch and never try a hold.
+            b.observed_base = a.observed_base;
+            observations ignored{{a, b}};
+            zr_control another{};
+            const auto failed = change_base(another, {raw_mode, ZR_ISO_SELECT_LOCK, target}, ignored);
+            if (failed.outcome != ZR_ISO_UNCONFIRMED || failed.attempted != ZR_ISO_SET_BASE ||
+                failed.confirmed || ignored.reads != 2 || ignored.applies != 1) return false;
+        }
+    }
+    return true;
+}
+static_assert(overlapping_samples());
 static_assert(exposure_limits());
 static_assert(origin_cases());
 static_assert(switch_cases());

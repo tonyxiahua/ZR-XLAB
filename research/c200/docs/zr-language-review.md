@@ -30,6 +30,8 @@
 | [拍摄和菜单接口](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/api-reference.md#L15-L21) | 7 个编解码类别和[最多 64 个模式](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/include/fenestra_video_configuration.h#L13)是通用接口容量。32 个控件选项、128 字节文本空间也无法给出机身语言总数。 |
 | [可安装性](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/validation.md#L31-L34) | 产物标注 `flashable = false`。[实机验证](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/validation.md#L80)仍为 `physical_qualified: false`。 |
 
+后续 [`560cc5b`](https://github.com/WonderLantern/Fenestra/compare/8317805cdf4547b197c20a0be3e7b9275f984319...560cc5bb86fde3d26621f9e254af46b09037b1a2) 改动测试超时、进程清理和清单，共 3 个路径。[ZR 目标](https://github.com/WonderLantern/Fenestra/blob/560cc5bb86fde3d26621f9e254af46b09037b1a2/targets/zr-c200.json)仍为同一对象。12 月 30 日 01:20 UTC 核对，[分支](https://github.com/WonderLantern/Fenestra/actions/runs/52650011357)和[合并请求](https://github.com/WonderLantern/Fenestra/actions/runs/52650021538)两次运行的 Windows 和 Linux 作业均通过。两者均无归档。公开引用中 [zr-gui](https://github.com/kaconAh/zr-gui/tree/5d6c120dba52b3dd1d20010b188c6033467cc36e)、[zr-airdrop](https://github.com/kaconAh/zr-airdrop/tree/59548f2c22db7ca12cb0c7918e92a7ac5ad0c055) 和 [Z8 项目](https://github.com/XinmiaoZhao/NikonFirmwarePatch/tree/b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf)主分支未变。原 admbe/zr-qemu 在此轮匿名查询中返回 404，不能据此断言仓库已删除。
+
 上面的模拟结果来自作者文档。本地没有从本次公开资料中取得获授权的独立 MAIN 或同源机身文件，无法复跑原生菜单。
 
 ## 全部原厂语言如何计数

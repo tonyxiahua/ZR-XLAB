@@ -105,6 +105,11 @@ constexpr unsigned mirror(unsigned pos, unsigned size) {
     if (!pos) return 1U;
     return pos > size ? size - 2U : pos - 1U;
 }
+constexpr int32_t scaled(const zr_bayer10_writer &w, unsigned i, uint32_t sample) {
+    // sample <= 64 * unity ensures the product fits below 2^59.
+    const auto product = uint64_t{sample} * w.scale[i];
+    return static_cast<int32_t>((product + (uint64_t{1} << 31U)) >> 32U);
+}
 constexpr bool normalize(zr_bayer10_writer &w, const zr_bayer_block &b) {
     const auto &p = w.profile;
     if (!fits(p) || b.width > ZR_BAYER_TILE_WIDTH || b.count > 4 ||
@@ -121,9 +126,7 @@ constexpr bool normalize(zr_bayer10_writer &w, const zr_bayer_block &b) {
             if (i >= 4 || !plane.data || x / 2U >= plane.count) return false;
             const uint32_t sample = plane.data[x / 2U];
             if (sample > p.ceiling_q16[i]) return false;
-            // sample <= 64 * unity ensures the product fits below 2^59.
-            const auto product = uint64_t{sample} * w.scale[i];
-            w.window[r][j] = static_cast<int32_t>((product + (uint64_t{1} << 31U)) >> 32U);
+            w.window[r][j] = scaled(w, i, sample);
         }
     }
     return true;
@@ -158,14 +161,17 @@ constexpr int32_t dot(const int32_t (&m)[3], zr_linear_rgb v) {
     const int64_t n = int64_t{v.r} * m[0] + int64_t{v.g} * m[1] + int64_t{v.b} * m[2];
     return static_cast<int32_t>((n + (n < 0 ? -ZR_LINEAR_ONE / 2 : ZR_LINEAR_ONE / 2)) / ZR_LINEAR_ONE);
 }
-constexpr bool develop(zr_bayer10_writer &w, const zr_bayer_block &b) {
-    if (!normalize(w, b)) return false;
+constexpr void render(zr_bayer10_writer &w, unsigned width) {
     const auto &m = w.profile.to_rwg_q20;
     for (unsigned r = 0; r < 2; ++r)
-        for (unsigned x = 0; x < b.width; ++x) {
+        for (unsigned x = 0; x < width; ++x) {
             const auto v = interpolate(w, r, x);
-            w.rgb[r * b.width + x] = {dot(m[0], v), dot(m[1], v), dot(m[2], v)};
+            w.rgb[r * width + x] = {dot(m[0], v), dot(m[1], v), dot(m[2], v)};
         }
+}
+constexpr bool develop(zr_bayer10_writer &w, const zr_bayer_block &b) {
+    if (!normalize(w, b)) return false;
+    render(w, b.width);
     return true;
 }
 

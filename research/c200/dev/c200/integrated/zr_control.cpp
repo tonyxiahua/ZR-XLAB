@@ -1,8 +1,9 @@
 #include "zr_control.h"
-#include "zr_bayer.h"
+#include "zr_pair10.h"
 
 namespace {
 #include "zr_control_storage.inc"
+constexpr uint8_t paired_input = 3;
 constexpr bool current(const zr_control *c, uint64_t id, uint64_t frame) {
     return owns(c, ZR_RECORDING, id) && c->progress.open && frame && c->frame == frame;
 }
@@ -139,7 +140,8 @@ constexpr bool review(zr_control &c, int enter) {
 }
 constexpr bool admit_plane(const zr_control *c, uint64_t id, const zr_readout &lo,
                            zr_gain_output expected) {
-    return current(c, id, lo.frame) && c->request.dual_readout == 1 &&
+    return current(c, id, lo.frame) && c->progress.model10 != paired_input &&
+           c->request.dual_readout == 1 &&
            c->request.gain_output == expected &&
            in_order(c->progress, c->initial.sampled, lo);
 }
@@ -168,7 +170,10 @@ int merge_next(zr_control *c, uint64_t id, const zr_gain_calibration *cal, const
 #include "zr_stream.inc"
 #include "zr_model10.inc"
 #include "zr_bayer.inc"
+#include "zr_gain_math.inc"
+#include "zr_pair10.inc"
 #include "zr_bayer_contract.inc"
+#include "zr_pair10_contract.inc"
 #include "zr_model10_contract.inc"
 #include "zr_contract.inc"
 } // namespace
@@ -284,6 +289,20 @@ extern "C" int zr_movie_bayer10_tile(zr_bayer10_writer *w, uint64_t id, uint64_t
     return w && b && bayer::order(*w, id, frame, *b) && bayer::buffers(*w, *b) &&
            bayer::develop(*w, *b) &&
            write_model10_pixels(w->packed, bayer::tile(*w, *b), zr_log_encode_quad);
+}
+extern "C" int zr_movie_pair10_frame(zr_control *c, zr_bayer_key k, const zr_observed *o,
+                                      zr_model10_surface dst, const zr_pair10_profile *p,
+                                      int32_t *scratch, uint32_t words, zr_pair10_writer *w) {
+    if (!c || !o || !p || !w || !pair10::profile_ok(*c, k, *p, words) ||
+        !disjoint<7>({region(c, 1), region(o, 1), region(p, 1), region(w, 1),
+                      region(scratch, words), region(dst.y, dst.y_bytes), region(dst.uv, dst.uv_bytes)}) ||
+        !zr_movie_model10_frame(c, k.generation, k.frame, o, dst, &w->sensor.packed)) return 0;
+    pair10::bind(*w, *p, k, scratch, words);
+    return 1;
+}
+extern "C" int zr_movie_pair10_row(zr_pair10_writer *w, const zr_pair10_line *line) {
+    return w && line && pair10::accepts(*w, *line) && pair10::buffers(*w, *line) &&
+           pair10::consume(*w, *line, zr_log_encode_quad);
 }
 extern "C" int zr_movie_ready(const zr_control *c, uint64_t id, uint64_t frame) {
     return ready(c, id, frame);
