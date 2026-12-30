@@ -4,6 +4,8 @@
 
 **目前能验证到打包后的 10 位像素。** 独立库接收已扣黑的单路数据或同次曝光融合后的 Q16 数据，按指定有效区去马赛克、白平衡并转到线性 RWG。现有色彩模块再生成 S-Gamut3.Cine 和 S-Log3，写入 [zr-gui 模型使用的一种 4:2:0 布局](zr-menu-main10.md)。两套编译器在常量求值时都能从打包字读回预期值。没有执行客体、接入尼康 ISP、产生 H.265 码流或写卡。没有可刷文件。
 
+本页的直接输入按等大尺寸处理。需要输出较小的主片时，可在标定后的线性空间[按面积缩小](zr-scaled-main10.md)。
+
 ## 实际照片能证明哪些尺寸
 
 用 [RawDB 的 Nikon ZR 公开样本目录](https://rawdb.dnglab.org/api/sets/Nikon/ZR) 中 `raw_modes` 的四份 CC0 照片，逐一核对文件长度和目录发布的 SHA-256。感谢 RawDB 及样片贡献者。[RawSpeed 的 ZR 支持记录](https://github.com/darktable-org/rawspeed/pull/970)也指向这组样片。四份文件的 Software 字段都为 `Ver.01.11`，不代表 C 2.00 的录像模式。

@@ -2,17 +2,20 @@
 // active rows survive the call. No caller-supplied "merged" pixels enter
 // this path. Descriptor checks deliberately precede all writes.
 namespace pair10 {
-constexpr bool profile_ok(const zr_control &c, zr_bayer_key k, const zr_pair10_profile &p,
-                          uint32_t words) {
-    if (c.request.dual_readout != 1 || !bayer::can_start(c, p.colour, k) ||
-        (c.progress.integration && c.progress.first_site != p.colour.first) ||
-        words < 4U * p.colour.raster.w) return false;
+constexpr bool taps_valid(const zr_pair10_profile &p) {
     for (unsigned i = 0; i < 4; ++i) {
         const auto &g = p.gain[i];
         if (unsigned(g.site) != i + 1U || !calibrated(g) ||
             (unsigned(g.clip_low - g.black_low) << 16U) > p.colour.ceiling_q16[i]) return false;
     }
     return true;
+}
+constexpr bool profile_ok(const zr_control &c, zr_bayer_key k, const zr_pair10_profile &p,
+                          uint32_t words) {
+    if (c.request.dual_readout != 1 || !bayer::can_start(c, p.colour, k) ||
+        (c.progress.integration && c.progress.first_site != p.colour.first) ||
+        words < 4U * p.colour.raster.w) return false;
+    return taps_valid(p);
 }
 
 constexpr void bind(zr_pair10_writer &w, const zr_pair10_profile &p, zr_bayer_key k,
@@ -28,6 +31,23 @@ constexpr void bind(zr_pair10_writer &w, const zr_pair10_profile &p, zr_bayer_ke
 // With r input rows already consumed, all complete pairs with a real
 // lower neighbour have been emitted. The final pair is handled separately.
 constexpr unsigned emitted(unsigned r) { return r ? (r - 1U) & ~1U : 0U; }
+constexpr bool row_ok(const zr_pair10_writer &w, const zr_pair10_line &line, zr_frame_progress next) {
+    const auto &s = w.sensor;
+    const auto &k = s.key;
+    const auto size = s.profile.raster;
+    const unsigned row = next.merged_planes / 2U;
+    for (unsigned i = 0; i < 2; ++i) {
+        const auto &lo = line.low[i];
+        const auto &hi = line.high[i];
+        const auto site = bayer::phase(s.profile.first, row, i);
+        if (!in_order(next, size, lo) || lo.frame != k.frame ||
+            lo.integration != k.integration || lo.exposure_ns != k.exposure_ns ||
+            unsigned(lo.site) != site + 1U || !paired(lo, hi, w.gain[site].site) ||
+            !lo.pixels || !hi.pixels) return false;
+        accept_plane(next, lo);
+    }
+    return true;
+}
 constexpr bool accepts(const zr_pair10_writer &w, const zr_pair10_line &line) {
     const auto &s = w.sensor;
     const auto &pack = s.packed;
@@ -42,17 +62,7 @@ constexpr bool accepts(const zr_pair10_writer &w, const zr_pair10_line &line) {
     if (row >= size.h || (next.merged_planes & 1U) || w.words < 4U * size.w ||
         next.colour_column || next.colour_rows != emitted(row) ||
         pack.next != (next.colour_rows / 2U) * size.w) return false;
-    for (unsigned i = 0; i < 2; ++i) {
-        const auto &lo = line.low[i];
-        const auto &hi = line.high[i];
-        const auto site = bayer::phase(s.profile.first, row, i);
-        if (!in_order(next, size, lo) || lo.frame != k.frame ||
-            lo.integration != k.integration || lo.exposure_ns != k.exposure_ns ||
-            unsigned(lo.site) != site + 1U || !paired(lo, hi, w.gain[site].site) ||
-            !lo.pixels || !hi.pixels) return false;
-        accept_plane(next, lo);
-    }
-    return true;
+    return row_ok(w, line, next);
 }
 
 bool buffers(const zr_pair10_writer &w, const zr_pair10_line &line) {
@@ -87,7 +97,7 @@ constexpr void ingest(zr_pair10_writer &w, const zr_pair10_line &line) {
     }
 }
 
-constexpr void window(zr_pair10_writer &w, const zr_linear_tile &tile) {
+constexpr void window(zr_pair10_writer &w, position tile) {
     const unsigned x = tile.column, y = tile.row, width = tile.width;
     const auto size = w.sensor.profile.raster;
     for (unsigned r = 0; r < 4; ++r) {
@@ -120,7 +130,7 @@ constexpr bool consume(zr_pair10_writer &w, const zr_pair10_line &line, Encoder 
             flush(c);
             return false;
         }
-        window(w, tile);
+        window(w, {tile.row, tile.column, tile.width});
         if (!write_model10_pixels(s.packed, tile, encode_block)) return false;
     }
     return true;

@@ -13,22 +13,22 @@
   "compilers": [
     {
       "tool": "Homebrew Clang 23.1.8",
-      "bytes": 88412,
-      "archive_sha256": "c4238232aa92582f4c413c19b9bd71db71fc9ae331613377a372eb16a2069e6f"
+      "bytes": 95990,
+      "archive_sha256": "d33e9ce1567b26f2c01e52fd5a3c6cd5688c54a96bab8d480ea30c3efefb75f9"
     },
     {
       "tool": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
-      "bytes": 88596,
-      "archive_sha256": "4f220f53c05f3dd25b11dcad1c70312b33c139244f40db3aa402672a140172f1"
+      "bytes": 96278,
+      "archive_sha256": "31fbd6ce483fdf7fa15f3450365016acae9f6cc6c30de6dd5b2bc1fb469f534b"
     }
   ],
   "observations": {
     "objects": 8,
-    "global_exports": 59,
+    "global_exports": 62,
     "undefined_symbols_after_relocatable_link": 0,
     "header_dialect": "C11",
     "source_dialect": "C++17",
-    "compile_time_assertions": 181,
+    "compile_time_assertions": 209,
     "analyzer_diagnostics": 0,
     "clang_tidy_check_groups": [
       "clang-analyzer-*",
@@ -79,7 +79,7 @@
     "locale_sources": "Guide language tags, with zh-cn-prc and zh-cn sharing one simplified Chinese row. No inference of availability on any body.",
     "llvm_aarch64": {
       "sizeof_zr_control": 2232,
-      "maximum_single_function_stack_bytes": 448,
+      "maximum_single_function_stack_bytes": 400,
       "stack_scope": "Clang -O2 -fstack-usage for eight library objects, excluding callees and external code.",
       "sizeof_zr_model10_writer": 72,
       "sizeof_zr_iso_reading": 56,
@@ -100,7 +100,10 @@
       "sizeof_zr_bayer10_writer": 2848,
       "sizeof_zr_pair10_profile": 192,
       "sizeof_zr_pair10_line": 264,
-      "sizeof_zr_pair10_writer": 2960
+      "sizeof_zr_pair10_writer": 2960,
+      "sizeof_zr_scale10_column": 40,
+      "sizeof_zr_scale10_memory": 32,
+      "sizeof_zr_scale10_writer": 4520
     },
     "example_cost": {
       "assumptions": "Planar interface only. Equal 6048x4032 rasters, two 16-bit readouts, 16-bit merged output, scene-linear RGB in three 32-bit channels and planar 4:2:0 in 16-bit words. No alignment padding or encoder overhead.",
@@ -123,7 +126,7 @@
       "3:2 Open Gate"
     ],
     "unchanged_objects_per_compiler": {
-      "baseline": "a9f9e2fd787e5b2e874f1e72dc6beb577e6c6937",
+      "baseline": "4f62cb128eac08dcc27e736923cb26e7b5e2bc4c",
       "objects": [
         "zr_frame.o",
         "zr_gain.o",
@@ -652,36 +655,49 @@
         "headers_2_archive_checked": 24,
         "headers_2_archive_bayer": 24,
         "headers_2_archive_paired": 24,
+        "headers_2_archive_scaled": 24,
         "headers_3_archive_2": 25,
         "headers_3_archive_3": 0,
         "headers_3_archive_plus": 0,
         "headers_3_archive_checked": 0,
         "headers_3_archive_bayer": 0,
         "headers_3_archive_paired": 0,
+        "headers_3_archive_scaled": 0,
         "headers_plus_archive_2": 26,
         "headers_plus_archive_3": 1,
         "headers_plus_archive_plus": 0,
         "headers_plus_archive_checked": 0,
         "headers_plus_archive_bayer": 0,
         "headers_plus_archive_paired": 0,
+        "headers_plus_archive_scaled": 0,
         "headers_checked_archive_2": 29,
         "headers_checked_archive_3": 4,
         "headers_checked_archive_plus": 3,
         "headers_checked_archive_checked": 0,
         "headers_checked_archive_bayer": 0,
         "headers_checked_archive_paired": 0,
+        "headers_checked_archive_scaled": 0,
         "headers_bayer_archive_2": 31,
         "headers_bayer_archive_3": 6,
         "headers_bayer_archive_plus": 5,
         "headers_bayer_archive_checked": 2,
         "headers_bayer_archive_bayer": 0,
         "headers_bayer_archive_paired": 0,
+        "headers_bayer_archive_scaled": 0,
         "headers_paired_archive_2": 33,
         "headers_paired_archive_3": 8,
         "headers_paired_archive_plus": 7,
         "headers_paired_archive_checked": 4,
         "headers_paired_archive_bayer": 2,
-        "headers_paired_archive_paired": 0
+        "headers_paired_archive_paired": 0,
+        "headers_paired_archive_scaled": 0,
+        "headers_scaled_archive_2": 36,
+        "headers_scaled_archive_3": 11,
+        "headers_scaled_archive_plus": 10,
+        "headers_scaled_archive_checked": 7,
+        "headers_scaled_archive_bayer": 5,
+        "headers_scaled_archive_paired": 3,
+        "headers_scaled_archive_scaled": 0
       },
       "probe_labels": {
         "2": "ced5dd6a8581a9c16276fb9d6354a30d21921f5a",
@@ -689,7 +705,8 @@
         "plus": "e7c6dea882bb95578de858ee8093b4254b754347",
         "checked": "0d953a36b4d60c0196ae518eca95af7d51b37cd3",
         "bayer": "a9f9e2fd787e5b2e874f1e72dc6beb577e6c6937",
-        "paired": "Current ABI 3 with two direct paired input entries"
+        "paired": "4f62cb128eac08dcc27e736923cb26e7b5e2bc4c",
+        "scaled": "Current ABI 3 with three area reduction entries"
       },
       "record_layout_matches_previous_3": true
     },
@@ -1261,10 +1278,10 @@
       },
       "build": {
         "maximum_function_stack_bytes": {
-          "llvm": 448,
-          "apple": 448
+          "llvm": 400,
+          "apple": 432
         },
-        "bayer_frame_stack_bytes": 240,
+        "bayer_frame_stack_bytes": 256,
         "includes_callees": false
       },
       "negative_checks": {
@@ -1590,12 +1607,12 @@
       "scope": "Freestanding code and constant expressions only. Simultaneous taps, CFA registration, separate base observations and a calibrated profile are requirements. No native call site or sensor validation.",
       "build": {
         "frame_stack_bytes": {
-          "llvm": 368,
-          "apple": 336
+          "llvm": 352,
+          "apple": 320
         },
         "row_stack_bytes": {
-          "llvm": 448,
-          "apple": 448
+          "llvm": 368,
+          "apple": 352
         },
         "includes_callees": false
       },
@@ -1768,7 +1785,7 @@
             "id": "no-row-size",
             "file": "zr_pair10.inc",
             "original": "!in_order(next, size, lo)",
-            "replacement": "lo.row != row",
+            "replacement": "lo.row != row || row >= size.h",
             "translation_unit": "zr_control.cpp"
           },
           {
@@ -1899,6 +1916,767 @@
           }
         ]
       }
+    },
+    "scaled_rows": {
+      "entry_points": [
+        "zr_movie_scale10_frame",
+        "zr_movie_scale10_single",
+        "zr_movie_scale10_pair"
+      ],
+      "scope": "Compile-time validation. Measured crop and matching calibration required. No sensor, camera ISP, HEVC bitstream or live timing observed.",
+      "build": {
+        "frame_stack_bytes": {
+          "llvm": 400,
+          "apple": 368
+        },
+        "single_stack_bytes": {
+          "llvm": 352,
+          "apple": 352
+        },
+        "pair_stack_bytes": {
+          "llvm": 368,
+          "apple": 368
+        },
+        "filter_stack_bytes": {
+          "llvm": 384,
+          "apple": 368
+        },
+        "includes_callees": false
+      },
+      "reference": "Full-frame linear data, unreduced area intersections and independent signed rounding. Fusion, demosaic, calibration and encoding primitives are shared. Read back every active packed Y, Cb and Cr sample.",
+      "geometry_checks_only_src_dst": [
+        [
+          6048,
+          3402,
+          5376,
+          3024
+        ],
+        [
+          6048,
+          3402,
+          3840,
+          2160
+        ],
+        [
+          6048,
+          3402,
+          1920,
+          1080
+        ],
+        [
+          5376,
+          3024,
+          3840,
+          2160
+        ],
+        [
+          5376,
+          3024,
+          1920,
+          1080
+        ],
+        [
+          4032,
+          2268,
+          3840,
+          2160
+        ],
+        [
+          3840,
+          2160,
+          1920,
+          1080
+        ],
+        [
+          6048,
+          4032,
+          4032,
+          2688
+        ]
+      ],
+      "cases_src_dst_dual_phase": [
+        [
+          4,
+          4,
+          2,
+          2,
+          false,
+          0
+        ],
+        [
+          6,
+          6,
+          4,
+          4,
+          true,
+          1
+        ],
+        [
+          12,
+          8,
+          6,
+          4,
+          true,
+          2
+        ],
+        [
+          18,
+          18,
+          16,
+          16,
+          false,
+          3
+        ],
+        [
+          18,
+          18,
+          16,
+          16,
+          true,
+          0
+        ],
+        [
+          98,
+          14,
+          70,
+          10,
+          false,
+          1
+        ],
+        [
+          98,
+          14,
+          70,
+          10,
+          true,
+          2
+        ],
+        [
+          132,
+          8,
+          66,
+          4,
+          true,
+          3
+        ],
+        [
+          126,
+          126,
+          80,
+          80,
+          false,
+          0
+        ],
+        [
+          126,
+          126,
+          80,
+          80,
+          true,
+          3
+        ],
+        [
+          126,
+          126,
+          40,
+          40,
+          true,
+          1
+        ],
+        [
+          42,
+          42,
+          40,
+          40,
+          false,
+          2
+        ],
+        [
+          56,
+          28,
+          20,
+          10,
+          true,
+          2
+        ],
+        [
+          64,
+          36,
+          32,
+          18,
+          false,
+          3
+        ]
+      ],
+      "phase_order": [
+        "R",
+        "Gr",
+        "Gb",
+        "B"
+      ],
+      "comparison": {
+        "input_pixels": 57860,
+        "output_pixels": 18996,
+        "paired_output_pixels": 9460,
+        "linear_components": 56988,
+        "packed_active_samples": 28494,
+        "linear_differences": 0,
+        "packed_readback_differences": 0
+      },
+      "hardware_budget_example": {
+        "input_width": 6048,
+        "output_width": 3840,
+        "ring_bytes": 96768,
+        "column_bytes": 153600,
+        "writer_bytes": 4520,
+        "excludes_stack_input_output_control": true
+      },
+      "published_modes": {
+        "rate_source": "https://onlinemanual.nikonimglib.com/zr/en/19-02.html",
+        "crop_source": "https://onlinemanual.nikonimglib.com/zr/en/19-11.html",
+        "note": "Nikon guide entries only. Nominal average bitrate. Neither source dimensions nor selectable S-Log3 modes may be inferred.",
+        "columns": [
+          "width",
+          "height",
+          "fps_label",
+          "hevc_10bit_Mbps",
+          "hevc_8bit_Mbps",
+          "electronic_vr_fixed_off"
+        ],
+        "rows": [
+          [
+            5376,
+            3024,
+            59.94,
+            400,
+            370,
+            true
+          ],
+          [
+            5376,
+            3024,
+            50,
+            400,
+            370,
+            true
+          ],
+          [
+            5376,
+            3024,
+            29.97,
+            340,
+            300,
+            true
+          ],
+          [
+            5376,
+            3024,
+            25,
+            340,
+            300,
+            true
+          ],
+          [
+            5376,
+            3024,
+            23.976,
+            340,
+            300,
+            true
+          ],
+          [
+            3840,
+            2160,
+            119.88,
+            400,
+            370,
+            true
+          ],
+          [
+            3840,
+            2160,
+            100,
+            400,
+            370,
+            true
+          ],
+          [
+            3840,
+            2160,
+            59.94,
+            340,
+            300,
+            false
+          ],
+          [
+            3840,
+            2160,
+            50,
+            340,
+            300,
+            false
+          ],
+          [
+            3840,
+            2160,
+            29.97,
+            190,
+            150,
+            false
+          ],
+          [
+            3840,
+            2160,
+            25,
+            190,
+            150,
+            false
+          ],
+          [
+            3840,
+            2160,
+            23.976,
+            190,
+            150,
+            false
+          ],
+          [
+            1920,
+            1080,
+            239.76,
+            340,
+            300,
+            true
+          ],
+          [
+            1920,
+            1080,
+            200,
+            340,
+            300,
+            true
+          ],
+          [
+            1920,
+            1080,
+            119.88,
+            190,
+            150,
+            true
+          ],
+          [
+            1920,
+            1080,
+            100,
+            190,
+            150,
+            true
+          ],
+          [
+            1920,
+            1080,
+            59.94,
+            100,
+            80,
+            false
+          ],
+          [
+            1920,
+            1080,
+            50,
+            100,
+            80,
+            false
+          ],
+          [
+            1920,
+            1080,
+            29.97,
+            50,
+            40,
+            false
+          ],
+          [
+            1920,
+            1080,
+            25,
+            50,
+            40,
+            false
+          ],
+          [
+            1920,
+            1080,
+            23.976,
+            50,
+            40,
+            false
+          ]
+        ]
+      },
+      "negative_checks": {
+        "method": "One substitution per temporary copy. Each must cause a failing static assertion with both compilers. The colour substitutions include the eight default area checks. Six extended cases are reserved for clean builds. The full-height guard is also enforced by compatible() and removing its redundant local copy is not counted.",
+        "count_per_compiler": 51,
+        "changes": [
+          {
+            "id": "scale_ratio_exact",
+            "file": "zr_scale10.inc",
+            "original": "unsigned{src.w} * dst.h == unsigned{src.h} * dst.w",
+            "replacement": "true",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_ratio_strict",
+            "file": "zr_scale10.inc",
+            "original": "dst.w < src.w && dst.h < src.h",
+            "replacement": "dst.w <= src.w && dst.h <= src.h",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_ratio_even_dst",
+            "file": "zr_scale10.inc",
+            "original": "even(dst) && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_source_version",
+            "file": "zr_scale10.inc",
+            "original": "bayer::source_ok(c, src, k)",
+            "replacement": "true",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_open_reduction",
+            "file": "zr_scale10.inc",
+            "original": "reduction(src.raster, c.initial.master)",
+            "replacement": "true",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_matrix_valid",
+            "file": "zr_scale10.inc",
+            "original": "bayer::ranges_ok(src)",
+            "replacement": "true",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_integration_replay",
+            "file": "zr_scale10.inc",
+            "original": "k.integration != c.progress.integration",
+            "replacement": "true",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_taps_valid",
+            "file": "zr_scale10.inc",
+            "original": "pair10::taps_valid(p)",
+            "replacement": "true",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_ring_min",
+            "file": "zr_scale10.inc",
+            "original": "mem.words >= 4U * src.raster.w",
+            "replacement": "mem.words >= 3U * src.raster.w",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_column_min",
+            "file": "zr_scale10.inc",
+            "original": "mem.count >= c.initial.master.w",
+            "replacement": "mem.count + 1U >= c.initial.master.w",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_signed_round",
+            "file": "zr_scale10.inc",
+            "original": "n < 0 ? -area / 2 : area / 2",
+            "replacement": "area / 2",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_last_interval",
+            "file": "zr_scale10.inc",
+            "original": "use == room",
+            "replacement": "use < room",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_split_position",
+            "file": "zr_scale10.inc",
+            "original": "n - pos % n",
+            "replacement": "n - pos % n + 1U",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_split_residue",
+            "file": "zr_scale10.inc",
+            "original": "d - use, use == room",
+            "replacement": "0, use == room",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_key_identity",
+            "file": "zr_scale10.inc",
+            "original": "!bayer::same(s.key, key)",
+            "replacement": "false",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_model_owner",
+            "file": "zr_scale10.inc",
+            "original": "c->progress.model10 != scaled_input",
+            "replacement": "false",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_count_mutated",
+            "file": "zr_scale10.inc",
+            "original": "w.count < dst.w",
+            "replacement": "false",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_complete_rows",
+            "file": "zr_scale10.inc",
+            "original": "g.colour_rows != finished",
+            "replacement": "false",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_output_cursor",
+            "file": "zr_scale10.inc",
+            "original": "p.next != (finished / 2U) * dst.w",
+            "replacement": "false",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_ceiling",
+            "file": "zr_scale10.inc",
+            "original": "value > p.ceiling_q16[i]",
+            "replacement": "false",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_reject_flush",
+            "file": "zr_scale10.inc",
+            "original": "flush(*w.input.sensor.packed.owner);",
+            "replacement": "/* deliberately stale */",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_lower_halo",
+            "file": "zr_stream.inc",
+            "original": "pair_end < h ? pair_end + 1U : h",
+            "replacement": "pair_end < h ? pair_end : h",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_merged_overflow",
+            "file": "zr_stream.inc",
+            "original": "p.merged_planes <= h * 2U;",
+            "replacement": "true;",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_unscaled_halo",
+            "file": "zr_stream.inc",
+            "original": "if (p.model10 != scaled_input) return merged(c);",
+            "replacement": "if (p.model10 == 0) return merged(c);",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_external_merge",
+            "file": "zr_control.cpp",
+            "original": "c->progress.model10 != scaled_input &&",
+            "replacement": "true &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_same_phase",
+            "original": "c.progress.first_site == src.first",
+            "replacement": "true",
+            "file": "zr_scale10.inc",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_ring_capacity",
+            "original": "in.words < 4U * src.w",
+            "replacement": "false",
+            "file": "zr_scale10.inc",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_canonical_ratio",
+            "original": "gcd(n, d) != 1U",
+            "replacement": "false",
+            "file": "zr_scale10.inc",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_row_even",
+            "original": "!(p.merged_planes & 1U) && ",
+            "replacement": "",
+            "file": "zr_stream.inc",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "scale_sign_extend",
+            "file": "zr_scale10.inc",
+            "original": "int64_t{v.r} * weight",
+            "replacement": "int64_t{v.b} * weight",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_green_sum",
+            "file": "zr_scale10.inc",
+            "original": "s.g += int64_t{v.g} * weight",
+            "replacement": "s.g += int64_t{v.r} * weight",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_blue_band",
+            "file": "zr_scale10.inc",
+            "original": "col.b += v.b * b.weight",
+            "replacement": "col.b += v.g * b.weight",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_vertical_tail",
+            "file": "zr_scale10.inc",
+            "original": "col.r = v.r * b.left",
+            "replacement": "col.r = 0",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_green_tail",
+            "file": "zr_scale10.inc",
+            "original": "col.g = v.g * b.left",
+            "replacement": "col.g = v.g * b.weight",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_blue_tail",
+            "file": "zr_scale10.inc",
+            "original": "col.b = v.b * b.left",
+            "replacement": "col.b = 0",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_horizontal_tail",
+            "file": "zr_scale10.inc",
+            "original": "filled = d - used",
+            "replacement": "filled = 0",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_upper_tail",
+            "file": "zr_scale10.inc",
+            "original": "add(top, t, filled);",
+            "replacement": "add(top, u, filled);",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_lower_tail",
+            "file": "zr_scale10.inc",
+            "original": "add(bottom, u, filled);",
+            "replacement": "add(bottom, t, filled);",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_even_first",
+            "file": "zr_scale10.inc",
+            "original": "out.top = col.top;",
+            "replacement": "out.top = pixel;",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_odd_next",
+            "file": "zr_scale10.inc",
+            "original": "out.bottom = pixel;",
+            "replacement": "out.bottom = col.top;",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_exact_area",
+            "file": "zr_scale10.inc",
+            "original": "int64_t{n} * n",
+            "replacement": "int64_t{n} * (n + 1U)",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_second_band",
+            "file": "zr_scale10.inc",
+            "original": "b = coverage(w, y + 1U)",
+            "replacement": "b = coverage(w, y)",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_lower_source",
+            "file": "zr_scale10.inc",
+            "original": "u = sensor.rgb[j + width]",
+            "replacement": "u = sensor.rgb[j]",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_odd_trigger",
+            "file": "zr_scale10.inc",
+            "original": "(a.completes && (a.output & 1U))",
+            "replacement": "false",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_seam_reset",
+            "file": "zr_scale10.inc",
+            "original": "x += limit) {",
+            "replacement": "x += limit) {\n        filled = 0;",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_tail_width",
+            "file": "zr_scale10.inc",
+            "original": "w.tile[i + count]",
+            "replacement": "w.tile[i + limit]",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_x_offsets",
+            "file": "zr_scale10.inc",
+            "original": "static_cast<uint16_t>(start), static_cast<uint16_t>(count)",
+            "replacement": "static_cast<uint16_t>(0), static_cast<uint16_t>(count)",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_y_offsets",
+            "file": "zr_scale10.inc",
+            "original": "static_cast<uint16_t>(out_y)",
+            "replacement": "static_cast<uint16_t>(0)",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_active_crop",
+            "file": "zr_scale10.inc",
+            "original": "const unsigned j = x + p.x;",
+            "replacement": "const unsigned j = x;",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_row_order",
+            "file": "zr_scale10.inc",
+            "original": "const auto value = plane.data[j / 2U];",
+            "replacement": "const auto value = plane.data[0];",
+            "translation_unit": "colour-check.cpp"
+          },
+          {
+            "id": "scale_packed_class",
+            "file": "zr_scale10.inc",
+            "original": "tile, scaled_input)",
+            "replacement": "tile, paired_input)",
+            "translation_unit": "colour-check.cpp"
+          }
+        ]
+      }
     }
   },
   "external_dependencies_unverified": [
@@ -1973,6 +2751,9 @@
     "zr_v3_movie_ready",
     "zr_v3_movie_released",
     "zr_v3_movie_rows",
+    "zr_v3_movie_scale10_frame",
+    "zr_v3_movie_scale10_pair",
+    "zr_v3_movie_scale10_single",
     "zr_v3_movie_stop",
     "zr_v3_movie_tile",
     "zr_v3_movie_written",
@@ -2017,11 +2798,11 @@
     },
     {
       "path": "dev/c200/integrated/build.mk",
-      "sha256": "2479ae77fb0a39a783dddd818f742f57921d1bfaed984083384bc5c3c8b435dd"
+      "sha256": "1f9fb978c91b533365dfb937562d9451d65bfa446058b95e6782457218829eab"
     },
     {
       "path": "dev/c200/integrated/zr_abi_refs.c",
-      "sha256": "d327c2afe2d5ca743c0fcc89fe3e10c0a17e1b1e977d38b775a943f7b4cc872c"
+      "sha256": "d7ed09dc083d110b6726bc81e46bbde2997a7481b9be95eb1fa641a260f582d0"
     },
     {
       "path": "dev/c200/integrated/zr_bayer.h",
@@ -2029,7 +2810,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_bayer.inc",
-      "sha256": "edf64a1b58b91c762393ca9b6edd1efbac5e19859d4aa6150b4e2bab4a17d480"
+      "sha256": "575d2c45a0c4568d8389a2818b71e086160a5b8597488f11b0b9106c323721f1"
     },
     {
       "path": "dev/c200/integrated/zr_bayer_colour_check.inc",
@@ -2049,7 +2830,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_control.cpp",
-      "sha256": "ef996c28379b01e360341a40764617a55e9e09c9761649b26a0a4e825172659b"
+      "sha256": "b55940c35465c7b1e128df46b5c5bc26a0a3e677be97a1a486d3c62cb65c74c1"
     },
     {
       "path": "dev/c200/integrated/zr_control.h",
@@ -2057,7 +2838,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_control_abi.h",
-      "sha256": "4ffe8c3f5b481fb7207cd3763f502517e0d28709078de0142e91c1e3a86fe941"
+      "sha256": "59e28e635042d4293c3fbb1691603fc3f5093d030b71facc6d3554590591d1d0"
     },
     {
       "path": "dev/c200/integrated/zr_control_storage.inc",
@@ -2125,7 +2906,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_pair10.inc",
-      "sha256": "7341eb5d5746706eb5cb08785e28635590bd2b74332258db934923cdd59cdbcc"
+      "sha256": "3f37ac74a8ace785d44db413a1cd6462790c9fe5a9473e58325498cec65793b0"
     },
     {
       "path": "dev/c200/integrated/zr_pair10_colour_check.inc",
@@ -2134,6 +2915,22 @@
     {
       "path": "dev/c200/integrated/zr_pair10_contract.inc",
       "sha256": "0d94819eec5841690acc90ee637f0254e733eb6df9124a98f46b902082b6c0a7"
+    },
+    {
+      "path": "dev/c200/integrated/zr_scale10.h",
+      "sha256": "4a54dee6fdf499f671feb6b85b3db25ff0b3cd80134855addc546d7c1f9bd10d"
+    },
+    {
+      "path": "dev/c200/integrated/zr_scale10.inc",
+      "sha256": "693c999b95cc5d98a18bfe49550d7c37aceb569dd9342f2ce2fcb4ac5ec4c3cb"
+    },
+    {
+      "path": "dev/c200/integrated/zr_scale10_colour_check.inc",
+      "sha256": "10ed505bd57a0e6620e402776d56aa7fe1f1e12c82483bd4d12ecf072d5478e4"
+    },
+    {
+      "path": "dev/c200/integrated/zr_scale10_contract.inc",
+      "sha256": "ed867abb3d73a3dee18efef6ea1834229bf4d8db594057d71b6551605518a35a"
     },
     {
       "path": "dev/c200/integrated/zr_share.cpp",
@@ -2153,7 +2950,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_stream.inc",
-      "sha256": "b625aec093b4c6e68d9c574c530d6a61d52bf766fd84ffbff539923251620b0f"
+      "sha256": "c8f4492391803cadaf412f72a27dd2e75649a363c012e985b078d15e6f8d49ad"
     },
     {
       "path": "dev/c200/integrated/zr_text.cpp",

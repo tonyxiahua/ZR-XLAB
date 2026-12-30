@@ -1,9 +1,10 @@
 #include "zr_control.h"
-#include "zr_pair10.h"
+#include "zr_scale10.h"
 
 namespace {
 #include "zr_control_storage.inc"
 constexpr uint8_t paired_input = 3;
+constexpr uint8_t scaled_input = 4;
 constexpr bool current(const zr_control *c, uint64_t id, uint64_t frame) {
     return owns(c, ZR_RECORDING, id) && c->progress.open && frame && c->frame == frame;
 }
@@ -141,6 +142,7 @@ constexpr bool review(zr_control &c, int enter) {
 constexpr bool admit_plane(const zr_control *c, uint64_t id, const zr_readout &lo,
                            zr_gain_output expected) {
     return current(c, id, lo.frame) && c->progress.model10 != paired_input &&
+           c->progress.model10 != scaled_input &&
            c->request.dual_readout == 1 &&
            c->request.gain_output == expected &&
            in_order(c->progress, c->initial.sampled, lo);
@@ -172,8 +174,10 @@ int merge_next(zr_control *c, uint64_t id, const zr_gain_calibration *cal, const
 #include "zr_bayer.inc"
 #include "zr_gain_math.inc"
 #include "zr_pair10.inc"
+#include "zr_scale10.inc"
 #include "zr_bayer_contract.inc"
 #include "zr_pair10_contract.inc"
+#include "zr_scale10_contract.inc"
 #include "zr_model10_contract.inc"
 #include "zr_contract.inc"
 } // namespace
@@ -303,6 +307,33 @@ extern "C" int zr_movie_pair10_frame(zr_control *c, zr_bayer_key k, const zr_obs
 extern "C" int zr_movie_pair10_row(zr_pair10_writer *w, const zr_pair10_line *line) {
     return w && line && pair10::accepts(*w, *line) && pair10::buffers(*w, *line) &&
            pair10::consume(*w, *line, zr_log_encode_quad);
+}
+extern "C" int zr_movie_scale10_frame(zr_control *c, zr_bayer_key k, const zr_observed *o,
+                                       zr_model10_surface dst, const zr_pair10_profile *p,
+                                       zr_scale10_memory mem, zr_scale10_writer *w) {
+    if (!c || !o || !p || !w || !scale10::usable(*c, *p, k, mem) ||
+        !disjoint<8>({region(c, 1), region(o, 1), region(p, 1), region(w, 1),
+                      region(mem.rows, mem.words), region(mem.columns, mem.count),
+                      region(dst.y, dst.y_bytes), region(dst.uv, dst.uv_bytes)}) ||
+        !zr_movie_model10_frame(c, k.generation, k.frame, o, dst, &w->input.sensor.packed))
+        return 0;
+    scale10::bind(*w, *p, k, mem);
+    return 1;
+}
+extern "C" int zr_movie_scale10_single(zr_scale10_writer *w, const zr_bayer_line *line) {
+    if (!w || !line || !scale10::accepts(*w, *line)) return 0;
+    const unsigned width = w->input.sensor.profile.storage.w;
+    return scale10::buffers<3>(*w, {region(line, 1), region(line->even.data, (width + 1U) / 2U),
+                                    region(line->odd.data, width / 2U)}) &&
+           scale10::consume(*w, *line, zr_log_encode_quad);
+}
+extern "C" int zr_movie_scale10_pair(zr_scale10_writer *w, const zr_pair10_line *line) {
+    if (!w || !line || !scale10::accepts(*w, *line)) return 0;
+    const unsigned n = w->input.sensor.profile.raster.w / 2U;
+    return scale10::buffers<5>(*w, {region(line, 1), region(line->low[0].pixels, n),
+                                    region(line->high[0].pixels, n), region(line->low[1].pixels, n),
+                                    region(line->high[1].pixels, n)}) &&
+           scale10::consume(*w, *line, zr_log_encode_quad);
 }
 extern "C" int zr_movie_ready(const zr_control *c, uint64_t id, uint64_t frame) {
     return ready(c, id, frame);

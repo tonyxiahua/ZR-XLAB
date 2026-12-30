@@ -51,7 +51,17 @@ constexpr bool next_tile(const zr_control &c, position t) {
         uint32_t{t.column} + t.width > size.w)
         return false;
     if (!c.request.dual_readout) return true;
-    if (!equal(c.initial.sampled, size)) return merged(c);
+    if (!equal(c.initial.sampled, size)) {
+        // Only the integrated reducer can prove an early output pair.
+        // Wait for every contributing input pair and its lower neighbour.
+        if (p.model10 != scaled_input) return merged(c);
+        const unsigned h = c.initial.sampled.h;
+        const unsigned stop = ((t.row + 2U) * h + size.h - 1U) / size.h;
+        const unsigned pair_end = (stop + 1U) & ~1U;
+        const unsigned needed = pair_end < h ? pair_end + 1U : h;
+        return !(p.merged_planes & 1U) && p.merged_planes >= needed * 2U &&
+               p.merged_planes <= h * 2U;
+    }
     // Consume no row before both Bayer phases of both rows are complete.
     return p.merged_planes >= (t.row + 2U) * 2U && p.merged_planes <= 2U * size.h;
 }

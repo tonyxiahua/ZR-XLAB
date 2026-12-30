@@ -1,4 +1,4 @@
-// Full-size CFA to linear RWG, before the existing S-Log3 and Main 10 stages.
+// Active CFA to linear RWG, before the existing S-Log3 and Main 10 stages.
 // Shared by the runtime adapter and compile-only checks, without camera data.
 namespace bayer {
 constexpr uint8_t packed_input = 2;
@@ -37,16 +37,20 @@ constexpr bool fits(const zr_bayer_calibration &p) {
            p.stored_first >= ZR_SITE_R && p.stored_first <= ZR_SITE_B &&
            unsigned(p.first) == 1U + phase(p.stored_first, p.y, p.x);
 }
-constexpr bool config(const zr_control &c, const zr_bayer_calibration &p, zr_bayer_key k) {
+constexpr bool source_ok(const zr_control &c, const zr_bayer_calibration &p, zr_bayer_key k) {
     const auto &o = c.initial;
     const auto &r = c.request;
     return valid_key(k) && owns(&c, ZR_RECORDING, k.generation) && c.route == ZR_LOG_APPLY_CINE &&
            r.colour == ZR_SLOG3_CINE && compatible(r, o) && p.format_id == r.format_id &&
            p.calibration == k.calibration && fits(p) &&
            p.base_iso == (r.base == ZR_BASE_KEEP ? 0U : o.iso.observed_base) &&
-           equal(p.raster, o.sampled) && equal(p.raster, o.master) &&
+           equal(p.raster, o.sampled) &&
            (r.dual_readout ? (p.source == ZR_MERGED_Q16 && r.gain_output == ZR_GAIN_Q16)
                            : p.source == ZR_SINGLE_Q16);
+}
+constexpr bool config(const zr_control &c, const zr_bayer_calibration &p, zr_bayer_key k) {
+    const auto &o = c.initial;
+    return source_ok(c, p, k) && equal(p.raster, o.master);
 }
 constexpr bool can_start(const zr_control &c, const zr_bayer_calibration &p, zr_bayer_key k) {
     return config(c, p, k) && ranges_ok(p) && k.integration != c.progress.integration;
