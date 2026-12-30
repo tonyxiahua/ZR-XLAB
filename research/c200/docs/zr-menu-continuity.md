@@ -1,6 +1,6 @@
 # ZR C 2.00 主程序与原生菜单的跨启动核对
 
-2026-12-30 UTC · [目标文件和检查数据](../dev/c200/menu-review/verification.json) · [语言记录](zr-language-review.md) · [设置回放](zr-settings-replay.md)
+2026-12-30 UTC · [主程序文件名历史](zr-main-names.md) · [目标文件和检查数据](../dev/c200/menu-review/verification.json) · [语言记录](zr-language-review.md) · [设置回放](zr-settings-replay.md)
 
 **仍缺获授权的 MAIN 和同源机身输入，尚未进入尼康原生菜单。** 本次只比对公开项目、原有宿主和离线复核页源码。没有执行客体、浏览器页面或自写程序，没有读取相机或生成安装件。
 

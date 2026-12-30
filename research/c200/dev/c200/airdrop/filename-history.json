@@ -1,0 +1,192 @@
+{
+  "as_of": "2026-12-30 UTC",
+  "scope": "All reachable commits per pinned tip. Case-insensitive literal search in distinct .md blobs. No payloads.",
+  "expected_main": {
+    "bytes": 89067221,
+    "sha256": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+    "interpretation": "Published requirement only. No matching local input verified."
+  },
+  "terms": [
+    "eg2210_0200i0.b",
+    "zr_c200_main.bin",
+    "main-c200.bin",
+    "zr-c200-main.bin",
+    "zr-c200.eg.bin",
+    "zr-main-payload.bin",
+    "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978"
+  ],
+  "counts": "Only hits shown. Per repository and term, count occurrences in unique document versions. First means earliest committer time in UTC, not acquisition or publication.",
+  "manifest": "Sorted unique rows in C locale. Each row is a Git commit ID, a Git blob ID and an unquoted repository path, separated by tabs and terminated by LF. Include all .md paths ignoring case.",
+  "union": {
+    "distinct_commits": 402,
+    "distinct_rows": 7411,
+    "rows_sha256": "37db980fbaaf28e5ea7ba9e0a313568df754d2d24a330a6b4bb4870e5bb23a7d",
+    "distinct_blobs": 660,
+    "bytes": 8165579,
+    "occurrences": 131,
+    "blob_list_sha256": "52288062752aa430cca3cb566c7ce09bfe75ccc7a94f0f6e2474b59370fda581",
+    "blob_list": "Unique lower-case Git blob IDs sorted in C locale, one per line including final LF."
+  },
+  "repositories": [
+    {
+      "repository": "tonyxiahua/ZR-XLAB",
+      "tip": "f80ad885131dbbaabd9d6292f7b83b951af68157",
+      "commits": 3,
+      "rows": 267,
+      "paths": 89,
+      "blobs": 91,
+      "rows_sha256": "90d83dfd16fa13d7baeeb0f2dcdcbd4076954d3828a5253a23d203f384002437",
+      "matches": [
+        {
+          "term": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+          "occurrences": 1,
+          "blobs": 1,
+          "first_utc": "2026-12-07T05:10:36Z",
+          "first_commit": "ce45e335d2e764b6600d47bb0d9824ee7511c560"
+        },
+        {
+          "term": "eg2210_0200i0.b",
+          "occurrences": 57,
+          "blobs": 26,
+          "first_utc": "2026-12-07T05:10:36Z",
+          "first_commit": "ce45e335d2e764b6600d47bb0d9824ee7511c560"
+        },
+        {
+          "term": "zr_c200_main.bin",
+          "occurrences": 1,
+          "blobs": 1,
+          "first_utc": "2026-12-07T05:10:36Z",
+          "first_commit": "ce45e335d2e764b6600d47bb0d9824ee7511c560"
+        }
+      ]
+    },
+    {
+      "repository": "kaconAh/zr-gui",
+      "tip": "5d6c120dba52b3dd1d20010b188c6033467cc36e",
+      "commits": 17,
+      "rows": 283,
+      "paths": 27,
+      "blobs": 65,
+      "rows_sha256": "92ca0822eecfd39a808b0fdb30591e2da3d0520187a6fa23b8a18f920b99cda6",
+      "matches": [
+        {
+          "term": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+          "occurrences": 1,
+          "blobs": 1,
+          "first_utc": "2026-12-15T12:41:16Z",
+          "first_commit": "4fe4c789905744196f6d0845e966e6e23e1db326"
+        },
+        {
+          "term": "main-c200.bin",
+          "occurrences": 6,
+          "blobs": 6,
+          "first_utc": "2026-12-15T12:41:16Z",
+          "first_commit": "4fe4c789905744196f6d0845e966e6e23e1db326"
+        },
+        {
+          "term": "zr-main-payload.bin",
+          "occurrences": 8,
+          "blobs": 7,
+          "first_utc": "2026-10-13T12:16:41Z",
+          "first_commit": "ab3c4ca30dd36612c080960d369506d017c465c7"
+        }
+      ]
+    },
+    {
+      "repository": "kaconAh/zr-airdrop",
+      "tip": "59548f2c22db7ca12cb0c7918e92a7ac5ad0c055",
+      "commits": 2,
+      "rows": 8,
+      "paths": 4,
+      "blobs": 5,
+      "rows_sha256": "99b5d0aecb2e40071d6c1445c91f351f3a1440f4ff02e47fc88ab64065e3a5e6",
+      "matches": [
+        {
+          "term": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+          "occurrences": 1,
+          "blobs": 1,
+          "first_utc": "2026-12-28T09:46:37Z",
+          "first_commit": "a8cefaffd859432387c9d1de49768a1a6f9bb577"
+        },
+        {
+          "term": "zr-c200-main.bin",
+          "occurrences": 1,
+          "blobs": 1,
+          "first_utc": "2026-12-28T09:46:37Z",
+          "first_commit": "a8cefaffd859432387c9d1de49768a1a6f9bb577"
+        }
+      ]
+    },
+    {
+      "repository": "XinmiaoZhao/NikonFirmwarePatch",
+      "tip": "b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf",
+      "commits": 26,
+      "rows": 319,
+      "paths": 28,
+      "blobs": 145,
+      "rows_sha256": "73b17a75c94ee0575b474c6ab21e9af28f25e10d0c1c2183fe3b6ed9a4f79032",
+      "matches": []
+    },
+    {
+      "repository": "WonderLantern/zr-qemu",
+      "tip": "a188b3726b91eab6ae7ea217d0550f62887d10cf",
+      "commits": 12,
+      "rows": 258,
+      "paths": 24,
+      "blobs": 52,
+      "rows_sha256": "f09e9dbdb659c6a2ba342a51aec711d9c7dd6ee6cc2c74c4e491dceb115e40d5",
+      "matches": [
+        {
+          "term": "zr-main-payload.bin",
+          "occurrences": 8,
+          "blobs": 7,
+          "first_utc": "2026-10-13T12:16:41Z",
+          "first_commit": "ab3c4ca30dd36612c080960d369506d017c465c7"
+        }
+      ]
+    },
+    {
+      "repository": "WonderLantern/Fenestra",
+      "tip": "560cc5bb86fde3d26621f9e254af46b09037b1a2",
+      "commits": 348,
+      "rows": 6498,
+      "paths": 21,
+      "blobs": 345,
+      "rows_sha256": "496e0f8e006c74b46357bf8302e88469058001254f74739ee75c29c4ea42bb1f",
+      "matches": [
+        {
+          "term": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+          "occurrences": 2,
+          "blobs": 2,
+          "first_utc": "2026-12-28T10:09:42Z",
+          "first_commit": "ac94c7326f04832c9d5844730d1a1b55a2bbdcb5"
+        },
+        {
+          "term": "zr-c200-main.bin",
+          "occurrences": 51,
+          "blobs": 21,
+          "first_utc": "2026-12-27T12:00:46Z",
+          "first_commit": "50c7150fdd1252d64e5e872a7103f8af2818dada"
+        }
+      ]
+    },
+    {
+      "repository": "QHXWL/zf-log",
+      "tip": "56b902fcb3cc919b292d0323801354a26d534256",
+      "commits": 6,
+      "rows": 36,
+      "paths": 6,
+      "blobs": 10,
+      "rows_sha256": "aee6299fb05af470d1be1ce1a43bafe71fc603d304e03b4496a924cecf780861",
+      "matches": [
+        {
+          "term": "zr-c200.eg.bin",
+          "occurrences": 2,
+          "blobs": 2,
+          "first_utc": "2026-12-07T02:33:14Z",
+          "first_commit": "c41103985af80e3b40098011ef007e767d743959"
+        }
+      ]
+    }
+  ]
+}
