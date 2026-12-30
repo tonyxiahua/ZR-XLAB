@@ -166,7 +166,7 @@ namespace ZRMenu {
       }
       for (const trial of trials) showAttempt(trial, expanded);
     }
-    append(reports, "p", "末两列都要求切入、保存、重启后首次实选相同并直接切回。前一列看保存前四类，后一列同时看重启后四类。展开记录可逐帧核对。共用图指不同语言或不同类别下完全相同的像素，单列保留，无法确认文字差异。");
+    append(reports, "p", "末两列都要求第 4 版回放回执，且切入、保存、重启后首次实选相同并直接切回。前一列看保存前四类，后一列同时看重启后四类。展开记录可逐帧核对。共用图指不同语言或不同类别下完全相同的像素，单列保留，无法确认文字差异。");
   }
 
   function showReports() {
@@ -185,6 +185,15 @@ namespace ZRMenu {
       append(a, "p", profiles[start.profile]);
       append(a, "p", !start.display ? "旧回执，未核对 LCD 刷新" :
         start.display.path === "shm" ? "LCD 已刷新 · 共享内存" : "LCD 已刷新 · 文件可能排队，无法逐帧对应");
+      append(a, "p", !start.replay ? "旧回执 · 未核实模拟器回放" :
+        start.replay.records === 0 ? "启动时无保存设置" :
+        "模拟器已回放 " + start.replay.records + " 条设置记录" +
+          (start.replay.prior ? " · 已核对保存文件" : " · 未关联保存操作"));
+      if (start.replay?.prior) {
+        const n = start.replay.prior.sections;
+        append(a, "p", n ? "关机时写完 " + n + " 个设置区，具体选项待核" :
+          "关机时未见新的完整设置区，记录可能只含时钟等信息");
+      }
       append(a, "p", r.version);
       append(a, "p", start.binding === "legacy-unbound" ? "旧输入，无本地绑定" : "输入与本地清单匹配");
       append(a, "p", "未证实项 " + start.caveats + " · 机身来源待核");

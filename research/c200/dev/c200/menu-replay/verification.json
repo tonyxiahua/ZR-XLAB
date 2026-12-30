@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-30",
+  "purpose": "Independent GUI29 settings replay observation on the host. Counts journal operations and links a completed save. No language is inferred.",
+  "firmware_included": false,
+  "body_data_included": false,
+  "flashable": false,
+  "upstream": {
+    "repository": "kaconAh/zr-gui",
+    "revision": "5d6c120dba52b3dd1d20010b188c6033467cc36e",
+    "observations": [
+      "qemu/nikon-z9-lab.c:307-386",
+      "qemu/nikon-z9-lab.c:2295-2330",
+      "zrui/settings_save.py:43-83",
+      "zrui/settings_save.py:189-285",
+      "tests/test_zrui_settings_save.py:17-65"
+    ]
+  },
+  "input_scope": {
+    "target": "Nikon ZR C 2.00",
+    "earlier_targets": [
+      "17beed457892e538c03f0353c6eab4acd977e132",
+      "beb374009575e62a4461f9b25e18cd9a7ac10208",
+      "262e4332ebff28be44e22d6d3ac014848d70e93e",
+      "9531759eafad4a0c6d6f069ccf47b02672844b67",
+      "0e16d534876b45909196e7c65f95fec4c981319f"
+    ],
+    "common_file": "targets/nikon-zr.json",
+    "common_git_object": "65172370dd04dc44bb7cdbbe44e6a7f42d7b36a7",
+    "version_in_common_file": "C 1.10",
+    "fenestra_release": "560cc5bb86fde3d26621f9e254af46b09037b1a2",
+    "c200_camera_validation_reported": false
+  },
+  "sources_sha256": {
+    "dev/c200/menu-replay/menu-replay.patch": "559a61eecaff858e06e3c0b14eeb167fee539cf87575a052de02289a3d9ad806",
+    "dev/c200/menu-replay/settings_replay.py": "8b94b21a74d143cec4e367e1ac4bab29a94e98c24cbf3aa1d1cec7df6ea893b5",
+    "dev/c200/menu-boot/menu-boot.patch": "9ee122c07915ce156ad675cc5e4c3a336b27691c9439a34e39bec53f77d29e9b",
+    "dev/c200/menu-boot/verification.json": "120a40daeb3fd8d1237bb447ea85cf8fcdd3e013c6729409afca551c162a55da",
+    "dev/c200/chart10/verification.json": "b110ea1e3573b0a76bc63c4fc50459f49c872afc5909a41e03d768ea87b9ebfb",
+    "dev/c200/gate14/verification.json": "ad73e95b22ff3fec007b0a123bd65477307a740edc05a434fdfadb4889e4569b",
+    "dev/c200/hevc/verification.json": "8769f7c4286f54ae52c1ed4ebe6063af01f86eb43232b4bd4b5b373f137a721a",
+    "dev/c200/menu-review/verification.json": "26827c44e4fd0b930b81785fa06084b111760ad41de999bcbc3809dd7745c434"
+  },
+  "apply": {
+    "after": "menu-boot plus optional HEVC overlay",
+    "overlay": "dev/c200/menu-replay/menu-replay.patch",
+    "copy_to_zrui": "dev/c200/menu-replay/settings_replay.py",
+    "previous_sha256": {
+      "zrui/native_menu_evidence.py": "63ac37925c09d5d0d8757d82559426ffb8a41621d2032df874dfc844cd034688",
+      "zrui/server.py": "79410afcc2b69b5ef3ef60dc7da8d7d363df4eea4435e5e13b1b2cd080cfdc7f"
+    },
+    "current_sha256": {
+      "zrui/native_menu_evidence.py": "e7f884a7572b1caea9f81e64431250433f0b4bd5548ad0c5725ee873a0cbf445",
+      "zrui/server.py": "015eeea3c33a90749d344b7660ed46abaf4f14e58e6357309c69cb6dc82ec2fc",
+      "zrui/settings_replay.py": "8b94b21a74d143cec4e367e1ac4bab29a94e98c24cbf3aa1d1cec7df6ea893b5"
+    },
+    "tree_format": "SHA-256 of shasum -a256 output on relative regular file paths without ./ sorted by LC_ALL=C. Clean git archive plus patches and indicated source copies. No .git or build directories.",
+    "stacks": [
+      {
+        "through": "gui29",
+        "previous_tree_sha256": "22c941d6223d0321e3c28ea36e46a9ac4013c9a0a159a393eb430972031b0d2b",
+        "tree_sha256": "799760d0b47bb3a678d9cb6cf70b97e43793a74512cffbf9eca91bb71328002d",
+        "files": 248,
+        "qemu_files": 137,
+        "qemu_tree_sha256": "527e6a18977c41c8c1497850b0ebb00cb44127fbd4b12fa97fe5e818ca7a4908",
+        "host_sha256": "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d"
+      },
+      {
+        "through": "chart10",
+        "previous_tree_sha256": "e01cd3a5ce3bc000beba4167bf4106a439ccc46a9dcacb4703da97e385844e01",
+        "tree_sha256": "56a5fabd49617d722b65ccd2c10bc46698a76e6ad5dc843a6ae8d6a9d65a9729",
+        "files": 250,
+        "qemu_files": 138,
+        "qemu_tree_sha256": "2fdc85718f5920683978235dddf9dfb5c32040cb8af60b976da360d6a2697248",
+        "host_sha256": "e13de6b52aa4650504bb3f1d7fda512661f3deae3b5e111030ca720a94e4c756"
+      },
+      {
+        "through": "gate14",
+        "previous_tree_sha256": "195251140fdbf834d58d8151981a1e4ab7e7016ea73f1cf808cc9bcc87de4580",
+        "tree_sha256": "d8e708ea5bc05eb2e5a64b605f4ce7488240b2029a83753b0b6f4d7f666d5155",
+        "files": 253,
+        "qemu_files": 141,
+        "qemu_tree_sha256": "a474ba289ae43e8e4acfc4c6803083f216279f5f4bcb9d179d73932226ae9056",
+        "host_sha256": "7d99a3eb4d54998dc00ea45c41356886a559ec00c189de82923e9db928c1d7e8"
+      },
+      {
+        "through": "hevc",
+        "previous_tree_sha256": "71256432d51dd66494bcd5fd130b73652ddd84e10da1a194b70a5f9b99e791de",
+        "tree_sha256": "6159492119047ff8832272833ec177afd033e8596c8a81667cf979d41aee08bc",
+        "files": 256,
+        "qemu_files": 142,
+        "qemu_tree_sha256": "c81bdd468bb8106260c0a21d908d64ba1676e204fc30cbda488a0537db39270e",
+        "host_sha256": "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831"
+      }
+    ]
+  },
+  "receipt": {
+    "schema": 4,
+    "observer": "A single exact host notice for this child and path before sampling. Prior input bytes form a complete journal prefix. The save may cover fewer bytes than the entire addition.",
+    "screen": "File pairs and explicit user observations. A changed selection needs the matching next restart plus a completed settings section, separate from headers and timing records.",
+    "no_field_attribution": true
+  },
+  "hand_calculation": {
+    "source": "tests/test_zrui_settings_save.py",
+    "executed": false,
+    "columns": [
+      "initial_operations",
+      "initial_bytes",
+      "appended_operations",
+      "appended_bytes",
+      "final_operations",
+      "final_bytes",
+      "closed_sections"
+    ],
+    "examples": [
+      [
+        6,
+        616,
+        30,
+        2100,
+        36,
+        2716,
+        2
+      ],
+      [
+        29,
+        2020,
+        12,
+        772,
+        41,
+        2792,
+        0
+      ],
+      [
+        29,
+        2020,
+        1,
+        80,
+        30,
+        2100,
+        0
+      ]
+    ]
+  },
+  "checks": {
+    "positive_reverse_duplicate_refusal": true,
+    "binaries_match_model_manifests": true,
+    "verified_host_signatures": "Local macOS code checks only",
+    "distinct_notices_in_each_binary": 2,
+    "python_compile": "3.12.13",
+    "pyright": "1.1.414",
+    "ruff": "0.17.8",
+    "new_module_and_capture_diagnostics": 0,
+    "existing_server_type_diagnostics": 29,
+    "existing_server_lint_diagnostics": 43,
+    "existing_server_rule_and_message_diff": 0,
+    "viewer": {
+      "bytes": 69147,
+      "sha256": "c84048b92cda2640735fd6fa7cb3727dd236600dad4c6b9d6ab01b487cc94177"
+    }
+  },
+  "observed": {
+    "authorized_main_acquired": false,
+    "body_inputs_ready": false,
+    "guest_executed": false,
+    "viewer_executed": false,
+    "native_boot_verified": false,
+    "replay_observed": false,
+    "language_persistence_verified": false,
+    "recorded_master_verified": false,
+    "firmware_created": false,
+    "upgrade_tested": false,
+    "recovery_tested": false
+  }
+}

@@ -6,6 +6,8 @@ The [linear area reduction study](research/c200/docs/zr-scaled-main10.md) compar
 
 The [dual gain study](research/c200/docs/zr-paired-rows.md) follows one simulated exposure from its two input streams to a packed S-Log3 surface. The comparison uses synthetic signals at compile time. Camera readout, recording, native boot and installation remain unverified.
 
+The [settings replay check](research/c200/docs/zr-settings-replay.md) links an emulator restart to a specific save before comparing language selections. A successful shutdown alone can record just the clock. No Nikon application or menu has been observed here.
+
 The [language review](research/c200/docs/zr-language-review.md) now pairs four LCD checks before and after a saved restart. Shared pictures and conflicting transcriptions stay visible. The reviewed guides reuse illustrations and do not establish the factory language count. No native session was available.
 
 The [HEVC study](research/c200/docs/zr-hevc-levels.md) checks sample limits, timing and image content in 346 synthetic frames. The [latest upstream validation](research/c200/docs/zr-language-review.md) still requires a separate MAIN. Native C 2.00 operation and camera installation remain unverified.

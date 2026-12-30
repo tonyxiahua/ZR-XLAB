@@ -1,0 +1,85 @@
+diff --git a/zrui/native_menu_evidence.py b/zrui/native_menu_evidence.py
+index 635f2a2f4bb17d631597827dd9db2774426cd0ad..598e8248ab639f83021f137c67d0c44287c17645 100644
+--- a/zrui/native_menu_evidence.py
++++ b/zrui/native_menu_evidence.py
+@@ -14,4 +14,5 @@ from typing import NamedTuple
+
+ import identity
++import settings_replay
+ from ai_control import png
+
+@@ -160,9 +161,14 @@ def before_start(machine, argv, env, plan) -> dict:
+     if log.is_symlink() or (log.exists() and not log.is_file()):
+         raise ValueError("Expected a regular private settings log")
++    if env.get("ZR_LOG") != "quiet" or env.get("ZR_LOG_KEEP"):
++        raise ValueError("Expected the stock quiet trace policy without inherited filters")
++    watch = settings_replay.Replay(machine.run_dir, log, getattr(machine, "xlab_menu_replay", None))
++    env["ZR_LOG_KEEP"] = settings_replay.PREFIX
++    machine.xlab_menu_replay = watch
+     return {"run_id": machine.run_id, "english_override": False, "preset": None,
+-            "settings_input_sha256": identity.sha256(log) if log.is_file() else None}
++            "settings_input_sha256": watch.input.digest}
+
+
+-def save_link(machine, launch: dict) -> dict | None:
++def save_link(machine, launch: dict, watch: settings_replay.Replay) -> dict | None:
+     """Correlate completed emulator save/restart only, not the saved language."""
+     save = dict(machine.save_status)
+@@ -170,10 +176,8 @@ def save_link(machine, launch: dict) -> dict | None:
+         return None
+     name = Path(save.get("saved") or "")
+-    if (save.get("state") != "done" or save.get("ok") is not True
+-            or not save.get("run_id") or save["run_id"] == machine.run_id
+-            or name.parent != machine.runs_root / "nor-saved" or name.is_symlink() or not name.is_file()
+-            or identity.sha256(name) != launch["settings_input_sha256"]):
+-        raise RuntimeError("Saved settings do not match this restart's input")
+-    return {"from_run_id": save["run_id"], "settings_match": True}
++    if (name.parent != machine.runs_root / "nor-saved" or name.parent.is_symlink()
++            or name.is_symlink() or not name.is_file() or watch.input.digest != launch["settings_input_sha256"]):
++        raise RuntimeError("Expected the saved journal for this private replay")
++    return watch.link(save, name)
+
+
+@@ -183,4 +187,6 @@ def capture(machine, boot_id: str) -> dict:
+     if not pin or not qmp or start_proc is None or machine.state != "running":
+         raise RuntimeError("Wait for a live menu session")
++    watch: settings_replay.Replay = machine.xlab_menu_replay
++    replay = watch.receipt(machine.run_dir)
+     end = time.monotonic() + 5.0
+     before = observe_model(qmp, pin, end)
+@@ -229,11 +235,11 @@ def capture(machine, boot_id: str) -> dict:
+         raise RuntimeError("Native menu identity, timing, media or fault check failed")
+     image = png(bytes(pixels), width, height, scale=1)
+-    record = {"schema": 3, "boot_id": boot_id, "pid": proc.pid, **launch,
+-              "display": display,
++    record = {"schema": 4, "boot_id": boot_id, "pid": proc.pid, **launch,
++              "display": display, "settings_replay": replay,
+               "menu_model": {"lens": pin.lens, "before": before.model, "after": after.model,
+                              "before_done_ns": str(ready), "after_start_ns": str(next_read)},
+               "identity_sha256": hashlib.sha256(raw).hexdigest(), "qemu_sha256": source["sha256"],
+               "main_sha256": report["main"]["sha256"], "unproven": report["unproven"],
+-              "inputs": report["xlab_inputs"], "save_link": save_link(machine, launch),
++              "inputs": report["xlab_inputs"], "save_link": save_link(machine, launch, watch),
+               "seq": seq, "composed": composed, "monotonic_ns": sampled, "width": width, "height": height,
+               "rgb_sha256": hashlib.sha256(pixels).hexdigest(), "png_sha256": hashlib.sha256(image).hexdigest(),
+@@ -241,4 +247,5 @@ def capture(machine, boot_id: str) -> dict:
+     if (machine.proc is not proc or proc.poll() is not None or machine.run_id != run
+             or machine.qmp is not qmp or machine.xlab_menu_pin != pin
++            or machine.xlab_menu_replay is not watch or watch.receipt(folder) != replay
+             or machine.save_status.get("state") not in (None, "done")
+             or machine.firmware_fault or machine.graphics_fault or machine.encoder_fault
+diff --git a/zrui/server.py b/zrui/server.py
+index ac4011fc3a79d79dd665c6e2985ff38c2bd3098a..8949979817b666118c92bd924d8001d680d9d5f1 100755
+--- a/zrui/server.py
++++ b/zrui/server.py
+@@ -1678,4 +1678,10 @@ class ZRNativeMachine:
+             for line in proc.stdout:
+                 txt = line.rstrip("\r\n")
++                if txt.startswith("Z9_NOR persist ") and getattr(self, "xlab_menu", False):
++                    watch = getattr(self, "xlab_menu_replay", None)
++                    if watch is not None and self.proc is proc and self.run_dir == run_dir:
++                        watch.observe(run_dir, txt)
++                    # The original notice contains the private run path.
++                    txt = "ZR menu received the settings replay notice"
+                 if self.run_dir == run_dir:
+                     self.stderr_log.append(txt)

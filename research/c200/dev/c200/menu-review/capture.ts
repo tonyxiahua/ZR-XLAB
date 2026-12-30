@@ -53,7 +53,7 @@ namespace ZRMenu {
       return null;
     }
     const d = r.display;
-    requireThat(r.schema === 3 && object(d) && (d.path === "shm" || d.path === "ppm") &&
+    requireThat((r.schema === 3 || r.schema === 4) && object(d) && (d.path === "shm" || d.path === "ppm") &&
       counter(d.host_before) && d.host_before < composed, "没有新的 LCD 合成记录");
     const a = displayCounters(d.before), b = displayCounters(d.after);
     requireThat(b.virtual > a.virtual && b.frames > a.frames && composed <= b.frames,
@@ -83,6 +83,7 @@ namespace ZRMenu {
     profile: Profile;
     display: LCD | null;
     settings: string | null;
+    replay: Replay | null;
     savedFrom: string | null;
     seq: number;
     composed: number;
@@ -159,7 +160,7 @@ namespace ZRMenu {
       return "legacy";
     }
     const model = r.menu_model;
-    requireThat((r.schema === 2 || r.schema === 3) && object(model) &&
+    requireThat((r.schema === 2 || r.schema === 3 || r.schema === 4) && object(model) &&
       matches(model.before_done_ns, /^[1-9]\d{0,19}$/) &&
       matches(model.after_start_ns, /^[1-9]\d{0,19}$/) &&
       BigInt(model.before_done_ns) <= tick && tick <= BigInt(model.after_start_ns),
@@ -177,6 +178,78 @@ namespace ZRMenu {
         Object.entries(wanted).every(([k, v]) => observed[k] === v), "场景、镜头或启动参数与回读不一致");
     }
     return lens;
+  }
+
+  interface SavedPrefix {
+    digest: string | null;
+    bytes: number;
+    records: number;
+    written: number;
+    sections: number;
+  }
+  interface Replay {
+    received: bigint;
+    bytes: number;
+    records: number;
+    prior: SavedPrefix | null;
+  }
+
+  function journal(bytes: unknown, records: unknown, hash: string | null): boolean {
+    if (!hash) return bytes === 0 && records === 0;
+    // Each entry contributes a 16-byte header and zero or one program of
+    // at most 256 bytes. No journal contents are imported by the viewer.
+    return counter(bytes) && counter(records) && bytes % 4 === 0 &&
+      Math.ceil(bytes / 272) <= records && records <= Math.floor(bytes / 16);
+  }
+
+  function settingsReplay(r: Record<string, unknown>, settings: string | null): Replay | null {
+    const s = r.save_link;
+    if (r.schema !== 4) {
+      requireThat(!Object.hasOwn(r, "settings_replay") && (!object(s) ||
+        !["prior_bytes", "prior_records", "prior_input_sha256", "written_bytes", "closed_sections"].some(k => Object.hasOwn(s, k))),
+        "旧回执混入了新版设置回放信息");
+      return null;
+    }
+    const q = r.settings_replay;
+    requireThat(object(q) && Object.keys(q).length === 5 &&
+      matches(q.received_ns, /^[1-9]\d{0,19}$/) && object(r.menu_model) &&
+      matches(r.menu_model.before_done_ns, /^[1-9]\d{0,19}$/) &&
+      BigInt(q.received_ns) <= BigInt(r.menu_model.before_done_ns) &&
+      q.state === (settings ? "replayed" : "absent") && q.input_records === q.reported_records &&
+      typeof q.input_bytes === "number" && typeof q.input_records === "number" &&
+      journal(q.input_bytes, q.input_records, settings),
+      "模拟器回放记录数、输入或时间不一致");
+    let prior: SavedPrefix | null = null;
+    if (s !== null) {
+      requireThat(object(s) && Object.keys(s).length === 7 && settings && (s.prior_input_sha256 === null || matches(s.prior_input_sha256, sha)) &&
+        typeof s.prior_bytes === "number" && typeof s.prior_records === "number" &&
+        journal(s.prior_bytes, s.prior_records, s.prior_input_sha256) &&
+        s.prior_input_sha256 !== settings && q.input_records > s.prior_records &&
+        (s.closed_sections === 0 || counter(s.closed_sections)) &&
+        s.closed_sections <= Math.floor((q.input_records - s.prior_records) / 4) &&
+        counter(s.written_bytes) && s.written_bytes >= 20 && s.written_bytes % 4 === 0 &&
+        s.written_bytes <= q.input_bytes - s.prior_bytes &&
+        journal(q.input_bytes - s.prior_bytes, q.input_records - s.prior_records, settings),
+        "保存记录与前一次启动用到的设置不衔接");
+      prior = {digest: s.prior_input_sha256, bytes: s.prior_bytes,
+        records: s.prior_records, written: s.written_bytes, sections: s.closed_sections};
+    }
+    return {received: BigInt(q.received_ns), bytes: q.input_bytes, records: q.input_records, prior};
+  }
+
+  export function sameReplay(a: Replay | null, b: Replay | null): boolean {
+    if (!a || !b) return a === b;
+    return a.received === b.received && a.bytes === b.bytes && a.records === b.records &&
+      a.prior?.digest === b.prior?.digest && a.prior?.records === b.prior?.records &&
+      a.prior?.bytes === b.prior?.bytes && a.prior?.written === b.prior?.written &&
+      a.prior?.sections === b.prior?.sections;
+  }
+
+  export function replayContinues(a: Frame, b: Frame): boolean {
+    const before = a.replay, after = b.replay;
+    return !!before && !!after?.prior && a.tick < after.received &&
+      before.bytes === after.prior.bytes && before.records === after.prior.records &&
+      a.settings === after.prior.digest;
   }
 
   export async function readFrame(receipt: File, file: File): Promise<Frame> {
@@ -216,11 +289,12 @@ namespace ZRMenu {
         "保存与重启记录不完整");
       savedFrom = r.save_link.from_run_id;
     }
+    const replay = settingsReplay(r, settings);
     const image = await validatePNG(file, r.png_sha256, r.rgb_sha256);
     return {id: await digest(bytes), file: image, run: r.run_id, boot: r.boot_id, pid: r.pid,
       identity: r.identity_sha256, host, profile, display,
       bundle: inputs.bundle_sha256, binding: inputs.binding,
-      settings, savedFrom, seq: r.seq, composed: r.composed, tick,
+      settings, replay, savedFrom, seq: r.seq, composed: r.composed, tick,
       rgb: r.rgb_sha256, caveats: r.unproven.length, mark: emptyMark()};
   }
 

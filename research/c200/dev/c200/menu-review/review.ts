@@ -41,7 +41,7 @@ namespace ZRMenu {
       if (prev) {
         requireThat(f.pid === prev.pid && f.identity === prev.identity && f.host === prev.host &&
           f.bundle === prev.bundle && f.binding === prev.binding && f.profile === prev.profile &&
-          f.savedFrom === prev.savedFrom && f.settings === prev.settings &&
+          f.savedFrom === prev.savedFrom && f.settings === prev.settings && sameReplay(f.replay, prev.replay) &&
           f.caveats === prev.caveats, "同次启动的身份、输入或设置记录发生变化");
         requireThat(f.display?.path === prev.display?.path &&
           (!f.display || !prev.display || (f.display.virtual >= prev.display.virtual &&
@@ -294,6 +294,10 @@ namespace ZRMenu {
       } else if (prev.tick >= f.tick || prev.pid === f.pid || prev.identity === f.identity ||
           prev.bundle !== f.bundle || prev.host !== f.host || prev.binding !== f.binding || !f.settings) {
         b.restart = "两次启动的时间、进程、模拟器版本或输入组不符";
+      } else if (!!prev.replay !== !!f.replay) {
+        b.restart = "回执版本不同，不能用新版回放信息补旧记录";
+      } else if (f.replay && !replayContinues(prev, f)) {
+        b.restart = "未确认模拟器回放了紧邻上次启动所保存的设置";
       } else if (!a.coherent || !b.coherent) {
         b.restart = "需要两次导航记录和实选名称";
       } else if (!a.listed || !b.listed) {
@@ -302,6 +306,10 @@ namespace ZRMenu {
         b.restart = "两次列表名称或顺序不同，分开复核";
       } else if (a.last !== b.first) {
         b.restart = "重启前后人工抄录的实选名称不同";
+      } else if (!f.replay) {
+        b.restart = "旧版两次实选抄录一致，只有文件关联，未核实回放";
+      } else if (a.choices.length > 1 && f.replay.prior?.sections === 0) {
+        b.restart = "两次实选抄录一致。关机时没有新写完的设置区，保留画面对照。";
       } else {
         b.previous = a;
         b.restart = a.choices.length > 1 ? "切换后与重启首次实选的人工记录一致" :

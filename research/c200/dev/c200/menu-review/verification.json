@@ -83,11 +83,11 @@
   "viewer": {
     "sources_sha256": {
       "build.mk": "083aaf887e70d9d608f76f483471bc5749c3123ba3ef0de2948023e1bb8b8b58",
-      "capture.ts": "6f27ad25a89d4c473b3b7eb3ceb0b7863b86515bab9777eb8c6849f948398015",
-      "index.html": "09e1a023160121ecd138b184acd95e8f22742c12c8af44d31f65dd3aa0dc9c14",
+      "capture.ts": "22c824c7cb156ad101ab110ba9fe0ba8274189880b4a4c8ed51dbf0964d6f458",
+      "index.html": "bd2cd786ace43cba7603fe5c9309622e5990d6188e8743be0c634499ffc07510",
       "review.css": "c3b0a249d84d4c7724b67c4ca4f828669959459bcb061725fc9e152f53731002",
-      "review.ts": "b9f330fb75961aa0a32726c9b95d81886cb0660987ea6b6ec67b9ec6e0a7953b",
-      "screen.ts": "e79f2319fae68821e3687a0e681b4a05b313f59032f8c4b7c137f5268627dd5a"
+      "review.ts": "6111a565ff83f7bbe65fb421b28ce3ee27456dd925f771543901372c5d1a3278",
+      "screen.ts": "334550c47d50326e53a6378d28f132ca07f62dd8987cc79bb84ec5e85ce05e8b"
     },
     "build_file": "build.mk",
     "typescript": "5.9.3",
@@ -99,10 +99,10 @@
     "css_and_script_content_compared": true,
     "inline_csp_digests_checked": true,
     "review_html": {
-      "bytes": 63874,
-      "sha256": "b4d7b3730f843258c42bdd9efc920a72fa89e658c11c9cf4f3d94b60770beac7"
+      "bytes": 69147,
+      "sha256": "c84048b92cda2640735fd6fa7cb3727dd236600dad4c6b9d6ab01b487cc94177"
     },
-    "input_scope": "GUI29 family, native_menu_evidence paired PNG and receipt. Schema 1 for single-run review only. Schema 2 checks two model observations. Schema 3 also requires virtual time and LCD composition progress across sampling.",
+    "input_scope": "GUI29 family, original paired PNG and private receipt only. v1 through v3 can be read individually. v2 and later need model observations. v3 and v4 also require LCD and time progress. Only v4 can corroborate replay on a restart.",
     "gui29_revision": "f63317b9497fa8ce58cd740c4468cf858392ee02",
     "host_sha256": "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d",
     "additional_host_sha256": "e13de6b52aa4650504bb3f1d7fda512661f3deae3b5e111030ca720a94e4c756",
@@ -112,14 +112,16 @@
     "lightningcss_cli_version_output": "1.0.0-alpha.72 (package 1.33.0)",
     "ledger": {
       "scope": "Manual observations in one contiguous sequence of linked guest restarts. The random boot_id identifies the GUI server.",
-      "group": "Require matching schema 2 or 3 and display path, complete equally ordered option lists, distinct guest identities and PIDs, one save link, increasing sample times and the same host build, input group, binding, scene and lens profile.",
+      "group": "Require two schema 4 runs with a single completed save, the same service, host, input group, binding, scene, lens and display path. Require distinct guest identities and PIDs, ordered samples, complete equally ordered option lists, matching selections and consistent replay evidence.",
       "single_attempt": "Switch A to B, check four categories before save, see B first on the linked restart, check all four again under B, then switch directly to A. Report the pre-restart subset separately.",
       "limits": "No factory count, region, unobserved option, physical reboot, rendering or firmware acceptance can be inferred.",
-      "conflicts": "Contradictory active names, version titles or list readings on identical pixels break every link in that series. A repeated symbol-only screen may be shared. Count distinct clear alternatives only within their selection. Never replace an issue with a clear observation."
+      "conflicts": "Contradictory active names, version titles or list readings on identical pixels break every link in that series. A repeated symbol-only screen may be shared. Count distinct clear alternatives only within their selection. Never replace an issue with a clear observation.",
+      "replay": "Check the input prefix, exact host-reported journal count, host timestamp and written bytes. If the operator recorded a switch, require at least one closed settings section at shutdown before crediting retention. Section contents and the language are not identified by the replay."
     },
     "profile_receipt": "../menu-boot/verification.json",
     "hevc_host_sha256": "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831",
-    "hevc_host_receipt": "../hevc/verification.json"
+    "hevc_host_receipt": "../hevc/verification.json",
+    "replay_receipt": "../menu-replay/verification.json"
   },
   "observed": {
     "reviewer_executed": false,
