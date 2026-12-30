@@ -1,6 +1,6 @@
 # ZR C 2.00 的 MAIN 文件名从哪里来
 
-2026-12-30 UTC · [逐仓库的提交、命中数与清单摘要](../dev/c200/airdrop/filename-history.json) · [原生菜单核对](zr-menu-continuity.md)
+2026-12-30 UTC · [逐仓库的提交、命中数与清单摘要](../dev/c200/airdrop/filename-history.json) · [原生菜单核对](zr-menu-continuity.md) · [Wiki、公开索引与复位前检查](zr-boot-registration.md)
 
 **11 月 27 日的记录已预留主程序路径。现有证据不能确定那天作者是否持有 C 2.00 的 MAIN。** 在检查的文件里，有三个名字能与同一份完整摘要对应。11 月 27 日的预留路径和 Zf 图标示例只记录了用途。没有找到可获授权取得主程序的公开入口，也没有把示例文件当作启动输入。
 

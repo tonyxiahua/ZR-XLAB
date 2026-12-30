@@ -64,7 +64,7 @@ namespace ZRMenu {
       // If captures overlap, the final sampled frame need not finish last.
       let until = old?.until ?? 0n;
       for (const sample of entry.run) {
-        const limit = sample.display?.afterStart ?? sample.tick;
+        const limit = sample.registration?.finish ?? sample.display?.afterStart ?? sample.tick;
         if (limit > until) until = limit;
       }
       previous.set(first.boot, {until, sequence: Math.max(old?.sequence ?? 0, last.seq)});
@@ -83,6 +83,7 @@ namespace ZRMenu {
           f.bundle === prev.bundle && f.binding === prev.binding && f.profile === prev.profile &&
           f.savedFrom === prev.savedFrom && f.settings === prev.settings && sameReplay(f.replay, prev.replay) &&
           f.caveats === prev.caveats, "同次启动的身份、输入或设置记录发生变化");
+        checkRegistration(prev, f);
         requireThat(f.display?.path === prev.display?.path &&
           (!f.display || !prev.display || (f.display.virtual >= prev.display.virtual &&
             f.display.frames >= prev.display.frames && f.display.changed >= prev.display.changed)),

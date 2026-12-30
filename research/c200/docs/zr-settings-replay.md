@@ -4,6 +4,8 @@
 
 **未启动尼康 MAIN，未验证任何地区的语言保持。** 第 4 版截图回执将模拟器收到的设置、确实报告的回放条数和屏幕上的实选标记分开记录。原厂升级包、验算用例和本页工具均不能用来进入原生菜单或刷写。
 
+[第 5 版](zr-boot-registration.md)保留本页全部设置回放核对，并在加载器内核对首次复位前的输入。复核重启保持时使用同一版回执。
+
 ## 最近分叉能否补齐 MAIN
 
 - [zr-qemu 的公开分叉](https://github.com/WonderLantern/zr-qemu/forks)本次只列出 zr-gui。其[输入说明](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/docs/firmware-files.md)仍要求自备 C 2.00 主程序和机身资料。zr-airdrop 的主分支仍在 [59548f2](https://github.com/kaconAh/zr-airdrop/tree/59548f2c22db7ca12cb0c7918e92a7ac5ad0c055)，公开分叉列表为空。

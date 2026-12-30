@@ -1,0 +1,22 @@
+--- a/hw/core/loader.c
++++ b/hw/core/loader.c
+@@ -1306,6 +1306,8 @@
+         "  %s (addresses 0x" HWADDR_FMT_plx " - 0x" HWADDR_FMT_plx ")\n",
+         rom->name, rom->addr, rom->addr + rom->romsize);
+ }
++
++#include "../arm/nikon-xlab-registration.h"
+
+ int rom_check_and_register_reset(void)
+ {
+@@ -1337,6 +1339,10 @@
+         return -1;
+     }
+
++    if (!xlab_registration_check()) {
++        error_report("ZR PHOTO stopped before reset: input registration mismatch");
++        return -1;
++    }
+     qemu_register_reset(rom_reset, NULL);
+     roms_loaded = 1;
+     return 0;

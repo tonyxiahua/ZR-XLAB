@@ -1,0 +1,107 @@
+--- a/qemu/prepare_source.py
++++ b/qemu/prepare_source.py
+@@ -2,6 +2,7 @@
+ """Integrate only this experimental board into a fresh QEMU 10.2.4 tree."""
+ from pathlib import Path
+ import argparse
++import hashlib
+ import shutil
+ import subprocess
+ import sys
+@@ -68,6 +69,17 @@
+ elif subprocess.run(command + ['--reverse', '--dry-run'], cwd=root,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
+     raise SystemExit('Unexpected TCG source: vCPU fast path patch cannot be verified')
++# Keep the optional PHOTO loader check separate from the board overlay.
++loader = root / 'hw/core/loader.c'
++base_sha = '955d0df047bcacda3de4b6988b1c76a3256cfb1bb412f3c4101bfa405475444a'
++ready_sha = '985d8838b778ed77c9fb6e12a7359fabc43775d752b156fdab20e0e6ab27363c'
++command = ['patch', '--batch', '--fuzz=0', '-p1', '-i', str(here / 'registration.patch')]
++if hashlib.sha256(loader.read_bytes()).hexdigest() == base_sha:
++    subprocess.run(command + ['--forward', '--dry-run'], cwd=root, check=True)
++    subprocess.run(command + ['--forward'], cwd=root, check=True)
++if hashlib.sha256(loader.read_bytes()).hexdigest() != ready_sha:
++    raise SystemExit('Unexpected host loader for PHOTO input registration')
++subprocess.run(command + ['--reverse', '--dry-run'], cwd=root, check=True)
+ for overlay in here.glob('nikon-*'):
+     if overlay.suffix in ('.c', '.h'):
+         target=root/'hw/arm'/overlay.name
+--- a/zrui/native_menu_evidence.py
++++ b/zrui/native_menu_evidence.py
+@@ -12,6 +12,7 @@
+ from pathlib import Path
+ from typing import NamedTuple
+
++import boot_registration
+ import identity
+ import settings_replay
+ from ai_control import png
+@@ -54,6 +55,7 @@
+     if not inputs or inputs.get("roms") != 10:
+         raise ValueError("Need all prepared stock C2.00 inputs")
+     binary = Path(args.binary).resolve()
++    boot_registration.require_host(binary)
+     digest = identity.sha256(binary)
+     build = identity.check_build(binary, digest)
+     if not build["manifest"] or build["mismatch"]:
+@@ -88,6 +90,7 @@
+     frames: int
+     shm_composed: int
+     shm_changed: int
++    registration: dict
+
+     def counters(self) -> dict:
+         # Never serialize the raw QOM payload (CPU details and display addresses).
+@@ -104,7 +107,7 @@
+ def observe_model(qmp, pin: MenuPin, end: float) -> Display:
+     """Read only public emulator properties. No guest registers, RAM or writes."""
+     expected = expected_model(pin)
+-    props = [*expected, _CLOCK, _SCAN, _CACHE]
++    props = [*expected, _CLOCK, _SCAN, _CACHE, *boot_registration.PROPS]
+     obs = qmp.read(props=props, deadline=end)
+     wrong = [key for key, value in expected.items()
+              if type(obs.qom.get(key)) is not type(value) or obs.qom[key] != value]
+@@ -121,7 +124,8 @@
+     total, changed = count(cache.get("shm_composed")), count(cache.get("shm_changed"))
+     if not ns or not frames or not changed <= total <= frames or bool(total) != bool(changed):
+         raise RuntimeError("Incomplete display counters")
+-    return Display({k: obs.qom[k] for k in expected}, ns, frames, total, changed)
++    return Display({k: obs.qom[k] for k in expected}, ns, frames, total, changed,
++                   boot_registration.observed(obs.qom))
+
+
+ def progress(before: Display, after: Display, floor: int, composed: int, changed: int) -> dict:
+@@ -162,6 +166,7 @@
+         raise ValueError("Expected a regular private settings log")
+     if env.get("ZR_LOG") != "quiet" or env.get("ZR_LOG_KEEP"):
+         raise ValueError("Expected the stock quiet trace policy without inherited filters")
++    boot_registration.bind(argv, machine._xlab_inputs, env)
+     watch = settings_replay.Replay(machine.run_dir, log, getattr(machine, "xlab_menu_replay", None))
+     env["ZR_LOG_KEEP"] = settings_replay.PREFIX
+     machine.xlab_menu_replay = watch
+@@ -189,6 +194,7 @@
+     watch: settings_replay.Replay = machine.xlab_menu_replay
+     replay = watch.receipt(machine.run_dir)
+     end = time.monotonic() + 5.0
++    started = time.monotonic_ns()
+     before = observe_model(qmp, pin, end)
+     ready = time.monotonic_ns()
+     with machine.frame_cond:
+@@ -213,6 +219,7 @@
+             or not pixels or (width, height) != (1280, 800) or len(pixels) != width * height * 3):
+         raise RuntimeError("No complete live C2.00 LCD frame")
+     after = observe_model(qmp, pin, end)
++    finished = time.monotonic_ns()
+     display = progress(before, after, floor, composed, changed)
+     launch = dict(machine.xlab_menu_start)
+     raw = (folder / "identity.json").read_bytes()
+@@ -234,7 +241,8 @@
+             or machine.firmware_fault or machine.graphics_fault or machine.encoder_fault):
+         raise RuntimeError("Native menu identity, timing, media or fault check failed")
+     image = png(bytes(pixels), width, height, scale=1)
+-    record = {"schema": 4, "boot_id": boot_id, "pid": proc.pid, **launch,
++    record = {"schema": 5, "boot_id": boot_id, "pid": proc.pid, **launch,
++              "registration": boot_registration.receipt(before.registration, after.registration, started, finished),
+               "display": display, "settings_replay": replay,
+               "menu_model": {"lens": pin.lens, "before": before.model, "after": after.model,
+                              "before_done_ns": str(ready), "after_start_ns": str(next_read)},

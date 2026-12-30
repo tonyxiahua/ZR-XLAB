@@ -71,6 +71,8 @@ env -i HOME="$HOME" PATH="$PATH" \
 
 ## 如何重建宿主程序
 
+[第 5 版复建记录](zr-boot-registration.md)列出七份增量和逐层核对方法。如果把归档展开在其他仓库内部，先确认 Git 操作对应的顶层目录。曾观察到返回成功且补丁全部跳过的情况。
+
 本次差异文件适用于 [zr-gui 的这个版本](https://github.com/kaconAh/zr-gui/tree/5d6c120dba52b3dd1d20010b188c6033467cc36e)，合并了前两份研究改动。旧补丁不能直接叠加。按[上游许可说明](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/NOTICE.md)保留出处与对应许可。增量修改采用 GPL-2.0-or-later。原厂程序、机身数据、日志、样片和构建产物均未收录在本次提交中。
 
 在含有 `dev/c200` 的研究目录操作。选择路径较短且无空格的私有目录，按[上游 macOS 构建说明](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/README.md#L30-L39)安装依赖。下列命令只用于新的源码检出，本地已装好补丁的研究包跳过这一步。

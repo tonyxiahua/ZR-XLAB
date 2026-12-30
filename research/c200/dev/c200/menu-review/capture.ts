@@ -6,6 +6,7 @@ namespace ZRMenu {
   const chartHost = "e13de6b52aa4650504bb3f1d7fda512661f3deae3b5e111030ca720a94e4c756";
   const gridHost = "7d99a3eb4d54998dc00ea45c41356886a559ec00c189de82923e9db928c1d7e8";
   const hevcHost = "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831";
+  const registeredHost = "836c868c6ea7a7a52ad688b6a81690863040c12ff5cd1ddcfbd21b7f81d28ebf";
 
   function identifyHost(hash: unknown): Frame["host"] | null {
     switch (hash) {
@@ -13,6 +14,7 @@ namespace ZRMenu {
       case chartHost: return "GUI29 · Main10";
       case gridHost: return "GUI29 · Grid14";
       case hevcHost: return "GUI29 · HEVC";
+      case registeredHost: return "GUI29 · 登记核对";
       default: return null;
     }
   }
@@ -55,7 +57,7 @@ namespace ZRMenu {
       return null;
     }
     const d = r.display;
-    requireThat((r.schema === 3 || r.schema === 4) && object(d) && (d.path === "shm" || d.path === "ppm") &&
+    requireThat((r.schema === 3 || r.schema === 4 || r.schema === 5) && object(d) && (d.path === "shm" || d.path === "ppm") &&
       counter(d.host_before) && d.host_before < composed, "没有新的 LCD 合成记录");
     const a = displayCounters(d.before), b = displayCounters(d.after);
     requireThat(b.virtual > a.virtual && b.frames > a.frames && composed <= b.frames,
@@ -75,6 +77,71 @@ namespace ZRMenu {
       frames: b.frames, changed: d.host_changed};
   }
 
+  interface Pose {
+    monitors: bigint;
+    writes: bigint;
+    reads: bigint;
+    samples: bigint;
+    framed: boolean;
+  }
+
+  interface Registration {
+    start: bigint;
+    finish: bigint;
+    before: Pose;
+    after: Pose;
+  }
+
+  function decimal(value: unknown): bigint {
+    requireThat(matches(value, /^(0|[1-9]\d{0,19})$/) && BigInt(value) < (1n << 64n),
+      "启动记录的计数超出范围");
+    return BigInt(value);
+  }
+
+  function pose(value: unknown): Pose {
+    requireThat(object(value) && Object.keys(value).length === 8 &&
+      value.registered === true && value.bars_match === true &&
+      value.pose_enabled === true && typeof value.lv_framed === "boolean",
+      "未确认首次复位前的登记、色条或姿态模型");
+    const reads = decimal(value.reads), samples = decimal(value.samples);
+    requireThat(samples <= reads, "姿态采样多于读取次数");
+    return {monitors: decimal(value.monitors), writes: decimal(value.writes),
+      reads, samples, framed: value.lv_framed};
+  }
+
+  function follows(a: Pose, b: Pose): boolean {
+    return a.monitors <= b.monitors && a.writes <= b.writes && a.reads <= b.reads &&
+      a.samples <= b.samples && b.samples - a.samples <= b.reads - a.reads &&
+      (!a.framed || b.framed);
+  }
+
+  function registration(r: Record<string, unknown>, replay: Replay | null): Registration | null {
+    if (r.schema !== 5) {
+      requireThat(r.qemu_sha256 !== registeredHost && !Object.hasOwn(r, "registration"),
+        "旧版截图不能补填首次复位前的登记结果");
+      return null;
+    }
+    const reg = r.registration, model = r.menu_model;
+    requireThat(r.qemu_sha256 === registeredHost && object(reg) && Object.keys(reg).length === 6 &&
+      reg.version === 1 && reg.roms === 11 && object(model) && replay,
+      "需要配套的第 5 版模拟器、登记和设置回放记录");
+    const start = decimal(reg.started_ns), finish = decimal(reg.finished_ns);
+    requireThat(replay.received <= start && start < decimal(model.before_done_ns) &&
+      decimal(model.after_start_ns) < finish, "两次模型回读与启动、截图时间不符");
+    const before = pose(reg.before), after = pose(reg.after);
+    requireThat(follows(before, after), "姿态计数或实时取景模型状态有冲突");
+    return {start, finish, before, after};
+  }
+
+  export function checkRegistration(a: Frame, b: Frame): void {
+    const prev = a.registration, next = b.registration;
+    if (!prev && !next) return;
+    requireThat(prev && next && prev.finish <= next.start,
+      "缺少同版登记或两次采集重叠，请逐张截取");
+    requireThat(follows(prev.after, next.before),
+      "同次启动中姿态计数或实时取景模型状态有冲突");
+  }
+
   export interface Frame {
     id: string;
     file: File;
@@ -82,7 +149,8 @@ namespace ZRMenu {
     boot: string;
     pid: number;
     identity: string;
-    host: "GUI29" | "GUI29 · Main10" | "GUI29 · Grid14" | "GUI29 · HEVC";
+    host: "GUI29" | "GUI29 · Main10" | "GUI29 · Grid14" | "GUI29 · HEVC" | "GUI29 · 登记核对";
+    registration: Registration | null;
     bundle: string;
     binding: string;
     profile: Profile;
@@ -165,7 +233,7 @@ namespace ZRMenu {
       return "legacy";
     }
     const model = r.menu_model;
-    requireThat((r.schema === 2 || r.schema === 3 || r.schema === 4) && object(model) &&
+    requireThat((r.schema === 2 || r.schema === 3 || r.schema === 4 || r.schema === 5) && object(model) &&
       matches(model.before_done_ns, /^[1-9]\d{0,19}$/) &&
       matches(model.after_start_ns, /^[1-9]\d{0,19}$/) &&
       BigInt(model.before_done_ns) <= tick && tick <= BigInt(model.after_start_ns),
@@ -209,7 +277,7 @@ namespace ZRMenu {
 
   function settingsReplay(r: Record<string, unknown>, settings: string | null): Replay | null {
     const s = r.save_link;
-    if (r.schema !== 4) {
+    if (r.schema !== 4 && r.schema !== 5) {
       requireThat(!Object.hasOwn(r, "settings_replay") && (!object(s) ||
         !["prior_bytes", "prior_records", "prior_input_sha256", "written_bytes", "closed_sections"].some(k => Object.hasOwn(s, k))),
         "旧回执混入了新版设置回放信息");
@@ -255,7 +323,7 @@ namespace ZRMenu {
     // The old process must still be live for its second model read, which
     // begins after sampling. Don't link a new replay that overlaps that read.
     return !!before && !!after?.prior && !!a.display && !!b.display &&
-      a.tick <= a.display.afterStart && a.display.afterStart < after.received &&
+      a.tick <= a.display.afterStart && (a.registration?.finish ?? a.display.afterStart) < after.received &&
       before.bytes === after.prior.bytes && before.records === after.prior.records &&
       a.settings === after.prior.digest;
   }
@@ -298,9 +366,10 @@ namespace ZRMenu {
       savedFrom = r.save_link.from_run_id;
     }
     const replay = settingsReplay(r, settings);
+    const registered = registration(r, replay);
     const image = await validatePNG(file, r.png_sha256, r.rgb_sha256);
     return {id: await digest(bytes), file: image, run: r.run_id, boot: r.boot_id, pid: r.pid,
-      identity: r.identity_sha256, host, profile, display,
+      identity: r.identity_sha256, host, profile, display, registration: registered,
       bundle: inputs.bundle_sha256, binding: inputs.binding,
       settings, replay, savedFrom, seq: r.seq, composed: r.composed, tick,
       rgb: r.rgb_sha256, caveats: r.unproven.length, mark: emptyMark()};

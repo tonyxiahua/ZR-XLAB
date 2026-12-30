@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-30",
+  "scope": "Conditional consistency check for the GUI29 PHOTO emulator host. No installer, executable or device material in this record.",
+  "flashable": false,
+  "firmware_included": false,
+  "body_data_included": false,
+  "sources_sha256": {
+    "dev/c200/boot-registration/boot_registration.py": "86ef395306f76e8bf9e6d654bb1e85ac77f16636927d00867ec082f72e93b766",
+    "dev/c200/boot-registration/nikon-xlab-registration.h": "e0558ed5537e937e5916518cd1b4f25b2c39ef2deb824bdfddb2e328eeb06362",
+    "dev/c200/boot-registration/gui.patch": "f527a1d25b0c5b24df8d5af96ad9640f499153872280b5aa062600442a2a0d83",
+    "dev/c200/boot-registration/registration.patch": "b95773a1f803dc05e0e8ab266f4cebbf4cb69bb0e424c4082d8e277574c8cbc0",
+    "dev/c200/menu-review/capture.ts": "c91b954b4f43edf5f602ce474a2eab26233e795682d3f3b5d2ef284943b27d29",
+    "dev/c200/menu-review/review.ts": "334f42fcfe65a49b65f95fa4f6ed0e135cb7520bfc74bcec1e3763cf44d1b964",
+    "dev/c200/menu-review/screen.ts": "19ac29baed537ad267d2f68fd52161eed107b00a4a0cb580552cac275a6bf65d",
+    "dev/c200/menu-review/index.html": "2ed784adc317ea1c54912bbcfd5b09640c08b26255fdbf24cd03a19d2181fad3",
+    "dev/c200/menu-review/verification.json": "357b443bd153c05bb56a9e70ab1d30b467305ac6bc0bc1194d4c1be1bd88422c",
+    "dev/c200/menu-replay/verification.json": "656629b33ddff7d7f9b6e2fb48accff0ef0f694b7f82acf58ff3d10ab9a3a2ac",
+    "dev/c200/hevc/verification.json": "d245b250ff80f0964f00ce1ce8b3c5688af1fd52993791b787c93ead82cc2a18"
+  },
+  "provenance": {
+    "upstream": "kaconAh/zr-gui",
+    "revision": "5d6c120dba52b3dd1d20010b188c6033467cc36e",
+    "base_research_revision": "4afb65560f68359e71cb23d1bc8a74e0f65960d4",
+    "preparation": "GUI29 with the local HEVC overlay and version 4 settings replay",
+    "base_sha256": {
+      "qemu/prepare_source.py": "03fa2908b0c42bd19ead7d26d6d7fd9f8a9c2545c17a034d217402e3ca37c190",
+      "zrui/native_menu_evidence.py": "e7f884a7572b1caea9f81e64431250433f0b4bd5548ad0c5725ee873a0cbf445",
+      "zrui/c200_inputs.py": "9e3c8fe00e0df29e226af0735da87af14491f12cadf2e732af61c664be3c87e5",
+      "zrui/server.py": "015eeea3c33a90749d344b7660ed46abaf4f14e58e6357309c69cb6dc82ec2fc",
+      "zrui/identity.py": "8406b774fda5b281044fad158ad806b06a933af3eb9979749117874efec3beb0",
+      "zrui/settings_replay.py": "8b94b21a74d143cec4e367e1ac4bab29a94e98c24cbf3aa1d1cec7df6ea893b5",
+      "zrui/qmp_transport.py": "d61258985187e037efbd3bcf5be874e77c110c69c59f7deaf4b667d24d574888",
+      "tools/build.py": "67d5aff4a30386a3b404eac3439768fdcaa026725e03f27fe6d037ed611c7733",
+      "tools/prepare_firmware.py": "9b7b32009effc23da6326cdfe6929dba18dfbafe52eb38f49d7343f6eadaaee9",
+      "qemu/nikon-z9-lab.c": "b98c85e496fa2728f3cff01f2ac175ace92a6e812da2f7e7378b4b4033984073"
+    },
+    "after_sha256": {
+      "qemu/prepare_source.py": "b195c538e1ecfc717b9ccd5b03734591ac15ff11238b755df6aaa46a8cababe2",
+      "zrui/native_menu_evidence.py": "911b0f68299368bb49fb85c3b74e4d425e2f84da0e834a166ba990b6d41b26c5",
+      "zrui/c200_inputs.py": "9e3c8fe00e0df29e226af0735da87af14491f12cadf2e732af61c664be3c87e5",
+      "zrui/server.py": "015eeea3c33a90749d344b7660ed46abaf4f14e58e6357309c69cb6dc82ec2fc",
+      "zrui/identity.py": "8406b774fda5b281044fad158ad806b06a933af3eb9979749117874efec3beb0",
+      "zrui/settings_replay.py": "8b94b21a74d143cec4e367e1ac4bab29a94e98c24cbf3aa1d1cec7df6ea893b5",
+      "zrui/qmp_transport.py": "d61258985187e037efbd3bcf5be874e77c110c69c59f7deaf4b667d24d574888",
+      "tools/build.py": "67d5aff4a30386a3b404eac3439768fdcaa026725e03f27fe6d037ed611c7733",
+      "tools/prepare_firmware.py": "9b7b32009effc23da6326cdfe6929dba18dfbafe52eb38f49d7343f6eadaaee9",
+      "qemu/nikon-z9-lab.c": "b98c85e496fa2728f3cff01f2ac175ace92a6e812da2f7e7378b4b4033984073",
+      "qemu/nikon-xlab-registration.h": "e0558ed5537e937e5916518cd1b4f25b2c39ef2deb824bdfddb2e328eeb06362",
+      "qemu/registration.patch": "b95773a1f803dc05e0e8ab266f4cebbf4cb69bb0e424c4082d8e277574c8cbc0",
+      "zrui/boot_registration.py": "86ef395306f76e8bf9e6d654bb1e85ac77f16636927d00867ec082f72e93b766"
+    },
+    "qemu_version": "10.2.4",
+    "loader_sha256": {
+      "base-q/hw/core/loader.c": "955d0df047bcacda3de4b6988b1c76a3256cfb1bb412f3c4101bfa405475444a",
+      "change-q/hw/core/loader.c": "985d8838b778ed77c9fb6e12a7359fabc43775d752b156fdab20e0e6ab27363c"
+    },
+    "host_qemu_source_files": 144,
+    "host_qemu_inventory_sha256": "e2a0c0284b56573596f7e831cf51f12d86fb27c9a71b9b59be8f690365af606d",
+    "inventory_format": "For regular qemu/ files in bytewise path order, one lowercase SHA-256, two spaces, path relative to GUI root and LF per file.",
+    "upstream_gui_tree": "4ce6b6e8d9999c4a82d14c795837bcfebe604eea",
+    "original_files": 240,
+    "rebuilt_files": 259,
+    "rebuilt_inventory_sha256": "465918859fdf57efae383e67945f91ffce5c17d3fe7d033d933736a94f109848",
+    "rebuilt_inventory_format": "Same line format as the QEMU inventory, for the entire reconstructed GUI source tree before adding a host build, including dotfiles."
+  },
+  "checks": {
+    "replay": "Both patches passed forward, reverse and repeated-application checks. Applied using git apply for the GUI and patch with zero fuzz for QEMU. Exact tree comparisons limited to qemu, zrui, tools and the changed loader pair.",
+    "compiler": "Apple Clang 21.0.0, ARM64 macOS. The new loader translation unit built twice under -Werror. The Clang static analyzer emitted no findings for it.",
+    "baseline_host_sha256": "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831",
+    "baseline_host_relinked_identically": true,
+    "host_a": "Incremental loader rebuild. Reused the prior board, runtime archive and existing core and codec objects.",
+    "host_b": "Recompiled all 563 direct QEMU object inputs in the second configured tree and all 18 C++ units of the runtime archive. Reused generated sources, libqemuutil, codec archives and system dependencies. Clang virtual includes kept the source trees intact.",
+    "warnings": "Eight warnings in pre-existing sources during the second build. Two audio conversions, one unused board helper and five unused declarations or parameters in the runtime archive.",
+    "direct_objects_equal": 563,
+    "archive_equal": true,
+    "before_local_signing_equal": true,
+    "local_signing": "Ad hoc macOS host only, strict codesign checks on both results. Same relative linker names, no Finder resource. No camera signature.",
+    "macos_host_bytes": 16963744,
+    "host_sha256": {
+      "loader.o": "c73b607789bff9523db2d194b7e53d3e1aa62bbe7ede8fc37c398b80c8ddd346",
+      "board.o": "1ed734fc8f370a58dbce4e467312a27a2dc7928b2f0d4a4d16c41cb0bf5ac49c",
+      "libnikon-he-runtime.a": "ab0c75fa90f2fe3482e7e4cb8c7bc9d5ed7e8792931e3fa63bb9ecae92ce9b78",
+      "qemu-system-aarch64-unsigned": "11c8599d7c254bbe738847ad168f9f096c6abce19abcfb1278a21d7c13797b02",
+      "host/qemu-system-aarch64": "836c868c6ea7a7a52ad688b6a81690863040c12ff5cd1ddcfbd21b7f81d28ebf"
+    },
+    "matching_final_binaries": true,
+    "homebrew_arm64_dependencies": 13,
+    "python": "Python 3.12 syntax compilation, Ruff 0.17.8 and Pyright 1.1.414 on boot_registration.py and native_menu_evidence.py. No application execution.",
+    "viewer": {
+      "bytes": 82387,
+      "sha256": "2bf590277d9282c62d8ac6810f8c7ac0649090c46741975a7e953679c964ff7d"
+    },
+    "viewer_static": "TypeScript 5.9.3, Node syntax, html-validate and Lightning CSS. All 33 document IDs accounted for, style and script contents compared to the originals. Content security policy digests checked.",
+    "ordered_patch_file_counts": {
+      "gui29": 16,
+      "chart10": 4,
+      "gate14": 5,
+      "menu_boot": 2,
+      "hevc": 3,
+      "menu_replay": 2,
+      "boot_registration_gui": 2
+    },
+    "archive_caveat": "git apply inside an unrelated outer worktree skipped paths in git-format patches. Rechecked with no parent repository, counted each target and compared all 259 resulting files."
+  },
+  "contract": {
+    "scope": "Initial QEMU loader records only, accepted before the first system reset. Application input checks, local records and display checks remain separate.",
+    "main_bytes": 89067221,
+    "resource_count": 10,
+    "resource_bytes": 7995648,
+    "raw_registrations": 11,
+    "statistics_fixture_bytes": 48320544,
+    "statistics_fixture_samples": 24160256,
+    "qom_properties_each_side": 18,
+    "raw_guest_reads_for_new_check": 0,
+    "receipt_version": 5,
+    "private_only": "Actual path hashes, loaded resource digests, aggregate and original files. No native image or private receipt supplied here."
+  },
+  "observed": {
+    "stock_main_available": false,
+    "matched_body_set_available": false,
+    "boot_registration_executed": false,
+    "qemu_started": false,
+    "guest_executed": false,
+    "native_menu_seen": false,
+    "languages_confirmed": 0,
+    "recording_test": false,
+    "body_connection": false,
+    "install_test": false,
+    "recovery_test": false
+  }
+}

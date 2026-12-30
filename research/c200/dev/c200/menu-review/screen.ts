@@ -169,7 +169,7 @@ namespace ZRMenu {
       }
       for (const trial of trials) showAttempt(trial, expanded);
     }
-    append(reports, "p", "末两列都要求第 4 版回放回执，且切入、保存、重启后首次实选相同并直接切回。前一列看保存前四类，后一列同时看重启后四类。展开记录可逐帧核对。共用图指不同语言或不同类别下完全相同的像素，单列保留，无法确认文字差异。");
+    append(reports, "p", "末两列都要求第 4 或第 5 版的同版回放回执，且切入、保存、重启后首次实选相同并直接切回。前一列看保存前四类，后一列同时看重启后四类。展开记录可逐帧核对。共用图指不同语言或不同类别下完全相同的像素，单列保留，无法确认文字差异。");
   }
 
   function showReports() {
@@ -187,6 +187,15 @@ namespace ZRMenu {
       append(a, "p", start.host);
       append(a, "p", profiles[start.profile]);
       const end = at(r.run, -1), delta = scanDelta(start, end);
+      if (start.registration && end.registration) {
+        const firstPose = start.registration.before, lastPose = end.registration.after;
+        append(a, "p", "首次复位前已核对 MAIN 和 10 项资源，截图前后色条相符");
+        append(a, "p", "姿态模型累计读取 " + lastPose.reads + " 次，采样 " + lastPose.samples +
+          " 次，复核期间新增 " + (lastPose.samples - firstPose.samples) + " 次采样");
+        append(a, "p", lastPose.framed ? "模拟器已补实时取景段结构" : "未见模拟器补实时取景段结构");
+      } else {
+        append(a, "p", "旧版回执没有复位前的文件核对结果");
+      }
       append(a, "p", "服务画面 #" + start.seq + " → #" + end.seq);
       if (delta && r.run.length > 1) {
         append(a, "p", "首末取样间，服务画面序号增加 " + delta.serialized +

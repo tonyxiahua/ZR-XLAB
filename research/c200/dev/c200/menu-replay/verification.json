@@ -35,11 +35,11 @@
     "dev/c200/menu-replay/menu-replay.patch": "559a61eecaff858e06e3c0b14eeb167fee539cf87575a052de02289a3d9ad806",
     "dev/c200/menu-replay/settings_replay.py": "8b94b21a74d143cec4e367e1ac4bab29a94e98c24cbf3aa1d1cec7df6ea893b5",
     "dev/c200/menu-boot/menu-boot.patch": "9ee122c07915ce156ad675cc5e4c3a336b27691c9439a34e39bec53f77d29e9b",
-    "dev/c200/menu-boot/verification.json": "71e3396e0ffc0ebdfa3218331d79a5b6947aa79c45db469c1e9bf2fc2f4a8cd0",
-    "dev/c200/chart10/verification.json": "1d430246c80ff05781e849b4a0f22d2a8a3183dc6af19bf92e98211ee8458a8a",
-    "dev/c200/gate14/verification.json": "500656c8897d2b4438cfd9ac6a2ebd670bdbdd6f32c7d34da993242a9d477910",
-    "dev/c200/hevc/verification.json": "2c4f184a67269e77400295ae16564de557eb5d5d5b18deddf60643cd6acdbf2c",
-    "dev/c200/menu-review/verification.json": "2922addd36d15cf37d2025587cc93c9d0f63d0505e7b9839ef243b1973f3b3e9"
+    "dev/c200/menu-boot/verification.json": "f24cdddce7159f128e3f2e9c0adf6cc2601d253141fdeaab6c2f8c1cc657ce88",
+    "dev/c200/chart10/verification.json": "3e92562732835795a1f4a49a4998a6efd80a98ad802bacfcc8f1fe2049db0dd6",
+    "dev/c200/gate14/verification.json": "c0266b11e00bdcf939461b7f5cb8fbe244a79cfbfea3baeab25a7459dea48d7c",
+    "dev/c200/hevc/verification.json": "d245b250ff80f0964f00ce1ce8b3c5688af1fd52993791b787c93ead82cc2a18",
+    "dev/c200/menu-review/verification.json": "357b443bd153c05bb56a9e70ab1d30b467305ac6bc0bc1194d4c1be1bd88422c"
   },
   "apply": {
     "after": "menu-boot plus optional HEVC overlay",
@@ -155,8 +155,8 @@
     "existing_server_lint_diagnostics": 43,
     "existing_server_rule_and_message_diff": 0,
     "viewer": {
-      "bytes": 78398,
-      "sha256": "d824e1a07e74e860d4f2a40129a8231ae8128848c42db4f12ecb0c95c3edad6e"
+      "bytes": 82387,
+      "sha256": "2bf590277d9282c62d8ac6810f8c7ac0649090c46741975a7e953679c964ff7d"
     }
   },
   "observed": {
@@ -172,5 +172,5 @@
     "upgrade_tested": false,
     "recovery_tested": false
   },
-  "viewer_revision_note": "Updated the offline reviewer and its checksums for sequence and on-page selection checks. See ../menu-review/verification.json. No change to the emulator builds or scope of previous observations."
+  "viewer_revision_note": "Updated offline review references for v5 registration and matched replay. See ../menu-review/verification.json. Previous builds and their observations are unchanged."
 }

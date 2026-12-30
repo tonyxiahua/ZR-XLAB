@@ -83,11 +83,11 @@
   "viewer": {
     "sources_sha256": {
       "build.mk": "083aaf887e70d9d608f76f483471bc5749c3123ba3ef0de2948023e1bb8b8b58",
-      "capture.ts": "c9a18f639177b762d0f0bd5f5d3664fa7dcf3364f98ae84ab3072319d323f4bb",
-      "index.html": "f2e0d4505f8a8fd8e08733d535b630c571a639f793b33decf0b3b7758564bbb2",
+      "capture.ts": "c91b954b4f43edf5f602ce474a2eab26233e795682d3f3b5d2ef284943b27d29",
+      "index.html": "2ed784adc317ea1c54912bbcfd5b09640c08b26255fdbf24cd03a19d2181fad3",
       "review.css": "faf7075143ca30073b8388308fb173fe0e33a5249d9dc872b7e74e31b2bce1f9",
-      "review.ts": "fc225c21ac1bbd77ef7ab31b24a7ff466cc0b766183ab8af9ed2f36763bd93bb",
-      "screen.ts": "6403e53ad1e52d6fd0025cb43b20a0049e0c4a991a2a4713e2ddc9f466b49d06"
+      "review.ts": "334f42fcfe65a49b65f95fa4f6ed0e135cb7520bfc74bcec1e3763cf44d1b964",
+      "screen.ts": "19ac29baed537ad267d2f68fd52161eed107b00a4a0cb580552cac275a6bf65d"
     },
     "build_file": "build.mk",
     "typescript": "5.9.3",
@@ -99,10 +99,10 @@
     "css_and_script_content_compared": true,
     "inline_csp_digests_checked": true,
     "review_html": {
-      "bytes": 78398,
-      "sha256": "d824e1a07e74e860d4f2a40129a8231ae8128848c42db4f12ecb0c95c3edad6e"
+      "bytes": 82387,
+      "sha256": "2bf590277d9282c62d8ac6810f8c7ac0649090c46741975a7e953679c964ff7d"
     },
-    "input_scope": "GUI29 family, original paired PNG and private receipt only. v1 through v3 can be read individually. v2 and later need model observations. v3 and v4 also require LCD and time progress. Only v4 can corroborate replay on a restart.",
+    "input_scope": "Only original GUI29-family PNG and private receipt pairs. Versions 1–3 support individual review. Versions 2–5 require model checks and versions 3–5 require LCD and virtual time progress. Only matching v4 or matching v5 observations can corroborate replay.",
     "gui29_revision": "f63317b9497fa8ce58cd740c4468cf858392ee02",
     "host_sha256": "e9ebcf68737c0bdaa753b6b9e53e33050dceca6e9e3e04052fd72e8069c31a1d",
     "additional_host_sha256": "e13de6b52aa4650504bb3f1d7fda512661f3deae3b5e111030ca720a94e4c756",
@@ -112,13 +112,13 @@
     "lightningcss_cli_version_output": "1.0.0-alpha.72 (package 1.33.0)",
     "ledger": {
       "scope": "Manual observations in one contiguous sequence of linked guest restarts. The random boot_id identifies the GUI server.",
-      "group": "Require two schema 4 runs with a single completed save, the same service, host, input group, binding, scene, lens and display path. Require distinct guest identities and PIDs, ordered samples, complete equally ordered option lists, matching selections and consistent replay evidence.",
+      "group": "Require two runs of the same schema (4 or 5) with a single completed save, the same service, host, input group, binding, scene, lens and display path. Require distinct guest identities and PIDs, ordered samples, complete equally ordered option lists, matching selections and consistent replay evidence.",
       "single_attempt": "Switch A to B, check four categories before save, see B first on the linked restart, check all four again under B, then switch directly to A. Report the pre-restart subset separately.",
       "limits": "No factory count, region, unobserved option, physical reboot, rendering or firmware acceptance can be inferred.",
       "conflicts": "Identical pixels in one linked sequence must agree on the navigation role, version title, list boundaries, visible names and selected label. The list and selection can share a screenshot. Any selection in these pixels must be on that page. A conflicting linked sequence loses its restart links. Shared symbol-only screens do not establish glyph coverage.",
       "replay": "Check the input prefix, exact host-reported journal count, host timestamp and written bytes. If the operator recorded a switch, require at least one closed settings section at shutdown before crediting retention. Section contents and the language are not identified by the replay.",
       "delivery": "Within one run, increases of the server sequence cannot exceed the SHM changed count increase or the PPM capture count increase. On a new run in the same service, the server sequence must advance beyond all earlier samples. The prior guest's last post-sample observation must have started before the next guest replay was received. This cannot prove the contents of unseen frames.",
-      "annotation": "Read v1 and v2 manual notes. Write v2 only when a selected name is explicitly recorded within a visible page. This is separate from receipt schema 4. Never infer selection from focus or the first option."
+      "annotation": "Read v1 and v2 manual notes. Write v2 only when a selected name is explicitly recorded within a visible page. This is separate from receipt schemas 4 and 5. Never infer selection from focus or the first option."
     },
     "profile_receipt": "../menu-boot/verification.json",
     "hevc_host_sha256": "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831",
@@ -150,7 +150,10 @@
       "server_executed": false,
       "upstream_tests_executed": false,
       "screenshots_imported": 0
-    }
+    },
+    "registration_host_sha256": "836c868c6ea7a7a52ad688b6a81690863040c12ff5cd1ddcfbd21b7f81d28ebf",
+    "registration_host_receipt": "../boot-registration/verification.json",
+    "registration_scope": "Only the registered local build accepts v5, and it needs v5. Bracket the screenshot with a matching loader property, colour bars and an enabled stationary model. Require monotone counters, no more samples than reads, no overlapping captures and no lost live-view framing flag within a process. Zero samples are possible. Check that all reads finish before any linked restart. No origin, camera or installation proof."
   },
   "observed": {
     "reviewer_executed": false,
