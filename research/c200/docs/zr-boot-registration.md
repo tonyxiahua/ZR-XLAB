@@ -1,6 +1,6 @@
 # ZR C 2.00 冷启动时，QEMU 读到了什么
 
-2026-12-30 UTC · [源码与构建校验](../dev/c200/boot-registration/verification.json) · [输入来源](zr-main-names.md) · [原生语言复核](zr-language-review.md) · [16∶9 主片的线性采样](zr-area14.md)
+2026-12-30 UTC · [源码与构建校验](../dev/c200/boot-registration/verification.json) · [输入来源](zr-main-names.md) · [原生语言复核](zr-language-review.md) · [16∶9 主片的线性采样](zr-area14.md) · [尼康公开组件与MAIN 输入](zr-public-components.md)
 
 **原厂 MAIN 和配套机身输入仍缺，原生菜单尚未启动。** 本次完成的是 Mac 模拟器加载检查和第 5 版截图回执。没有运行固件、取得截图或验证刷写。下文的计数要求来自源码。
 

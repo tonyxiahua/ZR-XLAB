@@ -1,6 +1,6 @@
 # ZR C 2.00 机内功能集成与 zr-airdrop 输入溯源
 
-2026-12-30 UTC · [停录后的主片头部检查](zr-primary-headers.md) · [原始引用和历史比对](../dev/c200/airdrop/provenance.json) · [编译记录与完整源码清单](../dev/c200/airdrop/verification.json) · [统一接口](../dev/c200/integrated/zr_control.h) · [录像菜单与 10 位图像写入](zr-menu-main10.md) · [基础 ISO 切换与锁定](zr-base-iso.md) · [同次曝光双增益](zr-dual-gain.md) · [Z8 实拍与主片色彩对照](zr-record-colour.md)
+2026-12-30 UTC · [停录后的主片头部检查](zr-primary-headers.md) · [原始引用和历史比对](../dev/c200/airdrop/provenance.json) · [编译记录与完整源码清单](../dev/c200/airdrop/verification.json) · [统一接口](../dev/c200/integrated/zr_control.h) · [录像菜单与 10 位图像写入](zr-menu-main10.md) · [基础 ISO 切换与锁定](zr-base-iso.md) · [同次曝光双增益](zr-dual-gain.md) · [Z8 实拍与主片色彩对照](zr-record-colour.md) · [尼康公开组件与无线驱动](zr-public-components.md)
 
 **当前不能刷写。** 此处的编译产物为 ARM64 静态库。它没有相机启动入口、原厂程序、驱动、固件容器或签名。没有运行自写客体，没有启动尼康原生菜单，没有传输照片或录制主片。请勿把库、压缩包或研究镜像作为相机更新件。
 

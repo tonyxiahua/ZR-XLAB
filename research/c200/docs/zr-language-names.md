@@ -1,6 +1,6 @@
 # ZR C 2.00 如何保留语言名称、书写方向和选中项
 
-2026-12-30 UTC · [接口](../dev/c200/integrated/zr_language_names.h) · [编译期检查](../dev/c200/integrated/zr_language_names_contract.inc) · [公开样本的来源与长度](../dev/c200/airdrop/language-names.json) · [构建与兼容性记录](../dev/c200/airdrop/verification.json)
+2026-12-30 UTC · [接口](../dev/c200/integrated/zr_language_names.h) · [编译期检查](../dev/c200/integrated/zr_language_names_contract.inc) · [公开样本的来源与长度](../dev/c200/airdrop/language-names.json) · [构建与兼容性记录](../dev/c200/airdrop/verification.json) · [尼康公开组件与系统翻译文件](zr-public-components.md)
 
 **这台 ZR 实际能选择多少种语言仍然未知。** [原厂说明](https://onlinemanual.nikonimglib.com/zr/zh-cn/09-06-04.html)指出可用语言随购买地区而异。当前还没有能提供实选项的机身适配器，缺少[经授权的独立 MAIN 与配套资料](zr-boot-registration.md)。这次只实现了保存一次完整读数的接口，没有改地区、导入字体或启用机内选项。
 

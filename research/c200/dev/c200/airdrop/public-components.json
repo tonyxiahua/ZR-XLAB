@@ -1,0 +1,566 @@
+{
+  "schema": "zr-xlab-public-components-1",
+  "date_utc": "2026-12-30",
+  "scope": "Official open-source disclosures only. Whole-file identity and documented inputs. No firmware extraction, device connection, module load or guest execution.",
+  "firmware_included": false,
+  "body_data_included": false,
+  "flashable": false,
+  "ref_index": {
+    "page": "https://imaging.nikon.com/imaging/oss/en/",
+    "page_sha256": "f428c04e36f20898d39dab01c96f28cd05a0d8ff650a3a0ed17ec614a26bac11"
+  },
+  "references": [
+    {
+      "repository": "tonyxiahua/ZR-XLAB",
+      "branch": "main",
+      "commit": "f80ad885131dbbaabd9d6292f7b83b951af68157"
+    },
+    {
+      "repository": "kaconAh/zr-gui",
+      "branch": "main",
+      "commit": "5d6c120dba52b3dd1d20010b188c6033467cc36e"
+    },
+    {
+      "repository": "kaconAh/zr-airdrop",
+      "branch": "main",
+      "commit": "59548f2c22db7ca12cb0c7918e92a7ac5ad0c055"
+    },
+    {
+      "repository": "XinmiaoZhao/NikonFirmwarePatch",
+      "branch": "main",
+      "commit": "b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf"
+    },
+    {
+      "repository": "WonderLantern/zr-qemu",
+      "branch": "main",
+      "commit": "a188b3726b91eab6ae7ea217d0550f62887d10cf"
+    },
+    {
+      "repository": "WonderLantern/Fenestra",
+      "branch": "release/v1.0",
+      "commit": "560cc5bb86fde3d26621f9e254af46b09037b1a2"
+    },
+    {
+      "repository": "QHXWL/zf-log",
+      "branch": "main",
+      "commit": "56b902fcb3cc919b292d0323801354a26d534256"
+    },
+    {
+      "repository": "Anasshlaibi/nikon-zr-opengate-lab",
+      "branch": "main",
+      "commit": "277bdd9fb9dbd8d6fca6e6cc9bea92609c8cc02c"
+    }
+  ],
+  "comparison": {
+    "limit": "Equal source releases do not establish equal camera firmware. Archive metadata, sizes or equal names cannot establish functional compatibility.",
+    "zr": {
+      "releases": [
+        {
+          "version": "2.00",
+          "date": "2026-11-24",
+          "page": "https://imaging.nikon.com/imaging/oss/en/download/ZR_v2.00.html",
+          "page_sha256": "5426c5339ad5c2de5496b2616f08c861a2fe137b98f7a448f56fb64c46be9ebb",
+          "file": "ZR_v2.00-GPL_sources.tar.xz"
+        },
+        {
+          "version": "1.11",
+          "date": "2026-03-17",
+          "page": "https://imaging.nikon.com/imaging/oss/en/download/ZR_v1.11.html",
+          "page_sha256": "5559391168285e885933488d9097933d0cc276c487abebee6e661699db8c9823",
+          "file": "ZR_v1.11-GPL_sources.tar.xz"
+        },
+        {
+          "version": "1.10",
+          "date": "2026-01-27",
+          "page": "https://imaging.nikon.com/imaging/oss/en/download/ZR_v1.10.html",
+          "page_sha256": "0ff8470ec2d88d89c3486ab70a13de86d2770e0c618ffbe28e48ff171a01f571",
+          "file": "ZR_v1.10-GPL_sources.tar.xz"
+        },
+        {
+          "version": "1.01",
+          "date": "2025-10-16",
+          "page": "https://imaging.nikon.com/imaging/oss/en/download/ZR_v1.01.html",
+          "page_sha256": "9d6daf0742710f37edf25a0e8c272bc908d9c992a22dae15558f2e79c20c2064",
+          "file": "ZR_v1.01-GPL_sources.tar.xz"
+        }
+      ],
+      "per_archive_bytes": 123649884,
+      "sha256_per_archive": "876ec9b7baf279fabf2e2fbd9f1d6bdb53da250e096949703d5d1c94973f518d",
+      "method": "SHA-256 of each independent download. Count the repeated contents once, using C 2.00.",
+      "components": [
+        {
+          "file": "ca-certificates-20190110.tar.xz",
+          "bytes": 244292,
+          "sha256": "23f6535589ce58a3f08d2f28256b0df5eef965372f557b17c87bb6268127e67f",
+          "files": 65,
+          "dirs": 12,
+          "links": 0,
+          "largest": 1242523,
+          "docs": 15,
+          "docs_bytes": 1304066
+        },
+        {
+          "file": "ASIX_USB_NIC_Linux_Driver-1.0.0.tar.xz",
+          "bytes": 31948,
+          "sha256": "f9104870c5ea1a2ee21085aed6a497eac55de08e84615ade6c1e61ff7bb8224c",
+          "files": 17,
+          "dirs": 2,
+          "links": 0,
+          "largest": 50564,
+          "docs": 2,
+          "docs_bytes": 6731
+        },
+        {
+          "file": "keyutils-1.5.9.tar.xz",
+          "bytes": 74744,
+          "sha256": "1a3922a2bacc283027f50204090374ad0266035dc601a16a6698287e994e9c1e",
+          "files": 123,
+          "dirs": 89,
+          "links": 0,
+          "largest": 39962,
+          "docs": 4,
+          "docs_bytes": 13026
+        },
+        {
+          "file": "cypress-backports-5.15.58.tar.xz",
+          "bytes": 1527536,
+          "sha256": "e8daae55623e70ae86a8d4a70d6032c311bea05bda139fd458676ef5c22c5fe3",
+          "files": 640,
+          "dirs": 49,
+          "links": 0,
+          "largest": 621054,
+          "docs": 28,
+          "docs_bytes": 97863
+        },
+        {
+          "file": "linux-src-4.14.tar.xz",
+          "bytes": 105667080,
+          "sha256": "b52b42cebe93f154ddc080aa1be3bae519c45c6537286f8c60f0f2bd0d0785e4",
+          "files": 61674,
+          "dirs": 4314,
+          "links": 33,
+          "largest": 14151474,
+          "docs": 9711,
+          "docs_bytes": 36281738
+        },
+        {
+          "file": "avahi-0.8.tar.xz",
+          "bytes": 858836,
+          "sha256": "750c089e842282947ac3585da62e4fa494bc4d56a68a8303c392a68f890dfcf5",
+          "files": 922,
+          "dirs": 67,
+          "links": 0,
+          "largest": 914675,
+          "docs": 246,
+          "docs_bytes": 4351844
+        },
+        {
+          "file": "libdaemon-0.14.tar.xz",
+          "bytes": 244744,
+          "sha256": "61f12bbba1ab1a41483a4428216a39a3f7a8ebeabe496a108e9825ac9ae9e59e",
+          "files": 76,
+          "dirs": 9,
+          "links": 0,
+          "largest": 487267,
+          "docs": 25,
+          "docs_bytes": 1298503
+        },
+        {
+          "file": "libnl3-3.2.25.tar.xz",
+          "bytes": 585300,
+          "sha256": "ceed113ca889dba001ee823e13eb17616ffc8ae7883819582e2502c26e2e4cb0",
+          "files": 671,
+          "dirs": 69,
+          "links": 0,
+          "largest": 460667,
+          "docs": 60,
+          "docs_bytes": 1261214
+        },
+        {
+          "file": "iperf-2.0.10.tar.xz",
+          "bytes": 210348,
+          "sha256": "3f0944a960d03c333cb443d7ca4a97d0f4a8a073513e724ea66e5a8e665eeeaf",
+          "files": 136,
+          "dirs": 10,
+          "links": 0,
+          "largest": 287613,
+          "docs": 28,
+          "docs_bytes": 570820
+        },
+        {
+          "file": "libgssapi-0.11.tar.xz",
+          "bytes": 208760,
+          "sha256": "9b5c23800b2eb491a124ff788105dcb19f7e74ccb715ea133c3ef510e8f97b1b",
+          "files": 136,
+          "dirs": 8,
+          "links": 0,
+          "largest": 809954,
+          "docs": 20,
+          "docs_bytes": 1753646
+        },
+        {
+          "file": "busybox-1.34.1.tar.xz",
+          "bytes": 2373136,
+          "sha256": "56c39258f0f0887095e9da370cde5513d4801709dcf7a1d8831bb96231339e66",
+          "files": 3890,
+          "dirs": 652,
+          "links": 0,
+          "largest": 342527,
+          "docs": 236,
+          "docs_bytes": 1566559
+        },
+        {
+          "file": "glib2-2.60.2.tar.xz",
+          "bytes": 11607932,
+          "sha256": "b553060e85aa65e6cf87675e395bd154e5b90c6fab7fb4f306fb5854a7083145",
+          "files": 4136,
+          "dirs": 233,
+          "links": 20,
+          "largest": 1547111,
+          "docs": 511,
+          "docs_bytes": 6448673
+        }
+      ]
+    },
+    "z8": {
+      "releases": [
+        {
+          "version": "3.12",
+          "date": "2026-10-20",
+          "page": "https://imaging.nikon.com/imaging/oss/en/download/Z8_v3.12.html",
+          "page_sha256": "9a9e154da82ba0d091e4be4a9cae7bc4f8cdb636120c04318ceb0d6c3421148c",
+          "file": "Z8_v3.12-GPL_sources.tar.xz"
+        },
+        {
+          "version": "3.11",
+          "date": "2026-09-16",
+          "page": "https://imaging.nikon.com/imaging/oss/en/download/Z8_v3.11.html",
+          "page_sha256": "a3e34d1b65a366cfc783e69e09baf3a27e076b1136e4119a14b5956d92390fe0",
+          "file": "Z8_v3.11-GPL_sources.tar.xz"
+        }
+      ],
+      "per_archive_bytes": 122460524,
+      "sha256_per_archive": "7e0d1f866dc96fb2b9fab3edb548a97aaa2fd2d64fade3078eac8f81cbed5f2a",
+      "method": "SHA-256 and byte comparison. Count the identical archives once, using C 3.11.",
+      "components": [
+        {
+          "file": "ASIX_USB_NIC_Linux_Driver-1.0.0.tar.xz",
+          "bytes": 31956,
+          "sha256": "25e74d2b9506fe045a725aad38d7044bd68d5aaf14b5ece50a90204c44160c91",
+          "files": 17
+        },
+        {
+          "file": "avahi-0.8.tar.xz",
+          "bytes": 858892,
+          "sha256": "15c19dd8386ed8ff3903bbe4346bf066b4e15fc9930859f63755efb16ab39fa0",
+          "files": 922
+        },
+        {
+          "file": "busybox-1.32.1.tar.xz",
+          "bytes": 2337156,
+          "sha256": "869f45ea00bf3468682a7b20ee114a07a8c894ed8bb9c80bfb59d22f8c99cdf0",
+          "files": 3818
+        },
+        {
+          "file": "cypress-backports-5.4.18.tar.xz",
+          "bytes": 1040452,
+          "sha256": "2589755a1a0a9a3d39dd63be0d887ef26b5bb5dd34f31317fea9d2f74ac4cd10",
+          "files": 510
+        },
+        {
+          "file": "glib2-2.60.2.tar.xz",
+          "bytes": 11602276,
+          "sha256": "6f81d9fe612dbbb20fdb941fa2b7d4e7258d6d40ccb5a1df5bf72dac66fd7e18",
+          "files": 4122
+        },
+        {
+          "file": "iperf-2.0.10.tar.xz",
+          "bytes": 208600,
+          "sha256": "0f73d0d9cec9db2e5d3ccb4397eb4597621d77e4b2907396474536d0f9202269",
+          "files": 136
+        },
+        {
+          "file": "libdaemon-0.14.tar.xz",
+          "bytes": 244848,
+          "sha256": "8e0dca98d343596c168ace34fce4f792a9839c88e09dbd2b5c807680e87ce8cf",
+          "files": 76
+        },
+        {
+          "file": "libnl3-3.2.25.tar.xz",
+          "bytes": 585276,
+          "sha256": "6d7e5983cb5f42be344274d48e74b154574ae191f30202b7bada0c466c7cb6e9",
+          "files": 671
+        },
+        {
+          "file": "linux-src-4.14.tar.xz",
+          "bytes": 105537552,
+          "sha256": "4d7007ccc8cbfb6b753344691a9c04afc60697477cb395d48a3c11d07057ab2d",
+          "files": 61626
+        }
+      ]
+    },
+    "shared_names": [
+      {
+        "file": "ASIX_USB_NIC_Linux_Driver-1.0.0.tar.xz",
+        "shared_regular_paths": 17,
+        "zr_only": 0,
+        "z8_only": 0,
+        "same_path_different_length": 0,
+        "same_order_content": {
+          "bytes": 197117,
+          "zr_sha256": "a86c2dd102927628e46ef0e58e6644b648d9457a093e5d85ba487c982d196a9b",
+          "z8_sha256": "a86c2dd102927628e46ef0e58e6644b648d9457a093e5d85ba487c982d196a9b",
+          "equal": true
+        }
+      },
+      {
+        "file": "avahi-0.8.tar.xz",
+        "shared_regular_paths": 922,
+        "zr_only": 0,
+        "z8_only": 0,
+        "same_path_different_length": 0,
+        "same_order_content": {
+          "bytes": 11212622,
+          "zr_sha256": "29c0de3462a6d7678db7ad54a64c0fa68954f39216c8b68e7ace9fa795beedc1",
+          "z8_sha256": "3af2d55f8565409899f1cf24f2e86c4532cf138af7e2b73a746a7df5793098ec",
+          "equal": false
+        }
+      },
+      {
+        "file": "glib2-2.60.2.tar.xz",
+        "shared_regular_paths": 4122,
+        "zr_only": 14,
+        "z8_only": 0,
+        "same_path_different_length": 6
+      },
+      {
+        "file": "iperf-2.0.10.tar.xz",
+        "shared_regular_paths": 136,
+        "zr_only": 0,
+        "z8_only": 0,
+        "same_path_different_length": 18
+      },
+      {
+        "file": "libdaemon-0.14.tar.xz",
+        "shared_regular_paths": 76,
+        "zr_only": 0,
+        "z8_only": 0,
+        "same_path_different_length": 0,
+        "same_order_content": {
+          "bytes": 2751857,
+          "zr_sha256": "af1aa6cfd8a5e3f30f97d81628771c7a5f6d27d2533cf28c6efae171ddfa096f",
+          "z8_sha256": "2322913b63b387d84c0a77cd9c93de95c2df16a9fd4c9042d357e0ffae98c912",
+          "equal": false
+        }
+      },
+      {
+        "file": "libnl3-3.2.25.tar.xz",
+        "shared_regular_paths": 671,
+        "zr_only": 0,
+        "z8_only": 0,
+        "same_path_different_length": 0,
+        "same_order_content": {
+          "bytes": 9605819,
+          "zr_sha256": "42084fda5ec088b6f05192e84bbdd14f1de3dcf50514a6f1a2d40bee8bd8b3fc",
+          "z8_sha256": "ead4c5c2d8e94ffbda1eaa584690e0495172d6926ada50518c585f928171b2c2",
+          "equal": false
+        }
+      },
+      {
+        "file": "linux-src-4.14.tar.xz",
+        "shared_regular_paths": 61619,
+        "zr_only": 55,
+        "z8_only": 7,
+        "same_path_different_length": 4062
+      }
+    ],
+    "stream_method": "For the four sets with identical ordered paths and sizes, compare SHA-256 of the concatenated ordinary files in archive order, excluding metadata. For ASIX also compare individual digests and the full byte stream.",
+    "asix_file_list_sha256": "8a6251ed54ec88cda123939576588c6fdf307fb0a889963a54a850da5f61e7d1",
+    "identical_component_archives_among_shared_names": 0
+  },
+  "zr_inventory": {
+    "entries": 78053,
+    "regular": 72486,
+    "regular_bytes": 953602038,
+    "directories": 5514,
+    "symlinks": 53,
+    "largest_regular_bytes": 14151474,
+    "path_list_sha256": "07a3c8b2c7e6b077f078bbbf84b1ce57e42893888a184f0a8b9f1dc545db83f8",
+    "path_hash_format": "All path lists, including filtered lists, use unchanged bsdtar member names sorted in C locale, LF after each path. File digest lists use shasum -a 256 lines in the same path order.",
+    "inner_archive_suffixes": [
+      "tar",
+      "zip",
+      "tgz",
+      "gz",
+      "bz2",
+      "lzma",
+      "xz",
+      "zst",
+      "7z",
+      "apk",
+      "deb",
+      "jar",
+      "img",
+      "iso",
+      "rpm",
+      "txz",
+      "tbz",
+      "tbz2",
+      "rar",
+      "cpio",
+      "cab",
+      "lz4",
+      "lzo",
+      "tar.z",
+      "tzst",
+      "tlz",
+      "taz",
+      "lz",
+      "arj",
+      "dmg",
+      "xar",
+      "war",
+      "whl",
+      "squashfs",
+      "lzop"
+    ],
+    "largest_fixture": 15955,
+    "fixtures_opened": false,
+    "search": {
+      "terms": [
+        "eg2210_0200i0.b",
+        "zr_c200_main.bin",
+        "main-c200.bin",
+        "zr-c200-main.bin",
+        "zr-c200.eg.bin",
+        "zr-main-payload.bin",
+        "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978",
+        "eg2210",
+        "ZR__0200.bin",
+        "ZR C 2.00",
+        "Nikon ZR",
+        "nikon-zr",
+        "zr-gui",
+        "zr-qemu",
+        "zr-airdrop",
+        "Log3G10",
+        "S-Log3",
+        "S-Gamut3.Cine",
+        "zr-c200",
+        "zr_c200",
+        "zr_c2.00"
+      ],
+      "selector": "(^|/)(readme|license|copying|changelog|install|news|authors|kconfig|configure|meson_options|cmakelists|help|faq|building|makefile|kbuild|manual)(\\.|$)|\\.(md|txt|rst|asciidoc|toml|ya?ml|json|xml|mk|ninja|ini|html|htm|conf|defconfig|build|pro|in|am|ac|sgml|texi|pod|adoc)$|_defconfig$",
+      "matching": "Apply the selector to ordinary file paths using rg -i. Use LC_ALL=C and rg -aFi with one listed term per line. Read selected documentation as separate raw streams per component in member order and translation files individually. No recursive decoding.",
+      "all_path_hits": 0,
+      "documentation": {
+        "files": 10886,
+        "bytes": 54954683,
+        "path_list_sha256": "00bb3d154b5880e412f879c719635665a770b150d876da6e2344d46e889261b3",
+        "hits": 0
+      },
+      "catalogs": {
+        "suffixes": [
+          "po",
+          "pot",
+          "gmo"
+        ],
+        "files": 508,
+        "bytes": 49343062,
+        "path_list_sha256": "7236ff12c4e42ea9d3ea99318a77cfbf8c5d506447a3fd319e5c80838e6280f2",
+        "digest_list_sha256": "8f1da0edb156e41b4c7b45bf3b5d4b7d73275c357b356d03a2cd1808ad9d057c",
+        "unique_content": 311,
+        "identical_pairs": 197,
+        "components": {
+          "avahi": 87,
+          "ca_certificates": 22,
+          "glib2": 394,
+          "linux_cpupower": 5
+        },
+        "hits": 0
+      },
+      "sets_intersect": 0
+    },
+    "matched_test_fixture_paths": 9
+  },
+  "required_inputs": {
+    "named_body_files_found": 0,
+    "body_length_columns": [
+      "bytes",
+      "regular_files_of_this_size"
+    ],
+    "body_length_rows": [
+      [
+        1265664,
+        0
+      ],
+      [
+        131072,
+        0
+      ],
+      [
+        786432,
+        0
+      ],
+      [
+        917504,
+        0
+      ],
+      [
+        2490368,
+        0
+      ],
+      [
+        256,
+        21
+      ]
+    ],
+    "body_256_sources": {
+      "busybox": 2,
+      "glib2": 2,
+      "linux": 17
+    },
+    "camera_memory_length_files": 0,
+    "main_length_files": 0,
+    "author_document": {
+      "file": "BUILD.md",
+      "git_blob": "a518545347467c0673aa49fbf8ebb61ad41d43c3",
+      "project": "kaconAh/zr-airdrop",
+      "revision": "59548f2c22db7ca12cb0c7918e92a7ac5ad0c055"
+    },
+    "driver": {
+      "name": "brcmfmac.ko",
+      "bytes": 460712,
+      "zr_oss_sha256": "ac05858a50804541419a3f7be5c94c90dedfc6cec7d743350373f33c0691a624",
+      "share_required_sha256": "487cc21ab3b619aef6d8ad5e937bfe9012b1af9898585da9cee7caebf90fcd23",
+      "same_bytes": false
+    },
+    "zr_regular_ko_files": 4,
+    "z8_regular_ko_files": 0,
+    "zr_regular_versioned_or_unversioned_so": 0,
+    "zr_symlink_so": 20,
+    "meaning": "The same module name has a different digest. GLib links do not supply the required shared objects. This comparison cannot establish runtime or device compatibility.",
+    "supplied_radio_image_name_matches": 0,
+    "main_bytes": 89067221,
+    "camera_memory_bytes": 268435456,
+    "reference_file_names": [
+      "device-parameters.bin",
+      "resource-13.bin",
+      "resource-56.bin",
+      "resource-5a.bin",
+      "resource-0c.bin",
+      "resource-43.bin"
+    ],
+    "method": "Basename match and independent byte-length comparison. Body file names line up with body_length_rows in order. Shared object names end in .so or .so followed by a dot and numeric version."
+  },
+  "observed": {
+    "licensed_main_acquired": false,
+    "matching_body_set": false,
+    "native_boot": false,
+    "native_language_count": null,
+    "photo_transfer": false,
+    "master_recording": false,
+    "official_installation": false,
+    "recovery": false
+  }
+}
