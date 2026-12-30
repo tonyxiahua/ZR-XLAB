@@ -52,7 +52,7 @@ env -i HOME="$HOME" PATH="$PATH" \
     --port 0 --runs-dir "$RUNS" --open
 ```
 
-1. 等身份和时钟回读完成。用 [M 键](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/web/app.js#L1207)进入设置，移动到固件版本行。用[截图按钮](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/web/app.js#L947-L953)依次保存版本行、相邻行、回到原行、打开版本页、退出、再次打开、再次退出。两次读数都要在同一张 LCD 中看见版本标题和 C 2.00。确认光标往返、同一进程与运行编号、递增帧序号和真实画面变化。
+1. 等身份和时钟回读完成。有[机背按键增量](zr-menu-access.md)时先在拍摄画面按住 I，核对实际显示。单独的对照会话及旧版使用 [M 键](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/web/app.js#L1207)。看到主菜单后进入设定菜单，移动到固件版本行。用[截图按钮](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/web/app.js#L947-L953)依次保存版本行、相邻行、回到原行、打开版本页、退出、再次打开、再次退出。两次读数都要在同一张 LCD 中看见版本标题和 C 2.00。确认光标往返、同一进程与运行编号、递增帧序号和真实画面变化。
 2. 每次点击把当前的 1280 × 800 RGB 画面无缩放存为 PNG，并在同一私有目录写入 JSON。保留 LCD 原始帧与 PNG 的摘要、帧序号、合成计数、运行编号、进程、输入组和身份文件摘要。重复帧不会变成新的操作证据。缺少身份、进程更换、媒体变更或发生固件与显示故障时，停止采用该组记录。
 3. 在同一机身配置上打开语言列表，记录原选择、全部可见自称、滚动与边界。逐项切换，查看设置、拍摄、回放界面的字形、方向、截断和缺字。若不显示语言项，记录销售版本和实际画面，不据此推断全球支持范围。
 4. 在本模式点击 **Save & restart**。原版[重启按钮](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/web/app.js#L934-L940)只调用普通重启。这里显式请求[保存后重启](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/server.py#L4178-L4191)。上游的[设置保存](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/settings_save.py#L253-L281)会等原生关机写入并重启。只对已完成、启动编号变化、储存副本与下一次启动前设置输入摘要相同的情况建立 `save_link`。这只能证明选择了同一组设置输入，还需人工核对重启后同一语言的实际菜单。每轮恢复原选择。截图、设置、输入和日志保持本地。

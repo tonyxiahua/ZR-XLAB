@@ -1,0 +1,210 @@
+{
+  "schema": "zr-menu-access/1",
+  "reviewed_utc": "2026-12-30",
+  "scope": "Manual menu access input on the Mac host. Static checks only. No MAIN, camera data, guest, captures, settings, binaries or update files included.",
+  "flashable": false,
+  "observed": {
+    "native_boot": false,
+    "web_app_run": false,
+    "contact_response": false,
+    "lcd_menu": false,
+    "language_retention": false,
+    "recording": false,
+    "device_connection": false,
+    "camera_install": false,
+    "recovery": false
+  },
+  "references": {
+    "manual": [
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/02-01.html",
+        "page_sha256": "17a612ca66f35cc99963a94a5095f040461b62235ce1f592d92f307e7aaf3720"
+      },
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/17-01.html",
+        "page_sha256": "e07e8893b852cbd01cc1fc706a78a4f287fe51c9b45c0f578004ad1034467da0"
+      },
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/17-02.html",
+        "page_sha256": "804763cb6b5619a37fe4cb72c6a3c1d2c7b45aa379e71176bcd74b5d5447ba32"
+      },
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/en/02-01.html",
+        "page_sha256": "1d3827047709191e03230a0735534d52ab9a93b5b5245b606eb435fa199a6095"
+      },
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/en/17-01.html",
+        "page_sha256": "3c8c769abf58227d86f3cf4ce7189e624ceda5aae25a14acf19fda0ea118bcce"
+      },
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/en/17-02.html",
+        "page_sha256": "6704968433dece7b08ce50c356a5d71ab795772b5bfc43387bade164898c18b9"
+      },
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/ja/17-01.html",
+        "page_sha256": "ca477b438936e6e7dc7732ff749d7c8b6df23006acb21cf65365bcb0259bcb98"
+      },
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/ja/17-02.html",
+        "page_sha256": "4231bcf528c3a8e600078e8d161dce8ccbae76e156e5ba4e987b5b06571488f3"
+      },
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/09-05-40.html",
+        "page_sha256": "bd68e7a1de464e82e947c98d80a62606a34fe2f81a864d31238ff4460dccb412"
+      },
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/09-05-41.html",
+        "page_sha256": "0d77764f43ed633a3c87c38f350c05b0292b53e3c5eb6d33d32ad1e0fba13123"
+      },
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/09-05-47.html",
+        "page_sha256": "cd76dcff4131b432fdb3db1ee78b935af2210632c22eb52db6b7156db8040960"
+      },
+      {
+        "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/80-08.html",
+        "page_sha256": "55ebf99d13c983ce2bce5442672188f9e0cc127c4209992505dc00aa8ec53517"
+      }
+    ],
+    "upstream": [
+      {
+        "revision": "4fe4c789905744196f6d0845e966e6e23e1db326",
+        "files_sha256": {
+          "zrui/web/app.js": "566f49327d3477ec9d36cae18900f126510c65c4f4def8dc82a4f05717f1f0b5",
+          "zrui/web/index.html": "9fbd12481891f0f4a2d579198826b465769a2055b3e285b038d3aefd08ef9100",
+          "zrui/server.py": "2949a409331c7edcdd9cfa682f938dcbbc2255ab63dcd5df8338a2b63f34c63d"
+        },
+        "rear_pointer": "menu",
+        "keyboard_m": "menu",
+        "keyboard_i": null,
+        "server_has_i": true,
+        "server_has_menu": true,
+        "rear_comment_names_i": false
+      },
+      {
+        "revision": "4d9670e4ef159a30d440fd141247d6d85c0040f8",
+        "files_sha256": {
+          "zrui/web/app.js": "ab39de23ac99a2594544ca145c6bc2bac6b910b39865178e8d93696bf04d4ea9",
+          "zrui/web/index.html": "9e9d1bef23e50cc86d19f76060599a298b5f64acf0fbb8e95d05f68582257b8a",
+          "zrui/server.py": "2e28bf2b5e48ddea37d00c9537753c0172da6eb674fde3f9e7e2dd9e58e15e2f"
+        },
+        "rear_pointer": "menu",
+        "keyboard_m": "menu",
+        "keyboard_i": null,
+        "server_has_i": true,
+        "server_has_menu": true,
+        "rear_comment_names_i": true
+      },
+      {
+        "revision": "5d6c120dba52b3dd1d20010b188c6033467cc36e",
+        "files_sha256": {
+          "zrui/web/app.js": "a7c6a51290e07ff17f51a150f30e918dc7320dff4871042ddfddacca33b84d31",
+          "zrui/web/index.html": "8fe83c3bdbb70e1762e2bdec86dfadfffa8952afe9ee2bb3080ee7d825e4c723",
+          "zrui/server.py": "ff5c71a093f17e347802ea9d8996acbf203dfeeabd3ff6665a7153085d8fb72e"
+        },
+        "rear_pointer": "menu",
+        "keyboard_m": "menu",
+        "keyboard_i": null,
+        "server_has_i": true,
+        "server_has_menu": true,
+        "rear_comment_names_i": true
+      }
+    ]
+  },
+  "provenance": {
+    "project": "https://github.com/kaconAh/zr-gui",
+    "revision": "5d6c120dba52b3dd1d20010b188c6033467cc36e",
+    "pinned_source_count": 240,
+    "patch_paths_by_layer": [
+      16,
+      4,
+      5,
+      2,
+      3,
+      2,
+      2,
+      8,
+      5
+    ],
+    "previous_source_count": 261,
+    "source_count": 262,
+    "source_list_sha256": "7e64a2fc28613f36553afa19481845e908476265d5881f130ae2f8444e3c1318",
+    "qemu_source_count": 146,
+    "qemu_source_list_sha256": "9ab64a385a9ee8c27b6e91f39ecd6abc43ed91e0c43e19a21ca0e9259f7f4758",
+    "list_format": "Hash shasum -a 256 lines with LF, paths relative to GUI root in LC_ALL=C order. Exclude .git and build outputs. Keep the qemu/ prefix for that subset.",
+    "base_sha256": {
+      "zrui/server.py": "bf1bf080e7cab681ddbd621e946b4d4291f98b31fbb1fb63cba1a79ad0aaff5b",
+      "zrui/native_menu_evidence.py": "911b0f68299368bb49fb85c3b74e4d425e2f84da0e834a166ba990b6d41b26c5",
+      "zrui/web/app.js": "d5b0beee32979ccc53aba763f93c201cce266d90685531aa0a0f4c358e0dac82",
+      "zrui/web/index.html": "8fe83c3bdbb70e1762e2bdec86dfadfffa8952afe9ee2bb3080ee7d825e4c723",
+      "zrui/web/style.css": "86c268b98c5e4f1cc198398940cf4b07c030b762244b66d2f5df4721e30dae57"
+    },
+    "after_sha256": {
+      "zrui/server.py": "87237703a9bcb2e32b34124c09739f1b0e600682f39f5388d105b74449360e5a",
+      "zrui/native_menu_evidence.py": "80cede449480f445750e18b5d63b2b1969d4603b296de6407c5abbc4da116592",
+      "zrui/web/app.js": "7d46acb0fd17f096244b2b6b41d3f3b44b63466a1104829e346cc8b4cd170ff1",
+      "zrui/web/index.html": "c8c7f1b7ba0457946cd6c5b1405849f1c032b077a877e741bbd918296ed44ec0",
+      "zrui/web/style.css": "bb74aea524bd80c4d76e9cef24deaece70dd7e4664e37927b5590ec408f9cf44",
+      "zrui/menu_access.py": "ebd0f6f3d5477e3a763c6c1f1751e84134a3495f3b9658825ac7306213e5a3f4"
+    }
+  },
+  "sources_sha256": {
+    "dev/c200/menu-access/menu-access.patch": "74e19cc79c1a484284864ed2a87326ac704667bada8bf560b0f723ee1df43c38",
+    "dev/c200/menu-access/menu_access.py": "ebd0f6f3d5477e3a763c6c1f1751e84134a3495f3b9658825ac7306213e5a3f4"
+  },
+  "checks": {
+    "source_replay": true,
+    "duplicate_patch_rejected": true,
+    "reverse_check": true,
+    "dom": {
+      "html_ids": 115,
+      "literal_ids": 100,
+      "missing": [],
+      "duplicates": [],
+      "access_ids": [
+        "menuBarsBtn",
+        "menuAccess",
+        "menuContact",
+        "menuCompare",
+        "rearKey",
+        "rearAction",
+        "menuAction",
+        "setupRow"
+      ]
+    },
+    "syntax": {
+      "python": "3.12.13",
+      "node": "26.15.1",
+      "lightningcss": "1.0.0-alpha.72"
+    },
+    "diagnostics": [
+      {
+        "tool": "Pyright 1.1.414",
+        "scope": "GUI Python modules with tools and zrui on the import path, Python 3.12 basic on Darwin",
+        "before": 24,
+        "after": 24
+      },
+      {
+        "tool": "Ruff 0.17.8",
+        "scope": "server.py, isolated defaults",
+        "before": 43,
+        "after": 43
+      },
+      {
+        "tool": "html-validate 9.7.2",
+        "scope": "index.html, default rules",
+        "before": 77,
+        "after": 77
+      },
+      {
+        "tool": "TypeScript 5.9.3",
+        "scope": "app.js, ES2022 checkJs, DOM and DOM.Iterable, no emit",
+        "before": 131,
+        "after": 131
+      }
+    ],
+    "diagnostic_comparison": "Matched diagnostics after omitting changing locations. No new messages. The standalone menu_access.py had zero Ruff and Pyright findings. No E9 or F findings in the four Python modules.",
+    "clock": "The displayed interval estimates guest time between existing post-command samples. It cannot establish a firmware threshold or identify a displayed screen.",
+    "reverse_restore": true,
+    "menu_contact": "Optional local frame context only. A changed or busy observer yields no last sample. Legacy frames carry no input inference. The offline language review does not consume these fields."
+  }
+}

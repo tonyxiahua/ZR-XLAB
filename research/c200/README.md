@@ -10,6 +10,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 原生菜单操作 | [机背菜单键与 M 对照](docs/zr-menu-access.md) · [三版按键源码和手册核对](dev/c200/menu-access/verification.json) · 原生 PHOTO 模式可分别发送 I 和 M，未启动 MAIN 或观察 LCD 响应。 |
 | 尼康公开组件 | [六版开源归档对照](docs/zr-public-components.md) · [文件与摘要](dev/c200/airdrop/public-components.json) · 未发现独立 MAIN。分享驱动不符，系统翻译不能计入原生语言。 |
 | 16∶9 H.265 10 位主片 | [逐点插值与线性缩小](docs/zr-area14.md) · [编译期核对](dev/c200/area14/verification.json) · 模拟器支持九种尺寸组合的可选实验。未录制主片。 |
 | P0 原厂语言 | [原始名称、方向与选中项](docs/zr-language-names.md) · [指南样本摘要](dev/c200/airdrop/language-names.json) · 尚未取得机身可选语言列表。 |

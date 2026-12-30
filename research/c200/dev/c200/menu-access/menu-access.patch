@@ -1,0 +1,230 @@
+diff --git a/zrui/native_menu_evidence.py b/zrui/native_menu_evidence.py
+index a073cb32b4c17dc9954f9ad5e0883d41e0eacfbf..cf03f943a57eff1c69e646b9b7b85f527f084a88 100644
+--- a/zrui/native_menu_evidence.py
++++ b/zrui/native_menu_evidence.py
+@@ -15,4 +15,5 @@ from typing import NamedTuple
+ import boot_registration
+ import identity
++from menu_access import MenuAccess
+ import settings_replay
+ from ai_control import png
+@@ -195,4 +196,5 @@ def capture(machine, boot_id: str) -> dict:
+     replay = watch.receipt(machine.run_dir)
+     end = time.monotonic() + 5.0
++    mark = MenuAccess.checkpoint(machine)
+     started = time.monotonic_ns()
+     before = observe_model(qmp, pin, end)
+@@ -221,4 +223,5 @@ def capture(machine, boot_id: str) -> dict:
+     after = observe_model(qmp, pin, end)
+     finished = time.monotonic_ns()
++    contact = MenuAccess.receipt(machine, mark)
+     display = progress(before, after, floor, composed, changed)
+     launch = dict(machine.xlab_menu_start)
+@@ -244,5 +247,5 @@ def capture(machine, boot_id: str) -> dict:
+     record = {"schema": 5, "boot_id": boot_id, "pid": proc.pid, **launch,
+               "registration": boot_registration.receipt(before.registration, after.registration, started, finished),
+-              "display": display, "settings_replay": replay,
++              "display": display, "settings_replay": replay, "menu_contact": contact,
+               "menu_model": {"lens": pin.lens, "before": before.model, "after": after.model,
+                              "before_done_ns": str(ready), "after_start_ns": str(next_read)},
+diff --git a/zrui/server.py b/zrui/server.py
+index 04ba09eec92b5397d0bc952513ecb7035671514b..39aa7bfb0c908929af6736fa9b4265cebe298bd4 100755
+--- a/zrui/server.py
++++ b/zrui/server.py
+@@ -2897,4 +2897,7 @@ class ZRNativeMachine:
+             self._key_sent = frozenset()
+             self._key_changed.clear()
++            if getattr(self, "xlab_menu", False):
++                from menu_access import MenuAccess
++                self._menu_access = MenuAccess()
+             self._key_active, self._key_error = False, ""
+             self.key_reports_sent = 0
+@@ -2964,4 +2967,5 @@ class ZRNativeMachine:
+                 proc, qmp = self.proc, self.qmp
+                 sent, since = self._key_sent, dict(self._key_changed)
++                contact = getattr(self, "_menu_access", None)
+                 if "full" in target:
+                     target = target | {"half"}
+@@ -3007,4 +3011,6 @@ class ZRNativeMachine:
+                             self.key_reports_sent = getattr(self, "key_reports_sent", 0) + 1
+                             self._key_changed.update(dict.fromkeys(changed, now))
++                        if contact is not None and contact is self._menu_access:
++                            contact.observe(sent, target, now, not error and self._key_sent is target)
+                     self._key_cv.notify_all()
+
+@@ -3168,4 +3174,12 @@ class ZRNativeMachine:
+             meta["age_s"] = round(time.monotonic() - finished, 6) if finished is not None else None
+             out["telemetry"] = meta
++            contact = getattr(self, "_menu_access", None)
++            if (contact is not None and self.state in ("running", "paused")
++                    and self.run_id and self.run_id == out.get("run_id")):
++                valid = meta.get("valid") and meta.get("run_id") == self.run_id
++                timer = self.timer_state.get("virtual_ns") if valid else None
++                view = contact.status(timer)
++                if contact is self._menu_access and self.run_id == out.get("run_id"):
++                    out["xlab_menu_contact"] = view
+             if not meta.get("valid"):
+                 out["rec"] = ""
+diff --git a/zrui/web/app.js b/zrui/web/app.js
+index 6f131b460b2b3302aa39ebe978377ed4393397f9..83deedf85caaef1eb88a3237baceeeb7faa7956a 100644
+--- a/zrui/web/app.js
++++ b/zrui/web/app.js
+@@ -221,4 +221,5 @@
+       el.classList.toggle("held", heldSet.has(el.dataset.key));
+     });
++    $("menuBarsBtn")?.classList.toggle("held", heldSet.has(nativeMenu ? "i" : "menu"));
+     const shActive = heldSet.has("full") || heldSet.has("half");
+     if ($("shutterBtn")) $("shutterBtn").classList.toggle("held", shActive);
+@@ -549,4 +550,5 @@
+       const save = s.settings_save || {};
+       const saving = nativeMenu && !!save.state && !["done", "failed"].includes(save.state);
++      syncMenuAccess(s, saving);
+       $("restart").textContent = nativeMenu ? (saving ? "Saving…" : "Save & restart") : "Restart";
+       $("restart").disabled = nativeMenu ? (saving || s.state !== "running" || s.media_generation !== 0) : !on;
+@@ -1041,22 +1043,53 @@
+   bindTwoStageShutter($("rearTopShutter"));
+
+-  // ≡ button on rear = MENU
++  // The printed ZR rear key has two gestures. In the native menu experiment
++  // let the guest interpret the duration of "i". M stays an independent
++  // comparison. Never turn a long hold into a second key or a preset.
+   const mb = $("menuBarsBtn");
++  let menuReady = false, mbPress = null;
++  function canStartMenu() {
++    if (frameRun === undefined || frameTransitions) return false;
++    return !nativeMenu || (menuReady && !heldSet.has("menu") && !heldSet.has("i") && !isTabHidden());
++  }
++
++  function syncMenuAccess(s, saving) {
++    menuReady = s.state === "running" && !saving && !s.firmware_fault && !s.graphics_fault;
++    $("menuAccess").hidden = !nativeMenu;
++    $("setupRow").hidden = nativeMenu;
++    $("rearKey").hidden = $("rearAction").hidden = !nativeMenu;
++    $("menuAction").textContent = nativeMenu ? "Legacy menu input" : "Menu";
++    if (mb) {
++      mb.title = nativeMenu ? "Rear button (I) · tap for i or hold for menus" : "Menu (M)";
++      mb.setAttribute("aria-label", mb.title);
++      mb.setAttribute("aria-disabled", String(nativeMenu && !menuReady));
++    }
++    if (!nativeMenu) return;
++    const c = s.xlab_menu_contact;
++    $("menuCompare").hidden = !c?.mixed;
++    let label = menuReady ? "Ready" : "Waiting";
++    if (s.key_error || c?.state === "uncertain") {
++      label = "Input unconfirmed";
++    } else if (c && menuReady) {
++      label = (c.route === "i" ? "I" : "M") + (c.state === "held" ? " held" : " released");
++      if (Number.isSafeInteger(c.guest_ms)) label += " · ~" + c.guest_ms + " ms (guest)";
++    }
++    $("menuContact").textContent = label;
++  }
++
+   if (mb) {
+-    let mbKey = null;
+     mb.addEventListener("contextmenu", (e) => e.preventDefault());
+     mb.addEventListener("pointerdown", (e) => {
+       e.preventDefault();
+-      if (e.button) return;
++      if (e.button || mbPress || !canStartMenu()) return;
+       mb.setPointerCapture(e.pointerId);
+-      mbKey = "menu";
+-      mb.classList.add("held");
+-      holdKey(mbKey);
++      mbPress = { pointer: e.pointerId, key: nativeMenu ? "i" : "menu" };
++      holdKey(mbPress.key);
+     });
+-    const mbUp = () => {
+-      mb.classList.remove("held");
+-      if (mbKey) { releaseKey(mbKey); mbKey = null; }
++    const mbUp = (e) => {
++      if (!mbPress || mbPress.pointer !== e.pointerId) return;
++      const { key } = mbPress;
++      mbPress = null;
++      releaseKey(key);
+     };
+-    window.addEventListener("blur", mbUp);
+     mb.addEventListener("pointerup", mbUp);
+     mb.addEventListener("pointercancel", mbUp);
+@@ -1069,5 +1102,5 @@
+     const i = s.preset?.state === "done" ? setupMenu.findIndex((m) => m.presets.at(-1) === s.preset.name) : -1;
+     const value = i < 0 ? "" : String(i);
+-    const ready = s.state === "running" && !s.firmware_fault && !s.graphics_fault && !busy;
++    const ready = !s.xlab_native_menu && s.state === "running" && !s.firmware_fault && !s.graphics_fault && !busy;
+     const sel = $("setupSel");
+     sel.disabled = !ready;
+@@ -1076,4 +1109,5 @@
+   }
+   async function runSetup(label, presets) {
++    if (nativeMenu || frameRun === undefined) return;
+     const camera = cameraStamp();
+     setupBusy = true;
+@@ -1261,7 +1295,8 @@
+     if (e.key === ",") { sendDial(1, -1); return; }
+     if (e.key === ".") { sendDial(1, 1); return; }
+-    const k = KB_MAP[low];
++    const k = nativeMenu && low === "i" ? "i" : KB_MAP[low];
+     if (!k || (k === "movie" && $("recBtn").getAttribute("aria-disabled") === "true")) return;
+     e.preventDefault();
++    if ((k === "menu" || k === "i") && (e.isComposing || e.repeat || !canStartMenu())) return;
+     if (downCodes.has(e.code)) return;
+     downCodes.set(e.code, k);
+@@ -1277,4 +1312,5 @@
+   });
+   releaseInputs = () => {
++    mbPress = null;
+     releaseRearTouches();
+     releaseZoomTouches();
+@@ -1286,4 +1322,7 @@
+   window.addEventListener("blur", releaseInputs);
+   window.addEventListener("pagehide", releaseInputs);
++  document.addEventListener("visibilitychange", () => {
++    if (nativeMenu && document.hidden && (heldSet.has("menu") || heldSet.has("i"))) releaseInputs();
++  });
+
+   // ---- Dock tabs, filters, HMP monitor ----
+diff --git a/zrui/web/index.html b/zrui/web/index.html
+index 2958cc68e3ee431732808f782dad6e0131026c9e..cc0646d4a7d5b1eef2dd427f61af667b4ce15763 100644
+--- a/zrui/web/index.html
++++ b/zrui/web/index.html
+@@ -237,5 +237,14 @@
+         <section class="panel sim">
+           <h2>Simulation</h2>
+-          <div class="row">
++          <div id="menuAccess" hidden>
++            <div class="access-row">
++              <strong>Menu access</strong>
++              <span id="menuContact" aria-live="off">Ready</span>
++            </div>
++            <p>Tap <kbd>I</kbd> for the i menu. Hold it for the main menu.
++              Check the LCD before releasing.</p>
++            <p id="menuCompare" hidden>Both inputs used. Compare in separate runs.</p>
++          </div>
++          <div class="row" id="setupRow">
+             <label for="setupSel">Setup</label>
+             <select id="setupSel"><option value="" hidden>Choose…</option></select>
+@@ -412,5 +421,6 @@
+       <div class="keys">
+         <dl>
+-          <dt><kbd>M</kbd></dt><dd>Menu</dd>
++          <dt id="rearKey" hidden><kbd>I</kbd></dt><dd id="rearAction" hidden>Rear button · tap or hold</dd>
++          <dt><kbd>M</kbd></dt><dd id="menuAction">Menu</dd>
+           <dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>Move</dd>
+           <dt><kbd>Enter</kbd></dt><dd>OK</dd>
+diff --git a/zrui/web/style.css b/zrui/web/style.css
+index 5329205f85f2a399ce7b9bcf0cd186773531e4d1..8d986fd44e5d05b60ccab69ff2ff9108f15b09d0 100644
+--- a/zrui/web/style.css
++++ b/zrui/web/style.css
+@@ -150,4 +150,13 @@ body.dock-closed .dock { display: none; }
+ }
+ .row label { color: var(--ink-2); }
++#setupRow[hidden] { display: none; }
++#menuAccess {
++  padding: 9px 10px; margin: 0 0 6px; border: 1px solid var(--line);
++  border-radius: 8px; background: var(--panel-2);
++}
++.access-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 8px; }
++#menuContact { font-variant-numeric: tabular-nums; }
++#menuAccess p { margin: 6px 0 0; font-size: 12px; color: var(--ink-2); }
++#menuAccess #menuCompare { color: #8d4107; }
+ .row select {
+   grid-column: 2 / 4; width: 100%; height: 28px; padding: 0 8px;

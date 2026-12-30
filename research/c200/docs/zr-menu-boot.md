@@ -4,6 +4,8 @@
 
 本页的增量生成第 3 版回执。复核关机保存与跨启动语言保持还需[设置回放核对](zr-settings-replay.md)，它只改宿主采集和离线判读。
 
+第 5 版可再加[机背按键对照](zr-menu-access.md)。它保留 M，另用网页机背键或键盘 I 检查按下和按住时的原生响应。尚未取得这些响应。
+
 ## 为什么让拍照模式从色条启动
 
 在 [zr-gui 的启动逻辑](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/server.py#L791-L805)中，作者提到文件场景与模拟自动对焦镜头、相位检测同时启动时，下一次按 MENU 可能卡住选择器。上游只在顺序进入 VIDEO 时延后加载山景。[12 月 15 日的测试](https://github.com/kaconAh/zr-gui/blob/4fe4c789905744196f6d0845e966e6e23e1db326/tests/test_zrui_boot_scene.py#L50-L57)明确让 PHOTO 保留山景。该测试检查启动参数，不能确定真实菜单是否卡住。
