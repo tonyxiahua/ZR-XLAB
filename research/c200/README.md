@@ -1,5 +1,7 @@
 # Nikon ZR C 2.00 testing and research
 
+**[项目交接与接手顺序](PROJECT_HANDOFF.md)** · 开发已暂停。先核对启动输入与原生菜单，再验证 P0 全部原厂语言。文末附公开文件校验方法与九层宿主源码复建顺序。
+
 **Status · 2026-12-30 UTC**
 
 No Nikon application has booted in these tests. This directory contains host-side tools, independently written ARM64 tests and anonymized observations. It contains no camera firmware, private camera data or installable update.
