@@ -430,7 +430,7 @@ static_assert(config_rejects());
 
 constexpr bool lifetime() {
     rig a{};
-    for (unsigned n = 1; n <= ZR_FAST_STILLS; ++n) {
+    for (unsigned n = 1; n <= ZR_RECORDING_D65; ++n) {
         a.c.activity = static_cast<zr_activity>(n);
         if (a.arm()) return false;
     }

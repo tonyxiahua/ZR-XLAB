@@ -41,13 +41,15 @@ struct oracle {
         return total == W * H && nearest_signed(red, total) == pixel.r &&
                nearest_signed(green, total) == pixel.g && nearest_signed(blue, total) == pixel.b;
     }
-    constexpr zr_log_route encode(zr_log_choice choice, zr_log_path path, zr_log_signal source,
+    template <typename Encoder>
+    constexpr zr_log_route encode(Encoder block, zr_log_choice choice, zr_log_path path,
+                                  zr_log_signal source,
                                   zr_log_signal sink, const zr_linear_quad *q, zr_log_420 *out) {
         if (seen >= DW * DH / 4U) return ZR_LOG_REJECT;
         const unsigned x = 2U * (seen % (DW / 2U)), y = 2U * (seen / (DW / 2U));
         for (unsigned j = 0; j < 4; ++j)
             if (!match(x + j % 2U, y + j / 2U, q->pixel[j])) return ZR_LOG_REJECT;
-        const auto result = encode_quad(choice, path, source, sink, q, out);
+        const auto result = block(choice, path, source, sink, q, out);
         expected[seen++] = *out;
         return result;
     }
@@ -82,7 +84,7 @@ constexpr pair_checks::both_taps<W / 2> pattern(unsigned y, const zr_pair10_prof
     return data;
 }
 
-template <unsigned W, unsigned H, unsigned DW, unsigned DH, bool Dual>
+template <unsigned W, unsigned H, unsigned DW, unsigned DH, bool Dual, bool Trial = false>
 constexpr bool check(unsigned origin) {
     static_assert(W * DH == H * DW && W > DW);
     constexpr zr_size size{W, H};
@@ -123,6 +125,7 @@ constexpr bool check(unsigned origin) {
         }
 
     auto c = pair_checks::control(size, Dual);
+    if (Trial) c.activity = ZR_RECORDING_D65;
     c.initial.master = {DW, DH};
     zr_scale10_writer w{};
     int32_t scratch[4 * W + 1]{};
@@ -134,7 +137,8 @@ constexpr bool check(unsigned origin) {
     const auto dst = output.reset(0x9e);
     if (!scale10::usable(c, p, key, mem)) return false;
     reduction_checks::prepare(c, w, p, mem, dst);
-    auto encode = [&ref](auto... args) { return ref.encode(args...); };
+    const auto block = cine::choose<encode_quad>(c, &tables);
+    auto encode = [&ref, block](auto... args) { return ref.encode(block, args...); };
     for (unsigned y = 0; y < H; ++y) {
         if constexpr (Dual) {
             const auto data = pattern<W>(y, p);

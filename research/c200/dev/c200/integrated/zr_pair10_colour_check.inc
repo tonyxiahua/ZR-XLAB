@@ -34,12 +34,15 @@ struct destination {
     }
 };
 
-template <unsigned W, unsigned H>
+template <unsigned W, unsigned H, bool Trial = false>
 constexpr bool compare(unsigned origin) {
     static_assert(W >= 2 && H >= 2 && W % 2 == 0 && H % 2 == 0);
     constexpr zr_size size{W, H};
     auto p = pair_checks::settings(size, origin);
     auto ref = control(size, true), c = control(size, true);
+    if (Trial) c.activity = ref.activity = ZR_RECORDING_D65;
+    const auto streamed = cine::choose<encode_quad>(c, &tables);
+    const auto stored = cine::choose<encode_quad>(ref, &tables);
     zr_pair10_writer w{};
     int32_t scratch[4 * W + 2]{};
     scratch[0] = -871;
@@ -81,7 +84,7 @@ constexpr bool compare(unsigned origin) {
             counts.clipped += n.clipped;
             accept_plane(ref.progress, l);
         }
-        if (!pair10::accepts(w, line) || !pair10::consume(w, line, encode_quad) ||
+        if (!pair10::accepts(w, line) || !pair10::consume(w, line, streamed) ||
             pair10::accepts(w, line)) return false;
         const bool last = row + 1U == H;
         const unsigned expected_rows = last ? H : 2U * (row / 2U);
@@ -108,7 +111,7 @@ constexpr bool compare(unsigned origin) {
                 l.odd.site = static_cast<zr_site>(((phase + 1U) ^ origin) + 1U);
             }
             if (!bayer_checks::valid_block(reference, b) || !bayer::develop(reference, b) ||
-                !write_model10_pixels(reference.packed, bayer::tile(reference, b), encode_quad))
+                !write_model10_pixels(reference.packed, bayer::tile(reference, b), stored))
                 return false;
         }
     return ready(&ref, key.generation, key.frame) && out.equal_to(baseline);

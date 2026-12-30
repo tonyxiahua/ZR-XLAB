@@ -29,7 +29,7 @@ $(OUT)/%.o: %.cpp $(HEADERS) $(MOD)/build.mk | $(OUT)
 	$(CLANGXX) $(CPPFLAGS_ZR) -c "$<" -o "$@"
 
 headers:
-	$(CLANGCC) $(COMMON) -std=c11 -x c -fsyntax-only "$(MOD)/zr_control.h" "$(MOD)/zr_bayer.h" "$(MOD)/zr_pair10.h" "$(MOD)/zr_scale10.h" "$(MOD)/zr_burst.h"
+	$(CLANGCC) $(COMMON) -std=c11 -x c -fsyntax-only "$(MOD)/zr_control.h" "$(MOD)/zr_bayer.h" "$(MOD)/zr_pair10.h" "$(MOD)/zr_scale10.h" "$(MOD)/zr_burst.h" "$(MOD)/zr_cine.h"
 
 $(LIBRARY): $(OBJECTS)
 	test ! -e "$@.tmp"
@@ -41,7 +41,7 @@ $(LIBRARY): $(OBJECTS)
 colour-check: $(COLOUR)/zr_log.cpp $(MOD)/zr_gain.cpp $(MOD)/zr_control.cpp \
               $(MOD)/zr_colour_check.inc $(MOD)/zr_gain_colour_check.inc \
               $(MOD)/zr_bayer_colour_check.inc $(MOD)/zr_pair10_colour_check.inc \
-              $(MOD)/zr_scale10_colour_check.inc | $(OUT)
+              $(MOD)/zr_scale10_colour_check.inc $(MOD)/zr_cine_colour_check.inc | $(OUT)
 	cat $^ > "$(OUT)/colour-check.cpp"
 	$(CLANGXX) $(CPPFLAGS_ZR) -DZR_SCALE_EXTENDED_CHECKS -fconstexpr-steps=12000000 \
 	          -I$(COLOUR) -I$(MOD) -fsyntax-only "$(OUT)/colour-check.cpp"

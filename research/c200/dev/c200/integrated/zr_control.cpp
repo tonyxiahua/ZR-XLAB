@@ -1,12 +1,17 @@
 #include "zr_control.h"
 #include "zr_scale10.h"
+#include "zr_cine.h"
 
 namespace {
 #include "zr_control_storage.inc"
+#include "zr_cine.inc"
+constexpr bool recording(const zr_control *c, uint64_t id) {
+    return owns(c, ZR_RECORDING, id) || owns(c, ZR_RECORDING_D65, id);
+}
 constexpr uint8_t paired_input = 3;
 constexpr uint8_t scaled_input = 4;
 constexpr bool current(const zr_control *c, uint64_t id, uint64_t frame) {
-    return owns(c, ZR_RECORDING, id) && c->progress.open && frame && c->frame == frame;
+    return recording(c, id) && c->progress.open && frame && c->frame == frame;
 }
 constexpr bool equal(zr_size a, zr_size b) {
     return a.w == b.w && a.h == b.h;
@@ -95,15 +100,16 @@ constexpr bool room(const zr_rows &d, unsigned width) {
            d.y_count >= width * 2 && d.cb_count >= width / 2 && d.cr_count >= width / 2;
 }
 constexpr bool separate(const span (&buffers)[4]) { return disjoint(buffers); }
-bool encode(const zr_observed &o, const zr_rows &d, unsigned w) {
+bool encode(const zr_control &c, const zr_rows &d, unsigned w) {
+    const auto &o = c.initial;
+    const auto block = cine::recorder(c);
     if (!room(d, w) || !separate({region(d.input, w * 2), region(d.y, w * 2),
                                   region(d.cb, w / 2), region(d.cr, w / 2)}))
         return false;
     for (unsigned x = 0; x < w; x += 2) {
         const zr_linear_quad q{{d.input[x], d.input[x + 1], d.input[w + x], d.input[w + x + 1]}};
         zr_log_420 result{};
-        if (zr_log_encode_quad(ZR_SLOG3_CINE, o.path, o.source, o.sink, &q, &result) !=
-            ZR_LOG_APPLY_CINE)
+        if (block(ZR_SLOG3_CINE, o.path, o.source, o.sink, &q, &result) != ZR_LOG_APPLY_CINE)
             return false;
         d.y[x] = result.y[0];
         d.y[x + 1] = result.y[1];
@@ -209,8 +215,12 @@ extern "C" uint64_t zr_movie_begin(zr_control *c, const zr_video_request *r, con
     c->progress.open = 0;
     return ++c->generation;
 }
+extern "C" uint64_t zr_movie_begin_d65(zr_control *c, const zr_video_request *r,
+                                          const zr_observed *o, zr_cine_input in) {
+    return cine::begin(c, r, o, in, zr_movie_begin);
+}
 extern "C" int zr_movie_frame(zr_control *c, uint64_t id, uint64_t frame, const zr_observed *o) {
-    if (!owns(c, ZR_RECORDING, id) || frame <= c->frame || c->progress.open) return 0;
+    if (!recording(c, id) || frame <= c->frame || c->progress.open) return 0;
     const bool fresh = o && newer(*c, c->request, *o);
     if (fresh && c->request.base != ZR_BASE_KEEP) c->last_iso_serial = o->iso.serial;
     if (!fresh || !stable(c->request, c->initial, *o) ||
@@ -256,7 +266,7 @@ extern "C" int zr_model10_size(zr_size active, uint16_t pitch, uint16_t rows, zr
 extern "C" int zr_movie_model10_frame(zr_control *c, uint64_t id, uint64_t frame,
                                        const zr_observed *o, zr_model10_surface dst,
                                        zr_model10_writer *writer) {
-    if (!owns(c, ZR_RECORDING, id) || !writer || c->route != ZR_LOG_APPLY_CINE) return 0;
+    if (!recording(c, id) || !writer || c->route != ZR_LOG_APPLY_CINE) return 0;
     zr_model10_sizes sizes{};
     const auto size = c->initial.master;
     if (!model10_storage(size, dst, sizes) ||
@@ -292,7 +302,7 @@ extern "C" int zr_movie_bayer10_tile(zr_bayer10_writer *w, uint64_t id, uint64_t
                                       const zr_bayer_block *b) {
     return w && b && bayer::order(*w, id, frame, *b) && bayer::buffers(*w, *b) &&
            bayer::develop(*w, *b) &&
-           write_model10_pixels(w->packed, bayer::tile(*w, *b), zr_log_encode_quad);
+           write_model10_pixels(w->packed, bayer::tile(*w, *b), cine::recorder(*w->packed.owner));
 }
 extern "C" int zr_movie_pair10_frame(zr_control *c, zr_bayer_key k, const zr_observed *o,
                                       zr_model10_surface dst, const zr_pair10_profile *p,
@@ -306,7 +316,7 @@ extern "C" int zr_movie_pair10_frame(zr_control *c, zr_bayer_key k, const zr_obs
 }
 extern "C" int zr_movie_pair10_row(zr_pair10_writer *w, const zr_pair10_line *line) {
     return w && line && pair10::accepts(*w, *line) && pair10::buffers(*w, *line) &&
-           pair10::consume(*w, *line, zr_log_encode_quad);
+           pair10::consume(*w, *line, cine::recorder(*w->sensor.packed.owner));
 }
 extern "C" int zr_movie_scale10_frame(zr_control *c, zr_bayer_key k, const zr_observed *o,
                                        zr_model10_surface dst, const zr_pair10_profile *p,
@@ -325,7 +335,7 @@ extern "C" int zr_movie_scale10_single(zr_scale10_writer *w, const zr_bayer_line
     const unsigned width = w->input.sensor.profile.storage.w;
     return scale10::buffers<3>(*w, {region(line, 1), region(line->even.data, (width + 1U) / 2U),
                                     region(line->odd.data, width / 2U)}) &&
-           scale10::consume(*w, *line, zr_log_encode_quad);
+           scale10::consume(*w, *line, cine::recorder(*w->input.sensor.packed.owner));
 }
 extern "C" int zr_movie_scale10_pair(zr_scale10_writer *w, const zr_pair10_line *line) {
     if (!w || !line || !scale10::accepts(*w, *line)) return 0;
@@ -333,7 +343,7 @@ extern "C" int zr_movie_scale10_pair(zr_scale10_writer *w, const zr_pair10_line 
     return scale10::buffers<5>(*w, {region(line, 1), region(line->low[0].pixels, n),
                                     region(line->high[0].pixels, n), region(line->low[1].pixels, n),
                                     region(line->high[1].pixels, n)}) &&
-           scale10::consume(*w, *line, zr_log_encode_quad);
+           scale10::consume(*w, *line, cine::recorder(*w->input.sensor.packed.owner));
 }
 extern "C" int zr_movie_ready(const zr_control *c, uint64_t id, uint64_t frame) {
     return ready(c, id, frame);
@@ -348,7 +358,7 @@ extern "C" int zr_movie_written(zr_control *c, uint64_t id, uint64_t frame, int 
     return 1;
 }
 extern "C" int zr_movie_stop(zr_control *c, uint64_t id) {
-    if (!owns(c, ZR_RECORDING, id)) return 0;
+    if (!recording(c, id)) return 0;
     flush(*c);
     return 1;
 }

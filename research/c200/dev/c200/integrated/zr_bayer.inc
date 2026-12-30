@@ -40,7 +40,7 @@ constexpr bool fits(const zr_bayer_calibration &p) {
 constexpr bool source_ok(const zr_control &c, const zr_bayer_calibration &p, zr_bayer_key k) {
     const auto &o = c.initial;
     const auto &r = c.request;
-    return valid_key(k) && owns(&c, ZR_RECORDING, k.generation) && c.route == ZR_LOG_APPLY_CINE &&
+    return valid_key(k) && recording(&c, k.generation) && c.route == ZR_LOG_APPLY_CINE &&
            r.colour == ZR_SLOG3_CINE && compatible(r, o) && p.format_id == r.format_id &&
            p.calibration == k.calibration && fits(p) &&
            p.base_iso == (r.base == ZR_BASE_KEEP ? 0U : o.iso.observed_base) &&

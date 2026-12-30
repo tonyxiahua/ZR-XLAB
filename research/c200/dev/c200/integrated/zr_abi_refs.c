@@ -15,11 +15,17 @@
 #ifdef zr_burst_begin
 #include <zr_burst.h>
 #endif
+#ifdef zr_movie_begin_d65
+#include <zr_cine.h>
+#endif
 #if ZR_CONTROL_API_VERSION != 2 && ZR_CONTROL_API_VERSION != 3
 #error "Review the public layout and symbol list"
 #endif
 typedef void (*zr_link_ref)(void);
 const zr_link_ref zr_controller_refs[] = {
+#ifdef zr_movie_begin_d65
+    (zr_link_ref)zr_movie_begin_d65,
+#endif
 #ifdef zr_burst_begin
     (zr_link_ref)zr_burst_estimate,
     (zr_link_ref)zr_burst_begin,

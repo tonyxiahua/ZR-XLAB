@@ -106,5 +106,5 @@ bool write_model10(zr_model10_writer &w, const zr_linear_tile &t) {
         !disjoint<5>({region(&c, 1), region(&w, 1), region(d.y, s.y_bytes),
                       region(d.uv, s.uv_bytes), region(t.input, 2U * t.width)}))
         return false;
-    return write_model10_pixels(w, t, zr_log_encode_quad);
+    return write_model10_pixels(w, t, cine::recorder(c));
 }

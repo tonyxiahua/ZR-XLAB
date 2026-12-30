@@ -21,6 +21,8 @@
 
 ## 主片数据走到哪一步
 
+2026-12-30 更新　[Z8 公开测量对照](zr-record-colour.md)增加了由适配器明确选择的 F 前线性色彩路径。原来的 `zr_movie_begin` 继续使用原有计算方式。新路径沿用以下打包规则。
+
 [模型输出](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/qemu/nikon-expeed-main-output.h#L249-L310)区分有效区域、保留行数与行跨度。[样本读取](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/qemu/nikon-wave5-source.h#L1-L34)支持多种格式。这里只实现该模型中三个 10 位样本装入一个大端 32 位字、高位对齐的方式。Y 独立，色度顺序为 Cb、Cr。每个字的低两位和末尾空位清零。
 
 [新写入端](../dev/c200/integrated/zr_model10.inc)使用已经去马赛克、校准和白平衡的线性 RWG Q20。现有 GUI 场景则是按线性 sRGB 基色声明的 RGGB14。不能把一方的输入传给另一方。本改动只加入独立库，没有替换已发布的 GUI 宿主，也没有确认真机编码输入遵循该布局。
