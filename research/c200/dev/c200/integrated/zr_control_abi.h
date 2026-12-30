@@ -31,6 +31,9 @@
 #define zr_movie_pair10_frame zr_v3_movie_pair10_frame
 #define zr_movie_pair10_row zr_v3_movie_pair10_row
 #define zr_movie_ready zr_v3_movie_ready
+#define zr_record10_attach zr_v3_record10_attach
+#define zr_record10_written zr_v3_record10_written
+#define zr_record10_stop zr_v3_record10_stop
 #define zr_movie_released zr_v3_movie_released
 #define zr_movie_rows zr_v3_movie_rows
 #define zr_movie_scale10_frame zr_v3_movie_scale10_frame

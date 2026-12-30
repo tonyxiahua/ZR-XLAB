@@ -13,22 +13,22 @@
   "compilers": [
     {
       "tool": "Homebrew Clang 23.1.8",
-      "bytes": 115974,
-      "archive_sha256": "bf8e97e17b95363b57ffed0e5532115a33489ea7cc9bbc7738fc95502e923791"
+      "bytes": 118162,
+      "archive_sha256": "eb3cd2e1a9b05834975590c7eeeaeecd65b0af9f7b126a867cf2daf6698e0623"
     },
     {
       "tool": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
-      "bytes": 116470,
-      "archive_sha256": "702f88d81ae17a81e3a0004b7dcb56b21234480fd4703282fcf970c33133e0b3"
+      "bytes": 118738,
+      "archive_sha256": "fc07bf53870c74a751330c9c7404024e1df3ae9f71dbc9fc7547d7162b62b929"
     }
   ],
   "observations": {
     "objects": 9,
-    "global_exports": 73,
+    "global_exports": 76,
     "undefined_symbols_after_relocatable_link": 0,
     "header_dialect": "C11",
     "source_dialect": "C++17",
-    "compile_time_assertions": 276,
+    "compile_time_assertions": 285,
     "analyzer_diagnostics": 0,
     "clang_tidy_check_groups": [
       "clang-analyzer-*",
@@ -109,7 +109,9 @@
       "sizeof_zr_burst_written": 184,
       "sizeof_zr_cine_input": 8,
       "sizeof_zr_language_storage": 24,
-      "sizeof_zr_language_copy": 64
+      "sizeof_zr_language_copy": 64,
+      "sizeof_zr_record10": 72,
+      "sizeof_zr_record10_sample": 80
     },
     "example_cost": {
       "assumptions": "Planar interface only. Equal 6048x4032 rasters, two 16-bit readouts, 16-bit merged output, scene-linear RGB in three 32-bit channels and planar 4:2:0 in 16-bit words. No alignment padding or encoder overhead.",
@@ -132,7 +134,7 @@
       "3:2 Open Gate"
     ],
     "unchanged_objects_per_compiler": {
-      "baseline": "b512828240114f6e4c8b450cc0e1782733a9670c",
+      "baseline": "dc7e69d3791c882d11f3a2784941ace7f4e902a8",
       "objects": [
         "zr_burst.o",
         "zr_frame.o",
@@ -140,7 +142,8 @@
         "zr_iso.o",
         "zr_log.o",
         "zr_preroll.o",
-        "zr_share.o"
+        "zr_share.o",
+        "zr_text.o"
       ]
     },
     "model10": {
@@ -665,6 +668,7 @@
         "headers_2_archive_burst": 24,
         "headers_2_archive_cine": 24,
         "headers_2_archive_locale": 24,
+        "headers_2_archive_record10": 24,
         "headers_3_archive_2": 25,
         "headers_3_archive_3": 0,
         "headers_3_archive_plus": 0,
@@ -675,6 +679,7 @@
         "headers_3_archive_burst": 0,
         "headers_3_archive_cine": 0,
         "headers_3_archive_locale": 0,
+        "headers_3_archive_record10": 0,
         "headers_plus_archive_2": 26,
         "headers_plus_archive_3": 1,
         "headers_plus_archive_plus": 0,
@@ -685,6 +690,7 @@
         "headers_plus_archive_burst": 0,
         "headers_plus_archive_cine": 0,
         "headers_plus_archive_locale": 0,
+        "headers_plus_archive_record10": 0,
         "headers_checked_archive_2": 29,
         "headers_checked_archive_3": 4,
         "headers_checked_archive_plus": 3,
@@ -695,6 +701,7 @@
         "headers_checked_archive_burst": 0,
         "headers_checked_archive_cine": 0,
         "headers_checked_archive_locale": 0,
+        "headers_checked_archive_record10": 0,
         "headers_bayer_archive_2": 31,
         "headers_bayer_archive_3": 6,
         "headers_bayer_archive_plus": 5,
@@ -705,6 +712,7 @@
         "headers_bayer_archive_burst": 0,
         "headers_bayer_archive_cine": 0,
         "headers_bayer_archive_locale": 0,
+        "headers_bayer_archive_record10": 0,
         "headers_paired_archive_2": 33,
         "headers_paired_archive_3": 8,
         "headers_paired_archive_plus": 7,
@@ -715,6 +723,7 @@
         "headers_paired_archive_burst": 0,
         "headers_paired_archive_cine": 0,
         "headers_paired_archive_locale": 0,
+        "headers_paired_archive_record10": 0,
         "headers_scaled_archive_2": 36,
         "headers_scaled_archive_3": 11,
         "headers_scaled_archive_plus": 10,
@@ -725,6 +734,7 @@
         "headers_scaled_archive_burst": 0,
         "headers_scaled_archive_cine": 0,
         "headers_scaled_archive_locale": 0,
+        "headers_scaled_archive_record10": 0,
         "headers_burst_archive_2": 44,
         "headers_burst_archive_3": 19,
         "headers_burst_archive_plus": 18,
@@ -735,6 +745,7 @@
         "headers_burst_archive_burst": 0,
         "headers_burst_archive_cine": 0,
         "headers_burst_archive_locale": 0,
+        "headers_burst_archive_record10": 0,
         "headers_cine_archive_2": 45,
         "headers_cine_archive_3": 20,
         "headers_cine_archive_plus": 19,
@@ -745,6 +756,7 @@
         "headers_cine_archive_burst": 1,
         "headers_cine_archive_cine": 0,
         "headers_cine_archive_locale": 0,
+        "headers_cine_archive_record10": 0,
         "headers_locale_archive_2": 47,
         "headers_locale_archive_3": 22,
         "headers_locale_archive_plus": 21,
@@ -754,7 +766,19 @@
         "headers_locale_archive_scaled": 11,
         "headers_locale_archive_burst": 3,
         "headers_locale_archive_cine": 2,
-        "headers_locale_archive_locale": 0
+        "headers_locale_archive_locale": 0,
+        "headers_locale_archive_record10": 0,
+        "headers_record10_archive_2": 50,
+        "headers_record10_archive_3": 25,
+        "headers_record10_archive_plus": 24,
+        "headers_record10_archive_checked": 21,
+        "headers_record10_archive_bayer": 19,
+        "headers_record10_archive_paired": 17,
+        "headers_record10_archive_scaled": 14,
+        "headers_record10_archive_burst": 6,
+        "headers_record10_archive_cine": 5,
+        "headers_record10_archive_locale": 3,
+        "headers_record10_archive_record10": 0
       },
       "probe_labels": {
         "2": "ced5dd6a8581a9c16276fb9d6354a30d21921f5a",
@@ -766,7 +790,8 @@
         "scaled": "f04af1d5246d1da953940c4ad4bc663b4711fa12",
         "burst": "b80e09d3a75b8adba55259fb71183e838addce33",
         "cine": "b512828240114f6e4c8b450cc0e1782733a9670c",
-        "locale": "Current ABI 3 with caller-owned language copies and explicit invalidation"
+        "locale": "dc7e69d3791c882d11f3a2784941ace7f4e902a8",
+        "record10": "Current ABI 3 with optional recorder observations"
       },
       "record_layout_matches_previous_3": true
     },
@@ -3931,6 +3956,454 @@
           }
         ]
       }
+    },
+    "record10": {
+      "entry": [
+        "zr_v3_record10_attach",
+        "zr_v3_record10_written",
+        "zr_v3_record10_stop"
+      ],
+      "purpose": "Request explicit recorder configuration and per-input primary HEVC 10-bit MOV acceptance separately from generic stock bypass or the S-Log3 software transform.",
+      "limits": "The adapter is unbound. No recorder or device samples. Input count is not file, footage, colour, timing, playback or installation evidence.",
+      "compile_only": {
+        "routes": [
+          "stock Log3G10/RWG",
+          "default S-Log3/Cine",
+          "optional D65 S-Log3/Cine"
+        ],
+        "bad_observations_per_route_per_phase": 25,
+        "phases": 2,
+        "configuration_conflicts_per_route": 14,
+        "losses": 9,
+        "shared_epoch_cases": 8,
+        "isolated_changes": 8
+      },
+      "negative_checks": {
+        "method": "Single substitutions in clean temporary source copies. Compile-only assertions. Four omissions found in the first pass of 57 edits were covered by new cases before the final sweep of 60.",
+        "count_per_compiler": 60,
+        "changes": [
+          {
+            "id": "rec_multiply",
+            "file": "zr_record10.inc",
+            "original": "static_cast<uint64_t>(a.numerator)",
+            "replacement": "a.numerator",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_clock_zero",
+            "file": "zr_record10.inc",
+            "original": "a.numerator && a.denominator && b.numerator && b.denominator &&",
+            "replacement": "a.numerator && b.numerator &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_stock_gamut",
+            "file": "zr_record10.inc",
+            "original": "v.gamut == ZR_REC_RWG && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_stock_mode",
+            "file": "zr_record10.inc",
+            "original": "c.activity == ZR_RECORDING &&",
+            "replacement": "c.activity != ZR_READY &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_stock_request",
+            "file": "zr_record10.inc",
+            "original": "c.request.colour == ZR_KEEP_STOCK && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_stock_route",
+            "file": "zr_record10.inc",
+            "original": "c.route == ZR_LOG_STOCK &&",
+            "replacement": "c.route != ZR_LOG_REJECT &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_stock_in",
+            "file": "zr_record10.inc",
+            "original": "o.source == ZR_LOG3G10_RGB) &&",
+            "replacement": "o.source != ZR_SIGNAL_UNKNOWN) &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_stock_out",
+            "file": "zr_record10.inc",
+            "original": "o.sink == ZR_LOG3G10_RGB);",
+            "replacement": "o.sink != ZR_LINEAR_RWG_Q20);",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_cine_tone",
+            "file": "zr_record10.inc",
+            "original": "v.tone == ZR_REC_SLOG3 && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_cine_gamut",
+            "file": "zr_record10.inc",
+            "original": "v.gamut == ZR_REC_CINE &&",
+            "replacement": "v.gamut != ZR_REC_OTHER_GAMUT &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_cine_request",
+            "file": "zr_record10.inc",
+            "original": "c.request.colour == ZR_SLOG3_CINE && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_cine_route",
+            "file": "zr_record10.inc",
+            "original": "c.route == ZR_LOG_APPLY_CINE &&",
+            "replacement": "c.route != ZR_LOG_REJECT &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_cine_in",
+            "file": "zr_record10.inc",
+            "original": "o.source == ZR_LINEAR_RWG_Q20 && o.sink",
+            "replacement": "o.source != ZR_SIGNAL_UNKNOWN && o.sink",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_cine_out",
+            "file": "zr_record10.inc",
+            "original": "o.sink == ZR_SLOG3_CINE_420_FULL_CENTER_BT709",
+            "replacement": "o.sink != ZR_SIGNAL_UNKNOWN",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_pipeline",
+            "file": "zr_record10.inc",
+            "original": "c.activity == s.pipeline &&",
+            "replacement": "c.activity != ZR_READY &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_same_tone",
+            "file": "zr_record10.inc",
+            "original": "s.tone == v.tone && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_same_format",
+            "file": "zr_record10.inc",
+            "original": "s.format_id == v.format_id &&",
+            "replacement": "s.format_id &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_same_size",
+            "file": "zr_record10.inc",
+            "original": "equal(s.master, v.master) && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_same_rate",
+            "file": "zr_record10.inc",
+            "original": "cadence(s.rate, v.rate)",
+            "replacement": "s.rate.numerator != 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_boot_null",
+            "file": "zr_record10.inc",
+            "original": "return v.boot &&",
+            "replacement": "return",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_boot_switch",
+            "file": "zr_record10.inc",
+            "original": "(!s.owner || v.boot == s.boot) && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_epoch_null",
+            "file": "zr_record10.inc",
+            "original": "v.boot == s.boot) && v.epoch &&",
+            "replacement": "v.boot == s.boot) &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_epoch_older",
+            "file": "zr_record10.inc",
+            "original": "v.epoch > s.epoch",
+            "replacement": "v.epoch != s.epoch",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_epoch_roll",
+            "file": "zr_record10.inc",
+            "original": "(!frame && v.epoch > s.epoch)",
+            "replacement": "(v.epoch > s.epoch)",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_repeat",
+            "file": "zr_record10.inc",
+            "original": "v.serial > s.serial",
+            "replacement": "v.serial >= s.serial",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_generation",
+            "file": "zr_record10.inc",
+            "original": "v.generation == c.generation && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_input_id",
+            "file": "zr_record10.inc",
+            "original": "v.frame == frame &&",
+            "replacement": "v.frame != UINT64_MAX &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_config_source",
+            "file": "zr_record10.inc",
+            "original": "ZR_REC_MAIN_ACCEPTED : ZR_REC_MAIN_CONFIG",
+            "replacement": "ZR_REC_MAIN_ACCEPTED : v.source",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_accepted_source",
+            "file": "zr_record10.inc",
+            "original": "ZR_REC_MAIN_ACCEPTED : ZR_REC_MAIN_CONFIG",
+            "replacement": "v.source : ZR_REC_MAIN_CONFIG",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_zero_format",
+            "file": "zr_record10.inc",
+            "original": "v.format_id && v.format_id == c.request",
+            "replacement": "v.format_id == c.request",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_request_format",
+            "file": "zr_record10.inc",
+            "original": "v.format_id == c.request.format_id && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_observed_format",
+            "file": "zr_record10.inc",
+            "original": "v.format_id == o.format_id &&",
+            "replacement": "v.format_id != 0 &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_iso_epoch",
+            "file": "zr_record10.inc",
+            "original": "v.epoch == c.request.iso_epoch",
+            "replacement": "v.epoch != 0",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_hdmi",
+            "file": "zr_record10.inc",
+            "original": "v.path == ZR_PATH_H265_10_RECORD &&",
+            "replacement": "v.path != ZR_PATH_UNVERIFIED &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_match_path",
+            "file": "zr_record10.inc",
+            "original": "o.path == v.path &&",
+            "replacement": "o.path != ZR_PATH_UNVERIFIED &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_format_mov",
+            "file": "zr_record10.inc",
+            "original": "v.mov == 1 && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_luma",
+            "file": "zr_record10.inc",
+            "original": "v.luma_bits == 10 && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_chroma",
+            "file": "zr_record10.inc",
+            "original": "v.chroma_bits == 10 &&",
+            "replacement": "v.chroma_bits != 0 &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_odd",
+            "file": "zr_record10.inc",
+            "original": "even(v.master) && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_size",
+            "file": "zr_record10.inc",
+            "original": "equal(v.master, o.master) && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_fps",
+            "file": "zr_record10.inc",
+            "original": "cadence(rate, v.rate) &&",
+            "replacement": "rate.numerator &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_intended",
+            "file": "zr_record10.inc",
+            "original": "v.tone == intended &&",
+            "replacement": "intended != ZR_REC_TONE_UNKNOWN &&",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_wrong_owner",
+            "file": "zr_record10.inc",
+            "original": "(s.owner && s.owner != &c) ||",
+            "replacement": "(s.owner && !s.generation) ||",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_duplicate",
+            "file": "zr_record10.inc",
+            "original": "s.generation >= id ||",
+            "replacement": "s.generation > id ||",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_too_late",
+            "file": "zr_record10.inc",
+            "original": "|| c.frame || c.progress.open",
+            "replacement": "|| c.progress.open",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_max_start",
+            "file": "zr_record10.inc",
+            "original": "v->serial == UINT64_MAX || ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_bound_owner",
+            "file": "zr_record10.inc",
+            "original": "s.owner == &c && ",
+            "replacement": "",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_bound_generation",
+            "file": "zr_record10.inc",
+            "original": "s.generation == id;",
+            "replacement": "s.generation != 0;",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_open",
+            "file": "zr_record10.inc",
+            "original": "!current(&c, id, frame)",
+            "replacement": "!frame",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_holes",
+            "file": "zr_record10.inc",
+            "original": "frame != s.frames + 1",
+            "replacement": "frame <= s.frames",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_partial",
+            "file": "zr_record10.inc",
+            "original": "!ready(&c, id, frame)",
+            "replacement": "false",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_consumed",
+            "file": "zr_record10.inc",
+            "original": "s.frames = frame;",
+            "replacement": "s.frames += 0;",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_serial",
+            "file": "zr_record10.inc",
+            "original": "s.serial = v->serial;\n    c.progress.open",
+            "replacement": "s.serial = s.frames;\n    c.progress.open",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_close_frame",
+            "file": "zr_record10.inc",
+            "original": "    c.progress.open = 0;",
+            "replacement": "    c.progress.open = 1;",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_final_frame",
+            "file": "zr_record10.inc",
+            "original": "!c.progress.open && c.frame == s.frames",
+            "replacement": "!c.progress.open && c.frame >= s.frames",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_final_open",
+            "file": "zr_record10.inc",
+            "original": "!c.progress.open && c.frame == s.frames",
+            "replacement": "c.frame >= s.frames",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_stop",
+            "file": "zr_record10.inc",
+            "original": "return complete ? s.frames : 0;",
+            "replacement": "return complete ? 1 : 0;",
+            "translation_unit": "zr_control.cpp"
+          },
+          {
+            "id": "rec_stop_busy",
+            "original": "return recording(&c, id) && s.owner",
+            "replacement": "return c.generation == id && s.owner",
+            "translation_unit": "zr_control.cpp",
+            "file": "zr_record10.inc"
+          },
+          {
+            "id": "rec_early_frame",
+            "original": "c.frame || c.progress.open) return false;",
+            "replacement": "c.frame) return false;",
+            "translation_unit": "zr_control.cpp",
+            "file": "zr_record10.inc"
+          },
+          {
+            "id": "rec_initial_busy",
+            "original": "if (!recording(&c, id) || (s.owner",
+            "replacement": "if (id != c.generation || (s.owner",
+            "translation_unit": "zr_control.cpp",
+            "file": "zr_record10.inc"
+          }
+        ]
+      }
     }
   },
   "external_dependencies_unverified": [
@@ -3967,7 +4440,9 @@
     "zr_linear_before_f_observed": false,
     "zr_pre_f_colour_compared": false,
     "zr_native_menu_list_copied": false,
-    "zr_menu_settings_restored": false
+    "zr_menu_settings_restored": false,
+    "zr_main_encoder_acceptance_read": false,
+    "zr_log3g10_preserved_across_takes": false
   },
   "exports": [
     "zr_base_matches",
@@ -4035,6 +4510,9 @@
     "zr_v3_pre_hold",
     "zr_v3_pre_next",
     "zr_v3_pre_released",
+    "zr_v3_record10_attach",
+    "zr_v3_record10_stop",
+    "zr_v3_record10_written",
     "zr_v3_review",
     "zr_v3_send_event",
     "zr_v3_send_open",
@@ -4075,11 +4553,11 @@
     },
     {
       "path": "dev/c200/integrated/build.mk",
-      "sha256": "fac9eedc73368da49ab00bf359f6e6d78917a635d37ecbaaae2cdc8986cfd727"
+      "sha256": "02525e9055ccb2c565e8d6286e8ba3bd7716051df135156beb7b3ea70f2ab62d"
     },
     {
       "path": "dev/c200/integrated/zr_abi_refs.c",
-      "sha256": "9ed439d926360fbbab9f593f1c9a0b59ee382bc844ebf73804dc32f0216c9f4e"
+      "sha256": "f79c37c3c7ce3b9de0b8f1bed6b691d4d247d30f2b7e19cf1d81ae80f378cadd"
     },
     {
       "path": "dev/c200/integrated/zr_bayer.h",
@@ -4139,7 +4617,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_control.cpp",
-      "sha256": "70c8c6eb79ca8932fc1f8b899b98472c6b99cb6714771074746db2d8d864ca3f"
+      "sha256": "96792a509063971145d9bd8a6d446ebf61f3ea1ecc3a09942f08f7139a8d6763"
     },
     {
       "path": "dev/c200/integrated/zr_control.h",
@@ -4147,7 +4625,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_control_abi.h",
-      "sha256": "5062667b3ba7e61690a35a82d4cc901b8c9acb065289eeca56e8447d57be67c5"
+      "sha256": "281c4f57d1a7c9577d0b2e0fcf036a2177fcb32689528928f4c66b7fe1cfd6f0"
     },
     {
       "path": "dev/c200/integrated/zr_control_storage.inc",
@@ -4236,6 +4714,18 @@
     {
       "path": "dev/c200/integrated/zr_pair10_contract.inc",
       "sha256": "0d94819eec5841690acc90ee637f0254e733eb6df9124a98f46b902082b6c0a7"
+    },
+    {
+      "path": "dev/c200/integrated/zr_record10.h",
+      "sha256": "fb63438d8d4f6ff1adedec7bf4632351efe77b5314057107b56789f4230f95a2"
+    },
+    {
+      "path": "dev/c200/integrated/zr_record10.inc",
+      "sha256": "1cadf37dff5446a8c0f6f635388fecc20bc8581d0cb9681fbade4daed0910453"
+    },
+    {
+      "path": "dev/c200/integrated/zr_record10_contract.inc",
+      "sha256": "e126ae607afa897e09dd68ffb2bf56d16b4e09c3b2f23cd670588115119f14f8"
     },
     {
       "path": "dev/c200/integrated/zr_scale10.h",

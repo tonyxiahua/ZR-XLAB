@@ -21,11 +21,19 @@
 #ifdef zr_language_read_native
 #include <zr_native_menu.h>
 #endif
+#ifdef zr_record10_attach
+#include <zr_record10.h>
+#endif
 #if ZR_CONTROL_API_VERSION != 2 && ZR_CONTROL_API_VERSION != 3
 #error "Review the public layout and symbol list"
 #endif
 typedef void (*zr_link_ref)(void);
 const zr_link_ref zr_controller_refs[] = {
+#ifdef zr_record10_attach
+    (zr_link_ref)zr_record10_attach,
+    (zr_link_ref)zr_record10_written,
+    (zr_link_ref)zr_record10_stop,
+#endif
 #ifdef zr_language_read_native
     (zr_link_ref)zr_language_read_native,
     (zr_link_ref)zr_language_forget,

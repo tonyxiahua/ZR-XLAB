@@ -2,6 +2,7 @@
 #include "zr_scale10.h"
 #include "zr_cine.h"
 #include "zr_native_menu.h"
+#include "zr_record10.h"
 
 namespace {
 #include "zr_control_storage.inc"
@@ -192,6 +193,8 @@ int merge_next(zr_control *c, uint64_t id, const zr_gain_calibration *cal, const
 #include "zr_scale10_contract.inc"
 #include "zr_model10_contract.inc"
 #include "zr_contract.inc"
+#include "zr_record10.inc"
+#include "zr_record10_contract.inc"
 } // namespace
 
 extern "C" int zr_choose_words(zr_control *c, const char *tag) {
@@ -353,6 +356,21 @@ extern "C" int zr_movie_scale10_pair(zr_scale10_writer *w, const zr_pair10_line 
                                     region(line->high[0].pixels, n), region(line->low[1].pixels, n),
                                     region(line->high[1].pixels, n)}) &&
            scale10::consume(*w, *line, cine::recorder(*w->input.sensor.packed.owner));
+}
+extern "C" int zr_record10_attach(zr_control *c, zr_record10 *s, uint64_t id,
+                                    zr_record10_tone intended, zr_frame_rate rate,
+                                    const zr_record10_sample *v) {
+    if (!record10::separate(c, s, v)) return 0;
+    return record10::attach(*c, *s, id, intended, rate, v);
+}
+extern "C" int zr_record10_written(zr_control *c, zr_record10 *s, uint64_t id,
+                                     uint64_t frame, const zr_record10_sample *v) {
+    if (!record10::separate(c, s, v)) return 0;
+    return record10::written(*c, *s, id, frame, v);
+}
+extern "C" uint64_t zr_record10_stop(zr_control *c, const zr_record10 *s, uint64_t id) {
+    if (!record10::separate(c, s, nullptr)) return 0;
+    return record10::stop(*c, *s, id);
 }
 extern "C" int zr_movie_ready(const zr_control *c, uint64_t id, uint64_t frame) {
     return ready(c, id, frame);

@@ -10,6 +10,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 原厂 Log3G10 与主片录制 | [色调回读与曲线对照](docs/zr-recorder-tone.md) · [独立录制接口](dev/c200/integrated/zr_record10.h)逐帧核对主编码器接收记录。两段旧合成片仅供测量，未验证机内录制。 |
 | P0 菜单与设置恢复 | [逐版保存和重设核对](docs/zr-menu-storage.md) · [列表副本](dev/c200/integrated/zr_native_menu.h)保留本次读到的原顺序与选中项。销售地区和实际可选语言仍未知。 |
 | 机内 S-Log3 | [Z8 卡内样本与两种计算](docs/zr-record-colour.md) · 168 个区域中 58 个更接近、28 个更远。保留原计算，尚未在 ZR 录制。 |
 | 高速预拍 | [ZR 与 Z8 的差别、两卡写入及回放](docs/zr-burst-storage.md) · 6 张 RAW 与 11 份 JPEG 文件头用于结构对照。尚未实拍 RAW 预拍或发送照片。 |

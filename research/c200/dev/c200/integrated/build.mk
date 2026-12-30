@@ -29,7 +29,7 @@ $(OUT)/%.o: %.cpp $(HEADERS) $(MOD)/build.mk | $(OUT)
 	$(CLANGXX) $(CPPFLAGS_ZR) -c "$<" -o "$@"
 
 headers:
-	$(CLANGCC) $(COMMON) -std=c11 -x c -fsyntax-only "$(MOD)/zr_control.h" "$(MOD)/zr_bayer.h" "$(MOD)/zr_pair10.h" "$(MOD)/zr_scale10.h" "$(MOD)/zr_burst.h" "$(MOD)/zr_cine.h" "$(MOD)/zr_native_menu.h"
+	$(CLANGCC) $(COMMON) -std=c11 -x c -fsyntax-only "$(MOD)/zr_control.h" "$(MOD)/zr_bayer.h" "$(MOD)/zr_pair10.h" "$(MOD)/zr_scale10.h" "$(MOD)/zr_burst.h" "$(MOD)/zr_cine.h" "$(MOD)/zr_native_menu.h" "$(MOD)/zr_record10.h"
 
 $(LIBRARY): $(OBJECTS)
 	test ! -e "$@.tmp"
