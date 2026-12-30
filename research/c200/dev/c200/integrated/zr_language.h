@@ -44,7 +44,7 @@ enum zr_language_result {
     ZR_LANGUAGE_REFRESH, ZR_LANGUAGE_UNCONFIRMED, ZR_LANGUAGE_FOLLOWING, ZR_LANGUAGE_CHANGED,
     /* Only select_native returns these. No add-on translation is available. */
     ZR_LANGUAGE_NATIVE_CURRENT, ZR_LANGUAGE_NATIVE_CHANGED,
-    ZR_LANGUAGE_SPACE /* Only zr_language_read_native returns this. */
+    ZR_LANGUAGE_SPACE /* Sizing result from read_native or read_names. */
 };
 /* NULL target reads the original setting at rest or during playback. An
    explicit target requires a preceding read on the same idle controller.

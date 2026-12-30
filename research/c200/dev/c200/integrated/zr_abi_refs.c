@@ -21,6 +21,9 @@
 #ifdef zr_language_read_native
 #include <zr_native_menu.h>
 #endif
+#ifdef zr_language_read_names
+#include <zr_language_names.h>
+#endif
 #ifdef zr_record10_attach
 #include <zr_record10.h>
 #endif
@@ -43,6 +46,9 @@ const zr_link_ref zr_controller_refs[] = {
 #ifdef zr_language_read_native
     (zr_link_ref)zr_language_read_native,
     (zr_link_ref)zr_language_forget,
+#endif
+#ifdef zr_language_read_names
+    (zr_link_ref)zr_language_read_names,
 #endif
 #ifdef zr_movie_begin_d65
     (zr_link_ref)zr_movie_begin_d65,

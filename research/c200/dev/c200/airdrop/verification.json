@@ -13,22 +13,22 @@
   "compilers": [
     {
       "tool": "Homebrew Clang 23.1.8",
-      "bytes": 136482,
-      "archive_sha256": "e8465f4c291d8d744c29ef2d9549085df1a15c8fa6a5c5c2ff5b681b8c4c55ec"
+      "bytes": 139776,
+      "archive_sha256": "e73a8b4b1cab130b461f2b9520b857e91b99f80842ce2ace8fb9a458ed5a11f4"
     },
     {
       "tool": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
-      "bytes": 137474,
-      "archive_sha256": "ae84ae5966a13d467ab37f2fa34944fcc9e0a67cabed265d8fb195ec86f3016d"
+      "bytes": 140792,
+      "archive_sha256": "21699237a609c92a15a549b22b18a5b83919a2794d179ae414eb3f61f41a6369"
     }
   ],
   "observations": {
     "objects": 10,
-    "global_exports": 77,
+    "global_exports": 78,
     "undefined_symbols_after_relocatable_link": 0,
     "header_dialect": "C11",
     "source_dialect": "C++17",
-    "compile_time_assertions": 319,
+    "compile_time_assertions": 327,
     "analyzer_diagnostics": 0,
     "clang_tidy_check_groups": [
       "clang-analyzer-*",
@@ -79,7 +79,7 @@
     "locale_sources": "Guide language tags, with zh-cn-prc and zh-cn sharing one simplified Chinese row. No inference of availability on any body.",
     "llvm_aarch64": {
       "sizeof_zr_control": 2232,
-      "maximum_single_function_stack_bytes": 416,
+      "maximum_single_function_stack_bytes": 464,
       "stack_scope": "LLVM Clang -O2 -fstack-usage for ten library objects, excluding callees and external code.",
       "sizeof_zr_model10_writer": 72,
       "sizeof_zr_iso_reading": 56,
@@ -115,7 +115,12 @@
       "sizeof_zr_header10_bytes": 16,
       "sizeof_zr_header10_key": 32,
       "sizeof_zr_header10_encoder": 80,
-      "sizeof_zr_header10_movie": 48
+      "sizeof_zr_header10_movie": 48,
+      "sizeof_zr_language_name": 16,
+      "sizeof_zr_language_named_view": 72,
+      "sizeof_zr_language_names_io": 16,
+      "sizeof_zr_language_names_storage": 48,
+      "sizeof_zr_language_names_copy": 80
     },
     "example_cost": {
       "assumptions": "Planar interface only. Equal 6048x4032 rasters, two 16-bit readouts, 16-bit merged output, scene-linear RGB in three 32-bit channels and planar 4:2:0 in 16-bit words. No alignment padding or encoder overhead.",
@@ -138,7 +143,7 @@
       "3:2 Open Gate"
     ],
     "unchanged_objects_per_compiler": {
-      "baseline": "994ce4cef46c8dfdf7b84c410e7878c80b3644e7",
+      "baseline": "4afb65560f68359e71cb23d1bc8a74e0f65960d4",
       "objects": [
         "zr_burst.o",
         "zr_control.o",
@@ -147,8 +152,8 @@
         "zr_iso.o",
         "zr_log.o",
         "zr_preroll.o",
-        "zr_share.o",
-        "zr_text.o"
+        "zr_sequence10.o",
+        "zr_share.o"
       ]
     },
     "model10": {
@@ -675,6 +680,7 @@
         "headers_2_archive_locale": 24,
         "headers_2_archive_record10": 24,
         "headers_2_archive_sequence10": 24,
+        "headers_2_archive_labelled": 24,
         "headers_3_archive_2": 25,
         "headers_3_archive_3": 0,
         "headers_3_archive_plus": 0,
@@ -687,6 +693,7 @@
         "headers_3_archive_locale": 0,
         "headers_3_archive_record10": 0,
         "headers_3_archive_sequence10": 0,
+        "headers_3_archive_labelled": 0,
         "headers_plus_archive_2": 26,
         "headers_plus_archive_3": 1,
         "headers_plus_archive_plus": 0,
@@ -699,6 +706,7 @@
         "headers_plus_archive_locale": 0,
         "headers_plus_archive_record10": 0,
         "headers_plus_archive_sequence10": 0,
+        "headers_plus_archive_labelled": 0,
         "headers_checked_archive_2": 29,
         "headers_checked_archive_3": 4,
         "headers_checked_archive_plus": 3,
@@ -711,6 +719,7 @@
         "headers_checked_archive_locale": 0,
         "headers_checked_archive_record10": 0,
         "headers_checked_archive_sequence10": 0,
+        "headers_checked_archive_labelled": 0,
         "headers_bayer_archive_2": 31,
         "headers_bayer_archive_3": 6,
         "headers_bayer_archive_plus": 5,
@@ -723,6 +732,7 @@
         "headers_bayer_archive_locale": 0,
         "headers_bayer_archive_record10": 0,
         "headers_bayer_archive_sequence10": 0,
+        "headers_bayer_archive_labelled": 0,
         "headers_paired_archive_2": 33,
         "headers_paired_archive_3": 8,
         "headers_paired_archive_plus": 7,
@@ -735,6 +745,7 @@
         "headers_paired_archive_locale": 0,
         "headers_paired_archive_record10": 0,
         "headers_paired_archive_sequence10": 0,
+        "headers_paired_archive_labelled": 0,
         "headers_scaled_archive_2": 36,
         "headers_scaled_archive_3": 11,
         "headers_scaled_archive_plus": 10,
@@ -747,6 +758,7 @@
         "headers_scaled_archive_locale": 0,
         "headers_scaled_archive_record10": 0,
         "headers_scaled_archive_sequence10": 0,
+        "headers_scaled_archive_labelled": 0,
         "headers_burst_archive_2": 44,
         "headers_burst_archive_3": 19,
         "headers_burst_archive_plus": 18,
@@ -759,6 +771,7 @@
         "headers_burst_archive_locale": 0,
         "headers_burst_archive_record10": 0,
         "headers_burst_archive_sequence10": 0,
+        "headers_burst_archive_labelled": 0,
         "headers_cine_archive_2": 45,
         "headers_cine_archive_3": 20,
         "headers_cine_archive_plus": 19,
@@ -771,6 +784,7 @@
         "headers_cine_archive_locale": 0,
         "headers_cine_archive_record10": 0,
         "headers_cine_archive_sequence10": 0,
+        "headers_cine_archive_labelled": 0,
         "headers_locale_archive_2": 47,
         "headers_locale_archive_3": 22,
         "headers_locale_archive_plus": 21,
@@ -783,6 +797,7 @@
         "headers_locale_archive_locale": 0,
         "headers_locale_archive_record10": 0,
         "headers_locale_archive_sequence10": 0,
+        "headers_locale_archive_labelled": 0,
         "headers_record10_archive_2": 50,
         "headers_record10_archive_3": 25,
         "headers_record10_archive_plus": 24,
@@ -795,6 +810,7 @@
         "headers_record10_archive_locale": 3,
         "headers_record10_archive_record10": 0,
         "headers_record10_archive_sequence10": 0,
+        "headers_record10_archive_labelled": 0,
         "headers_sequence10_archive_2": 51,
         "headers_sequence10_archive_3": 26,
         "headers_sequence10_archive_plus": 25,
@@ -806,7 +822,21 @@
         "headers_sequence10_archive_cine": 6,
         "headers_sequence10_archive_locale": 4,
         "headers_sequence10_archive_record10": 1,
-        "headers_sequence10_archive_sequence10": 0
+        "headers_sequence10_archive_sequence10": 0,
+        "headers_sequence10_archive_labelled": 0,
+        "headers_labelled_archive_2": 52,
+        "headers_labelled_archive_3": 27,
+        "headers_labelled_archive_plus": 26,
+        "headers_labelled_archive_checked": 23,
+        "headers_labelled_archive_bayer": 21,
+        "headers_labelled_archive_paired": 19,
+        "headers_labelled_archive_scaled": 16,
+        "headers_labelled_archive_burst": 8,
+        "headers_labelled_archive_cine": 7,
+        "headers_labelled_archive_locale": 5,
+        "headers_labelled_archive_record10": 2,
+        "headers_labelled_archive_sequence10": 1,
+        "headers_labelled_archive_labelled": 0
       },
       "probe_labels": {
         "2": "ced5dd6a8581a9c16276fb9d6354a30d21921f5a",
@@ -820,7 +850,8 @@
         "cine": "b512828240114f6e4c8b450cc0e1782733a9670c",
         "locale": "dc7e69d3791c882d11f3a2784941ace7f4e902a8",
         "record10": "994ce4cef46c8dfdf7b84c410e7878c80b3644e7",
-        "sequence10": "Current ABI 3 with optional closed primary header comparisons"
+        "sequence10": "4afb65560f68359e71cb23d1bc8a74e0f65960d4",
+        "labelled": "ABI 3 with optional native language names"
       },
       "record_layout_matches_previous_3": true
     },
@@ -3731,7 +3762,7 @@
         "apple": 336
       },
       "maximum_single_function_stack_bytes": {
-        "llvm": 416,
+        "llvm": 464,
         "apple": 432
       },
       "negative_checks": {
@@ -4459,7 +4490,7 @@
         "apple_aarch64": 320
       },
       "maximum_single_function_stack_bytes_all_objects": {
-        "llvm_aarch64": 416,
+        "llvm_aarch64": 464,
         "apple_aarch64": 432
       },
       "negative_checks": {
@@ -4795,6 +4826,376 @@
         "archived_input_annex_b_sha256": "9a235da4bfa57fd60fd2ffe6857609fbd2f5f08486eed3d72b779c378fd3ba5c",
         "embedded_parameter_dump": false
       }
+    },
+    "language_names": {
+      "entry": "zr_v3_language_read_names",
+      "scope": "One read of the enabled native list, selected spelling, original UTF-8 labels and explicit per-row direction. Caller storage only. Covered independently of translation lookup.",
+      "limits": "No enumeration, fonts, body or registration API supplied. The guide selector exercises text and row handling only.",
+      "text_bytes_max_per_row": 65535,
+      "compile_only": {
+        "guide_input_rows": 33,
+        "ordered_pairs": 1089,
+        "unchanged_pairs": 33,
+        "changed_pairs": 1056,
+        "refused_label_examples": 38,
+        "independent_capacity_cases": 6,
+        "refresh_cases": 6,
+        "source_rejection_cases": 17,
+        "private_length_cases": [
+          65535,
+          65536
+        ]
+      },
+      "read_single_function_stack_bytes": {
+        "llvm": 464,
+        "apple": 416
+      },
+      "maximum_single_function_stack_bytes": {
+        "llvm": 464,
+        "apple": 432
+      },
+      "negative_checks": {
+        "method": "Substitute each change separately in zr_language_names.inc and compile zr_text.cpp with each compiler. Require a failed static assertion.",
+        "count_per_compiler": 48,
+        "changes": [
+          {
+            "id": "names_id_copy_collision",
+            "file": "zr_language_names.inc",
+            "original": "ids.separate(control, session, io) &&",
+            "replacement": "true &&",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_row_overlaps_ids",
+            "file": "zr_language_names.inc",
+            "original": "ids.apart(rows) && ",
+            "replacement": "",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_text_overlaps_ids",
+            "file": "zr_language_names.inc",
+            "original": "ids.apart(text) && ",
+            "replacement": "",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_row_overlaps_controller",
+            "file": "zr_language_names.inc",
+            "original": "disjoint<4>({rows, control, session, io})",
+            "replacement": "disjoint<3>({rows, session, io})",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_text_overlaps_state",
+            "file": "zr_language_names.inc",
+            "original": "disjoint<4>({text, control, session, io})",
+            "replacement": "disjoint<3>({text, control, io})",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_row_overlaps_bytes",
+            "file": "zr_language_names.inc",
+            "original": "disjoint<2>({rows, text})",
+            "replacement": "true",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_source_overlaps_tags",
+            "file": "zr_language_names.inc",
+            "original": "ids.apart(input) && ",
+            "replacement": "",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_source_overlaps_rows",
+            "file": "zr_language_names.inc",
+            "original": "disjoint<2>({rows, input})",
+            "replacement": "true",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_source_overlaps_names",
+            "file": "zr_language_names.inc",
+            "original": "disjoint<2>({text, input})",
+            "replacement": "true",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_embedded_nul",
+            "file": "zr_language_names.inc",
+            "original": "u >= 0x20 &&",
+            "replacement": "u != 0x0a &&",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_control",
+            "file": "zr_language_names.inc",
+            "original": "!(u >= 0x7f && u <= 0x9f)",
+            "replacement": "u != 0x7f",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_surrogate",
+            "file": "zr_language_names.inc",
+            "original": "!(u >= 0xd800 && u <= 0xdfff)",
+            "replacement": "u != 0xd800",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_above_unicode",
+            "file": "zr_language_names.inc",
+            "original": "u <= 0x10ffff",
+            "replacement": "u < 0x200000",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_noncharacter",
+            "file": "zr_language_names.inc",
+            "original": "!(u >= 0xfdd0 && u <= 0xfdef)",
+            "replacement": "u != 0xfdef",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_plane_end",
+            "file": "zr_language_names.inc",
+            "original": "(u & 0xffffU) < 0xfffe",
+            "replacement": "(u & 0xffffU) <= 0xfffe",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_arabic_mark",
+            "file": "zr_language_names.inc",
+            "original": "u != 0x061c && ",
+            "replacement": "",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_zero_space",
+            "file": "zr_language_names.inc",
+            "original": "u != 0x200b && ",
+            "replacement": "",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_rtl_mark",
+            "file": "zr_language_names.inc",
+            "original": "u != 0x200f &&",
+            "replacement": "true &&",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_bidi_override",
+            "file": "zr_language_names.inc",
+            "original": "u <= 0x202e",
+            "replacement": "u < 0x202e",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_bidi_isolation",
+            "file": "zr_language_names.inc",
+            "original": "u >= 0x2066",
+            "replacement": "u > 0x2066",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_replacement",
+            "file": "zr_language_names.inc",
+            "original": "u != 0xfffd",
+            "replacement": "true",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_bom",
+            "file": "zr_language_names.inc",
+            "original": "u != 0xfeff && ",
+            "replacement": "",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_whitespace",
+            "file": "zr_language_names.inc",
+            "original": "bool content = false;",
+            "replacement": "bool content = true;",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_joiner_alone",
+            "file": "zr_language_names.inc",
+            "original": "u == 0x200d || ",
+            "replacement": "",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_bad_direction",
+            "file": "zr_language_names.inc",
+            "original": "v.rtl > 1",
+            "replacement": "v.rtl > 2",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_lead",
+            "file": "zr_language_names.inc",
+            "original": "first < 0xc2",
+            "replacement": "first < 0xc1",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_cut_short",
+            "file": "zr_language_names.inc",
+            "original": "more > v.bytes - i",
+            "replacement": "more >= v.bytes - i",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_continuation",
+            "file": "zr_language_names.inc",
+            "original": "(next & 0xc0U) != 0x80",
+            "replacement": "(next & 0xc0U) == 0xc0",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_overlong_three",
+            "file": "zr_language_names.inc",
+            "original": "scalar < 0x800",
+            "replacement": "scalar >= 0x110000",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_overlong_four",
+            "file": "zr_language_names.inc",
+            "original": "scalar < 0x10000",
+            "replacement": "scalar >= 0x110000",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_fixed_count",
+            "file": "zr_language_names.inc",
+            "original": "v.menu.count : 1U",
+            "replacement": "v.menu.count : 0U",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_missing_row",
+            "file": "zr_language_names.inc",
+            "original": "v.count != expected",
+            "replacement": "v.count > expected",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_label_syntax",
+            "file": "zr_language_names.inc",
+            "original": " || !label(item)",
+            "replacement": "",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_name_extent",
+            "file": "zr_language_names.inc",
+            "original": "!apart(item.text, item.bytes)",
+            "replacement": "item.text == nullptr",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_table_extent",
+            "file": "zr_language_names.inc",
+            "original": "!apart(v.names, v.count)",
+            "replacement": "v.names == nullptr",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_nul_capacity",
+            "file": "zr_language_names.inc",
+            "original": "required += item.bytes + 1U;",
+            "replacement": "required += item.bytes;",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_short_rows",
+            "file": "zr_language_names.inc",
+            "original": "memory.count >= v.count",
+            "replacement": "memory.count + 1U >= v.count",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_short_bytes",
+            "file": "zr_language_names.inc",
+            "original": "memory.bytes >= required",
+            "replacement": "memory.bytes + 1U >= required",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_non_atomic_copy",
+            "file": "zr_language_names.inc",
+            "original": "fits ? memory.ids : zr_language_storage{}",
+            "replacement": "fits ? memory.ids : memory.ids",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_stale_output",
+            "file": "zr_language_names.inc",
+            "original": "    out.names = nullptr;",
+            "replacement": "",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_wrong_rtl",
+            "file": "zr_language_names.inc",
+            "original": "item.bytes, item.rtl",
+            "replacement": "item.bytes, 0",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_borrowed_text",
+            "file": "zr_language_names.inc",
+            "original": "memory.text + offset",
+            "replacement": "item.text",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_truncate",
+            "file": "zr_language_names.inc",
+            "original": "j < item.bytes;",
+            "replacement": "j + 1U < item.bytes;",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_terminator",
+            "file": "zr_language_names.inc",
+            "original": "memory.text[offset++] = 0;",
+            "replacement": "memory.text[offset++] = 1;",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_lose_unmapped",
+            "file": "zr_language_names.inc",
+            "original": "if (saved == ZR_LANGUAGE_FOLLOWING) return state;",
+            "replacement": "if (saved == ZR_LANGUAGE_FOLLOWING) return saved;",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_ignore_observation",
+            "file": "zr_language_names.inc",
+            "original": "state != ZR_LANGUAGE_UNMAPPED) return state;",
+            "replacement": "state != ZR_LANGUAGE_UNMAPPED) return ZR_LANGUAGE_INVALID;",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_preserve_words",
+            "file": "zr_language_names.inc",
+            "original": "    c.words = nullptr;",
+            "replacement": "",
+            "translation_unit": "zr_text.cpp"
+          },
+          {
+            "id": "names_preserve_slot",
+            "file": "zr_language_names.inc",
+            "original": "    s.generation = 0;",
+            "replacement": "",
+            "translation_unit": "zr_text.cpp"
+          }
+        ]
+      }
     }
   },
   "external_dependencies_unverified": [
@@ -4834,7 +5235,9 @@
     "zr_menu_settings_restored": false,
     "zr_main_encoder_acceptance_read": false,
     "zr_log3g10_preserved_across_takes": false,
-    "zr_closed_primary_headers_observed": false
+    "zr_closed_primary_headers_observed": false,
+    "zr_factory_language_names_observed": false,
+    "zr_factory_glyphs_verified": false
   },
   "exports": [
     "zr_base_matches",
@@ -4874,6 +5277,7 @@
     "zr_v3_iso_change",
     "zr_v3_language_follow",
     "zr_v3_language_forget",
+    "zr_v3_language_read_names",
     "zr_v3_language_read_native",
     "zr_v3_language_select_native",
     "zr_v3_movie_bayer10_frame",
@@ -4946,11 +5350,11 @@
     },
     {
       "path": "dev/c200/integrated/build.mk",
-      "sha256": "42bf58894d7f982ae24b459266e9fb9bc6f1bf784251e4ba2e9508d287e56dda"
+      "sha256": "5be772c316aeb2b5ddd1d3efcb725873471c9a0d7b8e63b6c55506c818f4a2c6"
     },
     {
       "path": "dev/c200/integrated/zr_abi_refs.c",
-      "sha256": "99b4793995337cab4f99a3a5cca0e2ac355e00c707e8922c397255a551b959dd"
+      "sha256": "9b367c39c2e5c759ee2f36d0c469e3f8b399de28de6d129522a2570def634487"
     },
     {
       "path": "dev/c200/integrated/zr_bayer.h",
@@ -5018,7 +5422,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_control_abi.h",
-      "sha256": "fdbb263f139895185e8617c685f8273674b947a2bb4d8dff1ea9d998aee3b9b8"
+      "sha256": "1aa85de8e386a21ee450d956e973913cb93ae6f4a03c9b6961e760f487ab054f"
     },
     {
       "path": "dev/c200/integrated/zr_control_storage.inc",
@@ -5062,7 +5466,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_language.h",
-      "sha256": "f3685cef387dc105447354ac7a6138c4535dc5624821febed059fd1081daa67c"
+      "sha256": "590d2629f9a4eee24da8cabd602db3d74731e7b101fe6a4428a83d01aceee8a9"
     },
     {
       "path": "dev/c200/integrated/zr_language.inc",
@@ -5071,6 +5475,18 @@
     {
       "path": "dev/c200/integrated/zr_language_contract.inc",
       "sha256": "09b515a44c24d37ee03018000aea59cf33c43254ed82b0c318f8112facbe9b3d"
+    },
+    {
+      "path": "dev/c200/integrated/zr_language_names.h",
+      "sha256": "c43651dc59901b7ff2d27938b0f754572886424d9a218a3b043f9db9382d88aa"
+    },
+    {
+      "path": "dev/c200/integrated/zr_language_names.inc",
+      "sha256": "f7a0677686be2d264368d77d4df13d2731d4e14449b5042a3669d4b80d0d5752"
+    },
+    {
+      "path": "dev/c200/integrated/zr_language_names_contract.inc",
+      "sha256": "948f77a78516c0c854a6bbca3d61dc9aa4ccb9133b64edf71dfc448ee7a9c690"
     },
     {
       "path": "dev/c200/integrated/zr_model10.inc",
@@ -5170,7 +5586,7 @@
     },
     {
       "path": "dev/c200/integrated/zr_text.cpp",
-      "sha256": "fc9f427560dedce0e81005da394dc27c92532dffe2c4e9923e255430faff04e5"
+      "sha256": "450568f911a684fbcd2328a636201ad1907fb0f7c60f826114a8f09faa5b355f"
     },
     {
       "path": "dev/c200/integrated/zr_text.h",

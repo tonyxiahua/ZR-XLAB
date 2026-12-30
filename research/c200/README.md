@@ -10,6 +10,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| P0 原厂语言 | [原始名称、方向与选中项](docs/zr-language-names.md) · [指南样本摘要](dev/c200/airdrop/language-names.json) · 尚未取得机身可选语言列表。 |
 | MAIN 冷启动与姿态模型 | [复位前的输入核对](docs/zr-boot-registration.md) · [构建记录](dev/c200/boot-registration/verification.json)。两套 Mac 宿主构建一致。第 5 版可核对登记、色条和姿态模型采样，原生菜单仍待验证。 |
 | 原厂 Log3G10 与主片录制 | [色调回读与曲线对照](docs/zr-recorder-tone.md) · [逐帧接收记录](dev/c200/integrated/zr_record10.h) · [停录后的主片头部和时序](docs/zr-primary-headers.md)。56 对合成材料只用于核对参数与时序，机内直录 S-Log3 尚未验证。 |
 | MAIN 与重启记录 | [七个仓库的文件名记录](docs/zr-main-names.md) · [Z50II、Zf 的记录和菜单复核](docs/zr-menu-continuity.md) · 在同一屏记录列表和实选标记，按服务的画面序号核对重启过程。仍缺获授权的独立 MAIN 和配套输入。 |

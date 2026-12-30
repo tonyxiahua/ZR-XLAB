@@ -1,0 +1,143 @@
+{
+  "schema": "zr-xlab-language-names-1",
+  "checked_utc": "2026-12-30",
+  "scope": "Independent ARM64 library and offline reference-guide inputs. No Nikon application, client or emulator was run.",
+  "firmware_included": false,
+  "flashable": false,
+  "reference": {
+    "language": "https://onlinemanual.nikonimglib.com/zr/en/09-06-04.html",
+    "guide_url_template": "https://onlinemanual.nikonimglib.com/zr/{edition}/09-06.html",
+    "editions_in_selector_order": [
+      "ar",
+      "bg",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "et",
+      "fi",
+      "fr",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "kk",
+      "ko",
+      "lt",
+      "lv",
+      "nl",
+      "no",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sl",
+      "sr",
+      "sv",
+      "tr",
+      "zh-cn-prc",
+      "zh-cn",
+      "zh-tw"
+    ],
+    "edition_pages": 33,
+    "selector_rows_per_page": 33,
+    "distinct_selector_blocks": 1,
+    "selector_method": "Run LC_ALL=C grep 'data-lang-dir=' on each saved HTML response. Hash the complete matched lines with original CRLF. Use data-lang-dir as an example identifier and the anchor's UTF-8 text without tags as the label. Record dir=rtl separately.",
+    "matched_lines_sha256": "cf2af39f6f79f552e5909857b7e80584762d97448344a60c7798e96804d0d3ee",
+    "rows_explicit_rtl": 1,
+    "shortest_label_bytes": 5,
+    "longest_label_bytes": 66,
+    "longest_label_edition": "zh-cn",
+    "label_buffer_including_terminators": 419,
+    "identifier_table_including_terminators": 112,
+    "identifier_buffer_with_selected_spelling": [
+      115,
+      122
+    ],
+    "shared_draft_distinct_labels": [
+      "zh-cn-prc",
+      "zh-cn"
+    ],
+    "limitations": "A web selector is neither a camera locale inventory nor a list of permissions. No translations or captured labels are supplied here."
+  },
+  "compile_only": {
+    "per_compiler": {
+      "guide_starting_rows": 33,
+      "guide_requested_rows": 33,
+      "guide_no_change": 33,
+      "guide_changes": 1056,
+      "guide_expected_reads_no_change": 2,
+      "guide_expected_reads_change": 3,
+      "max_label_input_bytes": 65535,
+      "short_and_exact_label_buffer_bytes": [
+        65535,
+        65536
+      ],
+      "one_edit_assertion_failures": 48,
+      "header_library_combinations": 169
+    },
+    "verification": "Replace each original in observations.language_names.negative_checks.changes in a separate fresh copy of the named file once. Compile the indicated translation unit with -fsyntax-only using build.mk's C++ flags. A missed failure or a missing static assertion diagnostic fails the check.",
+    "abi": {
+      "rev": 3,
+      "additional_symbol": "zr_v3_language_read_names",
+      "old_objects_identical": 9,
+      "new_or_changed_objects": [
+        "zr_text.o"
+      ]
+    },
+    "archive_sha256": [
+      "e73a8b4b1cab130b461f2b9520b857e91b99f80842ce2ace8fb9a458ed5a11f4",
+      "21699237a609c92a15a549b22b18a5b83919a2794d179ae414eb3f61f41a6369"
+    ]
+  },
+  "camera_observations": {
+    "booted": false,
+    "language_count": null,
+    "directions": null,
+    "native_labels_captured": false,
+    "all_fonts_verified": false,
+    "restart_persistence_verified": false,
+    "installation_verified": false
+  },
+  "sources": [
+    {
+      "path": "dev/c200/airdrop/verification.json",
+      "sha256": "77934ccb26821226f05ee2bf2ab24c27ed756291764957ba67fc821c16fd5968"
+    },
+    {
+      "path": "dev/c200/integrated/build.mk",
+      "sha256": "5be772c316aeb2b5ddd1d3efcb725873471c9a0d7b8e63b6c55506c818f4a2c6"
+    },
+    {
+      "path": "dev/c200/integrated/zr_abi_refs.c",
+      "sha256": "9b367c39c2e5c759ee2f36d0c469e3f8b399de28de6d129522a2570def634487"
+    },
+    {
+      "path": "dev/c200/integrated/zr_control_abi.h",
+      "sha256": "1aa85de8e386a21ee450d956e973913cb93ae6f4a03c9b6961e760f487ab054f"
+    },
+    {
+      "path": "dev/c200/integrated/zr_language.h",
+      "sha256": "590d2629f9a4eee24da8cabd602db3d74731e7b101fe6a4428a83d01aceee8a9"
+    },
+    {
+      "path": "dev/c200/integrated/zr_language_names.h",
+      "sha256": "c43651dc59901b7ff2d27938b0f754572886424d9a218a3b043f9db9382d88aa"
+    },
+    {
+      "path": "dev/c200/integrated/zr_language_names.inc",
+      "sha256": "f7a0677686be2d264368d77d4df13d2731d4e14449b5042a3669d4b80d0d5752"
+    },
+    {
+      "path": "dev/c200/integrated/zr_language_names_contract.inc",
+      "sha256": "948f77a78516c0c854a6bbca3d61dc9aa4ccb9133b64edf71dfc448ee7a9c690"
+    },
+    {
+      "path": "dev/c200/integrated/zr_text.cpp",
+      "sha256": "450568f911a684fbcd2328a636201ad1907fb0f7c60f826114a8f09faa5b355f"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # ZR C 2.00 主程序来源与原生语言复核
 
-2026-12-30 UTC · [Z50II 与 Zf 线索、跨启动检查](zr-menu-continuity.md) · [文件名、版本与构建核验](../dev/c200/menu-review/verification.json) · [语言接口](../dev/c200/integrated/zr_language.h) · [集成状态](zr-airdrop-main.md)
+2026-12-30 UTC · [Z50II 与 Zf 线索、跨启动检查](zr-menu-continuity.md) · [文件名、版本与构建核验](../dev/c200/menu-review/verification.json) · [语言接口](../dev/c200/integrated/zr_language.h) · [集成状态](zr-airdrop-main.md) · [保留原名与方向](zr-language-names.md)
 
 **尚不能刷写。** 本轮查到一条早于 zr-airdrop 的同名记录，仍缺有明确使用许可的独立 MAIN 和同源机身资料。尚未在模拟器中进入尼康原生菜单。原厂语种总数、机内 S-Log3 录制、真机安装和恢复都未验证。
 
