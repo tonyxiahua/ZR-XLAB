@@ -12,12 +12,12 @@
     "dev/c200/hevc/hevc_headers.py": "85e218c857740d3b311af6dd18d6bd75929b386ab7eedcca82f6d62565f94e71",
     "dev/c200/hevc/gate_evidence.py": "9082d2981b4abf2ebe13ea85738b52f87c2e5761cafbe7a6f57ce975ab15fa93",
     "dev/c200/menu-review/capture.ts": "6f27ad25a89d4c473b3b7eb3ceb0b7863b86515bab9777eb8c6849f948398015",
-    "dev/c200/menu-review/verification.json": "f919a9343237f4b1c8b21b3a146386f1fa71149bc025e92900f09c8b02ae7b71",
+    "dev/c200/menu-review/verification.json": "4a85e2061927834da354ad4124fd911ff78542a304c8504f91c42d271d0993aa",
     "dev/c200/menu-boot/menu-boot.patch": "9ee122c07915ce156ad675cc5e4c3a336b27691c9439a34e39bec53f77d29e9b",
-    "dev/c200/menu-boot/verification.json": "702f375fce836425791bdda6222fab32a248e5ab769a6e67aeac1a04977c9d1e",
+    "dev/c200/menu-boot/verification.json": "1ace3cffb49b3d88108d266124b26f9d76a05b7146b72e0b6e2b218dbdc9631f",
     "dev/c200/gate14/gate14.S": "607d30773f0d1fe3e22b43537429e0744ddd1d0943c9c9deffbfd08785b1d847",
-    "dev/c200/gate14/verification.json": "ce7f480eb4fa78d916ff47aaafcbb8232ad4aabdcc4aa1016e3944f7475bb2b1",
-    "dev/c200/chart10/verification.json": "e334e4fac388f67da9be921a58a171a6209e611a919d3bee0adae941eb0fdc86"
+    "dev/c200/gate14/verification.json": "10a25ec30060edbd4d19a432de4d31c8cabe544ec4d2abf496cf8ee9d59eb7e4",
+    "dev/c200/chart10/verification.json": "6fd90f696dfb63c4615e97f6316a0ba84b8995564ee49410507fc02dbb83dd86"
   },
   "upstream": {
     "repository": "https://github.com/kaconAh/zr-gui",
@@ -49,7 +49,7 @@
     "kind": "Incremental macOS arm64, two isolated QEMU 10.2.4 work directories, same toolchain and unchanged QEMU object inputs. Same board object and host executable bytes. A clean upstream source replay matched them.",
     "host_sha256": "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831",
     "host_bytes": 16963456,
-    "menu_viewer_sha256": "daa29bcb7d9c9ac564491af71cc8be9825926070bee34e15622280f5b3358f48",
+    "menu_viewer_sha256": "b4d7b3730f843258c42bdd9efc920a72fa89e658c11c9cf4f3d94b60770beac7",
     "menu_properties_present": 12,
     "macos_adhoc_check": "Valid for this host executable only",
     "existing_warning": "nikon_raw_pixels_rgb unused in upstream nikon-raw-pixels.h",

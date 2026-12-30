@@ -54,16 +54,17 @@ namespace ZRMenu {
     reset.disabled = value;
   }
 
-  function evidence(row: HTMLElement, label: string, action: string, f?: Frame, issue = false) {
+  function evidence(row: HTMLElement, label: string, action: string, f?: Frame, issue = false, shared = false) {
     const td = append(row, "td", f ? "" : "—");
     if (!f) return;
     const jump = document.createElement("button");
     jump.type = "button";
-    jump.textContent = issue ? "有问题" : "#" + f.seq;
+    jump.textContent = (issue ? "有问题 " : shared ? "共用图 " : "") + "#" + f.seq;
+    jump.classList.toggle("shared", shared && !issue);
     jump.classList.toggle("problem", issue);
     const place = "启动 " + runNumbers.get(f) + " · 帧 " + f.seq;
     jump.title = place;
-    jump.setAttribute("aria-label", [label, action, issue ? "有问题" : "", place].join(" "));
+    jump.setAttribute("aria-label", [label, action, issue ? "有问题" : shared ? "共用图" : "", place].join(" "));
     jump.onclick = () => {
       if (busy) return;
       select(f);
@@ -72,16 +73,67 @@ namespace ZRMenu {
     };
     td.append(jump);
   }
-  function showLedger(observed: Observation[]) {
+  function showAttempt(trial: RestartTrial, expanded: Set<string>) {
+    const {origin, before, after, back} = trial;
+    const label = before.label;
+    const restored = back?.label === origin.label;
+    const details = document.createElement("details");
+    details.className = "attempt";
+    details.dataset.trial = before.marker.id;
+    details.open = expanded.has(before.marker.id);
+    reports.append(details);
+    const summary = append(details, "summary", "");
+    append(summary, "bdi", origin.label).dir = "auto";
+    summary.append(" → ");
+    append(summary, "bdi", label).dir = "auto";
+    summary.append(" · 启动 " + runNumbers.get(before.marker) + " → " +
+      runNumbers.get(after.marker) + " · " + (trial.complete ? "前后八项有记录，已切回" :
+        !back ? "待切回" : !restored ? "切到了其他语言" : "前后显示待核"));
+    const box = append(details, "div", "");
+    box.className = "ledger";
+    box.tabIndex = 0;
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "重启前后逐帧记录");
+    const table = append(box, "table", "");
+    const head = append(append(table, "thead", ""), "tr", "");
+    for (const title of ["项目", "保存前", "重启后"])
+      append(head, "th", title).setAttribute("scope", "col");
+    const body = append(table, "tbody", "");
+    function record(title: string) {
+      const tr = append(body, "tr", "");
+      append(tr, "th", title).setAttribute("scope", "row");
+      return tr;
+    }
+    const marks = record("实选标记");
+    evidence(marks, label, "切入后实选", before.marker);
+    evidence(marks, label, "重启后首次实选", after.marker);
+    for (const key of screens) {
+      const tr = record(roles[key]);
+      for (const item of [before, after]) {
+        const f = item.displays.get(key);
+        evidence(tr, label, roles[key], f, f?.mark.glyph === "issue", !!f && trial.shared.has(f.rgb));
+      }
+    }
+    const originRow = record("原语言与切回");
+    evidence(originRow, origin.label, "切入前实选", origin.marker);
+    evidence(originRow, back?.label ?? origin.label, "重启后首次改选", back?.marker, !!back && !restored);
+    if (back && !restored) {
+      const note = append(details, "p", "重启后首次改选为 ");
+      append(note, "bdi", back.label).dir = "auto";
+      note.append("，未直接切回原语言。");
+    }
+  }
+  function showLedger(observed: Observation[], expanded: Set<string>) {
     const groups = ledgers(observed);
     if (!groups.length) {
       append(reports, "p", "抄录完整列表后，这里会按本次观察的语言名逐项对照。");
       return;
     }
-    append(reports, "p", "点击帧号回看原图。横线表示待补，任一次显示问题都会保留。各列可来自不同尝试。");
-    for (const {series, rows} of groups) {
+    append(reports, "p", "点击帧号回看原图。横线表示待补。不同语言或用途的相同画面标作共用图，显示问题优先保留。前八列可分次记录，末两列须同次切入、重启保持并切回，分别核对重启前四类和前后八项。");
+    for (const {series, rows, trials, shared} of groups) {
       const indexes = series.map(r => r.index + 1).join("、");
       const switched = rows.filter(row => row.changed).length;
+      const together = rows.filter(row => row.together).length;
       const withIssues = rows.filter(row => [...row.displays.values()].some(f => f.mark.glyph === "issue")).length;
       const box = append(reports, "div", "");
       box.className = "ledger";
@@ -90,9 +142,9 @@ namespace ZRMenu {
       box.setAttribute("aria-label", "逐语种对照，启动 " + indexes);
       const table = append(box, "table", "");
       append(table, "caption", "启动 " + indexes + " · 列表 " + rows.length + " 项 · 记录切入 " +
-        switched + " 项 · 显示问题 " + withIssues + " 项");
+        switched + " 项 · 同次前后 " + together + " 项 · 显示问题 " + withIssues + " 项");
       const head = append(append(table, "thead", ""), "tr", "");
-      for (const t of ["语言原名", "实选", "切入", "设置", "拍摄", "回放", "提示", "重启实选", "切回", "同次记录"]) {
+      for (const t of ["语言原名", "实选", "切入", "设置", "拍摄", "回放", "提示", "重启实选", "切回", "重启前四类", "同次前后"]) {
         append(head, "th", t).setAttribute("scope", "col");
       }
       const body = append(table, "tbody", "");
@@ -105,20 +157,24 @@ namespace ZRMenu {
         evidence(tr, item.label, "切入", item.changed);
         for (const key of screens) {
           const f = item.displays.get(key);
-          evidence(tr, item.label, roles[key], f, f?.mark.glyph === "issue");
+          evidence(tr, item.label, roles[key], f, f?.mark.glyph === "issue", !!f && shared.has(f.rgb));
         }
         evidence(tr, item.label, "重启后实选", item.restarted);
         evidence(tr, item.label, "切回原语言", item.returned);
-        evidence(tr, item.label, "同次记录的切入点", item.together);
+        evidence(tr, item.label, "重启前四类和直接切回", item.beforeRestart);
+        evidence(tr, item.label, "同次切换前后八项和直接切回", item.together);
       }
+      for (const trial of trials) showAttempt(trial, expanded);
     }
-    append(reports, "p", "「同次记录」指切入后四类画面均标为正常，保存重启后首次实选相同，随后切回原语言。仅适用于这一组人工记录。");
+    append(reports, "p", "末两列都要求切入、保存、重启后首次实选相同并直接切回。前一列看保存前四类，后一列同时看重启后四类。展开记录可逐帧核对。共用图指不同语言或不同类别下完全相同的像素，单列保留，无法确认文字差异。");
   }
 
   function showReports() {
+    const expanded = new Set(Array.from(reports.querySelectorAll<HTMLDetailsElement>(
+      "details.attempt[open]"), box => box.dataset.trial ?? ""));
     reports.replaceChildren();
     const observed = compare(runs);
-    showLedger(observed);
+    showLedger(observed, expanded);
     append(reports, "h2", "各次启动").className = "reportTitle";
     for (const [i, r] of observed.entries()) {
       const box = append(reports, "article", "");

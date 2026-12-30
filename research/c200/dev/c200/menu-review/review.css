@@ -78,6 +78,13 @@ textarea { display: block; resize: vertical; }
 .ledger thead th:first-child { z-index: 2; }
 .ledger button { padding: .24rem .43rem; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--accent); }
 .ledger button.problem { background: #46231d; color: #ffd3be; border-color: #8d5646; }
+.ledger button.shared { color: #f9daa1; background: #3b301e; border-color: #816a47; }
+.attempt { margin: .5rem 0; border-left: .22rem solid #59776a; background: #191c1e; }
+.attempt > summary { padding: .75rem 1rem; font-weight: 600; overflow-wrap: anywhere; }
+.attempt > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: .15rem; }
+.attempt > .ledger { margin: 0 .75rem; }
+.attempt[open] { padding-bottom: .75rem; }
+.attempt > p { padding: 0 1rem; color: #ffd3be; }
 article { display: grid; grid-template-columns: 1fr 1.5fr 1.5fr; gap: 1rem; margin-bottom: .7rem; word-break: break-word; }
 article h3 { font-size: .96rem; color: var(--accent); margin: 0 0 .45rem; }
 article p { font-size: .91rem; margin: .25rem 0; overflow-wrap: anywhere; unicode-bidi: plaintext; }

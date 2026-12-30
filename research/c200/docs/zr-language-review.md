@@ -25,7 +25,7 @@
 
 | 哪一层 | 能确认的范围 |
 | --- | --- |
-| [公开构建](https://github.com/WonderLantern/Fenestra/actions/runs/52641662981) | Windows 和 Linux 的 synthetic 作业通过。12 月 30 日 00:28 UTC 查询到的归档数为 0。[任务定义](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/.github/workflows/source-tests.yml)没有交付 ZR 主程序。 |
+| [公开构建](https://github.com/WonderLantern/Fenestra/actions/runs/52641662981) | Windows 和 Linux 的 synthetic 作业通过。[另一次构建](https://github.com/WonderLantern/Fenestra/actions/runs/52641674428/attempts/2)的 Windows 作业通过，Linux 在代码变异测试步骤失败。12 月 30 日 01:00 UTC 查询两次运行的归档数均为 0。[任务定义](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/.github/workflows/source-tests.yml)没有交付 ZR 主程序。 |
 | [上游模拟验证](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/validation.md#L46-L49) | 作者报告通用 `virt` 机器 5 项通过，包含 ZR C 2.00。完整相机模拟列出的组合是 ZR C 1.10 和 Z9 C 5.32。该表未展示 ZR C 2.00 冷启动到原生菜单。 |
 | [拍摄和菜单接口](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/api-reference.md#L15-L21) | 7 个编解码类别和[最多 64 个模式](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/include/fenestra_video_configuration.h#L13)是通用接口容量。32 个控件选项、128 字节文本空间也无法给出机身语言总数。 |
 | [可安装性](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/validation.md#L31-L34) | 产物标注 `flashable = false`。[实机验证](https://github.com/WonderLantern/Fenestra/blob/8317805cdf4547b197c20a0be3e7b9275f984319/docs/validation.md#L80)仍为 `physical_qualified: false`。 |
@@ -44,6 +44,17 @@
 
 尼康在[产品易用性说明](https://www.nikon.com/company/sustainability/society/customer-satisfaction/)中提到多语言和从右到左的排版，以 ZR 说明竖屏显示。该页没有按国家列出机身语言。[ZR 指南](https://onlinemanual.nikonimglib.com/zr/zh-cn/09-06-43.html)说明自动旋转适用于拍摄和播放显示中的指示。复核时分开看字形、标点、文字方向与竖屏显示，不能假定所有菜单都旋转。
 
+## 33 份指南究竟有几种图
+
+逐页检查 33 个 ZR 本地化目录的插图引用，再直接对所引 SVG 文件计算 SHA-256。相同摘要说明指南复用了同一份文件。不同摘要只能说明文件内容不同，可能仅是排版或元数据有差异。
+
+| 指南页 | 文件 | 这批公开资料的结果 |
+| --- | --- | --- |
+| [设定菜单](https://onlinemanual.nikonimglib.com/zr/en/09-06.html) | [s0370.svg](https://onlinemanual.nikonimglib.com/zr/en/images/s0370.svg) | 33 份引用，10 种摘要。最大的一组 23 份完全相同。 |
+| [首次设定](https://onlinemanual.nikonimglib.com/zr/en/03-06.html) | [s1600.svg](https://onlinemanual.nikonimglib.com/zr/en/images/s1600.svg) | 31 份引用，31 份字节完全相同。其余[日本](https://onlinemanual.nikonimglib.com/zr/ja/03-06.html)和中国大陆简中页均用 `s0616.svg`，这两份文件彼此不同。 |
+
+外部控制软件也不能补齐原厂清单。[libgphoto2 的相机表](https://github.com/gphoto/libgphoto2/blob/4d60d91405612e1889f4dc57e178bf0b6306cd2c/camlibs/ptp2/library.c#L1850-L1875)没有专列 Nikon ZR。其 [Language 定义](https://github.com/gphoto/libgphoto2/blob/4d60d91405612e1889f4dc57e178bf0b6306cd2c/camlibs/ptp2/ptp.h#L2870)标的是 Nikon 1 系列。另一款 Android 监看软件 solo-zr 声明的 [EN 和 RU](https://github.com/ilushahelp-oss/solo-zr/blob/efd7da6d9379abe3ac9b46efc9eba27611249b95/solo-zr/app/src/main/java/app/solozr/locale/AppLanguage.kt#L14-L17)属于应用界面。它的[视频属性表](https://github.com/ilushahelp-oss/solo-zr/blob/efd7da6d9379abe3ac9b46efc9eba27611249b95/solo-zr/core/model/src/main/kotlin/app/solozr/model/UsbDocMoviePropertyInventory.kt#L3-L16)也明确区分文档中的编号与实时机身观测。以上均未提供可加载的 C 2.00 主程序或机身语言选项表。
+
 ## 回读和切换
 
 [语言逻辑](../dev/c200/integrated/zr_language.inc)已编入独立 ARM64 库。尚无机身驱动绑定，未改地区、字库或原有语言项。
@@ -60,7 +71,7 @@
 
 [拍照启动增量](zr-menu-boot.md)把菜单模式固定为色条，默认使用手动镜头。第 3 版回执同时检查虚拟时间、LCD 合成与主机刷新进度。第 2 版仅检查取样前后 9 项模型配置。不同版本、镜头或刷新路径不能混用，第 1 版只作单次判读。
 
-[上阶段的 GUI29](https://github.com/tonyxiahua/ZR-XLAB/blob/f63317b9497fa8ce58cd740c4468cf858392ee02/research/c200/docs/zr-gui-dec29.md)负责在原生菜单模式下采集画面。复核页只读取该版、[主片测量版](zr-main10-chart.md)和[全高采样版](zr-gate14.md)的原生模式截图与回执。每次切换与重启复核都要求使用同一构建。复核页不连接相机、启动模拟器或生成菜单。用 TypeScript 5.9.3、Node.js 26.15.1、Make 和 OpenSSL 在含有 `dev/c200` 的研究根目录构建。
+[上阶段的 GUI29](https://github.com/tonyxiahua/ZR-XLAB/blob/f63317b9497fa8ce58cd740c4468cf858392ee02/research/c200/docs/zr-gui-dec29.md)负责在原生菜单模式下采集画面。复核页只读取该版、[主片测量版](zr-main10-chart.md)、[全高采样版](zr-gate14.md)和 [HEVC 版](zr-hevc-levels.md)的原生模式截图与回执。每次切换与重启复核都要求使用同一构建。复核页不连接相机、启动模拟器或生成菜单。用 TypeScript 5.9.3、Node.js 26.15.1、Make 和 OpenSSL 在含有 `dev/c200` 的研究根目录构建。
 
 ```sh
 out=$(mktemp -d)
@@ -73,8 +84,9 @@ make -C dev/c200/menu-review -f build.mk OUT="$out"
 - [人工判读](../dev/c200/menu-review/review.ts)按同一次启动的帧序、合成计数和像素变化核对七步。依次标记版本行、相邻行、版本行、版本页、版本行、版本页、版本行。版本页分两行照抄标题和 C 2.00。重复画面、计数停滞或两次标题不符时保留疑点。
 - 从顶部逐页向下抄录语言，每行一个原名。相邻页保留至少一行连续重叠，并且要有新行。标清两端。切换前后另录实际选中标记。分别查设置、拍摄、回放和提示画面，标明缺字、方向或截断。光标停留不能证明已选中。
 - 保存后重启，在新进程重复七步。先读实选，再做更改。每次单独抄录完整列表。对照相邻两次记录时，需要同一服务、相同模拟器构建和输入组、不同进程及身份记录、时间有序、相同的有序列表及唯一的 `save_link`。上次末项与本次首次实选也要相同。`boot_id` 由[服务进程生成](https://github.com/kaconAh/zr-gui/blob/5d6c120dba52b3dd1d20010b188c6033467cc36e/zrui/server.py)，不能代替客体冷启动或实机重启证据。
-- 表格按屏幕原名逐项显示实选、切入、四类画面、重启实选、切回及同次记录。点击帧号或问题标记可回看原图。不同尝试的分项均可保留，任何一次显示问题都优先于正常标记。没有完整列表时只看单次记录。
-- “同次记录”要求在一次启动内由甲切到乙，乙的四类画面都已人工标为正常且其间无问题，乙一直保持到保存。紧邻的重启先见乙，下一次切换直接回甲。若在同次启动内先回到甲，乙只能记录切入和切回。重启证据不能从另一次尝试借用。
+- 表格按屏幕原名逐项显示实选、切入、四类画面、重启实选、切回及同次重启前后的对照。点击帧号或问题标记可回看原图。不同尝试的分项均可保留，任何一次显示问题都优先于正常标记。没有完整列表时只看单次记录。
+- “重启前四类”要求同次从甲切到乙，在乙完成四类检查并保存。紧邻的重启须先见乙并直接切回甲。“同次前后”还要求重启后在切回甲之前，以乙再次检查全部四类。点击展开可逐项回看原语言、切入、重启、切回及前后八张图。任一侧的画面、实选或切回记录都不能跨尝试拼接。
+- 有些页面只显示图标。相同像素在不同语言或不同用途下出现时会标为“共用图”，不据此认定文字显示正常。同一实选期间若有另一张有文字、未共用并标为正常的画面，可以采用该帧。问题帧仍优先。相同实选、版本或列表画面出现相互矛盾的抄录时，整组仅保留各次独立结果，提示冲突帧号。不同像素本身也不能证明翻译正确。
 - [页面](../dev/c200/menu-review/screen.ts)可按回执摘要保存单独标注。原图、回执、抄录与备注均留本地。标注可含私人信息。重开页面时先载入原始配对文件，再载入标注。
 
 复核页只做 TypeScript 严格编译、脚本语法检查、HTML 与 CSS 检查、28 个元素引用和嵌入内容摘要复核。未运行页面、客体或真实截图导入。页面记录人工观察，不自动判定原生启动成功、语言全部可用或可刷写。

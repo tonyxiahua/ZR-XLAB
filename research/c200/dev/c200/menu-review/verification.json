@@ -84,10 +84,10 @@
     "sources_sha256": {
       "build.mk": "083aaf887e70d9d608f76f483471bc5749c3123ba3ef0de2948023e1bb8b8b58",
       "capture.ts": "6f27ad25a89d4c473b3b7eb3ceb0b7863b86515bab9777eb8c6849f948398015",
-      "index.html": "02fe72aecdb7ad4cd7b83d9467ae0b962a2d7799a582be013e32e541cc20ea97",
-      "review.css": "801767b44e403d3c224c9653175a9766a6adeceb1640b0015c61b6c8869c31b5",
-      "review.ts": "0d11a2f2830b2b78190b82e714263c8d22f43e8ab963654fd1fb8af3c2ff613c",
-      "screen.ts": "6d44894ab8e57eeb7a4b2f5408bbd87c07fa8e9aec3624ebfd8ec61a48a8d6b9"
+      "index.html": "09e1a023160121ecd138b184acd95e8f22742c12c8af44d31f65dd3aa0dc9c14",
+      "review.css": "c3b0a249d84d4c7724b67c4ca4f828669959459bcb061725fc9e152f53731002",
+      "review.ts": "b9f330fb75961aa0a32726c9b95d81886cb0660987ea6b6ec67b9ec6e0a7953b",
+      "screen.ts": "e79f2319fae68821e3687a0e681b4a05b313f59032f8c4b7c137f5268627dd5a"
     },
     "build_file": "build.mk",
     "typescript": "5.9.3",
@@ -99,8 +99,8 @@
     "css_and_script_content_compared": true,
     "inline_csp_digests_checked": true,
     "review_html": {
-      "bytes": 54563,
-      "sha256": "daa29bcb7d9c9ac564491af71cc8be9825926070bee34e15622280f5b3358f48"
+      "bytes": 63874,
+      "sha256": "b4d7b3730f843258c42bdd9efc920a72fa89e658c11c9cf4f3d94b60770beac7"
     },
     "input_scope": "GUI29 family, native_menu_evidence paired PNG and receipt. Schema 1 for single-run review only. Schema 2 checks two model observations. Schema 3 also requires virtual time and LCD composition progress across sampling.",
     "gui29_revision": "f63317b9497fa8ce58cd740c4468cf858392ee02",
@@ -113,8 +113,9 @@
     "ledger": {
       "scope": "Manual observations in one contiguous sequence of linked guest restarts. The random boot_id identifies the GUI server.",
       "group": "Require matching schema 2 or 3 and display path, complete equally ordered option lists, distinct guest identities and PIDs, one save link, increasing sample times and the same host build, input group, binding, scene and lens profile.",
-      "single_attempt": "Switch to this language, four clear displays within the selection, matching first active name on linked restart, then return directly to the source language.",
-      "limits": "No factory count, region, unobserved option, physical reboot, rendering or firmware acceptance can be inferred."
+      "single_attempt": "Switch A to B, check four categories before save, see B first on the linked restart, check all four again under B, then switch directly to A. Report the pre-restart subset separately.",
+      "limits": "No factory count, region, unobserved option, physical reboot, rendering or firmware acceptance can be inferred.",
+      "conflicts": "Contradictory active names, version titles or list readings on identical pixels break every link in that series. A repeated symbol-only screen may be shared. Count distinct clear alternatives only within their selection. Never replace an issue with a clear observation."
     },
     "profile_receipt": "../menu-boot/verification.json",
     "hevc_host_sha256": "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831",
@@ -131,5 +132,29 @@
     "wireless_transfer_verified": false,
     "primary_movie_verified": false,
     "update_or_recovery_verified": false
+  },
+  "guide_samples": {
+    "root": "https://onlinemanual.nikonimglib.com/zr/",
+    "directories": 33,
+    "setup_intro": {
+      "page": "09-06.html",
+      "file": "images/s0370.svg",
+      "referenced": 33,
+      "distinct_sha256": 10,
+      "largest_identical_group": 23
+    },
+    "first_setup": {
+      "page": "03-06.html",
+      "file": "images/s1600.svg",
+      "referenced": 31,
+      "distinct_sha256": 1,
+      "sha256": "da5ea21f6af52af5154b3a2feccd46d5d818fd626cb26c15af9b1ec91ede556c",
+      "other_first_illustration": "images/s0616.svg",
+      "other_directories": [
+        "ja",
+        "zh-cn-prc"
+      ]
+    },
+    "limits": "File identity in the sampled manuals only. The camera option set, list order, glyph coverage, region and saved selection are unknown."
   }
 }

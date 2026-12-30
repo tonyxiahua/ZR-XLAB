@@ -28,6 +28,8 @@ namespace ZRMenu {
     const label = reading(s);
     requireThat(label.length > 0 && label.length <= 80 && !/[\u0000-\u001f\u007f]/u.test(label),
                 "每个名称单独一行，不留空行");
+    requireThat(/\p{L}/u.test(label) && !/[\u0080-\u009f\u200b\u2028-\u202e\u2066-\u2069\ufeff]/u.test(label),
+                "名称需要可读文字，不要粘贴方向控制符或零宽空格");
     return label;
   }
   export function groupByRun(frames: Frame[]): Frame[][] {
@@ -117,10 +119,24 @@ namespace ZRMenu {
     label: string;
     marker: Frame;
     displays: Map<Screen, Frame>;
+    readings: Frame[];
   }
   // Prefer an issue over any later clear reading. Save the frame for review.
-  function noteDisplay(out: Map<Screen, Frame>, key: Screen, f: Frame) {
-    if (f.mark.glyph === "issue" || (f.mark.glyph === "clear" && !out.has(key))) out.set(key, f);
+  function noteDisplay(out: Map<Screen, Frame>, key: Screen, f: Frame, shared?: Set<string>) {
+    const prior = out.get(key);
+    if (f.mark.glyph === "issue") out.set(key, f);
+    else if (f.mark.glyph === "clear" && (!prior || (prior.mark.glyph === "clear" &&
+        shared?.has(prior.rgb) && !shared.has(f.rgb)))) out.set(key, f);
+  }
+  // A later text-bearing frame may clarify an icon-only one. Only look
+  // within this selection and never let that replace an observed defect.
+  function reviewed(s: Selection, shared: Set<string>): Selection {
+    const displays = new Map<Screen, Frame>();
+    for (const f of s.readings) {
+      const key = screens.find(k => k === f.mark.role);
+      if (key) noteDisplay(displays, key, f, shared);
+    }
+    return {...s, displays};
   }
   function selections(tagged: Frame[]): Selection[] {
     const result: Selection[] = [];
@@ -133,12 +149,15 @@ namespace ZRMenu {
         requireThat(!known || known === label, "同一实选画面的语言名称冲突");
         labels.set(f.rgb, label);
         if (current?.label !== label) {
-          current = {label, marker: f, displays: new Map()};
+          current = {label, marker: f, displays: new Map(), readings: []};
           result.push(current);
         }
       } else if (current) {
         const key = screens.find(k => k === f.mark.role);
-        if (key) noteDisplay(current.displays, key, f);
+        if (key) {
+          current.readings.push(f);
+          noteDisplay(current.displays, key, f);
+        }
       }
     }
     return result;
@@ -167,6 +186,7 @@ namespace ZRMenu {
       result.version = "七步有记录，C 2.00 人工抄录两次";
       const tagged = run.filter(f => f.mark.role !== "ignore");
       const rolesSeen = new Map<string, Role>();
+      for (const step of tagged.slice(0, itinerary.length)) rolesSeen.set(step.rgb, step.mark.role);
       for (let i = itinerary.length; i < tagged.length; ++i) {
         const f = at(tagged, i), prev = at(tagged, i - 1);
         requireThat(f.seq > end && f.seq > prev.seq && f.composed > prev.composed && f.rgb !== prev.rgb,
@@ -208,6 +228,42 @@ namespace ZRMenu {
       else result.version = message(error);
     }
     return result;
+  }
+
+  // The same LCD pixels cannot show two different ticks, captions or lists.
+  // A blank frame or a wallpaper is not proof of a language switch. Check
+  // the whole saved sequence, including non-adjacent runs in the same chain.
+  function conflicts(series: Observation[]): string | undefined {
+    const facts = new Map<string, {value: string; frame: Frame; index: number}>();
+    for (const r of series) {
+      for (const f of r.run) {
+        const {role, text, edge} = f.mark;
+        if (role !== "active" && role !== "page" && role !== "version") continue;
+        const key = role + "/" + f.rgb;
+        const value = role === "active" ? name(text) : role === "version" ?
+          name(at(reading(text).split("\n"), 0)) :
+          JSON.stringify([edge, ...reading(text).split("\n").map(name)]);
+        const prior = facts.get(key);
+        if (prior && value !== prior.value) {
+          return roles[role] + "的相同像素有不同标注，启动 " + (prior.index + 1) +
+            " #" + prior.frame.seq + " 与启动 " + (r.index + 1) + " #" + f.seq;
+        }
+        if (!prior) facts.set(key, {value, frame: f, index: r.index});
+      }
+    }
+    return undefined;
+  }
+
+  function seriesOf(reports: Observation[]): Observation[][] {
+    const tails = new Map<Observation, Observation[]>();
+    for (const r of reports) {
+      if (!r.listed) continue;
+      const series = r.previous ? tails.get(r.previous) ?? [] : [];
+      if (r.previous) tails.delete(r.previous);
+      series.push(r);
+      tails.set(r, series);
+    }
+    return [...tails.values()];
   }
 
   export function compare(runs: Frame[][]): Observation[] {
@@ -252,54 +308,109 @@ namespace ZRMenu {
           "两次实选名称一致，前次未记录切换";
       }
     }
+    // Build first, then check. A conflict in the third run must not leave a
+    // positive retention claim on the first link of the same chain.
+    for (const sequence of seriesOf(reports)) {
+      if (sequence.length < 2) continue;
+      const conflict = conflicts(sequence);
+      if (!conflict) continue;
+      for (const report of sequence) {
+        delete report.previous;
+        report.restart = conflict + "。整组保留单次结果，请核对原图。";
+      }
+    }
     return reports;
   }
 
+  export interface RestartTrial {
+    origin: Selection;
+    before: Selection;
+    after: Selection;
+    back: Selection | undefined;
+    shared: Set<string>;
+    complete: boolean;
+  }
   interface LanguageRow {
     label: string;
     active?: Frame;
     changed?: Frame;
     restarted?: Frame;
     returned?: Frame;
+    beforeRestart?: Frame;
     together?: Frame;
     displays: Map<Screen, Frame>;
   }
-  interface Ledger { series: Observation[]; rows: LanguageRow[]; }
-  // Never assemble a complete trial from several partial attempts. A change
-  // starts with two different active names in one run. Its return is the next
-  // distinct selection, back to its source, in that run or the linked restart.
-  export function ledgers(reports: Observation[]): Ledger[] {
-    const tails = new Map<Observation, Observation[]>();
-    for (const r of reports) {
-      if (!r.listed) continue;
-      const series = r.previous ? tails.get(r.previous) ?? [] : [];
-      if (r.previous) tails.delete(r.previous);
-      series.push(r);
-      tails.set(r, series);
+  interface Ledger { series: Observation[]; rows: LanguageRow[]; trials: RestartTrial[]; shared: Set<string>; }
+
+  // A symbol-only screen may be identical across languages. Keep it visible
+  // for inspection, but do not count it as proof that text was localized.
+  function repeatedScreens(series: Observation[]): Set<string> {
+    const used = new Map<string, string>();
+    const shared = new Set<string>();
+    for (const entry of series) {
+      for (const f of entry.run) {
+        if (f.mark.role === "ignore" || screens.some(k => k === f.mark.role)) continue;
+        if (used.has(f.rgb)) shared.add(f.rgb);
+        used.set(f.rgb, "navigation");
+      }
+      for (const s of entry.choices) {
+        for (const f of s.readings) {
+          const key = f.mark.role + "/" + s.label;
+          const prior = used.get(f.rgb);
+          if (prior && prior !== key) shared.add(f.rgb);
+          used.set(f.rgb, key);
+        }
+      }
     }
-    return [...tails.values()].map(series => {
+    return shared;
+  }
+
+  // Do not combine displays from several attempts. For a fresh attempt, B
+  // must follow A before saving. The next run must start with B. Check all
+  // four categories on *both* sides before the first switch back to A.
+  export function ledgers(reports: Observation[]): Ledger[] {
+    return seriesOf(reports).map(series => {
       const rows = new Map<string, LanguageRow>();
+      const trials: RestartTrial[] = [];
+      const shared = repeatedScreens(series);
+      const choices = series.map(r => r.choices.map(s => reviewed(s, shared)));
+      const clear = (s: Selection) => screens.every(k => {
+        const f = s.displays.get(k);
+        return f && f.mark.glyph === "clear" && !shared.has(f.rgb);
+      });
       for (const label of at(series, 0).names) rows.set(label, {label, displays: new Map()});
       for (const [i, run] of series.entries()) {
-        for (const [j, item] of run.choices.entries()) {
+        const current = at(choices, i);
+        for (const [j, item] of current.entries()) {
           const row = rows.get(item.label);
           if (!row) continue;
           row.active ??= item.marker;
-          for (const [key, frame] of item.displays) noteDisplay(row.displays, key, frame);
+          for (const [key, frame] of item.displays) noteDisplay(row.displays, key, frame, shared);
           if (!j) continue;
           row.changed ??= item.marker;
-          const origin = at(run.choices, j - 1).label;
-          const next = run.choices[j + 1];
-          const restart = !next ? series[i + 1] : undefined;
-          if (restart) row.restarted ??= at(restart.choices, 0).marker;
-          const back = next ?? restart?.choices[1];
-          if (back?.label !== origin) continue;
-          row.returned ??= back.marker;
-          if (restart && screens.every(k => item.displays.get(k)?.mark.glyph === "clear"))
-            row.together ??= item.marker;
+          const origin = at(current, j - 1);
+          const next = current[j + 1];
+          if (next) {
+            if (next.label === origin.label) row.returned ??= next.marker;
+            continue;
+          }
+          const resumed = series[i + 1];
+          if (!resumed || resumed.previous !== run) continue;
+          const continued = at(choices, i + 1);
+          const after = at(continued, 0);
+          if (after.label !== item.label) continue;
+          row.restarted ??= after.marker;
+          const back = continued[1];
+          const returned = back?.label === origin.label;
+          if (returned) row.returned ??= back.marker;
+          const sameAttempt = returned && clear(item);
+          if (sameAttempt) row.beforeRestart ??= item.marker;
+          const complete = sameAttempt && clear(after);
+          if (complete) row.together ??= item.marker;
+          trials.push({origin, before: item, after, back, shared, complete});
         }
       }
-      return {series, rows: [...rows.values()]};
+      return {series, rows: [...rows.values()], trials, shared};
     });
   }
 
