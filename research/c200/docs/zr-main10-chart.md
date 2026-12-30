@@ -1,6 +1,6 @@
 # ZR C 2.00 的 H.265 主片如何验证 10 位
 
-2026-12-29 UTC · [只读采样](../dev/c200/chart10/nikon-xlab-chart10.h) · [模拟器差异](../dev/c200/chart10/chart10.patch) · [逐帧核对](../dev/c200/chart10/chart10_evidence.py) · [核验清单](../dev/c200/chart10/verification.json)
+2026-12-29 UTC · [只读采样](../dev/c200/chart10/nikon-xlab-chart10.h) · [模拟器差异](../dev/c200/chart10/chart10.patch) · [逐帧核对](../dev/c200/chart10/chart10_evidence.py) · [核验清单](../dev/c200/chart10/verification.json) · [16∶9 主片的线性采样](zr-area14.md)
 
 **还没有 ZR 机内直录的 S-Log3 主片，也没有可刷写的固件。** 宿主程序已编译。缺获授权的独立 MAIN 和配套机身资料，尚未启动尼康程序或在模拟器里实际录制。先验证[冷启动原生菜单和原厂语言](zr-language-review.md)，再进入以下实验。
 

@@ -10,13 +10,13 @@
     "dev/c200/boot-registration/nikon-xlab-registration.h": "e0558ed5537e937e5916518cd1b4f25b2c39ef2deb824bdfddb2e328eeb06362",
     "dev/c200/boot-registration/gui.patch": "f527a1d25b0c5b24df8d5af96ad9640f499153872280b5aa062600442a2a0d83",
     "dev/c200/boot-registration/registration.patch": "b95773a1f803dc05e0e8ab266f4cebbf4cb69bb0e424c4082d8e277574c8cbc0",
-    "dev/c200/menu-review/capture.ts": "c91b954b4f43edf5f602ce474a2eab26233e795682d3f3b5d2ef284943b27d29",
+    "dev/c200/menu-review/capture.ts": "a59682afbb9dc4307177103de135f3d05f6ed7999dd1499e24550fd578674828",
     "dev/c200/menu-review/review.ts": "334f42fcfe65a49b65f95fa4f6ed0e135cb7520bfc74bcec1e3763cf44d1b964",
     "dev/c200/menu-review/screen.ts": "19ac29baed537ad267d2f68fd52161eed107b00a4a0cb580552cac275a6bf65d",
-    "dev/c200/menu-review/index.html": "2ed784adc317ea1c54912bbcfd5b09640c08b26255fdbf24cd03a19d2181fad3",
-    "dev/c200/menu-review/verification.json": "357b443bd153c05bb56a9e70ab1d30b467305ac6bc0bc1194d4c1be1bd88422c",
-    "dev/c200/menu-replay/verification.json": "656629b33ddff7d7f9b6e2fb48accff0ef0f694b7f82acf58ff3d10ab9a3a2ac",
-    "dev/c200/hevc/verification.json": "d245b250ff80f0964f00ce1ce8b3c5688af1fd52993791b787c93ead82cc2a18"
+    "dev/c200/menu-review/index.html": "357576a6db9f1a95eef1afcd3a4b07d8787508278fd365509b70392efd907292",
+    "dev/c200/menu-review/verification.json": "f8d3b57858f378c5d60e7769c331d48b7a4907fbcd610d53fcc5600e1be7941c",
+    "dev/c200/menu-replay/verification.json": "a43156447dd91e0236017a4adc5f62fe8b56ed075336dd221906b2d9ca0b531b",
+    "dev/c200/hevc/verification.json": "42e60dac6af7170fd38766a70cdf3a04562f2aded7aea998bb34653125390e19"
   },
   "provenance": {
     "upstream": "kaconAh/zr-gui",
@@ -88,8 +88,8 @@
     "homebrew_arm64_dependencies": 13,
     "python": "Python 3.12 syntax compilation, Ruff 0.17.8 and Pyright 1.1.414 on boot_registration.py and native_menu_evidence.py. No application execution.",
     "viewer": {
-      "bytes": 82387,
-      "sha256": "2bf590277d9282c62d8ac6810f8c7ac0649090c46741975a7e953679c964ff7d"
+      "bytes": 82705,
+      "sha256": "41e56a982f97746cc84408464de5dcf834434376c43c49de2becff63d05abff0"
     },
     "viewer_static": "TypeScript 5.9.3, Node syntax, html-validate and Lightning CSS. All 33 document IDs accounted for, style and script contents compared to the originals. Content security policy digests checked.",
     "ordered_patch_file_counts": {
@@ -128,5 +128,6 @@
     "body_connection": false,
     "install_test": false,
     "recovery_test": false
-  }
+  },
+  "viewer_revision_note": "Offline review references include the second v5 host with optional area sampling. See ../menu-review/verification.json. Original host observations remain unchanged."
 }

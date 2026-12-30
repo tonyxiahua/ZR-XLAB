@@ -1,6 +1,6 @@
 # 6048×4032 主片怎样证明保留了上下视野
 
-2026-12-29 UTC · [实测清单](../dev/c200/gate14/verification.json) · [模拟器增量](../dev/c200/gate14/grid14.patch) · [逐点插值](../dev/c200/gate14/zr_grid14.inc) · [标记读取](../dev/c200/gate14/nikon-xlab-gate-marks.h)
+2026-12-29 UTC · [实测清单](../dev/c200/gate14/verification.json) · [模拟器增量](../dev/c200/gate14/grid14.patch) · [逐点插值](../dev/c200/gate14/zr_grid14.inc) · [标记读取](../dev/c200/gate14/nikon-xlab-gate-marks.h) · [16∶9 主片的线性采样](zr-area14.md)
 
 **目前没有能在 ZR 上选择的 3∶2 录像档，未生成可刷写的固件。** 本次查明了模拟器中两处容易把图像尺寸看成有效视野的地方，并为已有的 H.265 10 位 S-Log3 实验增加了带空间标记的对照。两份原始测试图已逐区核对，宿主程序已编译。缺获授权的独立 MAIN 和配套机身输入，未运行尼康程序，也没有使用这两张图录制或编码。
 

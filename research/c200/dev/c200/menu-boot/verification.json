@@ -20,7 +20,7 @@
     "dev/c200/chart10/chart10.patch": "83e83643b019791179a34c4c997d964ecafb9ba794606dd45338a21597c4f0c3",
     "dev/c200/chart10/chart10_evidence.py": "57cff74761f3acd2bbf1f8b9d052009ad908043720c7b0dd2aa8bb1dde288d0a",
     "dev/c200/chart10/nikon-xlab-chart10.h": "01977d3e0f30b650e6b285b24cf138f571b4864b11037722f8fa1d8e63457e70",
-    "dev/c200/chart10/verification.json": "3e92562732835795a1f4a49a4998a6efd80a98ad802bacfcc8f1fe2049db0dd6",
+    "dev/c200/chart10/verification.json": "3ed0d8b9ea6cd15f51997cb2f906be3842a071a7ca192edfd2388561e56362c3",
     "dev/c200/color/nikon-xlab-main10.h": "d2f875c838711aa016baec7d9fce7cd6afd3f7e50b94aedc29d8a7b055b4d6b3",
     "dev/c200/color/zr_log.cpp": "3e17d7958d3cee190c8800ba18195094e120c4ad8d4e02e9cc9543a4edde0426",
     "dev/c200/color/zr_log.h": "1d325e5aeb23a0a863f796809858270c161c17131cdaba0477000af2e8c18333",
@@ -28,11 +28,11 @@
     "dev/c200/gate14/grid14.patch": "d2fd45ace3edc0d8de2aa80f492955361e8cc4e1f135386cd6c09dd574f44ca7",
     "dev/c200/gate14/nikon-xlab-gate-marks.h": "9f70264b11e23630c53d6cbc3f7a313a9812c81cc2dd609240d96b5d51a1dc79",
     "dev/c200/gate14/nikon-xlab-grid14.h": "b2d1cf08cbd97400d9fcbcbfb1bafa8d3985864650b7e4d67d87d8b95fb60c7a",
-    "dev/c200/gate14/verification.json": "c0266b11e00bdcf939461b7f5cb8fbe244a79cfbfea3baeab25a7459dea48d7c",
+    "dev/c200/gate14/verification.json": "3df30af105414905f471f296b1546ff864ace6068733ffbcc2173a18b124fb49",
     "dev/c200/gate14/zr_grid14.inc": "98371885b16d65c2cdf689445184fc3600f72c63f62eb40ec598c83883c27c78",
     "dev/c200/gui29/zr-gui-dec29.patch": "31e9e65f1592cc2a9ce12d74498e088e6e422393736d81a0211a9927a71f461c",
     "dev/c200/menu-boot/menu-boot.patch": "9ee122c07915ce156ad675cc5e4c3a336b27691c9439a34e39bec53f77d29e9b",
-    "dev/c200/menu-review/verification.json": "357b443bd153c05bb56a9e70ab1d30b467305ac6bc0bc1194d4c1be1bd88422c"
+    "dev/c200/menu-review/verification.json": "f8d3b57858f378c5d60e7769c331d48b7a4907fbcd610d53fcc5600e1be7941c"
   },
   "application": {
     "sequence": [
@@ -168,5 +168,5 @@
     "device_updated": false,
     "recovery_verified": false
   },
-  "viewer_revision_note": "Updated offline review references for v5 registration and matched replay. See ../menu-review/verification.json. Previous builds and their observations are unchanged."
+  "viewer_revision_note": "Offline review references include the second v5 host with optional area sampling. See ../menu-review/verification.json. Original host observations remain unchanged."
 }

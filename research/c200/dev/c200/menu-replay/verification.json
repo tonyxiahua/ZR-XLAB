@@ -35,11 +35,11 @@
     "dev/c200/menu-replay/menu-replay.patch": "559a61eecaff858e06e3c0b14eeb167fee539cf87575a052de02289a3d9ad806",
     "dev/c200/menu-replay/settings_replay.py": "8b94b21a74d143cec4e367e1ac4bab29a94e98c24cbf3aa1d1cec7df6ea893b5",
     "dev/c200/menu-boot/menu-boot.patch": "9ee122c07915ce156ad675cc5e4c3a336b27691c9439a34e39bec53f77d29e9b",
-    "dev/c200/menu-boot/verification.json": "f24cdddce7159f128e3f2e9c0adf6cc2601d253141fdeaab6c2f8c1cc657ce88",
-    "dev/c200/chart10/verification.json": "3e92562732835795a1f4a49a4998a6efd80a98ad802bacfcc8f1fe2049db0dd6",
-    "dev/c200/gate14/verification.json": "c0266b11e00bdcf939461b7f5cb8fbe244a79cfbfea3baeab25a7459dea48d7c",
-    "dev/c200/hevc/verification.json": "d245b250ff80f0964f00ce1ce8b3c5688af1fd52993791b787c93ead82cc2a18",
-    "dev/c200/menu-review/verification.json": "357b443bd153c05bb56a9e70ab1d30b467305ac6bc0bc1194d4c1be1bd88422c"
+    "dev/c200/menu-boot/verification.json": "a34a89da34331e13f009b4ae595ab20d150818c0163ec88f9560e338a679d656",
+    "dev/c200/chart10/verification.json": "3ed0d8b9ea6cd15f51997cb2f906be3842a071a7ca192edfd2388561e56362c3",
+    "dev/c200/gate14/verification.json": "3df30af105414905f471f296b1546ff864ace6068733ffbcc2173a18b124fb49",
+    "dev/c200/hevc/verification.json": "42e60dac6af7170fd38766a70cdf3a04562f2aded7aea998bb34653125390e19",
+    "dev/c200/menu-review/verification.json": "f8d3b57858f378c5d60e7769c331d48b7a4907fbcd610d53fcc5600e1be7941c"
   },
   "apply": {
     "after": "menu-boot plus optional HEVC overlay",
@@ -155,8 +155,8 @@
     "existing_server_lint_diagnostics": 43,
     "existing_server_rule_and_message_diff": 0,
     "viewer": {
-      "bytes": 82387,
-      "sha256": "2bf590277d9282c62d8ac6810f8c7ac0649090c46741975a7e953679c964ff7d"
+      "bytes": 82705,
+      "sha256": "41e56a982f97746cc84408464de5dcf834434376c43c49de2becff63d05abff0"
     }
   },
   "observed": {
@@ -172,5 +172,5 @@
     "upgrade_tested": false,
     "recovery_tested": false
   },
-  "viewer_revision_note": "Updated offline review references for v5 registration and matched replay. See ../menu-review/verification.json. Previous builds and their observations are unchanged."
+  "viewer_revision_note": "Offline review references include the second v5 host with optional area sampling. See ../menu-review/verification.json. Original host observations remain unchanged."
 }

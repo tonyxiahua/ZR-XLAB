@@ -11,13 +11,13 @@
     "dev/c200/hevc/hevc.patch": "b10d10b9eb63838312ac1a3e285627391d3e08595695da4824199d41538097f1",
     "dev/c200/hevc/hevc_headers.py": "85e218c857740d3b311af6dd18d6bd75929b386ab7eedcca82f6d62565f94e71",
     "dev/c200/hevc/gate_evidence.py": "9082d2981b4abf2ebe13ea85738b52f87c2e5761cafbe7a6f57ce975ab15fa93",
-    "dev/c200/menu-review/capture.ts": "c91b954b4f43edf5f602ce474a2eab26233e795682d3f3b5d2ef284943b27d29",
-    "dev/c200/menu-review/verification.json": "357b443bd153c05bb56a9e70ab1d30b467305ac6bc0bc1194d4c1be1bd88422c",
+    "dev/c200/menu-review/capture.ts": "a59682afbb9dc4307177103de135f3d05f6ed7999dd1499e24550fd578674828",
+    "dev/c200/menu-review/verification.json": "f8d3b57858f378c5d60e7769c331d48b7a4907fbcd610d53fcc5600e1be7941c",
     "dev/c200/menu-boot/menu-boot.patch": "9ee122c07915ce156ad675cc5e4c3a336b27691c9439a34e39bec53f77d29e9b",
-    "dev/c200/menu-boot/verification.json": "f24cdddce7159f128e3f2e9c0adf6cc2601d253141fdeaab6c2f8c1cc657ce88",
+    "dev/c200/menu-boot/verification.json": "a34a89da34331e13f009b4ae595ab20d150818c0163ec88f9560e338a679d656",
     "dev/c200/gate14/gate14.S": "607d30773f0d1fe3e22b43537429e0744ddd1d0943c9c9deffbfd08785b1d847",
-    "dev/c200/gate14/verification.json": "c0266b11e00bdcf939461b7f5cb8fbe244a79cfbfea3baeab25a7459dea48d7c",
-    "dev/c200/chart10/verification.json": "3e92562732835795a1f4a49a4998a6efd80a98ad802bacfcc8f1fe2049db0dd6"
+    "dev/c200/gate14/verification.json": "3df30af105414905f471f296b1546ff864ace6068733ffbcc2173a18b124fb49",
+    "dev/c200/chart10/verification.json": "3ed0d8b9ea6cd15f51997cb2f906be3842a071a7ca192edfd2388561e56362c3"
   },
   "upstream": {
     "repository": "https://github.com/kaconAh/zr-gui",
@@ -49,7 +49,7 @@
     "kind": "Incremental macOS arm64, two isolated QEMU 10.2.4 work directories, same toolchain and unchanged QEMU object inputs. Same board object and host executable bytes. A clean upstream source replay matched them.",
     "host_sha256": "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831",
     "host_bytes": 16963456,
-    "menu_viewer_sha256": "2bf590277d9282c62d8ac6810f8c7ac0649090c46741975a7e953679c964ff7d",
+    "menu_viewer_sha256": "41e56a982f97746cc84408464de5dcf834434376c43c49de2becff63d05abff0",
     "menu_properties_present": 12,
     "macos_adhoc_check": "Valid for this host executable only",
     "existing_warning": "nikon_raw_pixels_rgb unused in upstream nikon-raw-pixels.h",
@@ -811,5 +811,5 @@
     "camera_installation": false,
     "recovery": false
   },
-  "viewer_revision_note": "Updated offline review references for v5 registration and matched replay. See ../menu-review/verification.json. Previous builds and their observations are unchanged."
+  "viewer_revision_note": "Offline review references include the second v5 host with optional area sampling. See ../menu-review/verification.json. Original host observations remain unchanged."
 }

@@ -10,6 +10,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 16∶9 H.265 10 位主片 | [逐点插值与线性缩小](docs/zr-area14.md) · [编译期核对](dev/c200/area14/verification.json) · 模拟器支持九种尺寸组合的可选实验。未录制主片。 |
 | P0 原厂语言 | [原始名称、方向与选中项](docs/zr-language-names.md) · [指南样本摘要](dev/c200/airdrop/language-names.json) · 尚未取得机身可选语言列表。 |
 | MAIN 冷启动与姿态模型 | [复位前的输入核对](docs/zr-boot-registration.md) · [构建记录](dev/c200/boot-registration/verification.json)。两套 Mac 宿主构建一致。第 5 版可核对登记、色条和姿态模型采样，原生菜单仍待验证。 |
 | 原厂 Log3G10 与主片录制 | [色调回读与曲线对照](docs/zr-recorder-tone.md) · [逐帧接收记录](dev/c200/integrated/zr_record10.h) · [停录后的主片头部和时序](docs/zr-primary-headers.md)。56 对合成材料只用于核对参数与时序，机内直录 S-Log3 尚未验证。 |

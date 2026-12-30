@@ -83,8 +83,8 @@
   "viewer": {
     "sources_sha256": {
       "build.mk": "083aaf887e70d9d608f76f483471bc5749c3123ba3ef0de2948023e1bb8b8b58",
-      "capture.ts": "c91b954b4f43edf5f602ce474a2eab26233e795682d3f3b5d2ef284943b27d29",
-      "index.html": "2ed784adc317ea1c54912bbcfd5b09640c08b26255fdbf24cd03a19d2181fad3",
+      "capture.ts": "a59682afbb9dc4307177103de135f3d05f6ed7999dd1499e24550fd578674828",
+      "index.html": "357576a6db9f1a95eef1afcd3a4b07d8787508278fd365509b70392efd907292",
       "review.css": "faf7075143ca30073b8388308fb173fe0e33a5249d9dc872b7e74e31b2bce1f9",
       "review.ts": "334f42fcfe65a49b65f95fa4f6ed0e135cb7520bfc74bcec1e3763cf44d1b964",
       "screen.ts": "19ac29baed537ad267d2f68fd52161eed107b00a4a0cb580552cac275a6bf65d"
@@ -99,8 +99,8 @@
     "css_and_script_content_compared": true,
     "inline_csp_digests_checked": true,
     "review_html": {
-      "bytes": 82387,
-      "sha256": "2bf590277d9282c62d8ac6810f8c7ac0649090c46741975a7e953679c964ff7d"
+      "bytes": 82705,
+      "sha256": "41e56a982f97746cc84408464de5dcf834434376c43c49de2becff63d05abff0"
     },
     "input_scope": "Only original GUI29-family PNG and private receipt pairs. Versions 1–3 support individual review. Versions 2–5 require model checks and versions 3–5 require LCD and virtual time progress. Only matching v4 or matching v5 observations can corroborate replay.",
     "gui29_revision": "f63317b9497fa8ce58cd740c4468cf858392ee02",
@@ -153,7 +153,9 @@
     },
     "registration_host_sha256": "836c868c6ea7a7a52ad688b6a81690863040c12ff5cd1ddcfbd21b7f81d28ebf",
     "registration_host_receipt": "../boot-registration/verification.json",
-    "registration_scope": "Only the registered local build accepts v5, and it needs v5. Bracket the screenshot with a matching loader property, colour bars and an enabled stationary model. Require monotone counters, no more samples than reads, no overlapping captures and no lost live-view framing flag within a process. Zero samples are possible. Check that all reads finish before any linked restart. No origin, camera or installation proof."
+    "registration_scope": "The two registered builds require v5. Do not mix host revisions within a run or between linked restarts. A host label alone does not establish that area sampling ran. Bracket the screenshot with a matching loader property, colour bars and an enabled stationary model. Require monotone counters, no more samples than reads, no overlapping captures and no lost live-view framing flag within a process. Zero samples are possible. Check that all reads finish before any linked restart. No origin, camera or installation proof.",
+    "area14_host_sha256": "490556724b59cb27e04cac3f48116ec8be6f9100978d25d9792109cac0621cd3",
+    "area14_host_receipt": "../area14/verification.json"
   },
   "observed": {
     "reviewer_executed": false,

@@ -7,6 +7,7 @@ namespace ZRMenu {
   const gridHost = "7d99a3eb4d54998dc00ea45c41356886a559ec00c189de82923e9db928c1d7e8";
   const hevcHost = "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831";
   const registeredHost = "836c868c6ea7a7a52ad688b6a81690863040c12ff5cd1ddcfbd21b7f81d28ebf";
+  const areaHost = "490556724b59cb27e04cac3f48116ec8be6f9100978d25d9792109cac0621cd3";
 
   function identifyHost(hash: unknown): Frame["host"] | null {
     switch (hash) {
@@ -15,6 +16,7 @@ namespace ZRMenu {
       case gridHost: return "GUI29 · Grid14";
       case hevcHost: return "GUI29 · HEVC";
       case registeredHost: return "GUI29 · 登记核对";
+      case areaHost: return "GUI29 · Area14";
       default: return null;
     }
   }
@@ -116,13 +118,14 @@ namespace ZRMenu {
   }
 
   function registration(r: Record<string, unknown>, replay: Replay | null): Registration | null {
+    const checkedLoader = r.qemu_sha256 === registeredHost || r.qemu_sha256 === areaHost;
     if (r.schema !== 5) {
-      requireThat(r.qemu_sha256 !== registeredHost && !Object.hasOwn(r, "registration"),
+      requireThat(!checkedLoader && !Object.hasOwn(r, "registration"),
         "旧版截图不能补填首次复位前的登记结果");
       return null;
     }
     const reg = r.registration, model = r.menu_model;
-    requireThat(r.qemu_sha256 === registeredHost && object(reg) && Object.keys(reg).length === 6 &&
+    requireThat(checkedLoader && object(reg) && Object.keys(reg).length === 6 &&
       reg.version === 1 && reg.roms === 11 && object(model) && replay,
       "需要配套的第 5 版模拟器、登记和设置回放记录");
     const start = decimal(reg.started_ns), finish = decimal(reg.finished_ns);
@@ -149,7 +152,7 @@ namespace ZRMenu {
     boot: string;
     pid: number;
     identity: string;
-    host: "GUI29" | "GUI29 · Main10" | "GUI29 · Grid14" | "GUI29 · HEVC" | "GUI29 · 登记核对";
+    host: "GUI29" | "GUI29 · Main10" | "GUI29 · Grid14" | "GUI29 · HEVC" | "GUI29 · 登记核对" | "GUI29 · Area14";
     registration: Registration | null;
     bundle: string;
     binding: string;

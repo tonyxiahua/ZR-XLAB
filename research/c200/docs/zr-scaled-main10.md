@@ -1,6 +1,6 @@
 # 机内 H.265 的画幅与线性缩小
 
-2026-12-30 UTC · [入口](../dev/c200/integrated/zr_scale10.h) · [逐行算法](../dev/c200/integrated/zr_scale10.inc) · [对照](../dev/c200/integrated/zr_scale10_colour_check.inc) · [构建记录](../dev/c200/airdrop/verification.json)
+2026-12-30 UTC · [入口](../dev/c200/integrated/zr_scale10.h) · [逐行算法](../dev/c200/integrated/zr_scale10.inc) · [对照](../dev/c200/integrated/zr_scale10_colour_check.inc) · [构建记录](../dev/c200/airdrop/verification.json) · [16∶9 主片的线性采样](zr-area14.md)
 
 **独立库能从已标定的较大有效区生成较小的 S-Log3 10 位打包平面。** 目前只有编译期像素对照。没有加载尼康 MAIN、调用机内编码器、写卡或生成固件。下面的读出尺寸组合用于检验算法，不能用来判断 ZR 实际选择了哪种读出。
 

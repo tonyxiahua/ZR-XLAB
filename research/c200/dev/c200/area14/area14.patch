@@ -1,0 +1,224 @@
+diff --git a/qemu/nikon-expeed-main-output.h b/qemu/nikon-expeed-main-output.h
+index 3b27bbf71ca1d07dabc88defebb8b9ac7dbfe2bd..03c532e41a39dc6efe5703b2c48d7dfe7bdaf7f0 100644
+--- a/qemu/nikon-expeed-main-output.h
++++ b/qemu/nikon-expeed-main-output.h
+@@ -17,2 +17,3 @@
+ #include "nikon-xlab-grid14.h"
++#include "nikon-xlab-area14.h"
+
+@@ -48,3 +49,3 @@ typedef struct WlMainSurface {
+     struct zr_grid14_view xlab_view;
+-    bool xlab_sites, xlab_reused;
++    bool xlab_sites, xlab_area, xlab_reused;
+     unsigned width, height, storage_height, stride, table, table_row, source_format;
+@@ -72,3 +73,3 @@ typedef struct WlMainOutputState {
+     bool cache_secondary, packet_crc_valid, cache_xlab_slog3;
+-    bool cache_xlab_sites;
++    bool cache_xlab_sites, cache_xlab_area;
+     unsigned cache_w, cache_h, cache_storage_h, cache_stride, cache_format;
+@@ -222,2 +223,26 @@ static uint8_t *main_pack(const uint8_t *from,uint64_t bytes,uLongf *packed)
+ static bool xlab_slog3_enabled;
++static bool xlab_area14_enabled;
++
++static void xlab_area14_rows(void *opaque, unsigned begin, unsigned end)
++{
++    NikonYuvRows *c = opaque;
++    const NikonRawPixels *p = c->p;
++    const struct zr_grid14_view *v = c->xlab_view;
++    uint16_t *out = c->data, *uv = c->uv;
++    if (!v || !p || !out || !uv || !zr_xlab_area14_accepts(v) ||
++        p->width != v->input_w || p->height != v->input_h ||
++        c->w != v->visible_w || c->xlab_h != v->visible_h ||
++        begin > end || end > v->visible_h || ((begin | end) & 1U)) {
++        g_atomic_int_set(&c->failed, 1);
++        return;
++    }
++    for (unsigned row = begin; row < end; row += 2) {
++        if (!zr_xlab_area14_pair(v, row, p->samples, (size_t)p->width * p->height,
++                                 out + (size_t)row * c->w, 2U * c->w,
++                                 uv + (size_t)(row / 2) * c->w, c->w)) {
++            g_atomic_int_set(&c->failed, 1);
++            return;
++        }
++    }
++}
+ static bool xlab_main10_active(NikonZ9State *s, unsigned width, unsigned height);
+@@ -428,3 +453,12 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+         }
+-        if (route == ZR_GRID14_SITES) {
++        if (xlab_area14_enabled) {
++            /* cells14 normalizes the secondary metadata even when the
++             * original scene has a different pedestal or saturation. */
++            if (!s->raw_pixels || !s->raw_pixels->samples ||
++                s->raw_pixels->black != 0 || s->raw_pixels->white != 16383 ||
++                !zr_xlab_area14_accepts(&f.xlab_view)) {
++                return main_reject(m, "XLAB area14 needs full-range RGGB14, matching secondary and 16:9 crop");
++            }
++            xlab_rows = xlab_area14_rows;
++        } else if (route == ZR_GRID14_SITES) {
+             xlab_rows = xlab_grid14_rows;
+@@ -437,2 +471,3 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+         m->cache_xlab_sites != (xlab_rows == xlab_grid14_rows) ||
++        m->cache_xlab_area != (xlab_rows == xlab_area14_rows) ||
+         m->cache_roi_x!=rx || m->cache_roi_y!=ry || m->cache_roi_w!=rw || m->cache_roi_h!=rh ||
+@@ -444,3 +479,3 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+             nv12_10 = nikon_raw_pixels_yuv10_via(pixels, rx, ry, rw, rh, width, height,
+-                                                 xlab_rows);
++                                                 xlab_rows, &f.xlab_view);
+         } else if (packed10) {
+@@ -450,2 +485,3 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+         m->cache_xlab_sites = xlab_rows == xlab_grid14_rows;
++        m->cache_xlab_area = xlab_rows == xlab_area14_rows;
+         m->cache_xlab_crc = f.xlab_slog3 ?
+@@ -521,2 +557,3 @@ static int video_main_prepare(NikonZ9State *s,const NikonRawPixels *pixels,uint6
+     f.xlab_sites = m->cache_xlab_sites;
++    f.xlab_area = m->cache_xlab_area;
+     plan->active=true;plan->slot=slot;plan->bank=bank;plan->row=row;plan->surface=f;
+diff --git a/qemu/nikon-raw-pixels.h b/qemu/nikon-raw-pixels.h
+index fdf157994b4b929281acdf29b78facbc0146377f..13e01a146f6adc7436dc5c89b2a1c668254efe44 100644
+--- a/qemu/nikon-raw-pixels.h
++++ b/qemu/nikon-raw-pixels.h
+@@ -247,2 +247,3 @@ static inline void nikon_raw_lv_roi(const uint32_t *f, const uint32_t *main_f,
+ #define NIKON_YUV_ROWS_STEP 32  /* even: 4:2:0 chroma takes two rows */
++struct zr_grid14_view;
+ typedef struct NikonYuvRows {
+@@ -254,2 +255,4 @@ typedef struct NikonYuvRows {
+     gint failed; /* atomic, only for a checked recording converter */
++    const struct zr_grid14_view *xlab_view;
++    unsigned xlab_h;
+ } NikonYuvRows;
+@@ -423,3 +426,4 @@ static uint16_t *nikon_raw_pixels_yuv10_via(const NikonRawPixels *p,
+                                             unsigned roi_w, unsigned roi_h,
+-                                            unsigned w, unsigned h, NikonRowsFn *fn)
++                                            unsigned w, unsigned h, NikonRowsFn *fn,
++                                            const struct zr_grid14_view *xlab_view)
+ {
+@@ -447,3 +451,4 @@ static uint16_t *nikon_raw_pixels_yuv10_via(const NikonRawPixels *p,
+     }
+-    NikonYuvRows rows = { .p = p, .sx_lut = sx_lut, .sy_lut = sy_lut, .data = data, .uv = uv, .w = w };
++    NikonYuvRows rows = { .p = p, .sx_lut = sx_lut, .sy_lut = sy_lut, .data = data, .uv = uv, .w = w,
++                          .xlab_view = xlab_view, .xlab_h = h };
+     nikon_rows_run(fn, &rows, h, NIKON_YUV_ROWS_STEP);
+@@ -464,3 +469,3 @@ static uint16_t *nikon_raw_pixels_yuv10_roi(const NikonRawPixels *p,
+ {
+-    return nikon_raw_pixels_yuv10_via(p, roi_x, roi_y, roi_w, roi_h, w, h, nikon_yuv10_rows);
++    return nikon_raw_pixels_yuv10_via(p, roi_x, roi_y, roi_w, roi_h, w, h, nikon_yuv10_rows, NULL);
+ }
+diff --git a/qemu/nikon-z9-lab.c b/qemu/nikon-z9-lab.c
+index 7596473117bb97262f0efd9c98b78c6e3302e5c7..5cdbd0b997462fa85472171e78f73dd09e33b6d7 100644
+--- a/qemu/nikon-z9-lab.c
++++ b/qemu/nikon-z9-lab.c
+@@ -27721,2 +27721,13 @@ static void nikon_z9_init(MachineState *machine)
+     }
++    const char *area14 = getenv("ZR_XLAB_AREA14");
++    if (area14 && *area14) {
++        const char *chart = getenv("ZR_XLAB_GRID10");
++        if (!xlab_slog3_enabled || strcmp(area14, "linear-16x9") ||
++            (chart && *chart)) {
++            error_report("ZR_XLAB_AREA14 needs linear-16x9 and a separate Main10 experiment");
++            exit(1);
++        }
++        xlab_area14_enabled = true;
++        info_report("XLAB: 16:9 linear area sampling selected for the modeled Main10 input");
++    }
+     s->scan_period_ns = zr_test_period("ZR_TEST_LCD_HZ");
+diff --git a/qemu/nikon-z9-wave5.h b/qemu/nikon-z9-wave5.h
+index b6a0c2b33bb5fac932fd6d6d135bfeee40062a8d..a5430c764001341d70ddea935bf24c908341be82 100644
+--- a/qemu/nikon-z9-wave5.h
++++ b/qemu/nikon-z9-wave5.h
+@@ -85,3 +85,3 @@ typedef struct WlWave5Job {
+     struct zr_grid14_view xlab_view;
+-    bool xlab_sites, xlab_reused;
++    bool xlab_sites, xlab_area, xlab_reused;
+     GByteArray *encoded;
+@@ -166,2 +166,3 @@ static bool xlab_main10_check(WlWave5Job *job, const WlMainSurface *f)
+     job->xlab_sites = f->xlab_sites;
++    job->xlab_area = f->xlab_area;
+     job->xlab_reused = f->xlab_reused;
+@@ -418,3 +419,4 @@ static void wave5_result(WlWave5State *w,WlWave5Instance *i,WlWave5Job *job)
+                 v->visible_w, v->visible_h,
+-                job->xlab_sites ? "sites" : "cells", job->xlab_reused ? 1U : 0U,
++                job->xlab_area ? "area" : (job->xlab_sites ? "sites" : "cells"),
++                job->xlab_reused ? 1U : 0U,
+                 job->coded.xlab_vcl_sha256);
+diff --git a/qemu/zr_log.cpp b/qemu/zr_log.cpp
+index 5873c121275373570e7ff1c2218c8f1a8578c021..1b16207f7d7467763e80e13e7cbd2fca86c2906c 100644
+--- a/qemu/zr_log.cpp
++++ b/qemu/zr_log.cpp
+@@ -306,2 +306,3 @@ extern "C" zr_log_route zr_log_encode_quad(zr_log_choice choice, zr_log_path pat
+ #include "zr_grid14.inc"
++#include "zr_area14.inc"
+ #endif
+diff --git a/tools/build_he_codec.py b/tools/build_he_codec.py
+index 61124aed623b42f9c4e600224352a593e27ed722..6441b5a9bdcc99d199f227098a4042ebe1f1187c 100644
+--- a/tools/build_he_codec.py
++++ b/tools/build_he_codec.py
+@@ -109,2 +109,3 @@ def build(work_root, jobs=1, *, stats=None):
+     paths += [source/'zr_grid14.inc', source/'nikon-xlab-grid14.h']
++    paths += [source/'zr_area14.inc', source/'nikon-xlab-area14.h']
+     paths+=sorted(p for p in public.iterdir() if p.is_file())
+diff --git a/zrui/server.py b/zrui/server.py
+index 8949979817b666118c92bd924d8001d680d9d5f1..04ba09eec92b5397d0bc952513ecb7035671514b 100755
+--- a/zrui/server.py
++++ b/zrui/server.py
+@@ -140,2 +140,13 @@ def select_inputs(candidate: str | None = None) -> tuple[list[str], dict | None]
+
++def check_recording_host(caps: frozenset[bytes]) -> None:
++    mode = os.environ.get("ZR_XLAB_MAIN10")
++    if mode and (mode != "slog3-linear-srgb14" or b"ZR_XLAB_MAIN10" not in caps):
++        raise ValueError("Select the XLAB Main10 QEMU build and declare slog3-linear-srgb14")
++    area = os.environ.get("ZR_XLAB_AREA14")
++    if area and (area != "linear-16x9" or not mode or b"ZR_XLAB_AREA14" not in caps
++                 or os.environ.get("ZR_XLAB_GRID10") or os.environ.get("ZR_WAVE5_HW", "0") != "0"
++                 or os.environ.get("ZRUI_WAVE5_HW", "0") != "0"):
++        raise ValueError("Select the area14 host, linear-16x9 and software Main10 without a chart")
++
++
+ def boot_firmware() -> str | None:
+@@ -703,5 +714,3 @@ class ZRNativeMachine:
+         caps = startup_inputs.capabilities(argv[0])
+-        mode = os.environ.get("ZR_XLAB_MAIN10")
+-        if mode and (mode != "slog3-linear-srgb14" or b"ZR_XLAB_MAIN10" not in caps):
+-            raise ValueError("Select the XLAB Main10 QEMU build and declare slog3-linear-srgb14")
++        check_recording_host(caps)
+         try:        # fixed guest addresses are only valid on this MAIN
+@@ -1020,3 +1029,3 @@ class ZRNativeMachine:
+             self._begin_scanout(run_dir)
+-            (self.run_dir / "screenshots").mkdir(exist_ok=True)
++            (run_dir / "screenshots").mkdir(exist_ok=True)
+
+@@ -1024,3 +1033,3 @@ class ZRNativeMachine:
+             binary = private_binary_copy(self.binary, self.runs_root)
+-            argv, qmp_sock, serial_file, scanout_ppm = self._build_argv(self.run_dir, binary=binary)
++            argv, qmp_sock, serial_file, scanout_ppm = self._build_argv(run_dir, binary=binary)
+             self.cmdline = argv
+@@ -1085,3 +1094,3 @@ class ZRNativeMachine:
+             t_err = threading.Thread(target=self._pump_stderr,
+-                                     args=(self.proc, self.run_dir, self.qmp if decoder_trace else None), daemon=True)
++                                     args=(self.proc, run_dir, self.qmp if decoder_trace else None), daemon=True)
+             t_ser = threading.Thread(target=self._tail_serial, args=(serial_file, self.proc), daemon=True)
+@@ -1099,3 +1108,3 @@ class ZRNativeMachine:
+             self._threads.append(threading.Thread(target=self._record_identity,
+-                                                  args=(self.proc, argv, env, self.run_dir, self._xlab_inputs),
++                                                  args=(self.proc, argv, env, run_dir, self._xlab_inputs),
+                                                   daemon=True))
+@@ -4616,2 +4625,10 @@ def main() -> None:
+             ap.error(str(exc))
++    elif os.environ.get("ZR_XLAB_AREA14") and not args.no_start:
++        # The constructor may import saved settings. Reject incomplete video
++        # inputs first. _build_argv checks again with the actual binary.
++        try:
++            check_recording_host(startup_inputs.capabilities(args.binary))
++            select_inputs()
++        except (OSError, ValueError, KeyError, TypeError) as exc:
++            ap.error(str(exc))
+
+diff --git a/zrui/startup_inputs.py b/zrui/startup_inputs.py
+index 156ddeca85eef66a5145ccaae0557baea7b49c53..16afa7914c69e723593d52e265d4d05fa0d6179a 100644
+--- a/zrui/startup_inputs.py
++++ b/zrui/startup_inputs.py
+@@ -72,3 +72,3 @@ def command(path: Path) -> list[str]:
+ _OPTIONS = (b"zr-no-standby-model", b"raw-source-pacing-model", b"zr-card-guest-time",
+-            b"zr-rgb-zone-model", b"zr-card-cache-sync", b"ZR_XLAB_MAIN10")
++            b"zr-rgb-zone-model", b"zr-card-cache-sync", b"ZR_XLAB_MAIN10", b"ZR_XLAB_AREA14")
+ _CHUNK = 16 << 20

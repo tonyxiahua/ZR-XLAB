@@ -1,0 +1,468 @@
+{
+  "schema": "zr-xlab-area14-1",
+  "date_utc": "2026-12-30",
+  "scope": "Optional 16:9 spatial sampling in the Mac ZR Main10 host model. Compile-only pixel tests. No guest run, camera recording or firmware build.",
+  "firmware_included": false,
+  "body_data_included": false,
+  "flashable": false,
+  "provenance": {
+    "project": "https://github.com/kaconAh/zr-gui",
+    "revision": "5d6c120dba52b3dd1d20010b188c6033467cc36e",
+    "pinned_source_count": 240,
+    "patch_paths_by_layer": [
+      16,
+      4,
+      5,
+      2,
+      3,
+      2,
+      2,
+      8
+    ],
+    "previous_source_count": 259,
+    "base_sha256": {
+      "qemu/nikon-expeed-main-output.h": "ef53f4b4a3b69895c35c031cf8a170be10d741d8d4064a1775b36e37003923d9",
+      "qemu/nikon-raw-pixels.h": "827fe91ad360a3527d1caca5d33336195ad1001f32a8ba89b8e74c02d75c5c9b",
+      "qemu/nikon-z9-lab.c": "b98c85e496fa2728f3cff01f2ac175ace92a6e812da2f7e7378b4b4033984073",
+      "qemu/nikon-z9-wave5.h": "a6028a4b4d5bebf21e17753a7422cdea35d52fd458922b411c80059ea8aadff5",
+      "qemu/zr_log.cpp": "b892bb19526778ca9a37aecb9b33193c7e9e2267e09ae249401e5cd6f833dee8",
+      "tools/build_he_codec.py": "a4625b2f33d2afb88304657ebe8a466e51ce87845434850fb30903e56a616a1f",
+      "zrui/server.py": "015eeea3c33a90749d344b7660ed46abaf4f14e58e6357309c69cb6dc82ec2fc",
+      "zrui/startup_inputs.py": "969ab0a4eabb8939d9e6d99bc82c12a5ef3f6fd62b49075ff536be4133b35574"
+    },
+    "after_sha256": {
+      "qemu/nikon-expeed-main-output.h": "c410347de04d4321646f534870360469a16424f0bdf1283f768569576c2e9650",
+      "qemu/nikon-raw-pixels.h": "37a14548a06c612641433767697f5cc5013ca823c7bfcebb7cbd647ba8de5405",
+      "qemu/nikon-z9-lab.c": "68e172fe0aebf537115a6bea359f62814558201b7efe400473ca368cedfdf167",
+      "qemu/nikon-z9-wave5.h": "d9b3bf0ffa3c87ca2a58d66d504b5e8fd77855ef23d2ea2eca56a44655930644",
+      "qemu/zr_log.cpp": "9d24b891d8ce352fc4b8dbbe78e6bc2f7c7714216c3e59deb86f843b0ef466fa",
+      "tools/build_he_codec.py": "7b2fc8a8c98a99823cfbdcd2b1d7ba9af22265bda3891cff69a48778fd4d14f0",
+      "zrui/server.py": "bf1bf080e7cab681ddbd621e946b4d4291f98b31fbb1fb63cba1a79ad0aaff5b",
+      "zrui/startup_inputs.py": "1a199996136c9da993687634bb9d113e5c847b8c483393347900581bd3c75760",
+      "qemu/nikon-xlab-area14.h": "478c71081494a5f1019617ad6324267a01d658489c97f88c1f40e499c0b90736",
+      "qemu/zr_area14.inc": "a0a40e40869e8b91ea80f96251e1b629f06f405dd71ec9168d7b696ccc5d03ad"
+    },
+    "source_count": 261,
+    "source_list_sha256": "c146f11559ff0d580a2d16829e943aaf628233cbd17093d4ec596d2630628d7f",
+    "qemu_source_count": 146,
+    "qemu_source_list_sha256": "9ab64a385a9ee8c27b6e91f39ecd6abc43ed91e0c43e19a21ca0e9259f7f4758",
+    "list_format": "SHA-256 of shasum -a 256 lines with relative paths from GUI root and LF, sorted by path in C locale. QEMU subset retains qemu/ prefix. Source files only."
+  },
+  "contract": {
+    "default_enabled": false,
+    "model": "Declared linear sRGB RGGB14, black 0 and white 16383 required on the original scene and the current secondary plane",
+    "output": "host S-Gamut3.Cine and S-Log3 before 4:2:0, Main10 software experiment",
+    "tile": [
+      32,
+      2
+    ],
+    "linear_one": 1048576,
+    "axis_numerator_max": 63,
+    "rounded_sum_max": 4161800128,
+    "limit": "Counted cell origins are a property of the prior lookup, not independent optical samples. Earlier stages can already have lost information.",
+    "geometry_columns": [
+      "crop_width",
+      "crop_height",
+      "output_width",
+      "output_height",
+      "step_numerator",
+      "step_denominator",
+      "prior_distinct_cell_origins",
+      "output_positions",
+      "origins_per_100_positions"
+    ],
+    "geometry": [
+      [
+        6048,
+        3402,
+        5376,
+        3024,
+        9,
+        8,
+        5143824,
+        16257024,
+        31.640625
+      ],
+      [
+        6048,
+        3402,
+        3840,
+        2160,
+        63,
+        40,
+        5143824,
+        8294400,
+        62.015625
+      ],
+      [
+        6048,
+        3402,
+        1920,
+        1080,
+        63,
+        20,
+        2073600,
+        2073600,
+        100
+      ],
+      [
+        5376,
+        3024,
+        5376,
+        3024,
+        1,
+        1,
+        4064256,
+        16257024,
+        25
+      ],
+      [
+        5376,
+        3024,
+        3840,
+        2160,
+        7,
+        5,
+        4064256,
+        8294400,
+        49
+      ],
+      [
+        5376,
+        3024,
+        1920,
+        1080,
+        14,
+        5,
+        2073600,
+        2073600,
+        100
+      ],
+      [
+        3840,
+        2160,
+        3840,
+        2160,
+        1,
+        1,
+        2073600,
+        8294400,
+        25
+      ],
+      [
+        3840,
+        2160,
+        1920,
+        1080,
+        2,
+        1,
+        2073600,
+        2073600,
+        100
+      ],
+      [
+        1920,
+        1080,
+        1920,
+        1080,
+        1,
+        1,
+        518400,
+        2073600,
+        25
+      ]
+    ]
+  },
+  "checks": {
+    "compilers": [
+      "Homebrew clang 23.1.8",
+      "Apple clang 21.0.0"
+    ],
+    "compile_only": [
+      "C11 interface",
+      "C++17 basic and extended constant evaluation"
+    ],
+    "reference_fields": [
+      "input_side",
+      "output_side",
+      "first_output_row"
+    ],
+    "reference_row_pairs": [
+      [
+        34,
+        34,
+        0
+      ],
+      [
+        34,
+        34,
+        16
+      ],
+      [
+        34,
+        34,
+        32
+      ],
+      [
+        54,
+        48,
+        0
+      ],
+      [
+        54,
+        48,
+        24
+      ],
+      [
+        54,
+        48,
+        46
+      ],
+      [
+        126,
+        80,
+        0
+      ],
+      [
+        126,
+        80,
+        40
+      ],
+      [
+        126,
+        80,
+        78
+      ],
+      [
+        126,
+        40,
+        0
+      ],
+      [
+        126,
+        40,
+        20
+      ],
+      [
+        126,
+        40,
+        38
+      ],
+      [
+        56,
+        40,
+        0
+      ],
+      [
+        56,
+        40,
+        20
+      ],
+      [
+        56,
+        40,
+        38
+      ],
+      [
+        112,
+        40,
+        0
+      ],
+      [
+        112,
+        40,
+        20
+      ],
+      [
+        112,
+        40,
+        38
+      ],
+      [
+        68,
+        34,
+        0
+      ],
+      [
+        68,
+        34,
+        16
+      ],
+      [
+        68,
+        34,
+        32
+      ]
+    ],
+    "linear_rgb_and_luma_positions": 1896,
+    "cbcr_pairs": 474,
+    "independent": "Output-indexed overlap and spatial reference. Both use the same colour transform and chroma reduction.",
+    "single_edits_rejected_per_compiler": 37,
+    "edits": [
+      "accept_untraced",
+      "accept_unknown",
+      "omit_scene_width",
+      "omit_scene_height",
+      "ignore_bad_geometry",
+      "accept_chart",
+      "wrong_crop",
+      "drop_4k",
+      "allow_enlargement",
+      "allow_overflow",
+      "bad_left",
+      "bad_top",
+      "bad_right",
+      "bad_bottom",
+      "ignore_pitch",
+      "outside_white",
+      "wrong_amount",
+      "skip_tile",
+      "swap_samples",
+      "wrong_red",
+      "wrong_green",
+      "wrong_blue",
+      "skip_y",
+      "odd_row",
+      "short_y",
+      "short_uv",
+      "wrong_ratio",
+      "short_origin",
+      "wrong_chroma",
+      "wrong_y",
+      "drop_last",
+      "stop_propagation",
+      "round_down",
+      "lost_horizontal",
+      "lost_vertical",
+      "floor_end",
+      "strict_max"
+    ],
+    "static_analyzer_findings_in_new_code": 0,
+    "patched_python": {
+      "files": 3,
+      "python": "3.12",
+      "syntax": true,
+      "ruff_select": [
+        "E9",
+        "F"
+      ],
+      "ruff_findings": 0,
+      "pyright": "1.1.414",
+      "import_context": [
+        "tools",
+        "zrui"
+      ],
+      "before": 26,
+      "after": 24,
+      "new_normalized_diagnostics": 0
+    },
+    "host": "QEMU 10.2.4, macOS arm64. Rebuilt the board and 18 HE units. Reused 562 other direct objects, generated files, supporting archives and codec libraries. Matched the local and clean overlay builds using identical relative link paths and the same macOS ad hoc signing settings.",
+    "board_existing_warnings": 1,
+    "he_existing_warnings": 5,
+    "host_sha256": {
+      "board.o": "b6434fb2040d9f35a63a83104b1b3093696dca63cbbed4b937dbec594261889c",
+      "he/zr_log.o": "61961928e42201d39262d64bccc4de6d7a2ccb4320b35ff8d55dc217a3063dba",
+      "he/libnikon-he-runtime.a": "076029bee52a8d8f0d8630eaf7fd34800e1f41cda8535a4a6981e81e31df5219",
+      "link/qemu-system-aarch64-unsigned": "538970cbf61544d9db123939ccab88e9a8927a65e564dbd9c7771c19f086c2ea",
+      "host/qemu-system-aarch64": "490556724b59cb27e04cac3f48116ec8be6f9100978d25d9792109cac0621cd3"
+    },
+    "host_bytes": 16964208,
+    "viewer": {
+      "bytes": 82705,
+      "sha256": "41e56a982f97746cc84408464de5dcf834434376c43c49de2becff63d05abff0",
+      "matching_ids": 33,
+      "registered_v5_builds": 2,
+      "checked": [
+        "TypeScript 5.9.3",
+        "JS syntax",
+        "HTML",
+        "CSS",
+        "CSP and exact embedded assets"
+      ]
+    }
+  },
+  "observed": {
+    "authorized_main": false,
+    "body_inputs": false,
+    "host_executed": false,
+    "native_menu": false,
+    "language_selection": false,
+    "encoder_run": false,
+    "recorded_master": false,
+    "sensor_readout": false,
+    "device_update": false,
+    "device_recovery": false
+  },
+  "sources_sha256": {
+    "dev/c200/area14/area14.patch": "22f86fa151a2820be1017caba772c13b9773d033d108b13efce1c089534f6f71",
+    "dev/c200/area14/zr_area14.inc": "a0a40e40869e8b91ea80f96251e1b629f06f405dd71ec9168d7b696ccc5d03ad",
+    "dev/c200/area14/nikon-xlab-area14.h": "478c71081494a5f1019617ad6324267a01d658489c97f88c1f40e499c0b90736",
+    "dev/c200/area14/area14_contract.inc": "473e39bc3215b870a4c096ffbf706100e9d6533400bc65e79f16e4e240f2df86",
+    "dev/c200/color/zr_log.cpp": "3e17d7958d3cee190c8800ba18195094e120c4ad8d4e02e9cc9543a4edde0426",
+    "dev/c200/color/zr_log.h": "1d325e5aeb23a0a863f796809858270c161c17131cdaba0477000af2e8c18333",
+    "dev/c200/color/zr_main10.inc": "1d5c44a295f3411ccf46ddf698198df48fb461852201725e682e45fb4461dc07",
+    "dev/c200/color/nikon-xlab-main10.h": "d2f875c838711aa016baec7d9fce7cd6afd3f7e50b94aedc29d8a7b055b4d6b3",
+    "dev/c200/gate14/grid14_contract.inc": "163dc30d22d33368afd4701f1bc84e04882729d39772a28b290334ddf2b76ab2",
+    "dev/c200/gate14/zr_grid14.inc": "98371885b16d65c2cdf689445184fc3600f72c63f62eb40ec598c83883c27c78",
+    "dev/c200/gate14/nikon-xlab-grid14.h": "b2d1cf08cbd97400d9fcbcbfb1bafa8d3985864650b7e4d67d87d8b95fb60c7a",
+    "dev/c200/record/scene14-check.inc": "88bb3f318ac0ce354542fb9afea19a056b58461ec35d6db614b906fe287ac737",
+    "dev/c200/menu-review/capture.ts": "a59682afbb9dc4307177103de135f3d05f6ed7999dd1499e24550fd578674828",
+    "dev/c200/menu-review/index.html": "357576a6db9f1a95eef1afcd3a4b07d8787508278fd365509b70392efd907292",
+    "dev/c200/menu-review/verification.json": "f8d3b57858f378c5d60e7769c331d48b7a4907fbcd610d53fcc5600e1be7941c",
+    "dev/c200/boot-registration/verification.json": "48f1989ac3eb0df6f0a652e3c133c273140fea42229cb8bebd4eb0d1013bdc98"
+  },
+  "official_manual_pages": [
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/18-07.html",
+      "sha256": "b111f957f606bc4d56dc103593293d905103092c3193238d3d71b1b83f194f5e"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/19-01.html",
+      "sha256": "8a0bd20ae95c97e0b2ba66e12eb147e1fbb59624a54f4b8ea1836aabbb633c16"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/19-05.html",
+      "sha256": "b12a318d4eaa248ec3e4b0bd9e631c67836f16cc6d27ae88c5ad39ee17136cd9"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/19-06.html",
+      "sha256": "7d211f7450d247bb14722c38937d9d5481dcce28c6b78fdf7b7f4f93218e8109"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/09-04-10.html",
+      "sha256": "66138f72f725df7bcf3c0671729e99d6aa8aa035118a5c61af3abe74e53e9497"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/09-04-11.html",
+      "sha256": "f40fff1ecff2ed4e649bbee7a09e095d3bcf5241860281c718c8aa8540c81929"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/80-03.html",
+      "sha256": "8b53a54f9b7c0b2650d48ace2c6bac0d93d2627d7e612e955c2acac6ef6349c0"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/80-04.html",
+      "sha256": "ad07d75da50a0e59c0a981d45bd5bfd4ef9e676789b04e41c1c527222a1120ae"
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/zr/zh-cn/80-05.html",
+      "sha256": "8c141c3889484658b26c5f88a0d91bfd639bb871e58c2367449a48cbfce26b9e"
+    },
+    {
+      "url": "https://nikonimglib.com/nxstdo/onlinehelp/en/about_custom_picture_controls_49.html",
+      "sha256": "849968b335868744ac9f78d05a3d5c96f96ce6f2052027d8b0857dde352e78e2"
+    },
+    {
+      "url": "https://nikonimglib.com/nxstdo/onlinehelp/en/copy_custom_picture_controls_50.html",
+      "sha256": "59285d1a1200a595f6b20f40c6ff4a7e01d2654423023b0ebb3ddb1ac1e052ea"
+    },
+    {
+      "url": "https://nikonimglib.com/nxstdo/onlinehelp/en/the_picture_controls_flexible_color_23.html",
+      "sha256": "df7d52792cca01ab1192a91a5d045b49e0c8475ad14c02e3c280134f3b3c135f"
+    },
+    {
+      "url": "https://nikonimglib.com/nxstdo/onlinehelp/en/the_picture_controls_tool_22.html",
+      "sha256": "f5ad54b2660c050a2c333340da761e7a1ae0819a6dd2d56e8d1ad3fe94b2eb40"
+    }
+  ]
+}
