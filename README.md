@@ -4,7 +4,7 @@
 
 The [MAIN filename history](research/c200/docs/zr-main-names.md) identifies three names tied to the published digest and two examples with no documented match. The [C 2.00 target study](research/c200/docs/zr-menu-continuity.md) traces the Z50II and Zf references. The offline reviewer can mark a visible language choice on the same page and checks the GUI frame sequence across restarts. No ZR native boot or firmware installation was observed.
 
-The [primary recorder study](research/c200/docs/zr-recorder-tone.md) checks distinct Log3G10 and S-Log3 paths and tests how exposure or range can mislead a grey-card comparison. Both local clips are synthetic. There is no camera binding or installable firmware.
+The [primary recorder study](research/c200/docs/zr-recorder-tone.md) compares Log3G10 and S-Log3. The [closed MOV checks](research/c200/docs/zr-primary-headers.md) compare encoder parameter sets and video sample timing using 56 synthetic pairs. Camera recording, native boot and safe installation remain unverified.
 
 The [native language menu study](research/c200/docs/zr-menu-storage.md) separates settings restored from a card from the active language after a cold start. The new library calls copy one observation and discard stale choices. No camera menu has been read.
 

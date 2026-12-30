@@ -1,6 +1,6 @@
 # ZR C 2.00 机内功能集成与 zr-airdrop 输入溯源
 
-2026-12-30 UTC · [原始引用和历史比对](../dev/c200/airdrop/provenance.json) · [编译记录与完整源码清单](../dev/c200/airdrop/verification.json) · [统一接口](../dev/c200/integrated/zr_control.h) · [录像菜单与 10 位图像写入](zr-menu-main10.md) · [基础 ISO 切换与锁定](zr-base-iso.md) · [同次曝光双增益](zr-dual-gain.md) · [Z8 实拍与主片色彩对照](zr-record-colour.md)
+2026-12-30 UTC · [停录后的主片头部检查](zr-primary-headers.md) · [原始引用和历史比对](../dev/c200/airdrop/provenance.json) · [编译记录与完整源码清单](../dev/c200/airdrop/verification.json) · [统一接口](../dev/c200/integrated/zr_control.h) · [录像菜单与 10 位图像写入](zr-menu-main10.md) · [基础 ISO 切换与锁定](zr-base-iso.md) · [同次曝光双增益](zr-dual-gain.md) · [Z8 实拍与主片色彩对照](zr-record-colour.md)
 
 **当前不能刷写。** 此处的编译产物为 ARM64 静态库。它没有相机启动入口、原厂程序、驱动、固件容器或签名。没有运行自写客体，没有启动尼康原生菜单，没有传输照片或录制主片。请勿把库、压缩包或研究镜像作为相机更新件。
 
@@ -88,7 +88,7 @@ llvm-readelf -h build/zr-integrated/combined.o
 llvm-nm --undefined-only build/zr-integrated/combined.o
 ```
 
-LLVM Clang 23.1.8 和 Apple Clang 21 均通过 C11 接口检查与 C++17 交叉编译。九个目标文件包含 76 个公开接口，合并后的 ELF 类型为 REL，无未解析符号。源码中有 285 处编译期断言，含四种 Bayer 相位、有效区边缘、暗部精度、分享回执、释放、语言切换与副本隔离、主编码器回执、锁定回读、分块边界、预拍计时、双卡写入回执、文件头、乱序、读出未完成和帧率运算溢出。每套编译器另对 404 个单独改错的源码副本做语法检查，全部在编译期断言处被拒绝。Clang 静态分析和所选 clang-tidy 规则未报告问题。两套编译器的只读色彩表完全相同。两套工具链分别与 `dc7e69d` 对比，除录像控制对象外的八个目标文件均逐字节一致。接口保留版本 3，新增的三个主片核对接口需要当前库，旧版第 3 版接口仍能链接。每套工具链比对了十一组头文件和库的全部 121 种组合。没有运行这些目标文件。
+LLVM Clang 23.1.8 和 Apple Clang 21 均通过 C11 接口检查与 C++17 交叉编译。十个目标文件包含 77 个公开接口，合并后的 ELF 类型为 REL，无未解析符号。源码中有 319 处编译期断言，覆盖图像、分享、语言、双增益、预拍、双卡、录制状态以及停录后的主片头部和时序。此次每套编译器对 46 个单独改错的副本做语法检查，全部在编译期被检出。此前各阶段另有 404 项改错记录。Clang 静态分析和所选 clang-tidy 规则未报告新模块问题。两套工具链分别与 `994ce4c` 对比，原有九个目标文件均逐字节一致，新增独立的 `zr_sequence10.o`。接口保留版本 3，旧版第 3 版调用仍能链接。使用新接口 `zr_record10_headers` 需要当前库。每套工具链比对了十二组头文件和库的全部 144 种组合。没有运行这些目标文件。
 
 ## 真机验证顺序
 

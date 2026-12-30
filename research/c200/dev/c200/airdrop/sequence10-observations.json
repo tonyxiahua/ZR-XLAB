@@ -1,0 +1,439 @@
+{
+  "date_utc": "2026-12-30",
+  "purpose": "Compare the primary encoder parameter sets against the closed movie in an experimental Main 10 subset. The caller, identity and byte sources are not authenticated.",
+  "source": "Archived local synthetic x265 elementary streams and their matching MOV files. Existing files only. No picture slices, file paths, camera bytes or personal metadata in this record.",
+  "inspection": [
+    "FFmpeg 9.0.2 trace_headers in stream copy mode on both inputs, paired SPS traces equal",
+    "Each raw stream starts with the recorded Annex B parameter sets. Each MOV yields the same VPS, SPS and PPS in that order after normalizing framing.",
+    "ffprobe on all video packets, PTS = DTS, starting at zero, cumulative packet durations agree with each corresponding media duration.",
+    "C++17 constant evaluation of the internal comparison with synthetic take state and actual parameter and moov bytes from the synthetic fixtures. No call through the exported pointer interface and no executable run."
+  ],
+  "grouping": "SHA-256 of 00000001 + VPS + 00000001 + SPS + 00000001 + PPS in bytes, retaining NAL headers and emulation-prevention bytes. This does not identify the pictures or the recording session.",
+  "pairs": 56,
+  "video_samples": 346,
+  "distinct_parameter_triples": 20,
+  "distinct_sps": 19,
+  "distinct_moov": 53,
+  "colour": {
+    "vui_full_range": 1,
+    "primaries": 2,
+    "transfer": 2,
+    "matrix": 1,
+    "top_chroma_location": 1,
+    "bottom_chroma_location": 1,
+    "container": "nclc",
+    "interpretation": "Unspecified primaries and transfer, BT.709 matrix. Range comes from VUI. No evidence of a specific camera transfer curve."
+  },
+  "diagonal_masks": {
+    "0": 52,
+    "4": 1,
+    "1024": 1,
+    "1280": 2
+  },
+  "cross_product_per_compiler": {
+    "comparisons": 1120,
+    "matching_input_pairs": 56,
+    "mismatched_input_pairs": 1064,
+    "mismatches_returning_zero": 0,
+    "mismatches_with_parameter_bit": 1045,
+    "mismatches_outside_profile_before_parameter_check": 19
+  },
+  "last_sample_exceptions": [
+    {
+      "annex_b_sha256": "caddbed8c08d0fe484d190bbd4085c5c7a0322f228b4198a0a32415eba68b97a",
+      "expected_ticks": 19381,
+      "observed_ticks": 19380
+    },
+    {
+      "annex_b_sha256": "33391ab3d261c86021201d5a489d22f2a2009e702d263ffe642e475b96b249fa",
+      "expected_ticks": 7706,
+      "observed_ticks": 7705
+    },
+    {
+      "annex_b_sha256": "6ee5b7eee734e184b1405ca31e6007632d7df99b9e0e59c4056c286c136eeed1",
+      "expected_ticks": 3969,
+      "observed_ticks": 3968
+    }
+  ],
+  "movie_rounding": {
+    "fps": "43/1",
+    "media_timescale": 11008,
+    "media_deltas": [
+      256,
+      256
+    ],
+    "movie_timescale": 1000,
+    "track_and_single_edit_ticks": 47
+  },
+  "groups": [
+    {
+      "annex_b_sha256": "caddbed8c08d0fe484d190bbd4085c5c7a0322f228b4198a0a32415eba68b97a",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "850049/19381",
+      "mean_fps": "1700098/38761",
+      "media_timescale": 850049,
+      "level_idc": 180,
+      "expected_mask": 1280
+    },
+    {
+      "annex_b_sha256": "33391ab3d261c86021201d5a489d22f2a2009e702d263ffe642e475b96b249fa",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "675969/7706",
+      "mean_fps": "450646/5137",
+      "media_timescale": 675969,
+      "level_idc": 183,
+      "expected_mask": 1280
+    },
+    {
+      "annex_b_sha256": "6b48c4ab3b858043a109a9453b5f08effeda24f3551b014ce0e2dda885098d06",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        4096,
+        2160
+      ],
+      "coded": [
+        4096,
+        2160
+      ],
+      "nominal_fps": "60000/1001",
+      "mean_fps": "60000/1001",
+      "media_timescale": 60000,
+      "level_idc": 156,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "8b9dd034eafa397e55e0e962fc9f5699e9fee1e1bcd661c7b402aab022cdc88a",
+      "pairs": 37,
+      "samples": 308,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "24000/1001",
+      "mean_fps": "24000/1001",
+      "media_timescale": 24000,
+      "level_idc": 180,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "47505973fc6d899169897d2b30d827fc8b0569543855989eb7a4d00ce58950b7",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "174080/3969",
+      "mean_fps": "174080/3969",
+      "media_timescale": 174080,
+      "level_idc": 180,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "19470ed715f4e2f3d658fc4c345a2e74bf47205809e41911441df93537971462",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "348160/3969",
+      "mean_fps": "348160/3969",
+      "media_timescale": 348160,
+      "level_idc": 183,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "6ee5b7eee734e184b1405ca31e6007632d7df99b9e0e59c4056c286c136eeed1",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "696320/3969",
+      "mean_fps": "1392640/7937",
+      "media_timescale": 696320,
+      "level_idc": 186,
+      "expected_mask": 1024
+    },
+    {
+      "annex_b_sha256": "9a235da4bfa57fd60fd2ffe6857609fbd2f5f08486eed3d72b779c378fd3ba5c",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        1920,
+        1080
+      ],
+      "coded": [
+        1920,
+        1088
+      ],
+      "nominal_fps": "60000/1001",
+      "mean_fps": "60000/1001",
+      "media_timescale": 60000,
+      "level_idc": 123,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "628cb91bfcbf2cd4ca8f8044a38cd115c0158b125aa14782c2c471302ab50d8d",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        1920,
+        1080
+      ],
+      "coded": [
+        1920,
+        1088
+      ],
+      "nominal_fps": "120000/1001",
+      "mean_fps": "120000/1001",
+      "media_timescale": 120000,
+      "level_idc": 150,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "6a44920f8b2ff8388d0b3a381a73781359d14ae931affa6291d3567e547ad6b0",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "120000/1001",
+      "mean_fps": "120000/1001",
+      "media_timescale": 120000,
+      "level_idc": 186,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "b0379df8d16af994f0fab194ce84d36483dff0c90c5783ecd5dcbd2d8760364a",
+      "pairs": 1,
+      "samples": 1,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "24000/1001",
+      "mean_fps": "24000/1001",
+      "media_timescale": 24000,
+      "level_idc": 180,
+      "expected_mask": 4
+    },
+    {
+      "annex_b_sha256": "2868c86fe1d6ccc9837034705816773994e161c050380ecd8faed874ea85b110",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "25/1",
+      "mean_fps": "25/1",
+      "media_timescale": 12800,
+      "level_idc": 180,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "c534ca93ca48ab3e5ba5f0271f87f1bac3d4f109a279d8dabb30fb0afc2d05b0",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "30000/1001",
+      "mean_fps": "30000/1001",
+      "media_timescale": 30000,
+      "level_idc": 180,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "bfacea680d39e350be281b5c58d6c121bde45b192d3fd3da04a9d1a8e29bb747",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "43/1",
+      "mean_fps": "43/1",
+      "media_timescale": 11008,
+      "level_idc": 180,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "d3359969058aa5d8d7f3cb6b0065d60684f3bb719741d8bbdf15e9cb03fdb9d0",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "50/1",
+      "mean_fps": "50/1",
+      "media_timescale": 12800,
+      "level_idc": 183,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "7cb2982e309d38c151f6394f2c11e424b0330f3ed419301c94c6ac349e632224",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "60000/1001",
+      "mean_fps": "60000/1001",
+      "media_timescale": 60000,
+      "level_idc": 183,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "a77c21da3c87ce07299749bf9aaceb2268c9dcfe50587d7ecd262bd83b6ce37e",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "60000/1001",
+      "mean_fps": "60000/1001",
+      "media_timescale": 60000,
+      "level_idc": 183,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "41489eab8e3135db6a918ab3bdb57c47b23a95b19ca5fa24101675977779a5bc",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        5376,
+        3024
+      ],
+      "coded": [
+        5376,
+        3024
+      ],
+      "nominal_fps": "60000/1001",
+      "mean_fps": "60000/1001",
+      "media_timescale": 60000,
+      "level_idc": 183,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "7a33450a175c7f072213d08aa945920db87a0049266d37519955a0828098606e",
+      "pairs": 1,
+      "samples": 2,
+      "visible": [
+        5376,
+        3024
+      ],
+      "coded": [
+        5376,
+        3024
+      ],
+      "nominal_fps": "60000/1001",
+      "mean_fps": "60000/1001",
+      "media_timescale": 60000,
+      "level_idc": 180,
+      "expected_mask": 0
+    },
+    {
+      "annex_b_sha256": "3fad8d95a1d30d6c2101da4b243522bac408c8630560263b2a66671905847419",
+      "pairs": 1,
+      "samples": 3,
+      "visible": [
+        6048,
+        4032
+      ],
+      "coded": [
+        6048,
+        4032
+      ],
+      "nominal_fps": "24000/1001",
+      "mean_fps": "24000/1001",
+      "media_timescale": 24000,
+      "level_idc": 180,
+      "expected_mask": 0
+    }
+  ],
+  "claims": {
+    "native_boot": false,
+    "encoder_observed_on_camera": false,
+    "hardware_recording": false,
+    "pictures_verified": false,
+    "log_curve_verified": false,
+    "firmware_included": false,
+    "flashable": false
+  }
+}

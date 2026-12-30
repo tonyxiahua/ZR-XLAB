@@ -1,6 +1,6 @@
 # ZR C 2.00 的 H.265 主片与原厂 Log3G10 对照
 
-2026-12-30 UTC · [录像接口](../dev/c200/integrated/zr_record10.h) · [切换逻辑](../dev/c200/integrated/zr_record10.inc) · [逐项测量](../dev/c200/airdrop/record10-observations.json) · [MAIN 与原生菜单](zr-language-review.md)
+2026-12-30 UTC · [停录后的主片头部检查](zr-primary-headers.md) · [录像接口](../dev/c200/integrated/zr_record10.h) · [切换逻辑](../dev/c200/integrated/zr_record10.inc) · [逐项测量](../dev/c200/airdrop/record10-observations.json) · [MAIN 与原生菜单](zr-language-review.md)
 
 **C 2.00 原厂支持 H.265 10 位 MOV 录制 Log3G10。机内直录 S-Log3 仍未验证。** 新接口要求主编码器的独立读数，现有模拟器没有提供这些读数。两段合成片只用于检验分析方法。没有运行尼康 MAIN、进入原生菜单、读写机身或生成安装文件。
 
