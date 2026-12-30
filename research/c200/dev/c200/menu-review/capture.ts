@@ -32,6 +32,8 @@ namespace ZRMenu {
   interface LCD {
     path: "shm" | "ppm";
     virtual: bigint;
+    // This timestamp belongs to the screenshot, not the guest's replay.
+    afterStart: bigint;
     frames: number;
     changed: number;
   }
@@ -67,7 +69,10 @@ namespace ZRMenu {
       requireThat(a.total === 0 && b.total === 0 && d.host_changed === 0,
         "文件模式混入了共享内存计数");
     }
-    return {path: d.path, virtual: b.virtual, frames: b.frames, changed: d.host_changed};
+    requireThat(object(r.menu_model) && matches(r.menu_model.after_start_ns, /^[1-9]\d{0,19}$/),
+      "缺少截图后开始回读的时间");
+    return {path: d.path, virtual: b.virtual, afterStart: BigInt(r.menu_model.after_start_ns),
+      frames: b.frames, changed: d.host_changed};
   }
 
   export interface Frame {
@@ -247,7 +252,10 @@ namespace ZRMenu {
 
   export function replayContinues(a: Frame, b: Frame): boolean {
     const before = a.replay, after = b.replay;
-    return !!before && !!after?.prior && a.tick < after.received &&
+    // The old process must still be live for its second model read, which
+    // begins after sampling. Don't link a new replay that overlaps that read.
+    return !!before && !!after?.prior && !!a.display && !!b.display &&
+      a.tick <= a.display.afterStart && a.display.afterStart < after.received &&
       before.bytes === after.prior.bytes && before.records === after.prior.records &&
       a.settings === after.prior.digest;
   }

@@ -15,10 +15,12 @@ namespace ZRMenu {
     edge: keyof typeof edges;
     text: string;
     glyph: keyof typeof legibility;
+    // Explicit selection seen on this exact page. Never infer from focus.
+    selected: string;
     note: string;
   }
   export const emptyMark = (): Mark =>
-    ({role: "ignore", edge: "middle", text: "", glyph: "unknown", note: ""});
+    ({role: "ignore", edge: "middle", text: "", glyph: "unknown", selected: "", note: ""});
 
   const itinerary: Role[] = ["row", "adjacent", "row", "version", "row", "version", "row"];
   export const guide = itinerary.map(r => roles[r]);
@@ -28,10 +30,48 @@ namespace ZRMenu {
     const label = reading(s);
     requireThat(label.length > 0 && label.length <= 80 && !/[\u0000-\u001f\u007f]/u.test(label),
                 "每个名称单独一行，不留空行");
-    requireThat(/\p{L}/u.test(label) && !/[\u0080-\u009f\u200b\u2028-\u202e\u2066-\u2069\ufeff]/u.test(label),
+    requireThat(/\p{L}/u.test(label) && !/[\p{Bidi_Control}\u0080-\u009f\u200b\u2028-\u2029\ufeff]/u.test(label),
                 "名称需要可读文字，不要粘贴方向控制符或零宽空格");
     return label;
   }
+  // One boot_id identifies a GUI server. Its sequence is not reset when
+  // the guest restarts. SHM and PPM counters, however, start over each run.
+  export function scanDelta(a: Frame, b: Frame) {
+    if (!a.display || a.display.path !== b.display?.path) return null;
+    const serialized = b.seq - a.seq;
+    const available = a.display.path === "shm" ?
+      b.display.changed - a.display.changed : b.composed - a.composed;
+    return {serialized, available, path: a.display.path};
+  }
+
+  // Check the boundaries even when an intermediate run has no annotations.
+  // Keep each single-run review usable when the server history is inconsistent.
+  function overlaps(reports: Observation[]): Map<Observation, string> {
+    const previous = new Map<string, {until: bigint; sequence: number}>();
+    const invalid = new Map<Observation, string>();
+    for (const entry of reports) {
+      const first = at(entry.run, 0), last = at(entry.run, -1);
+      const old = previous.get(first.boot);
+      if (old) {
+        if (old.until >= (first.replay?.received ?? first.tick)) {
+          invalid.set(entry, "同一服务的两次启动在时间上重叠");
+        } else if (old.sequence >= first.seq) {
+          invalid.set(entry, "同一服务的画面序号未继续递增，先前最大 #" +
+            old.sequence + "，本次首张 #" + first.seq);
+        }
+      }
+      // A complete receipt was taken while its process was still alive.
+      // If captures overlap, the final sampled frame need not finish last.
+      let until = old?.until ?? 0n;
+      for (const sample of entry.run) {
+        const limit = sample.display?.afterStart ?? sample.tick;
+        if (limit > until) until = limit;
+      }
+      previous.set(first.boot, {until, sequence: Math.max(old?.sequence ?? 0, last.seq)});
+    }
+    return invalid;
+  }
+
   export function groupByRun(frames: Frame[]): Frame[][] {
     const runs = new Map<string, Frame[]>();
     for (const f of [...frames].sort(order)) {
@@ -49,6 +89,9 @@ namespace ZRMenu {
           "同次启动的刷新路径或时间顺序不一致");
         requireThat(f.tick > prev.tick && f.seq >= prev.seq && f.composed >= prev.composed &&
           (f.seq !== prev.seq || f.rgb === prev.rgb), "同次启动的帧序号、合成计数或像素冲突");
+        const delta = scanDelta(prev, f);
+        requireThat(!delta || delta.serialized <= delta.available,
+          "画面序号增加量超过采集次数，检查 #" + prev.seq + " 与 #" + f.seq);
       }
       run.push(f);
       runs.set(key, run);
@@ -86,18 +129,39 @@ namespace ZRMenu {
     return at(steps, 6).seq;
   }
 
+  export function pageLabels(text: string): string[] {
+    const labels = reading(text).split("\n").map(name);
+    requireThat(new Set(labels).size === labels.length, "同一页有重复名称");
+    return labels;
+  }
+
+  export function selectionOn(mark: Mark): string {
+    if (mark.selected) {
+      requireThat(mark.role === "page" && pageLabels(mark.text).includes(mark.selected),
+                  "同屏实选标记必须对应这一页的可见原名");
+      return mark.selected;
+    }
+    return mark.role === "active" ? name(mark.text) : "";
+  }
+
   // Scroll down with at least one visible row shared by successive pages.
   // Reject any ambiguous reconstruction, including duplicate transcriptions.
   function stitch(pages: Frame[]): string[] {
     const seen: string[] = [];
     let previous: string[] = [];
+    let selection = "";
     for (const [i, page] of pages.entries()) {
       const edge = pages.length === 1 ? "only" :
         i === 0 ? "first" : i === pages.length - 1 ? "last" : "middle";
       requireThat(page.mark.edge === edge,
         "列表第 " + (i + 1) + " 张应能确认「" + edges[edge] + "」");
-      const labels = reading(page.mark.text).split("\n").map(name);
-      requireThat(new Set(labels).size === labels.length, "同一页有重复名称");
+      const labels = pageLabels(page.mark.text);
+      const observed = selectionOn(page.mark);
+      if (observed) {
+        requireThat(!selection || selection === observed,
+                    "一次连续浏览中出现两个实选名称，请重新核对标记和焦点");
+        selection = observed;
+      }
       let n = 0;
       if (i) {
         n = Math.min(previous.length, labels.length);
@@ -143,8 +207,8 @@ namespace ZRMenu {
     const labels = new Map<string, string>();
     let current: Selection | undefined;
     for (const f of tagged) {
-      if (f.mark.role === "active") {
-        const label = name(f.mark.text);
+      const label = selectionOn(f.mark);
+      if (label) {
         const known = labels.get(f.rgb);
         requireThat(!known || known === label, "同一实选画面的语言名称冲突");
         labels.set(f.rgb, label);
@@ -211,6 +275,8 @@ namespace ZRMenu {
         result.pages = pages.length + " 张有首尾标注，连续抄录 " + result.names.length + " 项";
       }
       const choices = selections(tagged);
+      const conflict = conflicts([result]);
+      if (conflict) throw new Error(conflict);
       requireThat(!result.names.length || choices.every(s => result.names.includes(s.label)),
                   "实选名称未在抄录列表中找到，请核对画面");
       result.listed = result.names.length > 0;
@@ -234,21 +300,35 @@ namespace ZRMenu {
   // A blank frame or a wallpaper is not proof of a language switch. Check
   // the whole saved sequence, including non-adjacent runs in the same chain.
   function conflicts(series: Observation[]): string | undefined {
-    const facts = new Map<string, {value: string; frame: Frame; index: number}>();
+    type Fact = {frame: Frame; index: number; rows: string[]; value: string};
+    const facts = new Map<string, Map<Role, Fact>>();
     for (const r of series) {
       for (const f of r.run) {
         const {role, text, edge} = f.mark;
-        if (role !== "active" && role !== "page" && role !== "version") continue;
-        const key = role + "/" + f.rgb;
-        const value = role === "active" ? name(text) : role === "version" ?
-          name(at(reading(text).split("\n"), 0)) :
-          JSON.stringify([edge, ...reading(text).split("\n").map(name)]);
-        const prior = facts.get(key);
-        if (prior && value !== prior.value) {
-          return roles[role] + "的相同像素有不同标注，启动 " + (prior.index + 1) +
-            " #" + prior.frame.seq + " 与启动 " + (r.index + 1) + " #" + f.seq;
+        if (!itinerary.includes(role) && role !== "active" && role !== "page") continue;
+        const seen = facts.get(f.rgb) ?? new Map<Role, Fact>();
+        const rows = role === "page" ? pageLabels(text) : role === "version" ?
+          [name(at(reading(text).split("\n"), 0))] : [];
+        const selected = selectionOn(f.mark);
+        const additions: [Role, string[]][] = [];
+        if (role !== "active") additions.push([role, rows]);
+        if (selected) additions.push(["active", [selected]]);
+        for (const [kind, labels] of additions) {
+          const value = JSON.stringify(kind === "page" ? [edge, ...labels] : labels);
+          for (const [other, prior] of seen) {
+            // A list and the selected row may come from one screenshot.
+            const consistent = other === kind ? value === prior.value :
+              other === "page" && kind === "active" ? prior.rows.includes(at(labels, 0)) :
+              other === "active" && kind === "page" && labels.includes(at(prior.rows, 0));
+            if (!consistent) {
+              return "同一画面标注冲突，启动 " + (prior.index + 1) + " #" + prior.frame.seq +
+                "「" + roles[other] + "」与启动 " + (r.index + 1) + " #" + f.seq +
+                "「" + roles[kind] + "」";
+            }
+          }
+          if (!seen.has(kind)) seen.set(kind, {frame: f, index: r.index, rows: labels, value});
         }
-        if (!prior) facts.set(key, {value, frame: f, index: r.index});
+        facts.set(f.rgb, seen);
       }
     }
     return undefined;
@@ -268,6 +348,7 @@ namespace ZRMenu {
 
   export function compare(runs: Frame[][]): Observation[] {
     const reports = runs.map(observe);
+    const invalid = overlaps(reports);
     // boot_id belongs to the GUI server, not the camera or a single guest.
     // Only link consecutive guest runs from this server and one saved input.
     const previous = new Map<string, Observation>();
@@ -281,13 +362,20 @@ namespace ZRMenu {
       const f = at(b.run, 0);
       const a = previous.get(f.boot);
       previous.set(f.boot, b);
+      const issue = invalid.get(b);
+      if (issue) {
+        b.restart = issue + "。保留单次结果。";
+        continue;
+      }
       if (!f.savedFrom) continue;
       if (!a || at(a.run, 0).run !== f.savedFrom || links.get(f.boot + "/" + f.savedFrom) !== 1) {
         b.restart = "无法唯一对应同一服务内紧邻的保存记录";
         continue;
       }
       const prev = at(a.run, -1);
-      if (prev.display?.path !== f.display?.path) {
+      if (invalid.has(a)) {
+        b.restart = "前一次启动的画面时间或序号有冲突，保留单次记录";
+      } else if (prev.display?.path !== f.display?.path) {
         b.restart = "LCD 刷新记录不属于同一采集方式，保留单次记录";
       } else if (prev.profile !== f.profile || f.profile === "legacy") {
         b.restart = "场景或镜头未核实，保留单次记录";

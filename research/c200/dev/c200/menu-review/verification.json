@@ -83,11 +83,11 @@
   "viewer": {
     "sources_sha256": {
       "build.mk": "083aaf887e70d9d608f76f483471bc5749c3123ba3ef0de2948023e1bb8b8b58",
-      "capture.ts": "22c824c7cb156ad101ab110ba9fe0ba8274189880b4a4c8ed51dbf0964d6f458",
-      "index.html": "bd2cd786ace43cba7603fe5c9309622e5990d6188e8743be0c634499ffc07510",
-      "review.css": "c3b0a249d84d4c7724b67c4ca4f828669959459bcb061725fc9e152f53731002",
-      "review.ts": "6111a565ff83f7bbe65fb421b28ce3ee27456dd925f771543901372c5d1a3278",
-      "screen.ts": "334550c47d50326e53a6378d28f132ca07f62dd8987cc79bb84ec5e85ce05e8b"
+      "capture.ts": "c9a18f639177b762d0f0bd5f5d3664fa7dcf3364f98ae84ab3072319d323f4bb",
+      "index.html": "f2e0d4505f8a8fd8e08733d535b630c571a639f793b33decf0b3b7758564bbb2",
+      "review.css": "faf7075143ca30073b8388308fb173fe0e33a5249d9dc872b7e74e31b2bce1f9",
+      "review.ts": "fc225c21ac1bbd77ef7ab31b24a7ff466cc0b766183ab8af9ed2f36763bd93bb",
+      "screen.ts": "6403e53ad1e52d6fd0025cb43b20a0049e0c4a991a2a4713e2ddc9f466b49d06"
     },
     "build_file": "build.mk",
     "typescript": "5.9.3",
@@ -95,12 +95,12 @@
     "node_syntax_check": "26.15.1",
     "html_validate": "9.7.2",
     "lightningcss_cli": "1.33.0",
-    "dom_id_references_checked": 28,
+    "dom_id_references_checked": 33,
     "css_and_script_content_compared": true,
     "inline_csp_digests_checked": true,
     "review_html": {
-      "bytes": 69147,
-      "sha256": "c84048b92cda2640735fd6fa7cb3727dd236600dad4c6b9d6ab01b487cc94177"
+      "bytes": 78398,
+      "sha256": "d824e1a07e74e860d4f2a40129a8231ae8128848c42db4f12ecb0c95c3edad6e"
     },
     "input_scope": "GUI29 family, original paired PNG and private receipt only. v1 through v3 can be read individually. v2 and later need model observations. v3 and v4 also require LCD and time progress. Only v4 can corroborate replay on a restart.",
     "gui29_revision": "f63317b9497fa8ce58cd740c4468cf858392ee02",
@@ -115,13 +115,42 @@
       "group": "Require two schema 4 runs with a single completed save, the same service, host, input group, binding, scene, lens and display path. Require distinct guest identities and PIDs, ordered samples, complete equally ordered option lists, matching selections and consistent replay evidence.",
       "single_attempt": "Switch A to B, check four categories before save, see B first on the linked restart, check all four again under B, then switch directly to A. Report the pre-restart subset separately.",
       "limits": "No factory count, region, unobserved option, physical reboot, rendering or firmware acceptance can be inferred.",
-      "conflicts": "Contradictory active names, version titles or list readings on identical pixels break every link in that series. A repeated symbol-only screen may be shared. Count distinct clear alternatives only within their selection. Never replace an issue with a clear observation.",
-      "replay": "Check the input prefix, exact host-reported journal count, host timestamp and written bytes. If the operator recorded a switch, require at least one closed settings section at shutdown before crediting retention. Section contents and the language are not identified by the replay."
+      "conflicts": "Identical pixels in one linked sequence must agree on the navigation role, version title, list boundaries, visible names and selected label. The list and selection can share a screenshot. Any selection in these pixels must be on that page. A conflicting linked sequence loses its restart links. Shared symbol-only screens do not establish glyph coverage.",
+      "replay": "Check the input prefix, exact host-reported journal count, host timestamp and written bytes. If the operator recorded a switch, require at least one closed settings section at shutdown before crediting retention. Section contents and the language are not identified by the replay.",
+      "delivery": "Within one run, increases of the server sequence cannot exceed the SHM changed count increase or the PPM capture count increase. On a new run in the same service, the server sequence must advance beyond all earlier samples. The prior guest's last post-sample observation must have started before the next guest replay was received. This cannot prove the contents of unseen frames.",
+      "annotation": "Read v1 and v2 manual notes. Write v2 only when a selected name is explicitly recorded within a visible page. This is separate from receipt schema 4. Never infer selection from focus or the first option."
     },
     "profile_receipt": "../menu-boot/verification.json",
     "hevc_host_sha256": "ff9d381759b0cabcc4e41fccd550bcbbc545e45ec08699d284ad15466fe09831",
     "hevc_host_receipt": "../hevc/verification.json",
-    "replay_receipt": "../menu-replay/verification.json"
+    "replay_receipt": "../menu-replay/verification.json",
+    "continuity": {
+      "source_repository": "kaconAh/zr-gui",
+      "revision": "5d6c120dba52b3dd1d20010b188c6033467cc36e",
+      "server_lines": [
+        1687,
+        1826
+      ],
+      "server_lf_sha256": "476cb23c81f5b95243c4223401de5fa67a96d4503e14d26644fbbe62351b1bb4",
+      "source_context": "Consecutive whole lines from the original zrui/server.py, including the last LF. These lines match all four local replay host trees.",
+      "local_variants": [
+        "GUI29",
+        "Main10",
+        "Grid14",
+        "HEVC"
+      ],
+      "host_sources_sha256": {
+        "zrui/server.py": "015eeea3c33a90749d344b7660ed46abaf4f14e58e6357309c69cb6dc82ec2fc",
+        "zrui/scanout_shm.py": "26847a0c71ed28e49c76f679fc842480c92c8d132b289bc7608e1acf28dcac07",
+        "zrui/native_menu_evidence.py": "e7f884a7572b1caea9f81e64431250433f0b4bd5548ad0c5725ee873a0cbf445",
+        "zrui/settings_replay.py": "8b94b21a74d143cec4e367e1ac4bab29a94e98c24cbf3aa1d1cec7df6ea893b5",
+        "tests/test_zrui_frame_accounting.py": "248523e7cae80e097cc5e63492826dc226f06fd890e8aa5fb281cff782368fb3"
+      },
+      "upstream_test_cases_read_only": "tests/test_zrui_frame_accounting.py:73-101,117-124",
+      "server_executed": false,
+      "upstream_tests_executed": false,
+      "screenshots_imported": 0
+    }
   },
   "observed": {
     "reviewer_executed": false,
@@ -158,5 +187,118 @@
       ]
     },
     "limits": "File identity in the sampled manuals only. The camera option set, list order, glyph coverage, region and saved selection are unknown."
+  },
+  "public_target_comparison": {
+    "as_of_utc": "2026-12-30T04:35Z",
+    "scope": "Repository metadata, public documentation and declared target identities. No firmware, private data, release attachments or workflow artifacts fetched in this comparison.",
+    "fenestra": {
+      "repository": "WonderLantern/Fenestra",
+      "release_revision": "560cc5bb86fde3d26621f9e254af46b09037b1a2",
+      "path": "targets/zr-c200.json",
+      "shared_input": {
+        "model": "Nikon ZR",
+        "version": "C 2.00",
+        "bytes": 89067221,
+        "sha256": "3816aedfb282d43a789621a7ace741ef3c2696ea318c35a29f2fdac214682978"
+      },
+      "profile_history": [
+        {
+          "revision": "a11239eea421b39cf7a7b2034745ed44fd5bff64",
+          "utc": "2026-12-25T00:20:41Z",
+          "blob": "03f3d7fe710c475ff09676d4dff4a0d4132d63f6",
+          "bytes": 31739,
+          "sha256": "17dd8c74164dd4f5746e76dda99b8aaa795f37593d4c309bc6d7d2ff29a71b81"
+        },
+        {
+          "revision": "e275e12f31e3bca95821553a3be3b3a3336cf958",
+          "utc": "2026-12-27T08:49:02Z",
+          "blob": "41364f082c11ed2ef1682e3779fff4a341371e57",
+          "bytes": 31486,
+          "sha256": "372347b05830d74fa81f3f03ff2d41ad0516d15691f3701e8e40ea98b56d70eb"
+        },
+        {
+          "revision": "125334bbaae733da85601806def5f09692b7a0c1",
+          "utc": "2026-12-27T09:30:43Z",
+          "blob": "c894391ce474b8c14f01adcdaa150c79c03e64d5",
+          "bytes": 31440,
+          "sha256": "3043dd158247f90fa1e67787f28c0df2bf059c38de37e12f10a73c7913841307"
+        }
+      ],
+      "earlier_target_blob": "65172370dd04dc44bb7cdbbe44e6a7f42d7b36a7",
+      "earlier_zr_only": "C 1.10",
+      "earlier_zr_profile_at": [
+        {
+          "repository": "ExitCode139/fenestra-z8",
+          "revision": "6439bda82523887f2af6ad0126e6f91cc766e195"
+        },
+        {
+          "repository": "WonderLantern/Fenestra",
+          "revision": "2bbea75282b7a56d6855a33b303b35ce6f3d23d1"
+        },
+        {
+          "repository": "WonderLantern/Fenestra",
+          "revision": "21a88ca87c81d110f94344d7178009bca3796913"
+        }
+      ]
+    },
+    "z50ii": {
+      "retained_profile_blob": "03f3d7fe710c475ff09676d4dff4a0d4132d63f6",
+      "validation_blob": "1ff617b1437ac7ca7609f42a0a63f18906eebb1a",
+      "matched_at": [
+        {
+          "repository": "BCLWC/z502-fenestra",
+          "revision": "4b9e6931592d85e1de69297dd363a11df064a077"
+        },
+        {
+          "repository": "BCLWC/z502-fenestra",
+          "revision": "77e02957412b07425a411766b529b44f1371e838"
+        },
+        {
+          "repository": "BCLWC/z502-fenestra",
+          "revision": "a8d0234cddc9d7ed5e7e450d6710c44a64e11eeb"
+        },
+        {
+          "repository": "yghzui/z502-fenestra",
+          "revision": "40544ab85ae7d10fc540c938f5017d11103b95b6"
+        }
+      ],
+      "zr_version_listed_in_validation": "C 1.10",
+      "runs_at_primary_project": [
+        {
+          "revision": "77e02957412b07425a411766b529b44f1371e838",
+          "source_tests": [
+            52663805354
+          ],
+          "github_pages": 52663805440
+        },
+        {
+          "revision": "a8d0234cddc9d7ed5e7e450d6710c44a64e11eeb",
+          "source_tests": [
+            52675705939,
+            52675712565
+          ]
+        }
+      ],
+      "synthetic_jobs_checked": 6,
+      "synthetic_jobs_failed_at_test_step": 6,
+      "source_test_artifacts": 0,
+      "scope": "GitHub Pages produced a web artifact. No conclusion about ZR execution from these synthetic jobs."
+    },
+    "zf": {
+      "repository": "QHXWL/zf-log",
+      "revision": "56b902fcb3cc919b292d0323801354a26d534256",
+      "readme": "README.zh-CN.md",
+      "line": 21,
+      "scope": "Zf C 3.01. A ZR filename in the optional icon example is not a confirmed C 2.00 MAIN identity.",
+      "release_attachment_names_only": [
+        "v0.1.0/zf-log.wlm",
+        "v0.2.0/zf-log.wlm"
+      ]
+    },
+    "z8": {
+      "issue": "https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/75",
+      "state": "open",
+      "comments": 0
+    }
   }
 }

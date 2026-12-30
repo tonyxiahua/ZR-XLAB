@@ -61,6 +61,12 @@ aside button[aria-current] { color: var(--accent); background: #233c32; }
 .stage { display: flex; flex-direction: column; gap: 1rem; }
 .view { width: 100%; margin: auto 0; aspect-ratio: 8/5; background: #050505; padding: 0; cursor: zoom-in; border: 0; border-radius: 0; }
 .view img { width: 100%; display: block; }
+.repeated { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; font-size: .87rem; }
+.repeated span { color: #f9daa1; flex: 1 1 12rem; }
+.repeated button { font-size: .87rem; padding: .3rem .6rem; }
+#onPage option { unicode-bidi: isolate; }
+#onPage:disabled { color: var(--muted); }
+#frames .marked { border-inline-start-color: var(--accent); }
 label { display: block; font-size: .9rem; margin: .85rem 0 .28rem; }
 select, textarea { width: 100%; background: var(--bg); }
 textarea { display: block; resize: vertical; }

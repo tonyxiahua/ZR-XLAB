@@ -55,6 +55,10 @@
           </div>
           <button type="button" class="view" id="zoom" aria-label="放大原始画面"></button>
           <div class="line caption"><span>1280 × 800 · RGB</span><span>点击图像放大</span></div>
+          <div id="alsoSeen" class="repeated" hidden>
+            <span id="repeats"></span>
+            <button type="button" id="samePicture">下一张相同画面</button>
+          </div>
         </section>
         <section class="editor">
           <h2>人工判读</h2>
@@ -66,6 +70,12 @@
           <div id="transcription" hidden>
             <label for="text" id="textLabel">照屏抄录</label>
             <textarea id="text" rows="5" maxlength="2048" spellcheck="false" dir="auto"></textarea>
+          </div>
+          <div id="visibleChoice" hidden>
+            <label for="onPage">本页实选标记（可选）</label>
+            <select id="onPage" dir="auto" aria-describedby="hint">
+              <option value="">未确认</option>
+            </select>
           </div>
           <div id="displayCheck" hidden>
             <label for="glyph">字形、排版与方向</label><select id="glyph"></select>
@@ -80,11 +90,11 @@
       <details>
         <summary>判读顺序和限制</summary>
         <p id="route"></p>
-        <p>第 3 和第 4 版回执会核对时钟和 LCD 合成进度。静止画面也能刷新，判断光标移动仍要看帧号和实际像素变化。不同采集方式分开复核。</p>
-        <p>每次启动都要连续抄录从首至尾的可选项，并用「已选语言标记」记录初始和切换后的实选名称。按原名区分文字和地区变体。</p>
+        <p>第 3 和第 4 版回执会核对时钟和 LCD 合成进度。同一服务重启后，画面序号继续增加，合成次数重新计数。静止菜单也会刷新。判断光标移动需要看帧号和像素变化。相同画面可逐张跳转，不同采集方式分开复核。</p>
+        <p>每次启动都要连续抄录从首至尾的可选项。若同一页有明确实选标记，可从本页原名中选择它。修改抄录会清除该选择，需重新核对。连续翻页时实选项应保持不变。也可在另一张画面上用「已选语言标记」记录初始或切换后的名称。按原名区分文字和地区变体。</p>
         <p>切入后判读设置、拍摄、回放和提示画面。保存重启后先看实选标记，再复核这四类画面并直接切回。光标焦点不能证明实选。第 4 版会检查模拟器回放条数及前一次启动设置。只有时钟等记录、没有新写完的设置区时，切换结果仅作画面对照。设置区数量无法指明写了哪种语言。只有两边都用第 4 版，且保存、输入、场景、镜头、列表和实选相符，才能合并。旧回执仍可判读，无法核实回放。</p>
         <p>同一画面在已关联的启动记录中出现互相矛盾的实选、版本标题或列表标注时，会分开显示。已核对 PNG 及 RGB 摘要，来源与操作仍需人工确认。人工记录只覆盖这次模拟器输入和实际看到的画面。不能据此确认地区、全球语种、真机行为或可刷写性。</p>
-        <p>标注只保留在当前页面。可保存独立的本地 JSON，重开时先载入对应截图和回执，再载入标注。不要上传原件或标注。</p>
+        <p>标注只保留在当前页面。可保存独立的本地 JSON，重开时先载入对应截图和回执，再载入标注。可以读入旧标注。记录同屏实选后会保存第 2 版标注，需要用本版页面读取。不要上传原件或标注。</p>
       </details>
       <button type="button" id="reset">清空当前复核</button>
     </section>

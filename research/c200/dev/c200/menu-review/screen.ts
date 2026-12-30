@@ -21,6 +21,9 @@ namespace ZRMenu {
   const glyph = get<HTMLSelectElement>("glyph"), words = get<HTMLTextAreaElement>("text");
   const note = get<HTMLTextAreaElement>("note");
   const reset = get<HTMLButtonElement>("reset");
+  const onPage = get<HTMLSelectElement>("onPage");
+  const samePicture = get<HTMLButtonElement>("samePicture");
+  const byRGB = new Map<string, Frame[]>();
   const byId = new Map<string, Frame>();
   const buttons = new Map<string, HTMLButtonElement>();
   const runNumbers = new Map<Frame, number>();
@@ -183,6 +186,12 @@ namespace ZRMenu {
       append(a, "h3", "启动 " + (i + 1) + " · " + r.run.length + " 帧");
       append(a, "p", start.host);
       append(a, "p", profiles[start.profile]);
+      const end = at(r.run, -1), delta = scanDelta(start, end);
+      append(a, "p", "服务画面 #" + start.seq + " → #" + end.seq);
+      if (delta && r.run.length > 1) {
+        append(a, "p", "首末取样间，服务画面序号增加 " + delta.serialized +
+          (delta.path === "shm" ? "，共享内存画面变化 " : "，文件采集 ") + delta.available + " 次。");
+      }
       append(a, "p", !start.display ? "旧回执，未核对 LCD 刷新" :
         start.display.path === "shm" ? "LCD 已刷新 · 共享内存" : "LCD 已刷新 · 文件可能排队，无法逐帧对应");
       append(a, "p", !start.replay ? "旧回执 · 未核实模拟器回放" :
@@ -219,6 +228,24 @@ namespace ZRMenu {
     get("count").textContent = runs.length + " 次启动 · " + ordered.length + " 张截图" +
       (dirty ? " · 标注尚未保存" : "");
   }
+  function pageOptions() {
+    const page = current?.mark.role === "page";
+    get("visibleChoice").hidden = !page;
+    onPage.replaceChildren(new Option("未确认", ""));
+    onPage.disabled = true;
+    if (!page || !current) return;
+    let labels: string[];
+    try { labels = pageLabels(current.mark.text); }
+    catch { return; } // Keep the selection empty during incomplete edits.
+    for (const label of labels) {
+      const option = new Option(label, label);
+      option.dir = "auto";
+      onPage.add(option);
+    }
+    onPage.disabled = false;
+    onPage.value = current.mark.selected;
+  }
+
   function controls() {
     const k = role.value;
     get("bounds").hidden = k !== "page";
@@ -226,7 +253,7 @@ namespace ZRMenu {
     get("displayCheck").hidden = !screens.some(key => key === k);
     get("textLabel").textContent = k === "version" ? "标题和 C 版本号，各一行" :
       k === "page" ? "按显示顺序，每行一个语言名" : "带有实选标记的语言名";
-    get("hint").textContent = k === "page" ? "上下翻页请保留重叠行，完全按原文字形记录。" :
+    get("hint").textContent = k === "page" ? "相邻页保留重叠行。只选本页有明确实选标记的原名。仅见光标请留空。修改抄录后需重选。" :
       k === "version" ? "只使用同一画面中同时可见的标题和读数。" :
       k === "active" ? "依据实选标记填写。仅有焦点框时请跳过。" :
       k === "absent" ? "只记录此画面未见该行。请勿推断整机语种。" :
@@ -235,16 +262,22 @@ namespace ZRMenu {
   }
   function caption(f: Frame) {
     const b = buttons.get(f.id);
-    if (b) b.textContent = "#" + f.seq + "  " + (f.mark.role === "ignore" ? "未用" : roles[f.mark.role]);
+    if (!b) return;
+    b.classList.toggle("marked", !!f.mark.selected);
+    b.textContent = "#" + f.seq + "  " + (f.mark.role === "ignore" ? "未用" : roles[f.mark.role]) +
+      (f.mark.selected ? " · 实选" : "");
   }
   function edit() {
     if (!current || busy) return;
     const m = current.mark;
+    const changed = m.role !== role.value || m.text !== words.value;
     m.role = role.value as Role;
     m.text = words.value;
     m.glyph = glyph.value as Mark["glyph"];
     m.edge = edge.value as Mark["edge"];
     m.note = note.value;
+    m.selected = !changed && m.role === "page" ? onPage.value : "";
+    if (changed) pageOptions();
     dirty = true;
     controls();
     caption(current);
@@ -274,8 +307,20 @@ namespace ZRMenu {
     words.value = f.mark.text;
     glyph.value = f.mark.glyph;
     note.value = f.mark.note;
+    pageOptions();
     controls();
+    const matches = byRGB.get(f.rgb) ?? [];
+    get("alsoSeen").hidden = matches.length < 2;
+    get("repeats").textContent = "同像素画面 " + (matches.indexOf(f) + 1) + " / " +
+      matches.length + " · 相同画面可以来自不同启动";
   }
+  samePicture.onclick = () => {
+    if (!current || busy) return;
+    const matches = byRGB.get(current.rgb);
+    if (matches && matches.length > 1) {
+      select(at(matches, (matches.indexOf(current) + 1) % matches.length));
+    }
+  };
   function render(prefer?: Frame) {
     ordered = runs.flat();
     get("intro").hidden = !!ordered.length;
@@ -283,6 +328,7 @@ namespace ZRMenu {
     frameList.replaceChildren();
     buttons.clear();
     runNumbers.clear();
+    byRGB.clear();
     runs.forEach((run, index) => {
       append(frameList, "p", "启动 " + (index + 1));
       for (const f of run) {
@@ -290,6 +336,9 @@ namespace ZRMenu {
         b.type = "button";
         buttons.set(f.id, b);
         runNumbers.set(f, index + 1);
+        const matches = byRGB.get(f.rgb) ?? [];
+        matches.push(f);
+        byRGB.set(f.rgb, matches);
         caption(f);
         b.onclick = () => select(f);
         frameList.append(b);
@@ -306,7 +355,7 @@ namespace ZRMenu {
     glyph.value = "unknown";
     edit();
   };
-  edge.onchange = glyph.onchange = edit;
+  onPage.onchange = edge.onchange = glyph.onchange = edit;
   function move(step: -1 | 1) {
     if (!current) return;
     const target = ordered[ordered.indexOf(current) + step];
@@ -319,26 +368,32 @@ namespace ZRMenu {
   };
   dialog.onclose = () => enlarged.removeAttribute("src");
 
-  function checkedMark(value: unknown): Mark {
+  function checkedMark(value: unknown, onScreen: boolean): Mark {
     requireThat(object(value) && typeof value.role === "string" && Object.hasOwn(roles, value.role) &&
       typeof value.edge === "string" && Object.hasOwn(edges, value.edge) &&
       typeof value.glyph === "string" && Object.hasOwn(legibility, value.glyph) &&
       typeof value.text === "string" && value.text.length <= 2048 &&
       typeof value.note === "string" && value.note.length <= 500, "无法匹配本版标注格式");
-    return {role: value.role as Role, edge: value.edge as Mark["edge"], text: value.text,
-            glyph: value.glyph as Mark["glyph"], note: value.note};
+    requireThat(onScreen ? typeof value.selected === "string" : !Object.hasOwn(value, "selected"),
+                "标注版本与同屏实选字段不一致");
+    const mark: Mark = {role: value.role as Role, edge: value.edge as Mark["edge"], text: value.text,
+      glyph: value.glyph as Mark["glyph"], note: value.note,
+      selected: typeof value.selected === "string" ? value.selected : ""};
+    if (mark.selected) selectionOn(mark);
+    return mark;
   }
   async function loadNotes(file: File) {
     requireThat(file.size <= 32 * 1024 * 1024, "标注文件过大");
     const data: unknown = JSON.parse(await file.text());
-    requireThat(object(data) && data.kind === "ZR-GUI29-manual-v1" &&
+    requireThat(object(data) &&
+      (data.kind === "ZR-GUI29-manual-v1" || data.kind === "ZR-GUI29-manual-v2") &&
       Array.isArray(data.items) && data.items.length > 0, "请选择此前保存的人工标注");
     const changes = new Map<Frame, Mark>();
     for (const item of data.items) {
       requireThat(object(item) && typeof item.id === "string", "标注缺少回执摘要");
       const f = byId.get(item.id);
       requireThat(f && !changes.has(f), "标注有重复或缺少对应的截图，请先追加原件");
-      changes.set(f, checkedMark(item.mark));
+      changes.set(f, checkedMark(item.mark, data.kind === "ZR-GUI29-manual-v2"));
     }
     if (dirty && !confirm("需要用文件中的标注替换对应画面的当前编辑吗？")) return;
     for (const [f, m] of changes) f.mark = m;
@@ -375,7 +430,12 @@ namespace ZRMenu {
     finally { loading(false); }
   };
   save.onclick = () => {
-    const data = {kind: "ZR-GUI29-manual-v1", items: ordered.map(f => ({id: f.id, mark: f.mark}))};
+    const onScreen = ordered.some(f => !!f.mark.selected);
+    const data = {kind: onScreen ? "ZR-GUI29-manual-v2" : "ZR-GUI29-manual-v1",
+      items: ordered.map(({id, mark}) => {
+        const {role, edge, text, glyph, note} = mark;
+        return {id, mark: onScreen ? mark : {role, edge, text, glyph, note}};
+      })};
     const text = JSON.stringify(data, null, 2) + "\n";
     const link = document.createElement("a");
     const blob = URL.createObjectURL(new Blob([text], {type: "application/json"}));
