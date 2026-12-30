@@ -17,7 +17,7 @@ extern "C" {
 
 enum zr_activity {
     ZR_READY = 0, ZR_RECORDING, ZR_FLUSHING, ZR_PREROLL, ZR_PLAYBACK, ZR_SHARING,
-    ZR_ADJUSTING_BASE, ZR_CHANGING_LANGUAGE
+    ZR_ADJUSTING_BASE, ZR_CHANGING_LANGUAGE, ZR_FAST_STILLS
 };
 struct zr_video_request {
     enum zr_log_choice colour;

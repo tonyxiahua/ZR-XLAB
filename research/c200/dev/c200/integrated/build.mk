@@ -13,10 +13,10 @@ COMMON := --target=aarch64-none-elf -mgeneral-regs-only -ffreestanding -Wall -We
           -Werror -Wconversion -Wshadow -pedantic-errors -fno-stack-protector \
           -fno-unwind-tables -fno-asynchronous-unwind-tables -O2
 CPPFLAGS_ZR := $(COMMON) -std=c++17 -fno-exceptions -fno-rtti
-PARTS := zr_log zr_frame zr_preroll zr_gain zr_share zr_text zr_iso zr_control
+PARTS := zr_log zr_frame zr_preroll zr_gain zr_share zr_text zr_iso zr_control zr_burst
 OBJECTS := $(addprefix $(OUT)/,$(addsuffix .o,$(PARTS)))
 LIBRARY := $(OUT)/libzr_c200_features.a
-HEADERS := $(COLOUR)/zr_log.h $(wildcard $(CAPTURE)/*.h $(MOD)/*.h $(MOD)/*.inc)
+HEADERS := $(COLOUR)/zr_log.h $(wildcard $(CAPTURE)/*.h $(CAPTURE)/*.inc $(MOD)/*.h $(MOD)/*.inc)
 vpath %.cpp $(COLOUR) $(CAPTURE) $(MOD)
 
 .PHONY: all verify headers colour-check
@@ -29,7 +29,7 @@ $(OUT)/%.o: %.cpp $(HEADERS) $(MOD)/build.mk | $(OUT)
 	$(CLANGXX) $(CPPFLAGS_ZR) -c "$<" -o "$@"
 
 headers:
-	$(CLANGCC) $(COMMON) -std=c11 -x c -fsyntax-only "$(MOD)/zr_control.h" "$(MOD)/zr_bayer.h" "$(MOD)/zr_pair10.h" "$(MOD)/zr_scale10.h"
+	$(CLANGCC) $(COMMON) -std=c11 -x c -fsyntax-only "$(MOD)/zr_control.h" "$(MOD)/zr_bayer.h" "$(MOD)/zr_pair10.h" "$(MOD)/zr_scale10.h" "$(MOD)/zr_burst.h"
 
 $(LIBRARY): $(OBJECTS)
 	test ! -e "$@.tmp"

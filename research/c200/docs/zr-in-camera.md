@@ -11,7 +11,7 @@
 | [Log 色彩](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/v0.5.2/docs/log-colour-report.md) | [色域、曲线和 10 位色度块](../dev/c200/color/zr_log.cpp)。只选择 H.265 10 位主片路径，保留原厂模式。 | 机身校准、实际输入格式、ISP 和编码器对接、菜单保持、标签、回放、主片实测。 |
 | [录像和 Open Gate](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/v0.5.2/docs/opengate-nraw.md) | [画幅与取景矩形](../dev/c200/capture/zr_frame.cpp)。支持 1.25、1.30、1.33、1.50、1.60、1.80、2.00 倍的[反挤压](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/v0.5.2/docs/anamorphic.md)取景计算。 | 实际显示、全高读出、编码、帧率与热稳定性。N-RAW 画质、ProRes 档位、H.265 码率未接入。 |
 | [照片工具](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/v0.5.2/docs/photo-crop.md) | [三种裁切和独立 RAW 区域](../dev/c200/capture/zr_frame.h)。居中保持偶数起点，可单独保留完整输入。 | 图像管线、NEF 写入和回放。SDR HEIF 与像素位移合成未实现。 |
-| [RAW 预拍](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/v0.5.2/docs/raw-precapture.md) | [定长队列和触发逻辑](../dev/c200/capture/zr_preroll.cpp)。按时间冻结，过期和取消的帧退回，正常帧按时间取出。 | 真实缓冲区的持有和释放、RAW 采集、NEF 编码及持续写卡。 |
+| [RAW 预拍](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/v0.5.2/docs/raw-precapture.md) | [预拍、后拍及写入回执](zr-burst-storage.md)。核对拍摄时限、帧顺序、卡槽、RAW 和 JPEG 文件头，最后一张已确认照片可交给回放选择。 | 真实缓冲、传感器、NEF 编码、双卡持续写入及回放分享。 |
 
 这些模块按公开的功能行为独立实现。Z8 的校准参数和时序没有套用到 ZR。Z8 作者也[明确说明补丁没有改变机身可选语言](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/51#issuecomment-7067443558)。全部原厂语言仍为 ZR 独立的 P0 验收项。双基础 ISO 切换与锁定、同次曝光双增益融合也没有在本次实现。
 
@@ -31,6 +31,8 @@
 相对 6048×4032 的目标，[6048×3402 视频](https://onlinemanual.nikonimglib.com/zr/en/19-02.html)差 630 行，返回 `ZR_GATE_MISSING_ROWS`。即使尺寸相符，仍需固定焦距、机位拍摄，确认上下新增真实景物，左右视野保持，逐帧检查运动和机内回放。
 
 [预拍接口](../dev/c200/capture/zr_preroll.h)只保存缓冲区编号和微秒时间。C15、C30、C60、C120 的 300 毫秒窗口对应 5、9、18、36 帧，1 秒对应 15、30、60、120 帧。需预留采集和写入缓冲区，调用方串行访问并在写完后释放。没有足够空位时拒绝启动。ZR [原厂高速连拍](https://onlinemanual.nikonimglib.com/zr/en/18-04.html)记录 JPEG，C120 限 DX，不能照搬 Z8 的 FX 视角或假定具备 RAW 带宽。
+
+[连拍控制器](../dev/c200/integrated/zr_burst.h)复用这一队列，增加半按超时、后拍、写入与分享互斥。公开的旧版单拍照片仅用于核对文件结构。
 
 ## 复核编译
 

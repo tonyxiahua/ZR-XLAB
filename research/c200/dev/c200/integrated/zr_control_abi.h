@@ -4,6 +4,14 @@
 #ifndef ZR_XLAB_CONTROL_ABI_H
 #define ZR_XLAB_CONTROL_ABI_H
 #define ZR_CONTROL_API_VERSION 3
+#define zr_burst_estimate zr_v3_burst_estimate
+#define zr_burst_begin zr_v3_burst_begin
+#define zr_burst_event zr_v3_burst_event
+#define zr_burst_offer zr_v3_burst_offer
+#define zr_burst_inspect zr_v3_burst_inspect
+#define zr_burst_next zr_v3_burst_next
+#define zr_burst_finish zr_v3_burst_finish
+#define zr_burst_send_open_checked zr_v3_burst_send_open_checked
 #define zr_choose_words zr_v3_choose_words
 #define zr_iso_change zr_v3_iso_change
 #define zr_language_follow zr_v3_language_follow

@@ -13,22 +13,22 @@
   "compilers": [
     {
       "tool": "Homebrew Clang 23.1.8",
-      "bytes": 95990,
-      "archive_sha256": "d33e9ce1567b26f2c01e52fd5a3c6cd5688c54a96bab8d480ea30c3efefb75f9"
+      "bytes": 112106,
+      "archive_sha256": "222579de2fd5335fee04daaaa54143e575609e8e25e6b9e03b1a91ca9c47400b"
     },
     {
       "tool": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
-      "bytes": 96278,
-      "archive_sha256": "31fbd6ce483fdf7fa15f3450365016acae9f6cc6c30de6dd5b2bc1fb469f534b"
+      "bytes": 112562,
+      "archive_sha256": "2ae82e8db02194f370eec2ec61d98231271ac3b8e66de739466402d1738628a0"
     }
   ],
   "observations": {
-    "objects": 8,
-    "global_exports": 62,
+    "objects": 9,
+    "global_exports": 70,
     "undefined_symbols_after_relocatable_link": 0,
     "header_dialect": "C11",
     "source_dialect": "C++17",
-    "compile_time_assertions": 209,
+    "compile_time_assertions": 252,
     "analyzer_diagnostics": 0,
     "clang_tidy_check_groups": [
       "clang-analyzer-*",
@@ -80,7 +80,7 @@
     "llvm_aarch64": {
       "sizeof_zr_control": 2232,
       "maximum_single_function_stack_bytes": 400,
-      "stack_scope": "Clang -O2 -fstack-usage for eight library objects, excluding callees and external code.",
+      "stack_scope": "Clang -O2 -fstack-usage for nine library objects, excluding callees and external code.",
       "sizeof_zr_model10_writer": 72,
       "sizeof_zr_iso_reading": 56,
       "sizeof_zr_video_request": 32,
@@ -103,7 +103,10 @@
       "sizeof_zr_pair10_writer": 2960,
       "sizeof_zr_scale10_column": 40,
       "sizeof_zr_scale10_memory": 32,
-      "sizeof_zr_scale10_writer": 4520
+      "sizeof_zr_scale10_writer": 4520,
+      "sizeof_zr_burst": 6056,
+      "sizeof_zr_burst_raw_info": 20,
+      "sizeof_zr_burst_written": 184
     },
     "example_cost": {
       "assumptions": "Planar interface only. Equal 6048x4032 rasters, two 16-bit readouts, 16-bit merged output, scene-linear RGB in three 32-bit channels and planar 4:2:0 in 16-bit words. No alignment padding or encoder overhead.",
@@ -126,8 +129,9 @@
       "3:2 Open Gate"
     ],
     "unchanged_objects_per_compiler": {
-      "baseline": "4f62cb128eac08dcc27e736923cb26e7b5e2bc4c",
+      "baseline": "f04af1d5246d1da953940c4ad4bc663b4711fa12",
       "objects": [
+        "zr_control.o",
         "zr_frame.o",
         "zr_gain.o",
         "zr_iso.o",
@@ -656,6 +660,7 @@
         "headers_2_archive_bayer": 24,
         "headers_2_archive_paired": 24,
         "headers_2_archive_scaled": 24,
+        "headers_2_archive_burst": 24,
         "headers_3_archive_2": 25,
         "headers_3_archive_3": 0,
         "headers_3_archive_plus": 0,
@@ -663,6 +668,7 @@
         "headers_3_archive_bayer": 0,
         "headers_3_archive_paired": 0,
         "headers_3_archive_scaled": 0,
+        "headers_3_archive_burst": 0,
         "headers_plus_archive_2": 26,
         "headers_plus_archive_3": 1,
         "headers_plus_archive_plus": 0,
@@ -670,6 +676,7 @@
         "headers_plus_archive_bayer": 0,
         "headers_plus_archive_paired": 0,
         "headers_plus_archive_scaled": 0,
+        "headers_plus_archive_burst": 0,
         "headers_checked_archive_2": 29,
         "headers_checked_archive_3": 4,
         "headers_checked_archive_plus": 3,
@@ -677,6 +684,7 @@
         "headers_checked_archive_bayer": 0,
         "headers_checked_archive_paired": 0,
         "headers_checked_archive_scaled": 0,
+        "headers_checked_archive_burst": 0,
         "headers_bayer_archive_2": 31,
         "headers_bayer_archive_3": 6,
         "headers_bayer_archive_plus": 5,
@@ -684,6 +692,7 @@
         "headers_bayer_archive_bayer": 0,
         "headers_bayer_archive_paired": 0,
         "headers_bayer_archive_scaled": 0,
+        "headers_bayer_archive_burst": 0,
         "headers_paired_archive_2": 33,
         "headers_paired_archive_3": 8,
         "headers_paired_archive_plus": 7,
@@ -691,13 +700,23 @@
         "headers_paired_archive_bayer": 2,
         "headers_paired_archive_paired": 0,
         "headers_paired_archive_scaled": 0,
+        "headers_paired_archive_burst": 0,
         "headers_scaled_archive_2": 36,
         "headers_scaled_archive_3": 11,
         "headers_scaled_archive_plus": 10,
         "headers_scaled_archive_checked": 7,
         "headers_scaled_archive_bayer": 5,
         "headers_scaled_archive_paired": 3,
-        "headers_scaled_archive_scaled": 0
+        "headers_scaled_archive_scaled": 0,
+        "headers_scaled_archive_burst": 0,
+        "headers_burst_archive_2": 44,
+        "headers_burst_archive_3": 19,
+        "headers_burst_archive_plus": 18,
+        "headers_burst_archive_checked": 15,
+        "headers_burst_archive_bayer": 13,
+        "headers_burst_archive_paired": 11,
+        "headers_burst_archive_scaled": 8,
+        "headers_burst_archive_burst": 0
       },
       "probe_labels": {
         "2": "ced5dd6a8581a9c16276fb9d6354a30d21921f5a",
@@ -706,7 +725,8 @@
         "checked": "0d953a36b4d60c0196ae518eca95af7d51b37cd3",
         "bayer": "a9f9e2fd787e5b2e874f1e72dc6beb577e6c6937",
         "paired": "4f62cb128eac08dcc27e736923cb26e7b5e2bc4c",
-        "scaled": "Current ABI 3 with three area reduction entries"
+        "scaled": "f04af1d5246d1da953940c4ad4bc663b4711fa12",
+        "burst": "Current ABI 3 with eight burst and file readback entries"
       },
       "record_layout_matches_previous_3": true
     },
@@ -2677,6 +2697,522 @@
           }
         ]
       }
+    },
+    "burst": {
+      "entry_points": [
+        "zr_burst_estimate",
+        "zr_burst_begin",
+        "zr_burst_event",
+        "zr_burst_offer",
+        "zr_burst_next",
+        "zr_burst_finish",
+        "zr_burst_inspect",
+        "zr_burst_send_open_checked"
+      ],
+      "scope": "Software-only lease handling, conservative metadata subset and checked playback selection. No driver, encoder, sensor, media or radio integration.",
+      "build": {
+        "history_storage": "Reuses zr_control.raw",
+        "burst_bytes": 6056,
+        "extra_controller_bytes": 0,
+        "max_function_stack_burst": {
+          "llvm": 176,
+          "apple": 176
+        },
+        "compiled_contract_assertions": 43
+      },
+      "time": {
+        "pre_ms_from_z8": [
+          0,
+          300,
+          1000
+        ],
+        "warning_ms": 60000,
+        "expire_ms": 90000,
+        "post_seconds": [
+          1,
+          2,
+          3
+        ],
+        "max_until_full": 0,
+        "max_post_resident": 360
+      },
+      "capture": {
+        "mode_combinations": 21,
+        "storage_combinations": 30,
+        "writer_failures": 35,
+        "mode_changes": 13,
+        "wrapped_post_frames": 377,
+        "shortened_header_lengths": [
+          336,
+          193
+        ],
+        "header_layout_assumed": true,
+        "camera_files_created": 0
+      },
+      "published_samples": {
+        "source": "https://rawdb.dnglab.org/api/sets/Nikon/ZR",
+        "scope": "Six CC0 single-frame photos; all rejected as evidence of C 2.00 SDR pre-release. File sizes and SHA-256 checked against RawDB. No photo data in the build.",
+        "reference": "ExifTool 13.68",
+        "table_columns": [
+          "software",
+          "nikon_colour_space",
+          "nikon_compression",
+          "width_stored",
+          "height_stored",
+          "strip_offset",
+          "strip_length",
+          "file_bytes",
+          "prefix_bytes"
+        ],
+        "rows": [
+          [
+            111,
+            1,
+            3,
+            4000,
+            2672,
+            2747392,
+            12447860,
+            15195252,
+            327680
+          ],
+          [
+            111,
+            1,
+            3,
+            6064,
+            4040,
+            4090368,
+            27921285,
+            32011653,
+            327680
+          ],
+          [
+            111,
+            1,
+            3,
+            6064,
+            3416,
+            3678208,
+            22438895,
+            26117103,
+            327680
+          ],
+          [
+            111,
+            1,
+            3,
+            4048,
+            4040,
+            2608640,
+            17694244,
+            20302884,
+            327680
+          ],
+          [
+            101,
+            4,
+            14,
+            6064,
+            4040,
+            493056,
+            15311360,
+            15804416,
+            131072
+          ],
+          [
+            101,
+            4,
+            14,
+            6064,
+            4040,
+            495104,
+            15311360,
+            15806464,
+            131072
+          ]
+        ],
+        "length_mismatches_rejected": 14,
+        "jpeg": {
+          "source": "https://commons.wikimedia.org/wiki/Category:Taken_with_Nikon_ZR",
+          "public_category_items": 101,
+          "with_zr_software_label": {
+            "ver_01_01": 26,
+            "ver_01_11": 1
+          },
+          "commons_page_ids": [
+            189993531,
+            189736513,
+            196596540
+          ],
+          "rawdb_embedded": 8,
+          "baseline_dimensions_checked": 11,
+          "accepted_for_c200": 0
+        }
+      },
+      "negative_checks": {
+        "method": "One edit per new temporary copy, syntax checks on each compiler. Five initial misses covered by post-trigger ordering, required lengths, a valid old version and a malformed SOS with trailing room. Final checks each fail at static assertions.",
+        "count_per_compiler": 51,
+        "changes": [
+          {
+            "id": "burst_c120",
+            "file": "zr_burst.cpp",
+            "original": "(r.fps == 120 && r.area != ZR_BURST_DX)",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_fx",
+            "file": "zr_burst.cpp",
+            "original": "zr_size{6048, 4032}",
+            "replacement": "zr_size{6064, 4040}",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_dx",
+            "file": "zr_burst.cpp",
+            "original": "zr_size{3984, 2656}",
+            "replacement": "zr_size{4128, 2752}",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_rate_off",
+            "file": "zr_burst.cpp",
+            "original": "if (!history::required(r.fps, 1000))",
+            "replacement": "if (r.fps == 0)",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_slots",
+            "file": "zr_burst.cpp",
+            "original": "l.slots <= pre",
+            "replacement": "l.slots < pre",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_post_capacity",
+            "file": "zr_burst.cpp",
+            "original": "l.slots > pre + ZR_BURST_POST_SLOTS",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_pool",
+            "file": "zr_burst.cpp",
+            "original": "(uint64_t{l.slots} + 1)",
+            "replacement": "uint64_t{l.slots}",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_single",
+            "file": "zr_burst.cpp",
+            "original": "primary || r.route != ZR_ONE_CARD",
+            "replacement": "primary",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_split",
+            "file": "zr_burst.cpp",
+            "original": "primary ? ZR_FILE_NEF : ZR_FILE_JPEG",
+            "replacement": "primary ? ZR_FILE_JPEG : ZR_FILE_NEF",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_standby",
+            "file": "zr_burst.cpp",
+            "original": "elapsed >= 90000000",
+            "replacement": "elapsed > 90000000",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_warning",
+            "file": "zr_burst.cpp",
+            "original": "elapsed >= 60000000",
+            "replacement": "elapsed > 60000000",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_stop",
+            "file": "zr_burst.cpp",
+            "original": "now - b.trigger_us >= duration",
+            "replacement": "now - b.trigger_us > duration",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_time",
+            "file": "zr_burst.cpp",
+            "original": "f.time_us < b.clock_us",
+            "replacement": "f.time_us < b.half_us",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_monotonic",
+            "file": "zr_burst.cpp",
+            "original": "f.time_us <= b.last_frame_us",
+            "replacement": "f.time_us < b.last_frame_us",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_id",
+            "file": "zr_burst.cpp",
+            "original": "f.id <= b.owner->last_lease",
+            "replacement": "f.id < b.owner->last_lease",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_occupied",
+            "file": "zr_burst.cpp",
+            "original": "bytes > b.limits.lease_bytes",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_epoch",
+            "file": "zr_burst.cpp",
+            "original": "o.epoch == b.initial.epoch",
+            "replacement": "true",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_pre_account",
+            "file": "zr_burst.cpp",
+            "original": "(b.current.id ? 1U : 0U)",
+            "replacement": "0U",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_evict",
+            "file": "zr_burst.cpp",
+            "original": "b.evicted.id || b.current.id",
+            "replacement": "b.evicted.id != 0",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_reuse",
+            "file": "zr_burst.cpp",
+            "original": "b.self == &b && b.generation == id",
+            "replacement": "b.generation == id",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_cancel",
+            "file": "zr_burst.cpp",
+            "original": "b.phase == ZR_ABORTING ? ZR_TAKE_RELEASE : ZR_TAKE_SAVE",
+            "replacement": "ZR_TAKE_SAVE",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_fence",
+            "file": "zr_burst.cpp",
+            "original": "!fresh || !stable(b, *fresh)",
+            "replacement": "!fresh",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_written",
+            "file": "zr_burst.cpp",
+            "original": "written == readback",
+            "replacement": "readback != UINT32_MAX",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_writer_session",
+            "file": "zr_burst.cpp",
+            "original": "w.session != b.generation",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_writer_clock",
+            "file": "zr_burst.cpp",
+            "original": "w.captured_us != b.current.time_us",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_jpeg_missing",
+            "file": "zr_burst.cpp",
+            "original": "bool(written) == required",
+            "replacement": "(required || !written)",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_duplicate",
+            "file": "zr_burst.cpp",
+            "original": "jpg.handle == b.jpeg_handle[i]",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_debit",
+            "file": "zr_burst.cpp",
+            "original": "uint64_t{f.nef_written} + f.jpeg_written",
+            "replacement": "uint64_t{f.nef_written}",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_slot",
+            "file": "zr_burst.cpp",
+            "original": "f.media != (mask ? b.initial.media[i] : 0)",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_playback",
+            "file": "zr_burst.cpp",
+            "original": "b.owner->generation != id + 1",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_selected",
+            "file": "zr_burst.cpp",
+            "original": "b.last_saved != lease",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_file",
+            "file": "zr_burst.cpp",
+            "original": "b.jpeg_handle[i] == p.jpeg_handle",
+            "replacement": "true",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_size",
+            "file": "zr_burst.cpp",
+            "original": "b.jpeg_bytes[i] == p.jpeg_bytes",
+            "replacement": "true",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_closed",
+            "file": "zr_burst.cpp",
+            "original": "p.file_closed != 1",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_verified",
+            "file": "zr_burst.cpp",
+            "original": "p.jpeg_verified != 1",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_offset",
+            "file": "zr_burst_nef.inc",
+            "original": "bytes != total - offset",
+            "replacement": "bytes > total - offset",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_bits",
+            "file": "zr_burst_nef.inc",
+            "original": "!scalar(h, raw, 0x102, 3, 14)",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_compression",
+            "file": "zr_burst_nef.inc",
+            "original": "!scalar(h, raw, 0x103, 3, 34713)",
+            "replacement": "false",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_version",
+            "file": "zr_burst_nef.inc",
+            "original": "info.software != 200",
+            "replacement": "info.software == 0",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_padding",
+            "file": "zr_burst_nef.inc",
+            "original": "zr_size{4000, 2672}",
+            "replacement": "zr_size{3984, 2656}",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_he",
+            "file": "zr_burst_nef.inc",
+            "original": "info.compression == 13",
+            "replacement": "info.compression != 0",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_space",
+            "file": "zr_burst_nef.inc",
+            "original": "info.colour_space != 1 && info.colour_space != 2",
+            "replacement": "info.colour_space == 0",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_duplicated_field",
+            "file": "zr_burst_nef.inc",
+            "original": "if (found || u16(h, e + 2)",
+            "replacement": "if (u16(h, e + 2)",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_jpeg_origin",
+            "file": "zr_burst_jpeg.inc",
+            "original": "j.standalone == 1",
+            "replacement": "true",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_jpeg_decode",
+            "file": "zr_burst_jpeg.inc",
+            "original": "j.decoded == 1",
+            "replacement": "true",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_jpeg_version",
+            "file": "zr_burst_jpeg.inc",
+            "original": "info.version == 200",
+            "replacement": "info.version != 0",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_jpeg_header",
+            "file": "zr_burst_jpeg.inc",
+            "original": "h.data[i + 2] != 8",
+            "replacement": "h.data[i + 2] == 0",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_jpeg_sos",
+            "file": "zr_burst_jpeg.inc",
+            "original": "length != 12",
+            "replacement": "length < 12",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_jpeg_body",
+            "file": "zr_burst_jpeg.inc",
+            "original": "total - (i + length) < 3",
+            "replacement": "total - (i + length) < 2",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_jpeg_colour",
+            "file": "zr_burst_jpeg.inc",
+            "original": "colour != 1 && colour != 2",
+            "replacement": "colour == 0",
+            "translation_unit": "zr_burst.cpp"
+          },
+          {
+            "id": "burst_jpeg_shape",
+            "file": "zr_burst_jpeg.inc",
+            "original": "same_size(info.size, active)",
+            "replacement": "active.w != 0",
+            "translation_unit": "zr_burst.cpp"
+          }
+        ]
+      }
     }
   },
   "external_dependencies_unverified": [
@@ -2705,7 +3241,11 @@
     "stored_jpeg_matched": false,
     "same_boot_reopen_verified": false,
     "calibrated_camera_input_verified": false,
-    "encoded_master_verified": false
+    "encoded_master_verified": false,
+    "camera_burst_observed": false,
+    "writer_commits_verified": false,
+    "card_failover_verified": false,
+    "burst_to_playback_handoff_verified": false
   },
   "exports": [
     "zr_base_matches",
@@ -2733,6 +3273,14 @@
     "zr_text_at",
     "zr_text_count",
     "zr_text_for",
+    "zr_v3_burst_begin",
+    "zr_v3_burst_estimate",
+    "zr_v3_burst_event",
+    "zr_v3_burst_finish",
+    "zr_v3_burst_inspect",
+    "zr_v3_burst_next",
+    "zr_v3_burst_offer",
+    "zr_v3_burst_send_open_checked",
     "zr_v3_choose_words",
     "zr_v3_iso_change",
     "zr_v3_language_follow",
@@ -2782,11 +3330,15 @@
     },
     {
       "path": "dev/c200/capture/zr_preroll.cpp",
-      "sha256": "fae058cd73ed6ac39a0dd794d0e4e0a604725f823dd911906276625faf5ef8f5"
+      "sha256": "4f399096b71c2ec06695aa461cda4b7ddce8663fe13a1d2270762c9053a9c43d"
     },
     {
       "path": "dev/c200/capture/zr_preroll.h",
       "sha256": "4dd8ac8e318e47ec7e8c672580dbbf7ed1ca2a1005dbb63f7470322c30eb80e6"
+    },
+    {
+      "path": "dev/c200/capture/zr_preroll_core.inc",
+      "sha256": "c97dd826e50f32205ec63c8f3a9accfbe8ba087ed668ccae5dd03dd5717f161e"
     },
     {
       "path": "dev/c200/color/zr_log.cpp",
@@ -2798,11 +3350,11 @@
     },
     {
       "path": "dev/c200/integrated/build.mk",
-      "sha256": "1f9fb978c91b533365dfb937562d9451d65bfa446058b95e6782457218829eab"
+      "sha256": "326c59027d14609fcc0e0d1d7aa7aacfc13c3742d8f96e6d26ee2beb084d2107"
     },
     {
       "path": "dev/c200/integrated/zr_abi_refs.c",
-      "sha256": "d7ed09dc083d110b6726bc81e46bbde2997a7481b9be95eb1fa641a260f582d0"
+      "sha256": "7a0549e7f4c58b587d6c67429b029e0b63284ef81391fa9aabb8103865e6b65d"
     },
     {
       "path": "dev/c200/integrated/zr_bayer.h",
@@ -2821,6 +3373,26 @@
       "sha256": "58417cec41e0443a59ff5426f244313a8fd703d549ecc95dd7e57145a5d30ec3"
     },
     {
+      "path": "dev/c200/integrated/zr_burst.cpp",
+      "sha256": "25e46a5121c550b58c297f9cca331c44ca6c4cb0d06c761350bbe41cebf0d745"
+    },
+    {
+      "path": "dev/c200/integrated/zr_burst.h",
+      "sha256": "106698cf61509723254b97c539d9b79478a0f935068605f788950b3ac86c907a"
+    },
+    {
+      "path": "dev/c200/integrated/zr_burst_contract.inc",
+      "sha256": "ebaf0cc9636d4e69f3ba8d3e45abea50e2b43e1284a7348af8eadd2d15d8340c"
+    },
+    {
+      "path": "dev/c200/integrated/zr_burst_jpeg.inc",
+      "sha256": "0f9479bd7529aa2445013bfe96c3ccc9e5da390e5249b776effc443c3f7127e6"
+    },
+    {
+      "path": "dev/c200/integrated/zr_burst_nef.inc",
+      "sha256": "4d9c21e747041238b11592cd61dd9c9113ec3b406495aa981e8cd1c4d42d9e4c"
+    },
+    {
       "path": "dev/c200/integrated/zr_colour_check.inc",
       "sha256": "79d57cd942592e0b8872f29d6dcea31c8144cb83632cfc59dfdf4dedd1481dc7"
     },
@@ -2834,11 +3406,11 @@
     },
     {
       "path": "dev/c200/integrated/zr_control.h",
-      "sha256": "cd5b46437bc0669ae8ac8038022c965df63068f03c16a2ac862c1bf140edd387"
+      "sha256": "a60b57f52773f89700561a137ca162b26242161cf4c57cb4cf2138c4b7f3db7c"
     },
     {
       "path": "dev/c200/integrated/zr_control_abi.h",
-      "sha256": "59e28e635042d4293c3fbb1691603fc3f5093d030b71facc6d3554590591d1d0"
+      "sha256": "bc97eb5c8a1f3bcea3950c527a6ee835a803821dd77b8845428cf92ed305a1eb"
     },
     {
       "path": "dev/c200/integrated/zr_control_storage.inc",

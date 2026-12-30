@@ -38,7 +38,7 @@
 | H.265 10 位主片 | [色彩模块](../dev/c200/color/zr_log.cpp)与[逐帧控制](../dev/c200/integrated/zr_control.cpp)相连。接收[实测有效区的 Bayer Q16](zr-bayer-main10.md)或已校准的场景线性 RWG Q20，每次按两行或两行内的连续块输出 S-Log3 / S-Gamut3.Cine 的 10 位 4:2:0 数据。当已测有效区比主片大时，可在显色前[在线性空间等比例缩小](zr-scaled-main10.md)。支持平面输出或[模型的 10 位打包格式](zr-menu-main10.md)。原厂模式不作色彩转换。 | [原厂 C 2.00](https://onlinemanual.nikonimglib.com/zr/zh-cn-prc/80-04.html)增加的是 Log3G10。仍缺真实 ISP 输入、主片编码、MOV 封装、卡内原片、标记和回放。仿真输入与相机输入的色域不同。 |
 | 3:2 Open Gate | [画幅比较](../dev/c200/capture/zr_frame.cpp)要求实读区和主片尺寸均匹配申报的全高有效区，拒绝缺行、奇数边长或尺寸漂移。 | 证明传感器实际送出全高。固定焦距与机位对照，左右视场不变且上下出现新景物。即使尺寸相同也无法仅凭宽高识别填充或拉伸。 |
 | 双基础 ISO 和同曝光双增益 | [切档与锁定](zr-base-iso.md)需要逐步回读。[同次曝光逐行处理](zr-paired-rows.md)把两路融合接到 S-Log3 平面。选择锁定录像时逐帧检查。[融合](zr-dual-gain.md)可选整数或 Q16 小数输出。双增益按同一帧、曝光、积分事件、位置、Bayer 相位和标定检查，可在 Q16 融合后接入独立库的去马赛克和标定步骤。 | [R3D RAW 的 800 / 6400](https://onlinemanual.nikonimglib.com/zr/en/09-04-08.html)不能替代 H.265 档位证据。两路同次读出、逐模式标定和动态范围收益未证实。 |
-| 其他 Z8 拍摄工具 | 反挤压取景、三种照片裁切、保留 RAW 区域、[预拍缓存](../dev/c200/capture/zr_preroll.cpp)与缓冲释放逻辑。 | [ZR 高速连拍](https://onlinemanual.nikonimglib.com/zr/en/18-04.html)原厂为 JPEG。未实测 RAW 采集、NEF 写卡、[Z8 功能表](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf/docs/feature-groups.md)中的画质和码率档位、像素位移合成或 SDR HEIF。后四类未移植。 |
+| 其他 Z8 拍摄工具 | 反挤压取景、三种照片裁切、保留 RAW 区域、[预拍、后拍及两卡文件核对](zr-burst-storage.md)。 | [ZR 高速连拍](https://onlinemanual.nikonimglib.com/zr/en/18-04.html)原厂为 JPEG。未实测 RAW 采集、NEF 写卡、[Z8 功能表](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/b01d1a6ab7c4db0db5419e74cc57f4c0366f84cf/docs/feature-groups.md)中的画质和码率档位、像素位移合成或 SDR HEIF。后四类未移植。 |
 
 ## 集成约定
 
@@ -46,7 +46,7 @@
 
 - **分享**　[两种确认方式](zr-photo-share.md)分别处理传输字节数和已落盘文件。原接口 `zr_send_open` 的完成状态只代表等长确认。有可信文件回执的适配器可在回放中调用 `zr_send_open_checked`，明确选择和确认接收端，每次最多提交 64 KiB。`zr_send_receipt` 比较接收文件与不可变 JPEG 的摘要。`zr_send_released` 核对全部资源释放后方可重新分享。适配器负责[接收方身份与连接验证](https://support.apple.com/guide/security/airdrop-security-sec2261183f4/web)。没有证据表明原生 AirDrop 会提供该回执。未实测第二次分享。
 - **录像**　`zr_movie_begin` 对照请求和实际状态。平面输出以 `zr_movie_frame` 开帧。模型打包输出按输入选择 `zr_movie_model10_frame` 和 `zr_movie_model10_tile`，或 [Bayer 帧与块接口](zr-bayer-main10.md)。单帧内不能混用。需要双增益时，按行提供分开的奇偶列低、高增益样本，以 `zr_movie_merge` 取整数，或在下游确认兼容后用 `zr_movie_merge_q16` 保留小数。Bayer 入口需要对应的逐模式标定。选择 S-Log3 时，`zr_movie_rows` 只处理顺序一致的两行输入，输出平面 Y、Cb、Cr，10 位数值低位对齐，按全范围和居中色度计算。只有 `zr_movie_ready` 通过才能提交编码器。写入反馈经 `zr_movie_written` 返回，配置漂移或失败时进入收尾状态。收到真实关闭回执才可再次使用资源。没有编码器时不能把内存中的颜色数据当作主片。
-- **预拍**　缓存容量不足则不启动。帧编号须在一次预拍中严格递增，淘汰或取出后逐个归还，最后一个写入缓冲区释放前不能进入回放。帧时间与触发时间使用同一单调时钟。
+- **预拍**　缓存容量不足则不启动。帧编号须在一次预拍中严格递增，淘汰或取出后逐个归还，最后一个写入缓冲区释放前不能进入回放。帧时间与触发时间使用同一单调时钟。 需要核对文件和卡槽时，使用[连拍接口](../dev/c200/integrated/zr_burst.h)。最后一帧只有在全部文件均已确认、结束连拍并由用户重新选中后，才能转到接收方选择。
 - **语言**　`zr_language_follow` 读取适配器确认的实选项，切换后再次核对。`zr_choose_words` 只负责匹配新增文案。设置页、字体和原生菜单仍需机身适配器。见[语言复核](zr-language-review.md)。
 
 ### 全高读出时的分块与内存
@@ -80,7 +80,7 @@ llvm-readelf -h build/zr-integrated/combined.o
 llvm-nm --undefined-only build/zr-integrated/combined.o
 ```
 
-LLVM Clang 23.1.8 和 Apple Clang 21 均通过 C11 接口检查与 C++17 交叉编译。八个目标文件包含 62 个公开接口，合并后的 ELF 类型为 REL，无未解析符号。源码中有 209 处编译期断言，含四种 Bayer 相位、有效区边缘、暗部精度、分享回执、释放、语言切换、锁定回读、分块边界、乱序、读出未完成和帧率运算溢出。Clang 静态分析和所选 clang-tidy 规则未报告问题。两套编译器的只读色彩表完全相同。两套工具链分别与 `4f62cb1` 对比，除 `zr_control.o` 外的七个目标文件逐字节一致。接口保留版本 3，新增的三个缩小入口需要当前库。没有运行这些目标文件。
+LLVM Clang 23.1.8 和 Apple Clang 21 均通过 C11 接口检查与 C++17 交叉编译。九个目标文件包含 70 个公开接口，合并后的 ELF 类型为 REL，无未解析符号。源码中有 252 处编译期断言，含四种 Bayer 相位、有效区边缘、暗部精度、分享回执、释放、语言切换、锁定回读、分块边界、预拍计时、双卡写入回执、文件头、乱序、读出未完成和帧率运算溢出。Clang 静态分析和所选 clang-tidy 规则未报告问题。两套编译器的只读色彩表完全相同。两套工具链分别与 `f04af1d` 对比，原有八个目标文件逐字节一致。接口保留版本 3，新增的八个连拍和回放入口需要当前库。没有运行这些目标文件。
 
 ## 真机验证顺序
 

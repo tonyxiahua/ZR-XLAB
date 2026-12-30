@@ -10,6 +10,7 @@ No Nikon application has booted in these tests. This directory contains host-sid
 
 | 主题 | 说明与证据 |
 | --- | --- |
+| 高速预拍 | [ZR 与 Z8 的差别、两卡写入及回放](docs/zr-burst-storage.md) | 6 张 RAW 与 11 份 JPEG 文件头用于结构对照。尚未实拍 RAW 预拍或发送照片。 |
 | 主片尺寸与读出区域 | [21 个 H.265 档与线性缩小](docs/zr-scaled-main10.md) | 14 组小图通过编译期像素对照。实际读出区、帧率和卡内码流仍待确认。 |
 | 同次曝光双增益 | [两路输入到 S-Log3 打包](docs/zr-paired-rows.md) · [两档重叠的 7 个工作 ISO](docs/zr-base-iso.md) | 两套编译器逐字节核对 9 组算例。仍缺机身同步读出、标定与卡内主片。 |
 | 设置与重启 | [回放核对与 MAIN 分叉追踪](docs/zr-settings-replay.md) | 第 4 版回执区分设置写入、模拟器回放和屏幕实选。四套宿主只核对了源码与构建，未启动原生菜单。 |

@@ -12,11 +12,24 @@
 #ifdef zr_movie_scale10_frame
 #include <zr_scale10.h>
 #endif
+#ifdef zr_burst_begin
+#include <zr_burst.h>
+#endif
 #if ZR_CONTROL_API_VERSION != 2 && ZR_CONTROL_API_VERSION != 3
 #error "Review the public layout and symbol list"
 #endif
 typedef void (*zr_link_ref)(void);
 const zr_link_ref zr_controller_refs[] = {
+#ifdef zr_burst_begin
+    (zr_link_ref)zr_burst_estimate,
+    (zr_link_ref)zr_burst_begin,
+    (zr_link_ref)zr_burst_event,
+    (zr_link_ref)zr_burst_offer,
+    (zr_link_ref)zr_burst_inspect,
+    (zr_link_ref)zr_burst_next,
+    (zr_link_ref)zr_burst_finish,
+    (zr_link_ref)zr_burst_send_open_checked,
+#endif
     (zr_link_ref)zr_choose_words,
     (zr_link_ref)zr_iso_change,
     (zr_link_ref)zr_language_follow,
